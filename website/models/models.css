@@ -224,13 +224,13 @@
     .mp-opt-detail p + p { margin-top:14px; }
     .mp-opt-detail strong { display:block; margin-bottom:10px; font-size:var(--fs-label); font-weight:500; color:var(--dim); letter-spacing:.08em; }
     .mp-dialog { color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-panel); padding:27px; width:min(400px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; }
-    .mp-dialog::backdrop { background:#0009; backdrop-filter:blur(12px); }
+    .mp-dialog::backdrop { background:#0009; }
     .mp-dialog-top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
     .mp-close { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--text-2); cursor:pointer; transition:background var(--dur-hover) var(--ease-settle), color var(--dur-hover) var(--ease-settle); }
     .mp-close:hover { background:var(--line-1); color:var(--text-1); }
     .mp-close:active { background:var(--line-2); }
     /* The phone menu follows the shared overlay (styles.css .mobile-overlay): the page ground, a 118px logo, a round 44px close button, 32px links between line-2 rules with a decorative number */
-    .mp-menu-dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:calc(28px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left)); border:0; border-radius:0; background:color-mix(in srgb,var(--bg) 98%,transparent); backdrop-filter:blur(30px); }
+    .mp-menu-dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:calc(28px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left)); border:0; border-radius:0; background:color-mix(in srgb,var(--bg) 98%,transparent); }
     .mp-menu-dialog .mp-dialog-top { margin-bottom:0; }
     .mp-menu-dialog img { width:118px; }
     .mp-mobile-links { display:grid; counter-reset:menu-item; margin-top:40px; }

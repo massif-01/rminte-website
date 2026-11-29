@@ -187,15 +187,15 @@
 .brand-header {display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:36px; width:calc(100% - var(--section-x) * 2); max-width:var(--section-w); min-height:48px; margin:32px auto 0; position:relative; z-index:20}
 .brand-logo {display:flex; align-items:center; width:142px; min-height:44px}
 .brand-logo img, .brand-logo svg {display:block; width:100%; height:auto}
-.brand-nav {position:relative; display:flex; gap:6px; padding:4px 10px; border-radius:var(--radius-button); background:var(--glass-bg); box-shadow:inset 0 0 0 1px var(--line-2); backdrop-filter:blur(18px)}
+.brand-nav {position:relative; display:flex; gap:6px; padding:4px 10px; border-radius:var(--radius-button); background:var(--glass-bg); box-shadow:inset 0 0 0 1px var(--line-2)}
 /* The bevel light of the main site's navigation island, at rest in the middle (the main site moves it with the pointer) */
 .brand-nav::before {content:""; position:absolute; top:0; right:32px; left:32px; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 80%); pointer-events:none}
 .brand-nav a {padding:10px 17px; border-radius:var(--radius-button); color:var(--text-2); font-size:var(--fs-note); font-weight:450; white-space:nowrap; transition:color var(--dur-hover) var(--ease-settle), background var(--dur-hover) var(--ease-settle)}
 .brand-nav a:hover {background:var(--line-1); color:var(--text-1)}
-.brand-nav a[aria-current="page"] {background:var(--text-1); color:var(--n-2); font-weight:500}
+.brand-nav a[aria-current="page"] {background:#ffffff1a; box-shadow:inset 0 0 0 1px var(--line-2); color:var(--text-1); font-weight:500}
 .brand-actions {display:flex; align-items:center; gap:8px; justify-self:end}
 
-.brand-language, .brand-menu {height:42px; min-width:56px; border:0; border-radius:var(--radius-button); background:var(--glass-bg); box-shadow:inset 0 0 0 1px var(--line-2); backdrop-filter:blur(24px); color:var(--ink); font-size:var(--fs-label); font-weight:500; transition:transform var(--dur-hover) var(--ease-settle), background var(--dur-hover) var(--ease-settle)}
+.brand-language, .brand-menu {height:42px; min-width:56px; border:0; border-radius:var(--radius-button); background:var(--glass-bg); box-shadow:inset 0 0 0 1px var(--line-2); color:var(--ink); font-size:var(--fs-label); font-weight:500; transition:transform var(--dur-hover) var(--ease-settle), background var(--dur-hover) var(--ease-settle)}
 .brand-language {padding:0 14px}
 .brand-language:hover, .brand-menu:hover {background:var(--n-4); transform:translateY(-1px)}
 /* A native language list gets the same chip and the chevron the guide table of contents uses */
