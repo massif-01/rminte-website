@@ -1549,6 +1549,21 @@ body.teardown-active .brand-mark, body.teardown-active .nav-island, body.teardow
   transform: translateY(0);
 }
 
+/* The photos share a crossfade, but the outgoing text clears the shared position immediately. */
+.is-scroll-story .craft-story-panel:not(.is-active) .craft-story-text {
+  visibility: hidden;
+}
+
+.is-scroll-story .craft-story-panel.is-active .craft-story-text {
+  visibility: visible;
+  animation: craft-text-in var(--dur-hover) var(--ease-settle) both;
+}
+
+@keyframes craft-text-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (max-width: 820px) {
   .thermal-detail-photo {
     height: 196px;
@@ -3420,7 +3435,7 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
 
 @media (min-width: 761px) and (max-width: 1199px) {
   .home-body main > .engine-visual-section { padding-bottom: calc(var(--section-space) - 26px); }
-  .home-body main > .hardware-section { padding-top: calc(var(--section-space) - 25px); padding-bottom: calc(var(--section-space) - 37px); }
+  .home-body main > .hardware-section { padding-bottom: calc(var(--section-space) - 37px); }
 }
 
 @media (min-width: 761px) {
@@ -3432,8 +3447,16 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   .home-body main > .tti-section { padding-bottom: calc(var(--section-space) - 40px); }
 }
 
+@media (max-width: 1199px) {
+  .home-body main > .hardware-section {
+    --hardware-top-padding: calc(var(--section-space) - 25px);
+    padding-top: var(--hardware-top-padding);
+    scroll-margin-top: max(0px, calc(84px + var(--safe-top, 0px) - var(--hardware-top-padding)));
+  }
+}
+
 @media (max-width: 760px) {
-  .home-body main > .hardware-section { padding-top: calc(var(--section-space) - 62px); }
+  .home-body main > .hardware-section { --hardware-top-padding: calc(var(--section-space) - 62px); }
 }
 
 /* The photograph of the moving air (EricLake) and the gem photograph used to end in a hard line at the top and the bottom of their chapters; they now

@@ -7,6 +7,15 @@ test.use({video:'on'});
 if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
   test.describe(`home motion ${language} ${width}px`,()=>{
     test.use({viewport:{width,height:900},reducedMotion:'no-preference',hasTouch:width===390});
+    test('the hardware deep link clears the fixed header',async({page})=>{
+      await setup(page,language);
+      await page.goto(afterURL+(language==='en'?'/en':'/')+'?lang='+language+'#hardware',{waitUntil:'domcontentloaded'});
+      await page.evaluate(()=>document.fonts.ready);
+      await expect.poll(()=>page.locator('#hardware .chapter-label').evaluate(label=>{
+        const belowHeader=label.getBoundingClientRect().top-document.querySelector('.site-shell').getBoundingClientRect().bottom;
+        return belowHeader>=6&&belowHeader<=60;
+      })).toBe(true);
+    });
     test('video, decomposition, light and all craft steps follow actual scrolling',async({page},testInfo)=>{
       const audit=await setup(page,language);await page.goto(afterURL+'/?lang='+language,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
       const video=page.locator('#hero video').first();await expect.poll(()=>video.evaluate(v=>v.readyState>=2&&!v.paused)).toBe(true);
@@ -44,12 +53,15 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       for(const index of [0,1,2,3,0]) {
         await page.locator('#craft').evaluate((el,i)=>scrollTo({top:scrollY+el.getBoundingClientRect().top+(el.offsetHeight-innerHeight)*(i+.1)/4,behavior:'instant'}),index);
         await expect(page.locator('.craft-story-panel').nth(index)).toHaveClass(/is-active/);
+        const textVisibility=await page.locator('.craft-story-text').evaluateAll(items=>items.map(item=>getComputedStyle(item).visibility));
+        expect(textVisibility).toEqual([0,1,2,3].map(i=>i===index?'visible':'hidden'));
         await testInfo.attach('craft '+index,{body:await page.screenshot(),contentType:'image/png'});
       }
       await expect(page.locator('.footer-contact')).toBeVisible();
       await page.emulateMedia({reducedMotion:'reduce'});
       await expect(page.locator('#craft')).not.toHaveClass(/is-scroll-story/);
       for(const panel of await page.locator('.craft-story-panel').all())await expect(panel).not.toHaveAttribute('aria-hidden','true');
+      for(const text of await page.locator('.craft-story-text').all())await expect(text).toHaveCSS('visibility','visible');
       expect(audit.problems).toEqual([]);
       await testInfo.attach('scroll outcomes',{body:Buffer.from(JSON.stringify({frames,sapphire:values,craft:[0,1,2,3,0],reducedMotion:'all craft panels accessible'})),contentType:'application/json'});
     });
