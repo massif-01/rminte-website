@@ -7,7 +7,7 @@
     "icon": "scale",
     "zh": {
       "name": "司法与法律服务",
-      "task": "推进案件研判\n夯实诉讼准备",
+      "task": "推进案件研判\n扎实诉讼准备",
       "outputs": [
         "合同修订稿",
         "庭审提纲"
@@ -65,14 +65,14 @@
     "icon": "shield",
     "zh": {
       "name": "网络安全防御",
-      "task": "洞悉潜伏威胁\n闭环响应处置",
+      "task": "识别潜伏威胁\n闭环响应处置",
       "outputs": [
         "检测查询",
         "修复方案"
       ],
       "stages": [
         "安全日志、威胁情报与检测工具。",
-        "快速分诊海量告警，溯源完整攻击链，实时编写检测规则与自动化处置脚本。",
+        "快速分诊大量告警，溯源完整攻击链，实时编写检测规则与自动化处置脚本。",
         "事件调查记录、修复方案与处置验证结果。"
       ]
     },
@@ -239,7 +239,7 @@
     "icon": "messages-square",
     "zh": {
       "name": "社会学、犯罪学与伦理研究",
-      "task": "夯实研究设计\n检验制度效用",
+      "task": "严谨研究设计\n检验制度效用",
       "outputs": [
         "研究设计",
         "理论检验报告"
@@ -272,13 +272,13 @@
           benefitEn:'Distill history into fixed-size recurrent state to slash cache overhead, while chunked parallelism speeds up input processing.',
           detailZh:[
             'Gated DeltaNet 将遗忘门控与 Delta 更新规则融为一体：门控调节旧记忆的留存比例，Delta 规则则以新信息即时修正当前状态的预测误差。每个 GDN 层只需维护固定规模的状态，即可承接历史脉络，免去逐 token 累积庞大 KV Cache 的负担。',
-            '两款模型均以「三个 GDN 层搭配一个注意力层」交替排布。GDN 在预填充阶段支持分块并行、在解码阶段执行高效递归更新，注意力层则保留直达上下文细节的精准检索路径——状态记忆与注意力检索优势互补，从容驾驭长文档与多轮复杂任务。',
+            '两款模型均以「三个 GDN 层搭配一个注意力层」交替排布。GDN 在预填充阶段支持分块并行、在解码阶段执行高效递归更新，注意力层则保留直达上下文细节的精准检索路径。状态记忆与注意力检索互补，足以应对长文档与多轮复杂任务。',
             '引擎以 WY 分块计算组织预填充，复用块内状态与输入，消除了逐 token 更新带来的重复访存。递归状态以 BF16 存储、在 FP32 中完成更新与累加，兼顾数值精度，同时显著压低状态读写与高并发下的内存占用。'
           ],
           detailEn:[
-            'Gated DeltaNet unites a forget gate with the delta update rule: the gate governs how much prior memory to retain, while the delta rule uses incoming information to correct the state’s prediction error on the fly. Each GDN layer maintains a fixed-size state to carry context forward—eliminating the burden of growing a full KV Cache token by token.',
-            'Both models interleave three GDN layers with one attention layer. GDN delivers chunk-parallel prefill and fast recurrent updates during decode, while attention preserves direct, pinpoint retrieval across context details—state memory and attention retrieval complement each other to handle long documents and complex multi-turn tasks with ease.',
-            'The engine organizes prefill with WY chunked computation, reusing state and inputs within each chunk to eliminate redundant memory traffic from token-by-token updates. Recurrent state is stored in BF16 and updated and accumulated in FP32—preserving numerical precision while sharply reducing state I/O and memory footprint under concurrency.'
+            'Gated DeltaNet unites a forget gate with the delta update rule: the gate governs how much prior memory to retain, while the delta rule uses incoming information to correct the state’s prediction error on the fly. Each GDN layer maintains a fixed-size state to carry context forward, eliminating the burden of growing a full KV Cache token by token.',
+            'Both models interleave three GDN layers with one attention layer. GDN delivers chunk-parallel prefill and fast recurrent updates during decode, while attention preserves direct, pinpoint retrieval across context details. State memory and attention retrieval complement each other on long documents and multi-turn tasks.',
+            'The engine organizes prefill with WY chunked computation, reusing state and inputs within each chunk to eliminate redundant memory traffic from token-by-token updates. Recurrent state is stored in BF16 and updated and accumulated in FP32, preserving numerical precision while sharply reducing state I/O and memory footprint under concurrency.'
           ]
         },
         {
@@ -290,36 +290,36 @@
             '引擎将 Q、K、V 投影合并为单次矩阵运算，并将 QK 归一化与 RoPE 位置编码融合执行。在单 token 解码阶段，输入 RMSNorm 与投影计算直接共用片上数据；SwiGLU、输出投影与残差相加沿执行路径深度融合，大幅削减中间张量的写回、读取与算子启动开销。'
           ],
           detailEn:[
-            'RMQ3x keeps Gated Attention layers between GDN blocks, attending across the full causal context while an output gate finely weights the retrieved signal. Every token flows cleanly through the dense feed-forward network—no expert routing or token reordering overhead.',
+            'RMQ3x keeps Gated Attention layers between GDN blocks, attending across the full causal context while an output gate finely weights the retrieved signal. Every token flows cleanly through the dense feed-forward network with no expert routing or token reordering overhead.',
             'The engine merges Q, K, and V projections into a single matrix operation and fuses QK normalization with RoPE positional encoding. During single-token decoding, input RMSNorm and projection share on-chip data directly; SwiGLU, output projection, and residual addition are deeply fused along the execution path, sharply cutting intermediate tensor reads, writes, and kernel launches.'
           ]
         },
         {
           model:'RMQ4', zh:'QSA 块级稀疏注意力', en:'QSA block-sparse attention',
           benefitZh:'先以块级索引锁定关键片段，再回读原始 token，让宝贵的注意力算力尽数聚焦核心内容。',
-          benefitEn:'Locate key segments with block-level indexing before attending to original tokens—focusing precious attention compute squarely on what matters.',
+          benefitEn:'Locate key segments with block-level indexing before attending to original tokens, focusing attention compute squarely on what matters.',
           detailZh:[
-            'QSA（Qwen Sparse Attention）借助轻量索引器，将历史键向量压缩为微块表示并评估相关性。被选中的微块随即展开为原始 token 位置，与尚未填满的当前尾部块一同交由主注意力模块计算——块级索引大幅收窄候选范围，细粒度注意力则完整保留对原文细节的精准读取。',
+            'QSA（Qwen Sparse Attention）借助轻量索引器，将历史键向量压缩为微块表示并评估相关性。被选中的微块随即展开为原始 token 位置，与尚未填满的当前尾部块一同交由主注意力模块计算。块级索引大幅收窄候选范围，细粒度注意力则完整保留对原文细节的精准读取。',
             'RMQ4 以 QSA 承接 GDN 之外的长程上下文检索。工程优化贯穿块级索引、Top-k 筛选、稀疏键值访存与注意力计算全链路，严控索引与访存成本，让超长上下文中的每一次检索都直击要害。'
           ],
           detailEn:[
-            'QSA (Qwen Sparse Attention) uses a lightweight indexer to compress past key vectors into micro-block representations and score relevance. Selected micro-blocks expand back to their original token positions and join the active tail block in the main attention module—block indexing narrows the candidate pool dramatically, while token-level attention preserves exact access to original details.',
-            'In RMQ4, QSA handles long-range retrieval alongside GDN. End-to-end engineering spans block indexing, Top-k selection, sparse key-value memory access, and attention math—keeping indexing and bandwidth costs tight so every retrieval across ultra-long contexts hits the mark.'
+            'QSA (Qwen Sparse Attention) uses a lightweight indexer to compress past key vectors into micro-block representations and score relevance. Selected micro-blocks expand back to their original token positions and join the active tail block in the main attention module. Block indexing narrows the candidate pool dramatically, while token-level attention preserves exact access to original details.',
+            'In RMQ4, QSA handles long-range retrieval alongside GDN. End-to-end engineering spans block indexing, Top-k selection, sparse key-value memory access, and attention math, keeping indexing and bandwidth costs tight so every retrieval across ultra-long contexts hits the mark.'
           ]
         },
         {
           model:'RMQ4', zh:'稀疏专家与 Fused MoE', en:'Sparse experts & Fused MoE',
           benefitZh:'每个 token 仅激活部分路由专家与共享专家，将模型知识容量与单步计算开销彻底解耦。',
-          benefitEn:'Each token activates only selected routed experts plus a shared expert—cleanly decoupling model knowledge capacity from per-step compute cost.',
+          benefitEn:'Each token activates only selected routed experts plus a shared expert, cleanly decoupling model knowledge capacity from per-step compute cost.',
           detailZh:[
             'RMQ4 的路由器依据每个 token 的表征动态挑选对应专家，由选中专家与共享专家共同完成前馈计算，再加权汇聚输出。稀疏激活让模型得以容纳庞大的专家池，同时把单 token 计算量牢牢锁在低位；而完整权重的高效存储与调度，则交由底层运行时精准承接。',
             'Fused MoE 按专家归组并重排 token，将命中同一专家的输入合并计算，充分复用专家权重。引擎依据专家负载动态择优 GEMV 或 GEMM，并将门控激活与加权归并融合执行，在严守路由语义与计算精度的前提下，大幅消除零散小算子与中间数据搬运。',
             '量化后的专家权重在加载阶段即直接写入预分配的打包缓冲区，省去逐张量分配与二次搬运。专家的 Gate 与 Up 投影共享统一内存布局，使模型加载与推理计算无缝沿用同一套数据组织，既缩短冷启动时间，又压低常驻内存开销。'
           ],
           detailEn:[
-            'RMQ4’s router dynamically assigns experts from each token’s representation; the selected experts and a shared expert run feed-forward math and merge results via weighted aggregation. Sparse activation unlocks a vast expert pool while keeping per-token compute low, with the runtime engineered to store and schedule the full weight set efficiently.',
-            'Fused MoE groups and reorders tokens by expert, batching inputs routed to the same expert to maximize weight reuse. The engine chooses GEMV or GEMM dynamically by workload and fuses gated activation with weighted reduction—eliminating fragmented small ops and intermediate transfers while strictly preserving routing and numerical semantics.',
-            'Quantized expert weights stream straight into preallocated packed buffers at load time, eliminating per-tensor allocations and redundant copies. Gate and Up projections share a unified memory layout so loading and inference operate on the exact same structure—shortening cold starts and trimming resident memory.'
+            'RMQ4’s router dynamically assigns experts from each token’s representation; the selected experts and a shared expert run feed-forward math and merge results via weighted aggregation. Sparse activation supports a large expert pool while keeping per-token compute low, with the runtime engineered to store and schedule the full weight set efficiently.',
+            'Fused MoE groups and reorders tokens by expert, batching inputs routed to the same expert to maximize weight reuse. The engine chooses GEMV or GEMM dynamically by workload and fuses gated activation with weighted reduction, eliminating fragmented small ops and intermediate transfers while strictly preserving routing and numerical semantics.',
+            'Quantized expert weights stream straight into preallocated packed buffers at load time, eliminating per-tensor allocations and redundant copies. Gate and Up projections share a unified memory layout so loading and inference operate on the exact same structure, shortening cold starts and trimming resident memory.'
           ]
         },
         {
@@ -338,13 +338,13 @@
         {
           model:'RMQ4', zh:'N-gram 条件记忆', en:'N-gram conditional memory',
           benefitZh:'以局部 token 组合直接查表检索，用极小的额外算力换取模型表达容量的跃升。',
-          benefitEn:'Look up local token combinations directly in an embedding table—expanding representational capacity at minimal compute cost.',
+          benefitEn:'Look up local token combinations directly in an embedding table, expanding representational capacity at minimal compute cost.',
           detailZh:[
             'N-gram 嵌入将当前 token 与相邻前文组合成短序列，生成确定的查表索引；取出的向量经投影与门控注入模型表征，让输入同时兼具单 token 语义与局部搭配特征。嵌入表中的海量知识沉淀于训练阶段，推理时只需按索引直接读取。',
             '这种容量扩展几乎只带来轻量的查表与投影开销，无需每次都调用完整专家网络；确定性的索引更便于将嵌入预取与前序层计算并行重叠。工程上重点攻坚查表带宽、内存布局与存储调度，把大容量嵌入表的访问代价压至最低。'
           ],
           detailEn:[
-            'N-gram embeddings pair the current token with nearby preceding tokens to form short sequences and deterministic lookup indices. Retrieved vectors are projected and gated into the model representation, enriching single-token semantics with local phrase features—knowledge learned during training and read directly by index at inference.',
+            'N-gram embeddings pair the current token with nearby preceding tokens to form short sequences and deterministic lookup indices. Retrieved vectors are projected and gated into the model representation, enriching single-token semantics with local phrase features, learned during training and read directly by index at inference.',
             'This capacity boost adds only lightweight lookup and projection work without invoking a full expert network, and deterministic indices let embedding prefetch overlap with earlier layers. Engineering focuses on lookup bandwidth, memory layout, and storage scheduling to keep large-table access costs minimal.'
           ]
         },
@@ -352,15 +352,15 @@
           model:'RMQ3x · RMQ4',
           zh:'面向硬件的计算路径',
           en:'Hardware-specific computation paths',
-          benefitZh:'依矩阵规模动态编排算子与数据布局，令 GPU 算力、内存带宽与多级缓存默契共振。',
+          benefitZh:'依矩阵规模动态编排算子与数据布局，让 GPU 算力、内存带宽与多级缓存协同发力。',
           benefitEn:'Orchestrate kernels and data layouts by matrix scale so GPU compute, memory bandwidth, and caches work in lockstep.',
           detailZh:[
-            '面对单 token 解码、小批量验证与大批量预填充等迥异负载，引擎分别启用专属计算路径——依矩阵规模动态切换定制 GEMV、cuBLAS 或 CUTLASS GEMM，配合精细的线程排布、向量化访存与缓存复用，丝丝入扣地贴合 RM-01 的 GPU 与内存架构。小批量场景更善用 L2 缓存复用输入，避免共享内存占用拖累并行度。',
-            'NVFP4（W4A16）以 4 位紧凑格式存放权重，搭配 16 位高精度激活参与计算；专用算子融合查表解码、向量化加载与投影合并，大幅降低权重访存代价。加载阶段则根据可用内存与分片尺寸灵活匹配内存映射与预读策略，将精度、容量与访存效率纳入同一盘棋统筹设计。'
+            '面对单 token 解码、小批量验证与大批量预填充等不同负载，引擎分别启用专属计算路径。依矩阵规模动态切换定制 GEMV、cuBLAS 或 CUTLASS GEMM，配合精细的线程排布、向量化访存与缓存复用，紧密贴合 RM-01 的 GPU 与内存架构。小批量场景更善用 L2 缓存复用输入，避免共享内存占用拖累并行度。',
+            'NVFP4（W4A16）以 4 位紧凑格式存放权重，搭配 16 位高精度激活参与计算；专用算子融合查表解码、向量化加载与投影合并，大幅降低权重访存代价。加载阶段则根据可用内存与分片尺寸灵活匹配内存映射与预读策略，将精度、容量与访存效率一并纳入底层设计。'
           ],
           detailEn:[
-            'Single-token decode, small-batch verification, and large prefill batches each follow a dedicated path—switching dynamically between custom GEMV, cuBLAS, and CUTLASS GEMM by matrix scale, with thread layouts, vectorized loads, and cache reuse tuned tightly to RM-01’s GPU and memory architecture. Small batches reuse inputs via L2 cache so shared-memory pressure never stalls parallelism.',
-            'NVFP4 (W4A16) packs weights in compact 4-bit format paired with 16-bit activations; custom kernels fuse lookup-table decoding, vectorized loads, and merged projections to slash weight-access costs. During loading, memory-mapping and prefetch strategies adapt to available memory and shard size—balancing precision, capacity, and bandwidth in one unified design.'
+            'Single-token decode, small-batch verification, and large prefill batches each follow a dedicated path, switching dynamically between custom GEMV, cuBLAS, and CUTLASS GEMM by matrix scale, with thread layouts, vectorized loads, and cache reuse tuned tightly to RM-01’s GPU and memory architecture. Small batches reuse inputs via L2 cache so shared-memory pressure never stalls parallelism.',
+            'NVFP4 (W4A16) packs weights in compact 4-bit format paired with 16-bit activations; custom kernels fuse lookup-table decoding, vectorized loads, and merged projections to slash weight-access costs. During loading, memory-mapping and prefetch strategies adapt to available memory and shard size, balancing precision, capacity, and bandwidth in one unified design.'
           ]
         },
         {
@@ -374,35 +374,35 @@
             '针对 GDN 等有状态架构，引擎会在验证沿途为递归状态与卷积状态留存检查点；一旦草稿仅部分命中，便瞬时回溯至对应位置的状态继续生成。单路请求自动启用推测解码，多路并发无缝切换至批量解码，让预测、校验与权重复用始终贴合当下负载。'
           ],
           detailEn:[
-            'MTP drafts candidate tokens directly on the GPU in a continuous chain, eliminating frequent CPU–GPU sync stalls. The main model verifies the draft batch in one pass, accepts the matching prefix, and emits a corrected or bonus token—while multi-row GEMV shares weight reads during small-batch verification to keep overhead negligible.',
-            'For stateful layers such as GDN, the engine checkpoints recurrent and convolution states along the verification path; if a draft is only partially accepted, it rolls back instantly to the exact checkpoint and keeps generating. Single requests run speculative decoding while concurrent loads switch seamlessly to batched decoding—keeping prediction, verification, and weight reuse matched to live demand.'
+            'MTP drafts candidate tokens directly on the GPU in a continuous chain, eliminating frequent CPU–GPU sync stalls. The main model verifies the draft batch in one pass, accepts the matching prefix, and emits a corrected or bonus token, while multi-row GEMV shares weight reads during small-batch verification to keep overhead negligible.',
+            'For stateful layers such as GDN, the engine checkpoints recurrent and convolution states along the verification path; if a draft is only partially accepted, it rolls back instantly to the exact checkpoint and keeps generating. Single requests run speculative decoding while concurrent loads switch to batched decoding, keeping prediction, verification, and weight reuse matched to live demand.'
           ]
         },
         {
           model:'RMQ3x · RMQ4',
           zh:'上下文与并发调度',
           en:'Context & concurrency scheduling',
-          benefitZh:'复用前序计算、合并并发请求，令有限的内存与带宽从容托起高并发长文任务。',
+          benefitZh:'复用前序计算、合并并发请求，让有限的内存与带宽也能承接高并发长文任务。',
           benefitEn:'Reuse prior computation and batch concurrent requests so finite memory and bandwidth handle demanding multi-user workloads.',
           detailZh:[
             '分页 KV Cache 与递归状态管理分别留存各路请求的计算进度，前缀缓存高效复用重复输入。面对超长上下文，引擎采用分块预填充并以内存与 SSD 分层存储承接历史状态；流式注意力分批从 SSD 读取键值块并实时归并结果，大幅拓宽上下文容量边界。',
-            '等长短输入自动合并为单次批量 prefill，多路请求的输出投影亦可合批计算，双管齐下压低权重重复读取与首字延迟。生成阶段借助连续批处理充分复用算力，各路请求依然保有独立上下文与状态，让长文档研读、多轮交互与高并发任务稳稳共用同一套推理服务。'
+            '等长短输入自动合并为单次批量 prefill，多路请求的输出投影亦可合批计算，双管齐下压低权重重复读取与首字延迟。生成阶段借助连续批处理充分复用算力，各路请求依然保有独立上下文与状态，让长文档研读、多轮交互与高并发任务稳定共用同一套推理服务。'
           ],
           detailEn:[
             'Paged KV Cache and recurrent-state management preserve each request’s progress while prefix caching reuses shared input. Ultra-long contexts rely on chunked prefill and memory–SSD tiering for historical state, with streaming attention reading key-value blocks from SSD in batches and merging partial results to stretch context boundaries.',
-            'Equal-length short inputs merge into a single batched prefill, and output projections batch across requests—cutting repeated weight reads and time to first token together. During generation, continuous batching shares compute while keeping every request’s context and state isolated, letting document analysis, multi-turn dialogue, and high concurrency run smoothly on one inference service.'
+            'Equal-length short inputs merge into a single batched prefill, and output projections batch across requests, cutting repeated weight reads and time to first token together. During generation, continuous batching shares compute while keeping every request’s context and state isolated, letting document analysis, multi-turn dialogue, and high concurrency run smoothly on one inference service.'
           ]
         },
         {
           model:'RMQ3x · RMQ4', zh:'领域适配与 Agent 训练', en:'Domain adaptation & agent training',
-          benefitZh:'基于真实专业语料、任务轨迹与执行反馈定向打磨，锻造深度分析、工具调用与自我核查能力。',
+          benefitZh:'基于真实专业语料、任务轨迹与执行反馈定向打磨，建立深度分析、工具调用与自我核查能力。',
           benefitEn:'Honed on real domain material, task trajectories, and execution feedback to build deep analysis, tool mastery, and self-verification.',
           detailZh:[
             '监督微调（SFT）将真实专业材料编织为覆盖问题剖析、证据关联、工具调用与成果交付的完整任务轨迹。训练横跨多轮对话、结构化输出与失败自愈场景，对助手的回答与行动全程施加监督，让模型真正习得端到端的专业作业流程；并视目标范围灵活选用 LoRA 低秩适配或全参微调。',
             '直接偏好优化（DPO）通过同一课题下的候选方案对比，将证据充分性、推理严密性与指令遵循度直接写进优化目标。针对代码、计算与工具执行等结果可验证的任务，则引入 GRPO 类强化学习以真实执行反馈打磨策略，并依托保留测试集持续检验专业能力与通用能力的同步演进。'
           ],
           detailEn:[
-            'Supervised fine-tuning (SFT) weaves real domain materials into end-to-end task trajectories spanning problem analysis, evidence linking, tool calls, and final delivery. Training supervises both responses and actions across multi-turn dialogue, structured outputs, and recovery from execution failures—using LoRA or full-parameter fine-tuning depending on update scope.',
+            'Supervised fine-tuning (SFT) weaves real domain materials into end-to-end task trajectories spanning problem analysis, evidence linking, tool calls, and final delivery. Training supervises both responses and actions across multi-turn dialogue, structured outputs, and recovery from execution failures, using LoRA or full-parameter fine-tuning depending on update scope.',
             'Direct Preference Optimization (DPO) compares candidate solutions to the same task, baking evidence rigor, reasoning consistency, and instruction fidelity straight into the objective. For coding, computation, and tool tasks with verifiable outcomes, GRPO-style reinforcement learning sharpens policies from real execution feedback, while held-out suites track domain and general capability gains side by side.'
           ]
         },
@@ -413,12 +413,12 @@
           detailZh:[
             'RMQ3x 与 RMQ4 针对基座模型的价值观与安全对齐实施了定向后训练。SFT 以高质量任务示范教会模型直面问题、辨析证据并忠实执行指令；DPO 则借由回答对的偏好排序，消除刻板的预设立场、回避话术与泛化拒答。一切训练目标皆锚定于事实证据与用户任务本身，使模型得以坦诚探讨争议议题、公允比对多元观点并扎实推进专业分析。',
             'Abliteration 从对照样本的中间激活中精准析出拒答方向，对写入残差流的权重实施外科手术式的定向编辑。我们依各层与表征结构灵活组合单方向投影、SVD 多方向子空间及 LEACE 线性概念擦除，并辅以分层强度搜索、投影修正、范数保持与权重融合精细控幅，对残余拒答行为持续迭代校正。',
-            '干预落点严丝合缝地适配两款架构：RMQ3x 聚焦注意力与稠密前馈输出；RMQ4 则深入融合专家张量、共享专家与多分支残差，并将嵌入投影与门控路径区别对待。编辑强度由实际响应表现、KL 散度与多维任务评测共同标定，再经中文理解、逻辑推理、代码编写、工具调用与长程任务全套评测，确保模型原有实力稳如磐石。'
+            '干预落点严丝合缝地适配两款架构：RMQ3x 聚焦注意力与稠密前馈输出；RMQ4 则深入融合专家张量、共享专家与多分支残差，并将嵌入投影与门控路径区别对待。编辑强度由实际响应表现、KL 散度与多维任务评测共同标定，再经中文理解、逻辑推理、代码编写、工具调用与长程任务全套评测，确保模型原有能力不受损。'
           ],
           detailEn:[
-            'RMQ3x and RMQ4 apply targeted post-training to recalibrate base-model value and safety alignment. SFT teaches direct answers, evidence examination, and faithful instruction execution through high-quality demonstrations, while DPO uses paired preferences to strip away rigid stances, evasive hedging, and overbroad refusals—anchoring every objective to evidence and the user’s task so models can examine contested topics, weigh viewpoints fairly, and carry out rigorous professional analysis.',
-            'Abliteration isolates refusal directions from intermediate activations of contrasting examples and applies surgical edits to weights writing into the residual stream. We pair single-direction projection, SVD multi-direction subspaces, and LEACE linear concept erasure to fit each layer’s representation—guided by layer-wise strength search, projection refinement, norm preservation, and weight blending, then refined iteratively against residual refusals.',
-            'Intervention targets fit each architecture tightly: attention and dense feed-forward outputs in RMQ3x; fused expert tensors, shared experts, and multi-branch residuals in RMQ4, keeping embedding projections distinct from gating paths. Edit strength is calibrated jointly by response behavior, KL divergence, and task benchmarks—verified across Chinese comprehension, reasoning, coding, tool use, and long-horizon suites to ensure core strength holds rock-steady.'
+            'RMQ3x and RMQ4 apply targeted post-training to recalibrate base-model value and safety alignment. SFT teaches direct answers, evidence examination, and faithful instruction execution through high-quality demonstrations, while DPO uses paired preferences to strip away rigid stances, evasive hedging, and overbroad refusals. Every objective stays anchored to evidence and the user’s task so models can examine contested topics, weigh viewpoints fairly, and carry out rigorous professional analysis.',
+            'Abliteration isolates refusal directions from intermediate activations of contrasting examples and applies surgical edits to weights writing into the residual stream. We pair single-direction projection, SVD multi-direction subspaces, and LEACE linear concept erasure to fit each layer’s representation, guided by layer-wise strength search, projection refinement, norm preservation, and weight blending, then refined iteratively against residual refusals.',
+            'Intervention targets fit each architecture tightly: attention and dense feed-forward outputs in RMQ3x; fused expert tensors, shared experts, and multi-branch residuals in RMQ4, keeping embedding projections distinct from gating paths. Edit strength is calibrated jointly by response behavior, KL divergence, and task benchmarks, verified across Chinese comprehension, reasoning, coding, tool use, and long-horizon suites to keep core capabilities intact.'
           ]
         }
       ];

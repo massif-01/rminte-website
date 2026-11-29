@@ -19,7 +19,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'wiznet-spotlight-1' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'polish-20261130' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -30,7 +30,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=copy-20261125', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=polish-20261130', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -58,9 +58,9 @@
   <script src="assets/input-mode.js?v=input-2" defer></script>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=nav-material-1">
+  <link rel="stylesheet" href="assets/styles.css?v=polish-20261130">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=wiznet-spotlight-1" defer></script>
+  <script src="assets/site-data.js?v=polish-20261130" defer></script>
   <script src="assets/home-architecture.js?v=motion-d9-1" defer></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer></script>
   <script src="assets/main.js?v=system-title-layout-1" defer></script>
@@ -120,7 +120,7 @@
         <div class="hero-copy">
           <p class="chapter-label hero-eyebrow" data-enter="rise"><svg class="prism" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 3h20L12 21z"/></svg><span data-ui="chapter0">为模型推理与 AI 应用原生设计</span></p>
           <h1 id="heroTitle" data-hero-title><span class="hero-title-line" data-enter="line"><span class="line-in"><span class="rm-mark">RM-01</span></span></span><span class="hero-title-line" data-enter="line"><span class="line-in">让 AI 在本地，</span></span><span class="hero-title-line" data-enter="line"><span class="line-in">为你工作</span></span></h1>
-          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 为模型推理与 Agent 应用开辟各自独立的计算空间，让智能扎根业务现场，持续运转、交付结果。</p>
+          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 为模型推理与 Agent 应用开辟各自独立的计算空间。让智能留在业务现场，持续运转，直接交付结果。</p>
           <div class="hero-actions" data-enter="rise">
             <a class="cta-button" href="#teardown" data-bevel>
               <span data-ui="explore">继续探索</span>
@@ -141,7 +141,7 @@
         <div class="section-heading visual-heading">
           <p class="chapter-label" data-ui="chapter1">推理引擎</p>
           <h2 id="engineTitle" data-ui="engineTitle" data-title-size="large">让每一份算力，承载更多任务</h2>
-          <p data-ui="engineLead">自研推理引擎深挖算力与显存效率，大幅压低运行开销——为更大模型、更长上下文与更高并发，腾出真正可用的空间。</p>
+          <p data-ui="engineLead">自研推理引擎深挖算力与显存效率，压低运行开销，把真实可用的空间留给更大模型、更长上下文与更高并发。</p>
         </div>
         <div class="engine-experience">
           <figure class="engine-art" id="engineArt" data-scene="0" aria-label="推理软件与 CUDA 计算平台的分层示意">
@@ -197,7 +197,7 @@
           <div class="teardown-copy reveal">
             <p class="chapter-label" data-ui="chapter4">深入内部</p>
             <h2 id="filmTitle" data-ui="filmTitle" data-title-size="large">机身展开，协作可见</h2>
-            <p data-ui="filmLead">方寸机身之内，推理、应用、互联与散热各安其位。随结构层层舒展，模组间的脉络逐一浮现，整套本地 AI 系统的精密构型一目了然。</p>
+            <p data-ui="filmLead">机身虽小，推理、应用、互联与散热各有布局。结构逐层展开，模组间的连接脉络清晰可见。</p>
           </div>
           <div class="teardown-film reveal" data-reveal-delay="120" data-teardown-sequence>
             <div class="teardown-film-core">
@@ -224,8 +224,8 @@
           <p class="chapter-label" data-ui="ttiChapter">智能热控</p>
           <p class="tti-name"><span class="rm-mark">TTI</span><small>TIANSHAN THERMAL INTELLIGENCE</small></p>
           <h2 id="ttiTitle" data-ui="ttiTitle" data-title-size="large">热将起，<br>风先知</h2>
-          <p class="tti-text" data-ui="ttiText1">推理不止，散热亦不停歇。TTI 经由 TTO 实时感知热状态，以神经网络预判未来 90 秒的功率走势，提前推演 15、45、90 秒后的温升曲线。它不只盯着眼前的温度，更记得热量如何一步步积蓄——热未起，风量已先就位；热渐平，转速悄然回落。少一分骤起骤落的躁动，无论环境与负载如何流转，始终从容以对。</p>
-          <p class="tti-text" data-ui="ttiText2">模型源自真实设备的海量运行数据。面对难以预知的突发负载，基础温控曲线、配置上限与独立保护机制始终在底层稳稳托底。</p>
+          <p class="tti-text" data-ui="ttiText1">推理不止，散热不停。TTI 经由 TTO 实时观测热状态，以神经网络预测未来 90 秒的功率变化，提前推演 15、45、90 秒后的温度走势。它不只盯着眼前的温度，更记得热量是怎样一步步积蓄起来的。热未起，风量已先就位；热渐稳，转速自然回落，少了骤起骤落的躁动。</p>
+          <p class="tti-text" data-ui="ttiText2">模型基于真实设备的运行数据训练。面对无法预知的突发负载，基础温控曲线、配置上限与独立保护机制始终托底。</p>
         </div>
         <figure class="tti-figure" role="img" aria-label="TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热" data-i18n-aria-label-zh="TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热" data-i18n-aria-label-en="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools">
           <canvas class="tti-stage" aria-hidden="true"></canvas>
@@ -243,7 +243,7 @@
         <div class="thermal-copy reveal">
           <p class="chapter-label" data-ui="chapter5">持续运行</p>
           <h2 id="thermalTitle" data-ui="thermalTitle"><span class="rm-mark">EricLake</span><br>封闭式热管理系统</h2>
-          <p data-ui="thermalLead">EricLake 集特制超薄叶片、定制电机与 Z 型独立风道于一身，迅速导出高并发负载下的积热。风道历经多轮流体仿真调校，全封闭结构将灰尘隔绝在核心器件之外——既扛得住满载冲刺，也经得起日复一日的静默运转。</p>
+          <p data-ui="thermalLead">EricLake 集特制超薄叶片、定制电机与 Z 型独立风道于一身，迅速导出高并发负载下的积热。风道历经多轮流体仿真调校，全封闭结构把灰尘挡在核心器件之外。既扛得住满载冲刺，也经得起日复一日的静默运转。</p>
         </div>
         <figure class="thermal-detail">
           <div class="thermal-detail-photo">
@@ -263,7 +263,7 @@
           <p class="chapter-label" data-ui="chapter6">材料与光</p>
           <h2 id="sapphireTitle" data-ui="sapphireTitle">蓝宝石亮起，
 智能开始工作</h2>
-          <p data-ui="sapphireLead">光掠过棱面，蓝宝石在银白机身上映出清晰的轮廓。外覆合工艺令其与机身严密贴合，完整保留每一道利落的锐角切面。蓝宝石硬度极高，成型与镜面抛光步步皆是考验；历经 56 小时细琢精抛，方凝结为此刻清冽通透的光泽。</p>
+          <p data-ui="sapphireLead">外覆合工艺将蓝宝石严密嵌入银白机身，每一道锐角切面都利落分明。硬如刚玉，成型与镜面抛光耗时 56 小时，亮起时自有它的分量。</p>
         </div>
       </div>
     </section>
@@ -276,7 +276,7 @@
         <div class="glass-touch-copy reveal">
           <p class="chapter-label" data-ui="chapter7">触感与表面</p>
           <h2 id="glassTouchTitle" data-ui="glassTouchTitle" data-title-size="large">绒光玻璃，触手温润</h2>
-          <p data-ui="glassTouchLead">一整面绒光肤感玻璃，将锋利的光线化为柔和漫射，指尖掠过，温润如玉。从入眼到上手，RM-01 的克制质感一以贯之。</p>
+          <p data-ui="glassTouchLead">一整面绒光肤感玻璃，把刺眼的光线化作柔和漫射，指尖触碰时细腻而安静。从看在眼里到拿在手里，RM-01 的质感始终如此。</p>
         </div>
       </div>
     </section>
@@ -290,7 +290,7 @@
           <p class="chapter-label" data-ui="chapter8">连接与访问</p>
           <h2 id="agentTerminalTitle" data-ui="agentTitle">连接电源
 接入世界</h2>
-          <p data-ui="agentLead">一根线供电，一根线入网。智能眼镜、电脑、路由器、手机与平板，皆可成为通往本地 AI 的入口——让手边熟悉的设备，随时接通身旁的专属算力。</p>
+          <p data-ui="agentLead">一根线供电，一根线入网。智能眼镜、电脑、路由器、手机与平板，都是通往本地 AI 的入口。手边熟悉的设备，随时接通身旁的专属算力。</p>
         </div>
       </div>
     </section>
@@ -315,7 +315,7 @@
           <p class="chapter-label" data-ui="chapter9">方案交付</p>
           <h2 id="cartridgeTitle" data-ui="cartridgeTitle">换一张卡，
 切换一套 AI</h2>
-          <p data-ui="cartridgeLead">将模型与业务应用封存于可更换存储卡中。轻轻插入 RM-01，一套专属本地 AI 方案随即就绪。同一台机身，换一张卡，便能从容切换至全新的工作场景。</p>
+          <p data-ui="cartridgeLead">模型与业务应用直接封存在可更换存储卡里。插入 RM-01，一套专属本地 AI 方案即刻就绪。同一台机身，换一张卡，就能切换全新的工作场景。</p>
         </div>
       </div>
     </section>
@@ -331,7 +331,7 @@
           <div class="craft-story-panels">
             <article class="craft-story-panel is-active">
               <figure class="craft-story-photo">
-                <img src="assets/gallery/DSC00150.jpg" alt="铝合金机身工艺细节" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminium chassis craftsmanship detail">
+                <img src="assets/gallery/DSC00150.jpg" alt="铝合金机身工艺细节" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminum chassis craftsmanship detail">
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">6063 <small></small></p>
@@ -351,7 +351,7 @@
             </article>
             <article class="craft-story-panel">
               <figure class="craft-story-photo">
-                <img src="assets/images/craft-panel-fit.webp" alt="玻璃圆角与铝合金机身装配细节" loading="lazy" decoding="async" data-i18n-alt-zh="玻璃圆角与铝合金机身装配细节" data-i18n-alt-en="Detail of the rounded glass corners and aluminium chassis assembly">
+                <img src="assets/images/craft-panel-fit.webp" alt="玻璃圆角与铝合金机身装配细节" loading="lazy" decoding="async" data-i18n-alt-zh="玻璃圆角与铝合金机身装配细节" data-i18n-alt-en="Detail of the rounded glass corners and aluminum chassis assembly">
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">R0.25 <small>mm</small></p>

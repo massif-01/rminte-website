@@ -99,18 +99,24 @@
       html[lang="en"] .mp-model-capabilities > li { align-self:start; }
     }
     .mp-benchmarks { padding-top:48px; scroll-margin-top:120px; }
-    .mp-benchmark-plots { margin:32px 0 0; }
-    .mp-benchmark-particles { display:block; width:100%; height:clamp(260px,30vw,400px); touch-action:pan-y; }
-    .mp-benchmark-status { margin:24px 0 0; color:var(--dim); font-size:var(--fs-small); line-height:1.8; text-align:center; }
+    .mp-benchmark-ruler {
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      padding:32px 0 36px;
+      border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2);
+      background:repeating-linear-gradient(90deg, var(--line-1) 0 1px, transparent 1px 28px) left bottom / 100% 10px no-repeat;
+    }
+    .mp-benchmark-ruler .mp-heading { font-size:var(--page-section-title); line-height:1.25; }
+    .mp-benchmark-status { margin:10px 0 0; color:var(--text-3); font-size:var(--fs-small); line-height:1.75; }
+    .mp-benchmark-tag { flex:none; color:var(--text-4); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:.12em; white-space:nowrap; }
     .mp-scenarios .mp-lead { max-width:720px; }
     .mp-scenarios .mp-heading { scroll-margin-top:120px; }
     .mp-case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:40px; }
     .mp-case-card { display:flex; flex-direction:column; min-width:0; padding:22px 24px; text-align:left; color:var(--ink); font:inherit; background:var(--n-2); border:1px solid var(--line); border-radius:16px; cursor:pointer; transition:border-color var(--dur-hover) var(--ease-settle),transform var(--dur-hover) var(--ease-settle),--ba var(--dur-hover) var(--ease-settle); }
     .mp-case-card[aria-expanded="true"] { background:var(--n-3); border-color:var(--line-3); }
-    /* Top-edge light (D9 task 6). The nine cards are a row of equal entries, so the light is graded: .18 at rest, .5 on hover, keyboard focus and the open card.
-       --ba has to be registered to be able to transition. Touch and reduced motion: motion.js leaves the line in the middle, and :hover is not applied without a pointer. */
+    /* Top-edge light: hidden at rest (0) so the nine-card grid stays calm; rises to .5 on hover, keyboard focus and the open card.
+       --ba has to be registered to be able to transition. */
     @property --ba { syntax:"<number>"; inherits:true; initial-value:.5; }
-    .mp-case-card { --ba:.18; }
+    .mp-case-card { --ba:0; }
     .mp-case-card:focus-visible, .mp-case-card[aria-expanded="true"] { --ba:.5; }
     @media(hover:hover) and (pointer:fine) { .mp-case-card:hover { --ba:.5; } }
     .mp-case-industry { display:flex; flex-direction:row; align-items:center; gap:14px; color:var(--ink-soft); font-size:var(--fs-small); line-height:1.65; }
@@ -278,12 +284,12 @@
       .mp-hero .mp-lead { margin-top:24px; font-size:var(--fs-compact); line-height:1.9; }
       .mp-hero-actions { margin-top:26px; gap:10px; }
       .mp-pill { padding:12px 17px; gap:10px; }
-      .mp-hero-art { height:auto; aspect-ratio:1.1; margin-top:34px; margin-bottom:26px; }
-      .mp-model-visual { width:56%; }
+      .mp-hero-art { height:auto; aspect-ratio:1.25; margin-top:28px; margin-bottom:12px; }
+      .mp-model-visual { width:52%; }
       .mp-sculpture-name .rm-mark { font-size:21px; }
       .mp-sculpture-name { gap:8px; }
-      .dense .mp-sculpture-name { top:-34%; }
-      .moe .mp-sculpture-name { bottom:-30%; }
+      .dense .mp-sculpture-name { top:-18%; }
+      .moe .mp-sculpture-name { bottom:-16%; }
       .mp-model-grid { grid-template-columns:1fr; gap:18px; }
       .mp-card-top { flex-direction:row; align-items:center; }
       .mp-model-card h2 { font-size:39px; }
@@ -292,8 +298,8 @@
       .mp-model-description { font-size:var(--fs-compact); }
       .mp-heading { font-size:32px; line-height:1.3; }
       .mp-lead { font-size:var(--fs-compact); line-height:1.9; margin-top:22px; }
-      .mp-benchmark-plots { margin-top:28px; }
-      .mp-benchmark-status { margin-top:20px; font-size:var(--fs-note); }
+      .mp-benchmark-ruler { flex-direction:column; align-items:flex-start; gap:14px; padding:24px 0 28px; }
+      .mp-benchmark-status { margin-top:8px; font-size:var(--fs-note); }
       .mp-engines { padding-top:12px; }
       .mp-engine-layout { gap:30px; }
       .mp-engine-art { aspect-ratio:1.08; margin-bottom:92px; }

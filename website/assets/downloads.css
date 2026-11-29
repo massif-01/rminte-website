@@ -41,13 +41,22 @@
 .download-field.is-pages { grid-column: 2; }
 .download-field.is-size { grid-column: 3; }
 .download-field.is-date { grid-column: 4; color: var(--text-3); }
+.download-field.is-empty { color: var(--text-4); user-select: none; }
 .download-field.is-format, .download-field.is-other { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .download-action, .download-release-link { min-height: 44px; min-width: 112px; border-radius: var(--radius-button); padding: 12px 22px; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 10px; font-size: var(--fs-note); line-height: 1.6; font-weight: 500; white-space: nowrap; }
-.download-action { color: var(--n-2); background: var(--accent); transition: background var(--dur-hover) var(--ease-settle), transform var(--dur-hover) var(--motion); }
-.download-action:hover { background: #fff; transform: translateY(-1px); }
+.download-action { color: var(--text-2); background: transparent; transition: color var(--dur-hover) var(--ease-settle), background var(--dur-hover) var(--ease-settle), transform var(--dur-hover) var(--motion); }
+@media (hover: hover) {
+  .download-row:hover .download-action { color: var(--text-1); background: var(--line-1); }
+  .download-action:hover { color: #fff; background: var(--line-2); transform: translateY(-1px); }
+}
+@media (hover: none) {
+  .download-action { color: var(--text-1); background: rgba(255, 255, 255, 0.06); }
+}
+.download-action:focus-visible { color: var(--text-1); background: var(--line-1); }
 .download-action:active { transform: scale(.98); transition-duration: var(--dur-press); }
-.download-release-link { color: var(--text-1); background: var(--panel); border: 1px solid var(--line-2); }
-.download-release-link:hover { color: var(--text-1); background: var(--panel-strong); }
+.download-release-link { color: var(--n-0); background: var(--text-1); border: 0; transition: background var(--dur-hover) var(--ease-settle), transform var(--dur-hover) var(--motion); }
+.download-release-link:hover { color: var(--n-0); background: #fff; transform: translateY(-1px); }
+.download-release-link:active { transform: scale(.98); transition-duration: var(--dur-press); }
 
 /* Release entries (firmware and software) */
 .download-release-row { padding: 28px 32px; margin: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; border: 1px solid var(--line-1); border-radius: var(--radius-panel); background: var(--panel); }
@@ -75,8 +84,9 @@
   .download-row { flex-wrap: wrap; align-items: flex-start; column-gap: 16px; row-gap: 14px; }
   .download-copy { flex: 1 1 calc(100% - 64px); }
   .download-fields { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: 64px; width: calc(100% - 64px); }
+  .download-field.is-empty { display: none; }
   .download-field.is-date { color: var(--text-3); }
-  .download-action { margin-left: 64px; }
+  .download-action { margin-left: 64px; color: var(--text-1); background: rgba(255, 255, 255, 0.06); }
 }
 /* French title: "téléchargement" needs about 6.9em; keep it whole between 1101 and 1280px, and on phones scale every title to the width */
 @media (min-width: 1101px) and (max-width: 1280px) {
