@@ -85,13 +85,23 @@
       if (pagesAt < 0 && !parts.some((part, index) => index > 0 && DATE.test(part))) return; // not a document line: stays one muted line
       const fields = document.createElement('div');
       fields.className = 'download-fields';
+      const seen = new Set();
       parts.slice(1).forEach((part, offset) => {
         const index = offset + 1;
         const kind = index === pagesAt - 1 ? 'language' : PAGES.test(part) ? 'pages' : SIZE.test(part) ? 'size' : DATE.test(part) ? 'date' : FORMAT.test(part) ? 'format' : 'other';
+        seen.add(kind);
         const field = document.createElement('span');
         field.className = `download-field is-${kind}`;
         field.textContent = part;
         fields.append(field);
+      });
+      ['language', 'pages', 'size', 'date'].forEach((kind) => {
+        if (seen.has(kind)) return;
+        const empty = document.createElement('span');
+        empty.className = `download-field is-${kind} is-empty`;
+        empty.setAttribute('aria-hidden', 'true');
+        empty.textContent = '—';
+        fields.append(empty);
       });
       line.textContent = parts[0];
       copy.after(fields);

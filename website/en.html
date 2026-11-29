@@ -18,7 +18,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'wiznet-spotlight-1' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'polish-20261130' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -29,7 +29,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=copy-20261125', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=polish-20261130', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -57,9 +57,9 @@
   <script src="assets/input-mode.js?v=input-2" defer=""></script>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=nav-material-1">
+  <link rel="stylesheet" href="assets/styles.css?v=polish-20261130">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=wiznet-spotlight-1" defer=""></script>
+  <script src="assets/site-data.js?v=polish-20261130" defer=""></script>
   <script src="assets/home-architecture.js?v=motion-d9-1" defer=""></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer=""></script>
   <script src="assets/main.js?v=system-title-layout-1" defer=""></script>
@@ -119,7 +119,7 @@
         <div class="hero-copy">
           <p class="chapter-label hero-eyebrow" data-enter="rise"><svg class="prism" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 3h20L12 21z"></path></svg><span data-ui="chapter0">PURPOSE-BUILT FOR MODEL INFERENCE AND AI APPLICATIONS</span></p>
           <h1 id="heroTitle" data-hero-title=""><span class="hero-title-line" data-enter="line"><span class="line-in">RM-01</span></span><span class="hero-title-line" data-enter="line"><span class="line-in">AI working for you, locally</span></span></h1>
-          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 gives model inference and AI agent applications their own dedicated compute spaces, so intelligence takes root on site—working continuously and delivering real results.</p>
+          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 gives model inference and agent applications their own dedicated spaces. Intelligence that stays on site, runs around the clock, and delivers.</p>
           <div class="hero-actions" data-enter="rise">
             <a class="cta-button" href="#teardown" data-bevel="">
               <span data-ui="explore">Keep exploring</span>
@@ -140,7 +140,7 @@
         <div class="section-heading visual-heading">
           <p class="chapter-label" data-ui="chapter1">INFERENCE ENGINE</p>
           <h2 id="engineTitle" data-ui="engineTitle" data-title-size="large">Compute built to carry more</h2>
-          <p data-ui="engineLead">Our inference engine pushes compute and GPU memory efficiency further while cutting runtime overhead—opening real headroom for larger models, longer contexts, and higher concurrency.</p>
+          <p data-ui="engineLead">Our inference engine pushes compute and GPU memory efficiency further while cutting runtime overhead, leaving real headroom for larger models, longer contexts, and higher concurrency.</p>
         </div>
         <div class="engine-experience">
           <figure class="engine-art" id="engineArt" data-scene="0" aria-label="推理软件与 CUDA 计算平台的分层示意">
@@ -168,7 +168,7 @@
         <div class="section-heading visual-heading system-heading">
           <p class="chapter-label" data-ui="chapter2">SYSTEM ORCHESTRATION</p>
           <h2 id="productTitle" data-ui="productTitle" data-title-size="large">TianshanOS, orchestrating the system as one</h2>
-          <p data-ui="productLead">Precision hardware calls for unified command. TianshanOS coordinates every module and system behavior inside RM-01, keeping inference, applications, and storage working in concert. Bring RM-01 straight to your business site—no dedicated power, rewiring, or server room required.</p>
+          <p data-ui="productLead">Precision hardware calls for unified command. TianshanOS coordinates every module and system behavior inside RM-01, keeping inference, applications, and storage working in concert. Bring RM-01 straight to your business site, with no dedicated power, rewiring, or server room required.</p>
           <button class="cta-button system-demo-action" type="button" data-bevel="" aria-haspopup="dialog" aria-controls="tsDemoModal" data-demo-open=""><span data-ui="systemDemoAction">View interface demo</span><svg class="cta-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button>
         </div>
         <div class="system-visual">
@@ -196,7 +196,7 @@
           <div class="teardown-copy reveal">
             <p class="chapter-label" data-ui="chapter4">INSIDE RM-01</p>
             <h2 id="filmTitle" data-ui="filmTitle" data-title-size="large">See the system unfold</h2>
-            <p data-ui="filmLead">Inside the compact chassis, inference, applications, interconnect, and cooling each hold their own place. As the structure unfolds, the pathways between modules emerge—revealing the architecture of a complete local AI system at a glance.</p>
+            <p data-ui="filmLead">Inside a compact chassis, inference, applications, interconnect, and cooling each hold their place. As the structure opens layer by layer, the pathways between modules come into clear view.</p>
           </div>
           <div class="teardown-film reveal" data-reveal-delay="120" data-teardown-sequence="">
             <div class="teardown-film-core">
@@ -211,11 +211,11 @@
     <section class="tti-section" id="tti" aria-labelledby="ttiTitle">
       <div class="tti-inner">
         <div class="tti-copy reveal">
-          <p class="chapter-label" data-ui="ttiChapter">Smart thermal control</p>
+          <p class="chapter-label" data-ui="ttiChapter">SMART THERMAL CONTROL</p>
           <p class="tti-name"><span class="rm-mark">TTI</span><small>TIANSHAN THERMAL INTELLIGENCE</small></p>
           <h2 id="ttiTitle" data-ui="ttiTitle" data-title-size="large">Ahead of
 the heat</h2>
-          <p class="tti-text" data-ui="ttiText1">Inference never pauses, and neither does cooling. Through TTO, TTI reads the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment—remembering how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back quietly. Fewer abrupt swings, effortless composure across any environment or workload.</p>
+          <p class="tti-text" data-ui="ttiText1">Inference never pauses, and neither does cooling. Through TTO, TTI observes the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment and remembers how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back without abrupt swings.</p>
           <p class="tti-text" data-ui="ttiText2">Trained on real operating data from live devices. For sudden, unpredictable workloads, the base thermal curve, configured limits, and independent protection policies always hold the line underneath.</p>
         </div>
         <figure class="tti-figure" role="img" aria-label="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools" data-i18n-aria-label-zh="TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热" data-i18n-aria-label-en="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools">
@@ -235,7 +235,7 @@ the heat</h2>
           <p class="chapter-label" data-ui="chapter5">CONTINUOUS OPERATION</p>
           <h2 id="thermalTitle" data-ui="thermalTitle">EricLake
 closed thermal system</h2>
-          <p data-ui="thermalLead">EricLake pairs ultra-thin custom blades, a bespoke motor, and an independent Z-shaped air duct to exhaust heat under high-concurrency loads. Refined through rounds of CFD simulation, its closed structure seals dust away from core components—built for full-load sprints and quiet, day-after-day operation alike.</p>
+          <p data-ui="thermalLead">EricLake pairs ultra-thin custom blades, a bespoke motor, and an independent Z-shaped air duct to exhaust heat under high-concurrency loads. Refined through rounds of CFD simulation, its closed structure seals dust away from core components. Built for full-load sprints and quiet, day-after-day operation alike.</p>
         </div>
         <figure class="thermal-detail">
           <div class="thermal-detail-photo">
@@ -255,7 +255,7 @@ closed thermal system</h2>
           <p class="chapter-label" data-ui="chapter6">MATERIAL &amp; LIGHT</p>
           <h2 id="sapphireTitle" data-ui="sapphireTitle">When sapphire lights up,
 intelligence gets to work</h2>
-          <p data-ui="sapphireLead">Light sweeps across the facets, tracing the sapphire’s crisp outline against the silver-white chassis. Exterior bonding joins the gemstone seamlessly to the surface while preserving every sharp, sculpted edge. Sapphire’s extreme hardness makes shaping and mirror polishing a test at every step—56 hours of carving and polishing distilled into this single moment of cool, crystalline brilliance.</p>
+          <p data-ui="sapphireLead">Exterior bonding sets synthetic sapphire flush into the silver-white chassis, keeping every faceted edge crisp. As hard as corundum, shaping and mirror polishing take 56 hours. When it lights up, you feel the weight of that craft.</p>
         </div>
       </div>
     </section>
@@ -268,7 +268,7 @@ intelligence gets to work</h2>
         <div class="glass-touch-copy reveal">
           <p class="chapter-label" data-ui="chapter7">TOUCH &amp; SURFACE</p>
           <h2 id="glassTouchTitle" data-ui="glassTouchTitle" data-title-size="large">Velvet-touch glass, warm to the fingertips</h2>
-          <p data-ui="glassTouchLead">A full face of velvet-touch glass softens harsh light into a gentle glow and feels remarkably warm beneath your fingers. From first glance to first touch, RM-01’s restrained craft speaks for itself.</p>
+          <p data-ui="glassTouchLead">A full face of velvet-touch glass softens harsh light into a quiet, even diffusion, fine and calm under your fingertips. From first glance to first touch, RM-01 keeps the same standard.</p>
         </div>
       </div>
     </section>
@@ -282,7 +282,7 @@ intelligence gets to work</h2>
           <p class="chapter-label" data-ui="chapter8">CONNECTION</p>
           <h2 id="agentTerminalTitle" data-ui="agentTitle">Connect to power.
 Connect to the world.</h2>
-          <p data-ui="agentLead">One cable for power. One cable for the network. Smart glasses, laptops, routers, phones, and tablets all become gateways to local AI—connecting the devices you already use to dedicated compute right beside you.</p>
+          <p data-ui="agentLead">One cable for power. One cable for the network. Smart glasses, laptops, routers, phones, and tablets all become gateways to local AI. The devices already on your desk connect directly to dedicated compute right beside you.</p>
         </div>
       </div>
     </section>
@@ -297,7 +297,7 @@ Connect to the world.</h2>
           <p class="chapter-label" data-ui="chapter9">AI DELIVERY</p>
           <h2 id="cartridgeTitle" data-ui="cartridgeTitle">Change the card,
 change the AI</h2>
-          <p data-ui="cartridgeLead">Models and business applications live inside replaceable storage cards. Slide one into RM-01 and a tailored local AI solution is ready on the spot. One chassis—swap a card, and step seamlessly into an entirely new workflow.</p>
+          <p data-ui="cartridgeLead">Models and business applications live directly inside replaceable storage cards. Insert one into RM-01 and a dedicated local AI solution is ready immediately. One chassis; swap a card to step into an entirely new workflow.</p>
         </div>
       </div>
     </section>
@@ -313,12 +313,12 @@ A standard for every detail.</h2>
           <div class="craft-story-panels">
             <article class="craft-story-panel is-active">
               <figure class="craft-story-photo">
-                <img src="assets/gallery/DSC00150.jpg" alt="Aluminium chassis craftsmanship detail" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminium chassis craftsmanship detail">
+                <img src="assets/gallery/DSC00150.jpg" alt="Aluminum chassis craftsmanship detail" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminum chassis craftsmanship detail">
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">6063 <small></small></p>
-                <h3 data-ui="craftStoryMaterial">Aluminium chassis</h3>
-                <p data-ui="craftStoryMaterialText">Machined from 6063 aluminium alloy, its reassuring heft and solidity begin with the material itself.</p>
+                <h3 data-ui="craftStoryMaterial">Aluminum chassis</h3>
+                <p data-ui="craftStoryMaterialText">Machined from 6063 aluminum alloy, its reassuring heft and solidity begin with the material itself.</p>
               </div>
             </article>
             <article class="craft-story-panel">
@@ -328,17 +328,17 @@ A standard for every detail.</h2>
               <div class="craft-story-text">
                 <p class="craft-story-value">260 <small data-ui="craftMeshUnit">mesh</small></p>
                 <h3 data-ui="craftStoryFinish">Fine sandblasted finish</h3>
-                <p data-ui="craftStoryFinishText">260-mesh fine sandblasting lends the metal a velvet-fine micro-texture—refined to the eye, crisp to the touch.</p>
+                <p data-ui="craftStoryFinishText">260-mesh fine sandblasting gives the metal a fine, velvet-like micro-texture, refined to the eye and crisp to the touch.</p>
               </div>
             </article>
             <article class="craft-story-panel">
               <figure class="craft-story-photo">
-                <img src="assets/images/craft-panel-fit.webp" alt="Detail of the rounded glass corners and aluminium chassis assembly" loading="lazy" decoding="async" data-i18n-alt-zh="玻璃圆角与铝合金机身装配细节" data-i18n-alt-en="Detail of the rounded glass corners and aluminium chassis assembly">
+                <img src="assets/images/craft-panel-fit.webp" alt="Detail of the rounded glass corners and aluminum chassis assembly" loading="lazy" decoding="async" data-i18n-alt-zh="玻璃圆角与铝合金机身装配细节" data-i18n-alt-en="Detail of the rounded glass corners and aluminum chassis assembly">
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">R0.25 <small>mm</small></p>
                 <h3 data-ui="craftStoryRadius">Rounded glass edges</h3>
-                <p data-ui="craftStoryRadiusText">Glass edges finished to an R0.25 mm radius meet the aluminium chassis in a precision fit. Where two distinct materials join, true assembly craft shows.</p>
+                <p data-ui="craftStoryRadiusText">Glass edges finished to an R0.25 mm radius meet the aluminum chassis in a precision fit. Where two distinct materials join, true assembly craft shows.</p>
               </div>
             </article>
             <article class="craft-story-panel">

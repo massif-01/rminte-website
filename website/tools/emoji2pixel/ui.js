@@ -21,8 +21,19 @@
     range.addEventListener('input', function () { paint(range); });
     paint(range);
   }
+  function syncLangLabel() {
+    var sel = document.getElementById('langSelect');
+    var label = document.getElementById('langSelectLabel');
+    if (!sel || !label) return;
+    var opt = sel.options[sel.selectedIndex];
+    if (opt && opt.textContent) label.textContent = opt.textContent;
+    else label.textContent = /^en/i.test(document.documentElement.lang) ? 'English' : '中文';
+  }
   function start() {
     Array.prototype.forEach.call(document.querySelectorAll('input[type=range]'), watch);
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.addEventListener('change', syncLangLabel);
+    syncLangLabel();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
@@ -30,10 +41,11 @@
   // Chinese is set in Noto Sans SC, cut down to the characters the site uses (assets/fonts, scripts/build-fonts.py). The page requests it
   // when it opens in Chinese; this covers a switch to Chinese afterwards.
   function chinese() {
+    syncLangLabel();
     if (!/^zh/i.test(document.documentElement.lang) || document.querySelector('link[data-sc]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '../../assets/fonts/noto-sans-sc.css?v=copy-20261125';
+    link.href = '../../assets/fonts/noto-sans-sc.css?v=polish-20261130';
     link.setAttribute('data-sc', '');
     document.head.appendChild(link);
   }

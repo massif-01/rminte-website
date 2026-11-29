@@ -46,8 +46,13 @@
 .pixel-page select:not(.brand-language) {appearance:none; -webkit-appearance:none; width:100%; padding-right:40px; cursor:pointer}
 .field-select {display:flex; width:100%}
 #categorySelect {color:var(--text-2)}
-/* The language list in the header: a chip as wide as its language name */
-.pixel-page select.brand-language {width:auto; max-width:150px; text-overflow:ellipsis}
+/* The language list in the header: a chip as wide as its language name, with native <select> overlaid invisibly to avoid double-arrow and baseline glitches */
+.pixel-page .brand-select {align-items:center}
+.pixel-page .brand-select-face {display:inline-flex; align-items:center; padding:0 36px 0 16px; white-space:nowrap; pointer-events:none}
+.pixel-page .brand-select:hover .brand-select-face {background:var(--n-4); transform:translateY(-1px)}
+.pixel-page .brand-select:has(select:focus-visible) .brand-select-face {outline:2px solid var(--focus-ring); outline-offset:4px}
+.pixel-page .brand-select select.brand-language {position:absolute; inset:0; width:100%; max-width:none; height:100%; margin:0; padding:0; opacity:0; cursor:pointer}
+.pixel-page .brand-select select.brand-language:focus-visible {outline:none}
 .pixel-page input[type=checkbox] {accent-color:var(--sapphire-300); width:16px; height:16px; margin:0}
 .color-input-wide {width:48px; height:44px; padding:2px; border:0; border-radius:var(--radius-control); background:transparent; box-shadow:inset 0 0 0 1px var(--line-2); flex-shrink:0}
 
@@ -280,7 +285,7 @@ dialog::backdrop {background:rgba(0, 0, 0, .66)}
   .app-container[data-active-panel=frames] .control-panel, .app-container[data-active-panel=frames] .properties-panel {display:none}
   .emoji-group {grid-template-columns:repeat(6, minmax(0, 1fr))}
   .emoji-scroll {height:240px}
-  .workspace-output {display:block; margin-top:16px; padding:12px 0 max(12px, env(safe-area-inset-bottom))}
+  .workspace-output {position:static; display:block; margin-top:20px; padding:14px 0 max(14px, env(safe-area-inset-bottom))}
   .workspace-output p {margin-bottom:8px; font-size:var(--fs-note)}
   .output-actions {gap:8px}
   .output-actions .btn {flex:1; padding:0 12px; font-size:var(--fs-note)}
@@ -289,7 +294,7 @@ dialog::backdrop {background:rgba(0, 0, 0, .66)}
   .transform-item span:last-child {grid-row:1 / 3; align-self:center}
   .pixel-page dialog {padding:20px}
   .dialog-head h2 {font-size:var(--fs-lead)}
-  .pixel-page select.brand-language {max-width:116px}
+  .pixel-page .brand-select-face {height:44px}
 }
 @media (max-width:359px) {
   .workbench-actions {width:100%; justify-content:space-between}
@@ -303,6 +308,7 @@ dialog::backdrop {background:rgba(0, 0, 0, .66)}
 @media (max-height:650px) and (max-width:767px) {
   .preview-area {position:relative}
   .workspace-tabs {top:0}
+  .workspace-output {position:static; margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce) {
   .pixel-page button {transition:none}
