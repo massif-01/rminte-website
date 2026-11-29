@@ -190,8 +190,8 @@
     }
     .mp-engine-mb { position:absolute; right:1%; bottom:4%; text-align:right; opacity:0; transition:opacity .5s; pointer-events:none; }
     .mp-engine-art[data-engine="cpp"] .mp-engine-mb { opacity:1; }
-    .mp-engine-mb b { display:block; font:500 clamp(36px,5vw,64px)/1 var(--font-pixel); color:var(--ink); letter-spacing:-.02em; }
-    .mp-engine-mb b em { font-style:normal; color:var(--sapphire-300); font-size:.5em; margin-left:.2em; }
+    .mp-engine-mb b { display:block; font:400 clamp(36px,5vw,64px)/1 var(--font-pixel); font-synthesis:none; color:var(--ink); letter-spacing:-.02em; }
+    .mp-engine-mb b em { font-family:var(--font-mono); font-style:normal; color:var(--sapphire-300); font-size:.5em; margin-left:.2em; }
     .mp-engine-mb small { display:block; margin-top:10px; font-size:var(--fs-note); color:var(--dim); line-height:1.6; }
     .mp-engine-mb small span { display:block; }
     .mp-engine-reading { display:grid; min-width:0; }

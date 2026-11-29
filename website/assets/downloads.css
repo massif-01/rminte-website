@@ -31,7 +31,7 @@
 .download-list > :last-child { border-bottom: 1px solid var(--line-2); }
 .download-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel); opacity: 0; transition: opacity var(--dur-hover) var(--ease-settle); }
 @media (hover: hover) { .download-row:hover::before { opacity: 1; } }
-.download-filetype { display: grid; flex: none; width: 48px; height: 60px; place-items: center; border: 1px solid var(--line-2); border-radius: var(--radius-control); color: var(--text-3); background: var(--panel); font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: .06em; }
+.download-filetype { display: grid; flex: none; width: 48px; height: 60px; place-items: center; border: 1px solid var(--line-2); border-radius: var(--radius-control); color: var(--text-3); background: var(--panel); font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 400; letter-spacing: .06em; }
 .download-copy { flex: 1 1 auto; min-width: 0; }
 .download-copy h3 { margin: 0; color: var(--text-1); font-size: var(--fs-lead); line-height: 1.5; font-weight: 500; }
 .download-copy p { max-width: 640px; margin: 4px 0 0; color: var(--text-3); font-size: var(--fs-caption); line-height: 1.7; }
@@ -95,7 +95,7 @@
 @media (max-width: 520px) {
   html:lang(ja) .download-hero h1 { white-space: pre-line; }
   .download-copy h3 { font-size: 17px; }
-  .download-filetype { width: 40px; height: 48px; font-size: 9px; }
+  .download-filetype { width: 40px; height: 48px; }
   .download-copy { flex-basis: calc(100% - 56px); }
   .download-fields, .download-action { margin-left: 56px; }
   .download-fields { width: calc(100% - 56px); }

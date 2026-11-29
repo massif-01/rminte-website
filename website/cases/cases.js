@@ -281,7 +281,7 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
 
   // The full-screen menu of the narrow layouts: the same behaviour as the other pages. Nothing behind it can be reached while it is open.
   overlay.inert = true;
-  const pageParts = ['.site-shell', 'main', 'body > .footer'].map($).filter(Boolean);
+  const pageParts = ['.skip-link', '.site-shell', 'main', 'body > .footer'].map($).filter(Boolean);
   const menuLabel = (open) => RM_I18N.text(open ? {zh: '关闭菜单', en: 'Close menu'} : {zh: '打开菜单', en: 'Open menu'}, lang);
   function setMenu(open) {
     const restoreFocus = !open && overlay.contains(document.activeElement);

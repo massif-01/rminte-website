@@ -1,4 +1,4 @@
-/* Home: the figures of the thermal and craft chapters (0.13 mm, 6063, R0.2, <0.03) light up character by character with the same hard-edged
+/* Home: the figures of the thermal and craft chapters (0.13 mm, 6063, R0.25, <0.03) light up character by character with the same hard-edged
    sweep as the hero figures (styles.css, ".fig-sweep"), each time they scroll into view. The craft figures wait for their panel while the
    chapter is a scroll story. Reduced motion: the figures are left as plain text. */
 (() => {

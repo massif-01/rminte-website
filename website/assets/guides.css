@@ -37,7 +37,7 @@ html:lang(ja) .guide-doc-hero h1 .rm-mark { margin-inline-end: .12em; }
 .guide-search-result { position: relative; min-width: 0; padding: 24px 52px 24px 24px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); transition: background var(--dur-hover) var(--ease-settle); }
 .guide-search-result:last-child { border-bottom: 0; }
 .guide-search-result:hover { background: var(--panel-strong); }
-.guide-search-result-meta { color: var(--text-3); font-size: 10px; line-height: 1.5; letter-spacing: .08em; }
+.guide-search-result-meta { color: var(--text-3); font-size: var(--fs-label); line-height: 1.5; letter-spacing: .08em; }
 .guide-search-result strong { color: var(--ink); font-size: var(--fs-lead); font-weight: 500; line-height: 1.5; }
 .guide-search-result-snippet { color: var(--muted); font-size: var(--fs-caption); line-height: 1.8; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .guide-search-result-arrow { display: flex; position: absolute; top: 50%; right: 22px; color: var(--muted); font-size: var(--fs-lead); transform: translateY(-50%); }

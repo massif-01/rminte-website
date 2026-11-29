@@ -2793,7 +2793,7 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 
 .hero-metrics-row .metric strong {
   color: var(--text-1);
-  font-family: "Geist Pixel", "Geist Mono", ui-monospace, monospace;
+  font-family: var(--font-pixel);
   font-size: clamp(32px, calc(3.89 * var(--hu)), 56px);
   font-weight: 400;
   font-synthesis: none;
@@ -2806,7 +2806,7 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .hero-metrics-row .metric .unit {
   margin-left: 6px;
   color: var(--sapphire-300);
-  font-family: "Geist Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(12px, calc(1.04 * var(--hu)), 15px);
   letter-spacing: 0;
 }
