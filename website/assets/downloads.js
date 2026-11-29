@@ -6,7 +6,6 @@
 
   function applyRelease() {
     if (!currentRelease) return;
-    $("[data-tianshan-release-notes]").href = currentRelease.release_url;
     $$("[data-tianshan-file]").forEach(link => {
       const kind = link.dataset.tianshanFile;
       link.href = `https://ota.rminte.com/${kind}?release=${currentRelease.snapshot}`;
