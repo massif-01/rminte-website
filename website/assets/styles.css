@@ -1790,8 +1790,20 @@ main :is(h1,h2,h3) .rm-mark {
   font-weight: 450;
   padding: 10px 17px;
   min-width: 0;
+  white-space: nowrap;
   border-radius: var(--radius-button);
   color: var(--text-2);
+}
+
+@media (max-width: 1240px) {
+  .nav-island {
+    gap: 2px;
+    padding: 4px 8px;
+  }
+
+  .nav-island a {
+    padding: 10px 12px;
+  }
 }
 
 .nav-island a:hover {
