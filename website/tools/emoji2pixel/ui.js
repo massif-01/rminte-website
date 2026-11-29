@@ -33,7 +33,7 @@
     if (!/^zh/i.test(document.documentElement.lang) || document.querySelector('link[data-sc]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '../../assets/fonts/noto-sans-sc.css';
+    link.href = '../../assets/fonts/noto-sans-sc.css?v=copy-20261125';
     link.setAttribute('data-sc', '');
     document.head.appendChild(link);
   }

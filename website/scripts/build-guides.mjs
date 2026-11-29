@@ -485,8 +485,8 @@ function siteNavigationTemplate() {
 }
 
 function pageTemplate(config, rendered) {
-  const guideAssetVersion = 'api-readable-20261107';
-  const catalogVersion = 'copy-20261125';
+  const guideAssetVersion = 'search-label-size-1';
+  const catalogVersion = 'wiznet-spotlight-1';
   const scFontVersion = '?v=copy-20261125';
   const pageData = JSON.stringify({
     title: config.title,
@@ -510,8 +510,8 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=v2-core-2">
-  <link rel="stylesheet" href="../assets/styles.css?v=sample-2">
-  <link rel="stylesheet" href="../assets/guides.css?v=api-readable-20261107">
+  <link rel="stylesheet" href="../assets/styles.css?v=hero-figure-fonts-1">
+  <link rel="stylesheet" href="../assets/guides.css?v=${guideAssetVersion}">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
@@ -537,9 +537,9 @@ function pageTemplate(config, rendered) {
       if (!c.load()) document.write('<script src="' + up + 'visitor-language.js"><\\/script><script>RM_CATALOG.load()<\\/script>');
     })('../');
   </script>
-  <script src="../assets/i18n.js?v=catalogs-20261004" defer></script>
+  <script src="../assets/i18n.js?v=search-locale-1" defer></script>
   <script src="../assets/guides.js?v=canonical-20261121" defer></script>
-  <script src="../assets/site-data.js?v=copy-20261125" defer></script>
+  <script src="../assets/site-data.js?v=wiznet-spotlight-1" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>

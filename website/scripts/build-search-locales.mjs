@@ -48,8 +48,6 @@ function localize(document, page) {
         setAttr(node, 'data-search-language', 'en');
         setAttr(node, 'data-search-paths', JSON.stringify([...englishPaths]));
       } else if (node.tagName === 'script') {
-        const src = attr(node, 'src');
-        if (src?.includes('assets/i18n.js?')) setAttr(node, 'src', src.replace(/\?.*$/, '?v=search-locale-1'));
         // Match the same priority as i18n.js before fetching a catalog or font.
         const bootstrap = node.childNodes[0];
         if (bootstrap?.value.includes('window.RM_CATALOG =')) {

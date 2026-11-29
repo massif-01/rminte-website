@@ -6,13 +6,35 @@ import {join,resolve,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {changedPaths,classify,checkDescription,readDemos,git,context as getContext} from './scope.mjs';
-import {checkHtml,checkCss,syntax,generatedCheck,staticChecks} from './static.mjs';
+import {checkHtml,checkCss,syntax,generatedCheck,staticChecks,checkSharedAssetVersions} from './static.mjs';
 import {validateEvidence,gateResult} from './report.mjs';
 import {workerPageManifest,workerPages} from './pages.mjs';
 import {observeRoute,routeEvidence,checkNavigation} from './routes.mjs';
 import {createServer} from 'node:http';
 import {footerPages} from '../../website/scripts/footer-template.mjs';
 import {englishPages} from '../../website/scripts/seo.mjs';
+
+test('shared cache versions follow the asset URL across static and dynamic references',()=>{
+  const root=mkdtempSync(join(tmpdir(),'rminte-shared-cache-'));
+  try {
+    const site=join(root,'website'),tools=join(site,'tools','emoji2pixel');
+    mkdirSync(tools,{recursive:true});
+    writeFileSync(join(site,'index.html'),`<link href="assets/brand.css?v=1">
+      <script>window.RM_CATALOG = { base: up + 'assets/translations/', v: '1' }</script>
+      <link href="/assets/fonts/noto-sans-sc.css?v=font-1">`);
+    const page=join(tools,'index.html'),dynamic=join(tools,'ui.js');
+    writeFileSync(page,'<link href="../../assets/brand.css?v=1"><link href="styles.css?v=unrelated">');
+    writeFileSync(dynamic,"link.href = '../../assets/fonts/noto-sans-sc.css?v=font-1';");
+    checkSharedAssetVersions(root);
+    writeFileSync(page,'<link href="/assets/brand.css?v=2">');
+    assert.throws(()=>checkSharedAssetVersions(root),/brand\.css:.*uses 1.*uses 2/);
+    writeFileSync(page,`<script>window.RM_CATALOG = { base: up + 'assets/translations/', v: '2' }</script>`);
+    assert.throws(()=>checkSharedAssetVersions(root),/translations\/:.*uses 1.*uses 2/);
+    writeFileSync(page,'');
+    writeFileSync(dynamic,"link.href = '../../assets/fonts/noto-sans-sc.css';");
+    assert.throws(()=>checkSharedAssetVersions(root),/missing \?v=.*noto-sans-sc\.css/);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
 
 test('footer CLI checks parsed class tokens rather than HTML quote style or text lookalikes',()=>{
   const root=mkdtempSync(join(tmpdir(),'rminte-footer-'));

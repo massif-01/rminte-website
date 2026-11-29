@@ -10,7 +10,7 @@ export function homePage(origin, defaultLang, RELEASE) {
  <link rel="icon" type="image/png" sizes="512x512" href="https://rminte.com/assets/images/favicon.png?v=20261009"><link rel="icon" type="image/svg+xml" sizes="any" href="https://rminte.com/assets/images/favicon.svg?v=20261009">
  <link rel="preload" href="https://rminte.com/assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
  <script>/* Chinese text is set in Noto Sans SC, served by rminte.com; request it only when the page is shown in Chinese */
- function loadChinese(){if(document.querySelector("link[data-sc]"))return;var l=document.createElement("link");l.rel="stylesheet";l.href="https://rminte.com/assets/fonts/noto-sans-sc.css";l.setAttribute("data-sc","");document.head.appendChild(l)}
+ function loadChinese(){if(document.querySelector("link[data-sc]"))return;var l=document.createElement("link");l.rel="stylesheet";l.href="https://rminte.com/assets/fonts/noto-sans-sc.css?v=copy-20261125";l.setAttribute("data-sc","");document.head.appendChild(l)}
  try{var saved=localStorage.getItem("rm-ota-lang");if(saved==="zh"||(saved!=="en"&&${JSON.stringify(defaultLang)}==="zh"))loadChinese()}catch(e){}</script>
  <style>${brandCSS}
  .ota-main{width:calc(100% - var(--section-x)*2);max-width:var(--section-w);margin:84px auto 0}

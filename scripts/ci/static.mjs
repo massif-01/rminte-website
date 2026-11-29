@@ -1,4 +1,5 @@
-import {existsSync,readFileSync,statSync,mkdtempSync,rmSync,cpSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync,readdirSync,statSync,mkdtempSync,rmSync,cpSync} from 'node:fs';
 import {dirname,resolve,extname,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
@@ -65,7 +66,53 @@ export function checkCss(root,file) {
   for(const match of css.matchAll(/url\(\s*(['"]?)([^)'"\s]+)\1\s*\)/g))resourceFile(root,file,match[2]);
 }
 
+const sharedAssets = new Set([
+  '/assets/brand.css', '/assets/styles.css', '/assets/guides.css',
+  '/assets/case-ui.css', '/assets/i18n.js', '/assets/site-data.js',
+  '/assets/fonts/noto-sans-sc.css', '/assets/translations/'
+]);
+
+export function checkSharedAssetVersions(root) {
+  const site = 'https://rminte.com';
+  const observed = new Map();
+  function check(reference, file) {
+    if (!reference) return;
+    const from = file.startsWith('website/') ? file.slice('website'.length) : '/';
+    const url = new URL(reference, site + from);
+    if (url.origin !== site || !sharedAssets.has(url.pathname)) return;
+    const version = url.searchParams.get('v');
+    assert.ok(version, `${file}: missing ?v= for ${url.pathname}`);
+    const first = observed.get(url.pathname);
+    if (first) assert.equal(version, first.version, `${url.pathname}: ${first.file} uses ${first.version}, ${file} uses ${version}`);
+    else observed.set(url.pathname, {version, file});
+  }
+  function checkDynamic(source, file) {
+    // The bootstrap and the two standalone clients load a literal Noto stylesheet URL.
+    for (const [, reference] of source.matchAll(/['"]((?:https:\/\/rminte\.com)?[./]*assets\/fonts\/noto-sans-sc\.css[^'"]*)['"]/g)) {
+      check(reference, file);
+    }
+    const catalog = source.match(/RM_CATALOG\s*=\s*\{\s*base:\s*up\s*\+\s*['"]assets\/translations\/['"]\s*,\s*v:\s*['"]([^'"]*)['"]/);
+    if (catalog) check('/assets/translations/?v=' + catalog[1], file);
+  }
+
+  for (const relative of readdirSync(join(root, 'website'), {recursive:true}).sort()) {
+    if (!relative.endsWith('.html') || relative.startsWith('tianshanos-demo/')) continue;
+    const file = 'website/' + relative;
+    for (const node of markup(readFileSync(join(root, file), 'utf8'))) {
+      if (node.tagName === 'link') check(attr(node, 'href'), file);
+      else if (node.tagName === 'script') {
+        check(attr(node, 'src'), file);
+        checkDynamic((node.childNodes || []).map(child => child.value || '').join(''), file);
+      }
+    }
+  }
+  for (const file of ['website/tools/emoji2pixel/ui.js', 'services/tianshanos-ota/src/page.js']) {
+    if (existsSync(join(root, file))) checkDynamic(readFileSync(join(root, file), 'utf8'), file);
+  }
+}
+
 export function staticChecks(root,scope) {
+  checkSharedAssetVersions(root);
   const files=new Set(scope.files.filter(file=>existsSync(join(root,file)))),navigation=new Set();
   const sourcePages=scope.pages.filter(page=>page.file&&page.sourceExists?.after!==false);
   for(const page of sourcePages)files.add(page.file);
