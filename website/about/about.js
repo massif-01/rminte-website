@@ -51,11 +51,21 @@
     window.dispatchEvent(new CustomEvent('rm:languagechange', { detail: { lang } }));
   }
 
+  const pageParts = ['.skip-link', '.site-shell', 'main', 'body > .footer']
+    .map((selector) => $(selector))
+    .filter(Boolean);
+
+  if (overlay) overlay.inert = true;
+
   function setMenuOpen(open) {
     if (!overlay || !menuButton) return;
+    const restoreFocus = !open && overlay.contains(document.activeElement);
+    overlay.inert = !open;
+    pageParts.forEach((part) => { part.inert = open; });
+    if (open) requestAnimationFrame(() => closeButton?.focus({ preventScroll: true }));
+    else if (restoreFocus) menuButton.focus({ preventScroll: true });
     overlay.classList.toggle('active', open);
     overlay.setAttribute('aria-hidden', String(!open));
-    overlay.inert = !open;
     menuButton.classList.toggle('active', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute(
@@ -63,8 +73,6 @@
       RM_I18N.text(open ? { zh: '关闭菜单', en: 'Close menu' } : { zh: '打开菜单', en: 'Open menu' }, lang)
     );
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) closeButton?.focus();
-    else menuButton.focus();
   }
 
   menuButton?.addEventListener('click', () => {

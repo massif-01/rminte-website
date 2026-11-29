@@ -21,26 +21,6 @@ body.about-page .rm-mark {
   letter-spacing: 0.01em;
 }
 
-/* Subpage opaque full-bleed header with soft 24px bottom fade (DESIGN.md section 5) */
-.about-page .site-shell {
-  top: 0;
-  left: 0;
-  transform: none;
-  width: 100%;
-  padding: calc(24px + var(--safe-top, 0px)) max(var(--section-x), calc((100% - var(--section-w)) / 2)) 20px;
-  background: var(--bg);
-}
-
-.about-page .site-shell::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
-  height: 24px;
-  background: linear-gradient(var(--bg), transparent);
-  pointer-events: none;
-}
-
 .about-page .menu-button svg {
   display: block;
   margin: auto;
@@ -415,10 +395,6 @@ html[lang="ko"] .ab-manifesto p {
 }
 
 @media (max-width: 860px) {
-  .ab-main {
-    padding-top: 124px;
-  }
-
   .ab-stagger-item {
     grid-template-columns: 1fr;
     gap: 10px;
