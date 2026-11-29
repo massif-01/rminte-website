@@ -486,8 +486,8 @@ function siteNavigationTemplate() {
 
 function pageTemplate(config, rendered) {
   const guideAssetVersion = 'search-label-size-1';
-  const catalogVersion = 'wiznet-spotlight-1';
-  const scFontVersion = '?v=copy-20261125';
+  const catalogVersion = 'polish-20261130';
+  const scFontVersion = '?v=polish-20261130';
   const pageData = JSON.stringify({
     title: config.title,
     copy: { zh: '已复制', en: 'Copied' },

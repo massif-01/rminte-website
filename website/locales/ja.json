@@ -784,5 +784,7 @@
   "From hardware to inference, ": "ハードウェアから推論まで、",
   "delivering every bit of compute": "モデルの潜在力を解き放つ。",
   "RMQ3x and RMQ4 combine recurrent memory, attention-based retrieval, and targeted post-training to build dependable analysis and tool execution. Our inference engines rewrite compute paths, memory access, and concurrency scheduling around architecture and hardware so long-document analysis, multi-turn reasoning, and always-on agents run reliably.": "RMQ3x と RMQ4 は再帰メモリ、注意機構による検索、目的特化の事後学習を融合し、確かな専門洞察とツール実行力を培っています。独自推論エンジンが構造とハードウェアに即して計算経路・メモリアクセス・同時実行制御を再設計し、長文書精読、多段階推論、24 時間稼働するエージェントを力強く支えます。",
-  "From everyday office operations to industrial R&D, see how local AI runs on real business sites. Pick the scenarios closest to your field to explore materials and interactive demos.": "日常業務から産業研究開発まで、ローカル AI が実際の業務現場にどう根づくかをご覧ください。ご自身の領域に近いシナリオを選び、詳細資料やインタラクティブデモをお試しいただけます。"
+  "From everyday office operations to industrial R&D, see how local AI runs on real business sites. Pick the scenarios closest to your field to explore materials and interactive demos.": "日常業務から産業研究開発まで、ローカル AI が実際の業務現場にどう根づくかをご覧ください。ご自身の領域に近いシナリオを選び、詳細資料やインタラクティブデモをお試しいただけます。",
+  "Aluminum chassis craftsmanship detail": "アルミニウム合金筐体の加工の細部",
+  "Detail of the rounded glass corners and aluminum chassis assembly": "角を丸めたガラスとアルミニウム合金筐体の組み立ての細部"
 }
