@@ -148,10 +148,14 @@ async function main() {
     assert.equal(response.status, 308);
     assert.equal(response.headers.get('location'), page.path + '?lang=en&utm_source=seo-check');
   }
-  for (const path of ['/nonexistent-seo-check-one', '/a/nonexistent-seo-check-two', '/assets/missing-seo.svg', '/assets/missing-seo.css', '/assets/missing-seo.js', '/models/nonexistent-seo', '/guides/nonexistent-seo']) {
-    const { response, body } = await get(path);
-    assert.equal(response.status, 404);
-    assert.equal(body, '');
+  const missingPaths = ['/nonexistent-seo-check-one', '/a/nonexistent-seo-check-two', '/assets/missing-seo.svg', '/assets/missing-seo.css', '/assets/missing-seo.js', '/models/nonexistent-seo', '/guides/nonexistent-seo'];
+  for (const [path, status] of [...missingPaths.map(path => [path, 404]), ['/404', 200]]) {
+    const { response, body } = await get(path, { redirect: 'manual' });
+    assert.equal(response.status, status, `${path}: direct HTTP ${status}`);
+    assert.match(response.headers.get('content-type'), /^text\/html\b/, `${path}: error page MIME type`);
+    const page = parseMarkup('html', body);
+    assert.equal(page.h1.trim(), '404', `${path}: 404 heading`);
+    assert.ok(page.metas.some(tag => tag.name?.toLowerCase() === 'robots' && blocksIndex(tag.content || '')), `${path}: error page noindex`);
   }
   const robots = await get('/robots.txt');
   assert.equal(robots.response.status, 200);
