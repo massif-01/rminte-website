@@ -5,7 +5,8 @@ window.RM_SOFT = {
     ['engine', { zh: '产品', en: 'Product' }],
     ['cases', { zh: '案例', en: 'Application cases' }, { href: 'cases/index.html' }],
     ['guides', { zh: '指南', en: 'Guides' }, { href: 'guides/index.html' }],
-    ['downloads', { zh: '下载', en: 'Downloads' }, { href: 'downloads/index.html' }]
+    ['downloads', { zh: '下载', en: 'Downloads' }, { href: 'downloads/index.html' }],
+    ['about', { zh: '我们', en: 'About' }, { href: 'about/index.html' }]
   ],
   metrics: [
     { value: '140W', label: { zh: '整机功耗', en: 'total power' } },

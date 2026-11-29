@@ -1,0 +1,424 @@
+/* RMinte /about — design system v2 (product-theme, pure black + 3.5% static grain) */
+
+:root {
+  --font-letter: "Baskerville", "Iowan Old Style", "Georgia", "Songti SC", "STSong", "Noto Serif SC", serif;
+  --font-letter-latin: "Baskerville", "Iowan Old Style", "Georgia", serif;
+}
+
+body.about-page {
+  background: var(--n-0) url("../assets/images/grain.png") repeat;
+  color: var(--text-1);
+}
+
+body.about-page::after {
+  display: none;
+}
+
+body.about-page .rm-mark {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+.about-page .menu-button svg {
+  display: block;
+  margin: auto;
+}
+
+.ab-main {
+  position: relative;
+  padding-top: var(--page-top);
+  padding-bottom: clamp(80px, 9vw, 136px);
+}
+
+.ab-wrap {
+  width: calc(100% - var(--section-x) * 2);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+/* Signature v2 section kicker: 12px hollow sapphire prism + mono index + label */
+.ab-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+}
+
+.ab-kicker::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--sapphire-300);
+  -webkit-mask: var(--prism-mask) center / contain no-repeat;
+  mask: var(--prism-mask) center / contain no-repeat;
+}
+
+.ab-kicker-num {
+  font-family: var(--font-mono);
+  color: var(--sapphire-300);
+  letter-spacing: 0.08em;
+}
+
+.ab-kicker-sep {
+  width: 12px;
+  height: 1px;
+  background: var(--line-3);
+}
+
+/* ==========================================================================
+   Section 01: Origin — Centered Editorial Letter Frontispiece
+   ========================================================================== */
+.ab-origin {
+  width: calc(100% - var(--section-x) * 2);
+  max-width: 680px;
+  margin-inline: auto;
+  padding-top: clamp(24px, 4.5vh, 64px);
+  padding-bottom: clamp(64px, 7vw, 108px);
+}
+
+html body.about-page main h1.ab-title {
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  font-family: var(--font-letter-latin);
+  font-size: clamp(30px, 3.3vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: var(--text-1);
+}
+
+.ab-manifesto {
+  display: grid;
+  gap: 30px;
+}
+
+.ab-manifesto p {
+  margin: 0;
+  font-family: var(--font-letter);
+  font-size: clamp(17.5px, 1.45vw, 19.5px);
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+
+.ab-manifesto p + p {
+  font-size: clamp(16.5px, 1.32vw, 18px);
+  color: var(--text-2);
+}
+
+.ab-manifesto em {
+  font-family: var(--font-letter-latin);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--text-1);
+}
+
+/* Language-aware editorial serif tuning */
+html[lang="en"] .ab-manifesto p,
+html[lang="es-ES"] .ab-manifesto p,
+html[lang="fr-FR"] .ab-manifesto p {
+  font-family: var(--font-letter-latin);
+  letter-spacing: 0.01em;
+  line-height: 1.85;
+}
+
+html[lang="ja"] .ab-manifesto p {
+  font-family: "Baskerville", "Georgia", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+html[lang="ko"] .ab-manifesto p {
+  font-family: "Baskerville", "Georgia", "AppleMyungjo", "Noto Serif KR", serif;
+}
+
+/* ==========================================================================
+   Photographic Interlude — Wide HDR Macro seamlessly emerging from pure black
+   ========================================================================== */
+.ab-figure-band {
+  width: calc(100% - var(--section-x) * 2);
+  max-width: 1120px;
+  margin: 0 auto clamp(96px, 10vw, 148px);
+}
+
+.ab-figure {
+  position: relative;
+  margin: 0;
+  background: transparent;
+}
+
+.ab-figure-frame {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: transparent;
+  /* Pure alpha mask only (no filter / mix-blend-mode) so native HDR Gain Map stays active */
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.ab-figure-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+/* ==========================================================================
+   Shared Section Rhythm
+   ========================================================================== */
+.ab-section {
+  padding-top: clamp(24px, 3vw, 40px);
+}
+
+.ab-section + .ab-section {
+  margin-top: clamp(96px, 10vw, 152px);
+}
+
+.ab-section-head {
+  margin-bottom: clamp(44px, 5.2vw, 64px);
+}
+
+.ab-section-title {
+  margin: 0;
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+}
+
+/* ==========================================================================
+   Section 02: Three Things We Refuse — Borderless Staggered Monograph
+   ========================================================================== */
+.ab-stagger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+}
+
+.ab-stagger-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(88px, 11vw, 148px) minmax(0, 560px);
+  gap: 12px clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+.ab-stagger-item:nth-child(2) {
+  margin-left: clamp(0px, 16vw, 210px);
+}
+
+.ab-stagger-item:nth-child(3) {
+  margin-left: clamp(0px, 7vw, 96px);
+}
+
+.ab-stagger-num {
+  font-family: var(--font-letter-latin);
+  font-size: clamp(64px, 7.2vw, 108px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.11);
+  user-select: none;
+  transition: color 420ms var(--ease-settle);
+}
+
+.ab-stagger-item:hover .ab-stagger-num {
+  color: rgba(168, 184, 240, 0.28);
+}
+
+.ab-stagger-content {
+  padding-top: 8px;
+}
+
+.ab-stagger-title {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2.1vw, 27px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.ab-stagger-body {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.92;
+  color: var(--text-2);
+}
+
+/* ==========================================================================
+   Section 03: Coordinates — Calibrated Coordinate Axis
+   ========================================================================== */
+.ab-axis {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 44px;
+  border-top: 1px solid var(--line-2);
+}
+
+.ab-axis-item {
+  position: relative;
+  padding-top: 34px;
+}
+
+.ab-axis-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 18px;
+  background: var(--line-3);
+  transition: height 280ms var(--ease-settle), background 280ms var(--ease-settle);
+}
+
+.ab-axis-item::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: background 280ms var(--ease-settle), transform 280ms var(--ease-settle);
+}
+
+.ab-axis-item:hover::before {
+  height: 24px;
+  background: var(--sapphire-300);
+}
+
+.ab-axis-item:hover::after {
+  background: var(--sapphire-300);
+  transform: scale(1.25);
+}
+
+.ab-axis-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ab-axis-coord {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  color: var(--text-4);
+  transition: color 280ms var(--ease-settle);
+}
+
+.ab-axis-item:hover .ab-axis-coord {
+  color: var(--sapphire-300);
+}
+
+.ab-axis-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+
+.ab-axis-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.88;
+  color: var(--text-2);
+}
+
+/* Subtle entrance reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 720ms var(--ease-reveal), transform 720ms var(--ease-reveal);
+  }
+
+  .ab-reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .ab-axis {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    border-top: 0;
+    border-left: 1px solid var(--line-2);
+    padding-left: 24px;
+  }
+
+  .ab-axis-item {
+    padding-top: 0;
+  }
+
+  .ab-axis-item::before {
+    top: 8px;
+    left: -24px;
+    width: 14px;
+    height: 1px;
+  }
+
+  .ab-axis-item:hover::before {
+    width: 18px;
+    height: 1px;
+  }
+
+  .ab-axis-item::after {
+    top: 5.5px;
+    left: -27px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ab-stagger-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ab-stagger-item:nth-child(2),
+  .ab-stagger-item:nth-child(3) {
+    margin-left: 0;
+  }
+
+  .ab-figure-frame {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .ab-manifesto p {
+    font-size: 16.5px;
+    line-height: 1.95;
+  }
+
+  .ab-manifesto p + p,
+  .ab-stagger-body,
+  .ab-axis-text {
+    font-size: var(--fs-compact);
+  }
+}

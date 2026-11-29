@@ -14,6 +14,7 @@ export const pages = [
   {id:'sample-admin',path:'/sample-loan/',file:'website/sample-loan/index.html',regions:['body'],languages:['zh'],contentRoot:'body'},
   {id:'admin', path:'/admin/', file:'website/admin/index.html', regions:['main'],languages:['zh']},
   {id:'downloads', path:'/downloads/', file:'website/downloads/index.html', regions:['body']},
+  {id:'about', path:'/about/', file:'website/about/index.html', regions:['body']},
   {id:'guides', path:'/guides/', file:'website/guides/index.html', regions:['body']},
   ...['admin','root','security','network'].map(id => ({id:`guide-${id}`,path:`/guides/${id}`,file:`website/guides/${id}.html`,regions:['body']})),
   {id:'lamp', path:'/tools/emoji2pixel/', file:'website/tools/emoji2pixel/index.html', regions:['body'],languages:['zh','en']}

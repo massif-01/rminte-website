@@ -16,7 +16,7 @@ function markedText(key) {
 // Keep placement in each page; all internal markup is generated here.
 export const footerPages = [
   'index.html', 'gallery/index.html', 'models/index.html', 'cases/index.html',
-  'downloads/index.html', 'guides/index.html',
+  'downloads/index.html', 'about/index.html', 'guides/index.html',
   'guides/admin.html', 'guides/root.html', 'guides/security.html', 'guides/network.html',
   'guides/api.html'
 ];
