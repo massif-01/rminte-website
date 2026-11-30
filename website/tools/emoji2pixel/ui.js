@@ -40,8 +40,14 @@
 
   // Chinese is set in Noto Sans SC, cut down to the characters the site uses (assets/fonts, scripts/build-fonts.py). The page requests it
   // when it opens in Chinese; this covers a switch to Chinese afterwards.
-  function chinese() {
+  function updateLanguage() {
     syncLangLabel();
+    var lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh';
+    document.querySelectorAll('.site-shell a, .mobile-links a').forEach(function (link) {
+      var url = new URL(link.href);
+      url.searchParams.set('lang', lang);
+      link.href = url.href;
+    });
     if (!/^zh/i.test(document.documentElement.lang) || document.querySelector('link[data-sc]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -49,5 +55,6 @@
     link.setAttribute('data-sc', '');
     document.head.appendChild(link);
   }
-  new MutationObserver(chinese).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(updateLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  updateLanguage();
 })();

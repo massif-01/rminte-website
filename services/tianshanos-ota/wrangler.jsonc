@@ -21,6 +21,12 @@
     "command": "node scripts/build-service-brand.mjs",
     "watch_dir": [
       "../../website/assets/brand.css",
+      "../../website/assets/styles.css",
+      "../../website/assets/input-mode.js",
+      "../../website/assets/i18n.js",
+      "../../website/assets/motion.js",
+      "../../website/assets/nav-glide.js",
+      "../../website/assets/service-menu.js",
       "../../website/assets/images/logo-white.svg"
     ]
   }

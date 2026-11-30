@@ -1,5 +1,7 @@
 import {homePage} from './page.js';
+import {readReleaseNotes} from './release-notes.js';
 import { readRelease, syncRelease } from './releases.js';
+import {requestLanguage} from './translations.js';
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -102,11 +104,19 @@ export default {
     const RELEASE = await readRelease(env.DOWNLOADS, url.searchParams.get("release"));
     if (!RELEASE) return json({ error: "Release unavailable" }, 503);
     if (path === "/release") return json(RELEASE);
+    if (path === "/release-notes") {
+      if (request.method === "HEAD") return json(undefined);
+      try {
+        return json({ html: await readReleaseNotes(RELEASE) });
+      } catch (error) {
+        console.error("Release notes lookup failed", RELEASE.tag, error.message);
+        return json({ error: "Release notes unavailable" }, 502);
+      }
+    }
 
     if (path === "/") {
-      const defaultLang = ['CN', 'HK', 'MO', 'TW'].includes(request.cf?.country) ? 'zh' : 'en';
       const headers = withCors(new Headers({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }));
-      return new Response(request.method === "HEAD" ? null : homePage(url.origin, defaultLang, RELEASE), { status: 200, headers });
+      return new Response(request.method === "HEAD" ? null : homePage(url.origin, requestLanguage(request, url), RELEASE), { status: 200, headers });
     }
     if (path === "/version" || path === "/info") return json(versionPayload(RELEASE));
     if (path === "/health") return json({ status: "ok", service: "TianShanOS OTA Server", version: RELEASE.version, firmware_available: true, www_available: true });

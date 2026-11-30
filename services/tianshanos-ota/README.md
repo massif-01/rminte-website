@@ -8,6 +8,8 @@ Both files are downloaded, checked and stored under a snapshot-specific R2 prefi
 
 The OTA page, `/version`, `/info`, `/firmware` and `/www` read the same current record. Existing device endpoints and version-response fields are retained. `/release` exposes the record to the download center, which updates its version, sizes, release-notes URL and both download links. The two links include the same `?release=<snapshot>` so an open page continues downloading its matched pair even after a new version is promoted. Unpinned current downloads use `Cache-Control: no-store`; pinned downloads are immutable.
 
+The OTA page opens `/release-notes?release=<snapshot>` on demand. The Worker reads the corresponding GitHub Release by ID, checks its tag against the OTA record, and renders the original Markdown with embedded HTML disabled. The six UI languages share the same release text and link to their respective OTA chapter in the admin guide. Local browser tests use a synthetic snapshot and GitHub response.
+
 Bootstrap or retry from the repository root:
 
 ```sh

@@ -78,7 +78,9 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
   const ids=new Set(), languages=new Set(['zh','en']), routes=new Map();
   const catalog=pages.map(page=>({...page}));
   for(const route of staticRoutes)if(!catalog.some(page=>page.path===route.path))catalog.push({...route});
-  for(const route of workerRoutes) {
+  const otaRoutes=workerRoutes.filter(route=>route.runtime==='ota');
+  const pagesRoutes=workerRoutes.filter(route=>!route.runtime);
+  for(const route of pagesRoutes) {
     const existing=catalog.find(page=>page.path===route.path);
     if(existing)existing.dependencies=[...(existing.dependencies||[]),...route.dependencies];
     else catalog.push({...route});
@@ -89,7 +91,8 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
   if(changes.some(change=>/^[DR]/.test(change.status)&&/\.html?$/i.test(change.paths[0])))scope.navigationAll=true;
   for(const file of files) {
     for(const page of catalog)if(page.dependencies?.some(input=>input.endsWith('/')?file.startsWith(input):file===input)){ids.add(page.id);scope.fonts=true;}
-    if(file===workerPageManifest) {workerRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));scope.fonts=true;scope.navigationAll=true;continue;}
+    if(otaRoutes.some(page=>page.dependencies.some(input=>input.endsWith('/')?file.startsWith(input):file===input))) {scope.ota=true;scope.brand=true;}
+    if(file===workerPageManifest) {pagesRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));scope.ota ||= otaRoutes.length>0;scope.fonts=true;scope.navigationAll=true;continue;}
     if(file.startsWith('services/official-knowledge-mcp/')||file.startsWith('docs/official-knowledge/')||/^website\/guides\/content\/api\/(?:zh|en)\//.test(file)||/^website\/guides\/content\/(?:admin|root|network|security\.(?:zh|en))\.md$/.test(file)) scope.knowledgeMcp=true;
     if(file.startsWith('services/official-knowledge-mcp/')) {
       if(destinations.has(file)&&configuredFiles.has(file))scope.configurationFiles.push(file);
@@ -178,7 +181,7 @@ export function context(root,{base,head,all=false}={}) {
   scope.caseService ||= scope.pages.some(page=>['cases','admin'].includes(page.id));
   scope.caseDemos=scope.caseService&&existsSync(join(root,'services/case-demos/wrangler.jsonc'));
   scope.demos=scope.caseService?readDemos(root):[];
-  scope.pagePaths=[...new Set([...currentFiles.map(file=>htmlPage(file).path),...afterRoutes.map(route=>route.path)])];
+  scope.pagePaths=[...new Set([...currentFiles.map(file=>htmlPage(file).path),...afterRoutes.filter(route=>!route.runtime).map(route=>route.path)])];
   scope.navigationFiles=scope.navigationAll?[...new Set(currentFiles)]:[];
   return {schema:1,baseSha,headSha:git(root,'rev-parse',head).trim(),testSha:git(root,'rev-parse','HEAD').trim(),local:!process.env.CI,prNumber:pr?.number||null,author:pr?.user?.login||null,body:pr?.body||'',scope};
 }
@@ -196,5 +199,5 @@ export function checkDescription({author,body}) {
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const run=context(process.cwd());
   console.log(JSON.stringify({pages:run.scope.pages.map(p=>p.path),languages:run.scope.languages,widths:run.scope.widths,reason:run.scope.reason}));
-  if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,`browser=${run.scope.pages.length>0}\n`,{flag:'a'});
+  if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,`browser=${run.scope.pages.length>0||run.scope.ota}\n`,{flag:'a'});
 }

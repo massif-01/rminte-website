@@ -106,7 +106,7 @@ export function checkSharedAssetVersions(root) {
       }
     }
   }
-  for (const file of ['website/tools/emoji2pixel/ui.js', 'services/tianshanos-ota/src/page.js']) {
+  for (const file of ['website/tools/emoji2pixel/ui.js', 'services/tianshanos-ota/src/page.js', 'services/tianshanos-ota/src/browser.js']) {
     if (existsSync(join(root, file))) checkDynamic(readFileSync(join(root, file), 'utf8'), file);
   }
 }
