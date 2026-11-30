@@ -20,6 +20,7 @@
   "build": {
     "command": "node scripts/build-service-brand.mjs",
     "watch_dir": [
+      "src/browser.js",
       "../../website/assets/brand.css",
       "../../website/assets/styles.css",
       "../../website/assets/input-mode.js",

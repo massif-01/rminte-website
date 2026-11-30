@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { chromium, expect } from '@playwright/test';
 import { readWorkerPages } from '../../../scripts/ci/pages.mjs';
-import worker from '../src/index.js';
 import { CURRENT_KEY, snapshotKey } from '../src/releases.js';
 
 const root = process.cwd();
@@ -19,7 +22,15 @@ const source = {
   id: 42, tag_name: release.tag, body: '# TianshanOS v0.7.0\n\n## Original\n\n- **原文**\n\n' + 'Details.\n\n'.repeat(32)
 };
 
-test('OTA uses the website menu and opens matching release notes in all six languages', { timeout: 90000 }, async t => {
+test('the Wrangler-built OTA page copies its address and opens matching notes in all six languages', { timeout: 90000 }, async t => {
+  const bundle = await mkdtemp(join(tmpdir(), 'rminte-ota-browser-'));
+  t.after(() => rm(bundle, { recursive: true, force: true }));
+  execFileSync(process.execPath, [
+    'node_modules/wrangler/bin/wrangler.js', 'deploy', '--dry-run',
+    '--config', 'services/tianshanos-ota/wrangler.jsonc', '--outdir', bundle
+  ], { cwd: root, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, timeout: 30000 });
+  const { default: worker } = await import(pathToFileURL(join(bundle, 'index.js')).href);
+
   const routes = readWorkerPages(root).filter(route => route.runtime === 'ota');
   assert.deepEqual(routes.map(route => route.path), ['/']);
   const records = new Map([[CURRENT_KEY, release], [snapshotKey(snapshot), release]]);
@@ -41,6 +52,8 @@ test('OTA uses the website menu and opens matching release notes in all six lang
   t.after(() => browser.close());
 
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
+  const scriptErrors = [];
+  page.on('pageerror', error => scriptErrors.push(error.message));
   await page.route('https://**/*', route => {
     const url = new URL(route.request().url());
     return url.hostname === 'rminte.com' && url.pathname.startsWith('/assets/')
@@ -50,7 +63,12 @@ test('OTA uses the website menu and opens matching release notes in all six lang
   const url = 'http://127.0.0.1:' + server.address().port + routes[0].path;
   const result = await page.goto(url + '?lang=zh');
   assert.equal(result.status(), 200);
+  assert.deepEqual(scriptErrors, [], 'Browser scripts emitted by the Wrangler bundle must initialize');
   await page.evaluate(() => document.fonts.ready);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin });
+  await page.locator('#copyButton').click();
+  await expect(page.locator('#copyFeedback')).toHaveText('已复制');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), new URL(url).origin);
   const picker = page.locator('[data-ota-language]');
   const entry = page.locator('#releaseNotesTrigger');
   const dialog = page.locator('#releaseNotes');
@@ -108,4 +126,5 @@ test('OTA uses the website menu and opens matching release notes in all six lang
   assert.equal(size.width, 288);
   await close.click();
   await expect(entry).toBeFocused();
+  assert.deepEqual(scriptErrors, []);
 });

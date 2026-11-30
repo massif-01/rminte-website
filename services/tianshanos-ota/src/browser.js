@@ -1,4 +1,4 @@
-export function prepareLanguage(defaultLanguage, languages) {
+function prepareLanguage(defaultLanguage, languages) {
   const fontURLs = {
     zh: 'https://rminte.com/assets/fonts/noto-sans-sc.css?v=about-20261130',
     ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap',
@@ -26,7 +26,7 @@ export function prepareLanguage(defaultLanguage, languages) {
   window.RM_CATALOG = { fonts };
 }
 
-export function bindOTA(translations) {
+function bindOTA(translations) {
   const byId = id => document.getElementById(id);
   const dialog = byId('releaseNotes');
   const trigger = byId('releaseNotesTrigger');

@@ -3,9 +3,10 @@ import postcss from 'postcss';
 
 const root = new URL('../',import.meta.url);
 const asset = name => readFile(new URL('website/assets/' + name, root), 'utf8');
-const [brand, logo, siteCSS, menuJS, glideJS, motionJS, inputJS, i18nJS] = await Promise.all([
-  'brand.css', 'images/logo-white.svg', 'styles.css', 'service-menu.js', 'nav-glide.js', 'motion.js', 'input-mode.js', 'i18n.js'
-].map(asset));
+const [brand, logo, siteCSS, menuJS, glideJS, motionJS, inputJS, i18nJS, otaBrowserJS] = await Promise.all([
+  ...['brand.css', 'images/logo-white.svg', 'styles.css', 'service-menu.js', 'nav-glide.js', 'motion.js', 'input-mode.js', 'i18n.js'].map(asset),
+  readFile(new URL('services/tianshanos-ota/src/browser.js', root), 'utf8')
+]);
 
 // Keep the actual website's navigation rules and media queries without importing its page layouts.
 const navigationSelectors = /\.(?:site-shell|brand-mark|nav-island|nav-actions|language-toggle|language-picker(?:-toggle)?|language-options|menu-(?:button|close)|mobile-(?:overlay(?:-panel|-top)?|menu-logo|links)|nav-glide(?:-hover|-current)?|contact-close)(?![\w-])/;
@@ -46,7 +47,9 @@ const workerAssets = {
   brandLogo: logo.replace(/<\?xml[^>]*>/g, ''),
   navigationCSS: serviceNavigation,
   navigationJS: [inputJS, motionJS, glideJS, menuJS].join('\n'),
-  i18nJS
+  i18nJS,
+  // Keep the browser script separate from the Worker's bundler transforms.
+  otaBrowserJS
 };
 const worker = header + Object.entries(workerAssets).map(([name, source]) => `export const ${name} = ${JSON.stringify(source)};\n`).join('');
 for (const [path, output] of [

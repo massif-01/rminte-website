@@ -1,5 +1,4 @@
-import { brandCSS, brandLogo, i18nJS, navigationCSS, navigationJS } from './brand.generated.js';
-import { bindOTA, prepareLanguage } from './browser.js';
+import { brandCSS, brandLogo, i18nJS, navigationCSS, navigationJS, otaBrowserJS } from './brand.generated.js';
 import { pageCSS } from './page-styles.js';
 import { localeCodes, translations } from './translations.js';
 
@@ -43,7 +42,13 @@ export function homePage(origin, lang, release) {
   <link rel="icon" type="image/png" sizes="512x512" href="${site}/assets/images/favicon.png?v=20261009">
   <link rel="icon" type="image/svg+xml" sizes="any" href="${site}/assets/images/favicon.svg?v=20261009">
   <link rel="preload" href="${site}/assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(${prepareLanguage})(${scriptData(lang)},${scriptData(Object.keys(translations))})</script>
+  <script>
+const RM_OTA = (() => {
+${otaBrowserJS}
+  return { prepareLanguage, bindOTA };
+})();
+RM_OTA.prepareLanguage(${scriptData(lang)}, ${scriptData(Object.keys(translations))});
+  </script>
   <style>${brandCSS}\n${navigationCSS}\n${pageCSS}</style>
 </head>
 <body class="brand-page guide-body">
@@ -126,7 +131,7 @@ export function homePage(origin, lang, release) {
       <a aria-label="GitHub" class="brand-button ota-github" href="https://github.com/RMinte" target="_blank" rel="noopener"><svg class="github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" style="display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg></a>
     </div>
   </footer>
-  <script>${i18nJS}\n${navigationJS}\n(${bindOTA})(${scriptData(translations)})</script>
+  <script>${i18nJS}\n${navigationJS}\nRM_OTA.bindOTA(${scriptData(translations)});</script>
 </body>
 </html>`;
 }
