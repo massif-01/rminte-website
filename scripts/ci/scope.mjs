@@ -128,7 +128,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     const locale=file.match(/(?:translations\/|locales\/)(ja|ko|es|fr)\.(?:js|json)$/)?.[1]||file.match(/\.(ja|ko|es|fr)\.md$/)?.[1];
     if(locale) languages.add(locale);
     if(/website\/(?:locales\/|assets\/translations\/)/.test(file)) {scope.translations=true;addAll();continue;}
-    if(/website\/assets\/(?:brand\.css|styles\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|fonts\/)/.test(file)) {
+    if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|fonts\/)/.test(file)) {
       addAll();scope.homeMotion=true;
       if(/(?:brand\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
       if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;}

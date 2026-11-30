@@ -22,7 +22,7 @@
     "watch_dir": [
       "src/browser.js",
       "../../website/assets/brand.css",
-      "../../website/assets/styles.css",
+      "../../website/assets/navigation.css",
       "../../website/assets/input-mode.js",
       "../../website/assets/i18n.js",
       "../../website/assets/motion.js",

@@ -74,11 +74,20 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
   const dialog = page.locator('#releaseNotes');
   const close = page.locator('#releaseNotesClose');
   await expect(page.locator('.nav-island a')).toHaveCount(7);
+  const chevron = picker.locator('svg');
+  await expect(chevron).toHaveCSS('transition-property', 'none');
+  await expect(picker).toHaveCSS('transition-property', 'none');
+  await picker.hover();
+  await expect(picker).toHaveCSS('transform', 'none');
   await picker.focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('menuitemradio')).toHaveCount(6);
+  await expect(page.locator('.language-options')).toHaveCSS('animation-name', 'none');
   await page.keyboard.press('Escape');
   await expect(picker).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(chevron).toHaveCSS('transition-property', 'transform');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 
   const labels = {
     zh: ['zh-CN', '阅读更新说明', '更新说明', '关闭', '我们'],
@@ -113,8 +122,11 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
   await page.setViewportSize({ width: 320, height: 700 });
   const menu = page.locator('#serviceMenu');
   const menuButton = page.locator('[data-service-menu]');
+  await expect(menuButton).toHaveCSS('transition-property', 'none');
+  await expect(menuButton.locator('span').first()).toHaveCSS('transition-property', 'none');
   await menuButton.click();
   await expect(menu).toBeVisible();
+  await expect(menu).toHaveCSS('transition-property', 'none');
   await expect(menu.getByRole('link')).toHaveCount(7);
   await expect(menu.getByRole('link', { name: 'À propos' })).toHaveAttribute('href', 'https://rminte.com/about/?lang=fr');
   await expect(menu.getByRole('button', { name: 'Fermer' })).toBeFocused();

@@ -19,13 +19,19 @@ test('shared cache versions follow the asset URL across static and dynamic refer
   try {
     const site=join(root,'website'),tools=join(site,'tools','emoji2pixel');
     mkdirSync(tools,{recursive:true});
+    mkdirSync(join(site,'assets'));
+    const styles=join(site,'assets','styles.css');
+    writeFileSync(styles,'@import url("navigation.css?v=nav-1");');
     writeFileSync(join(site,'index.html'),`<link href="assets/brand.css?v=1">
       <script>window.RM_CATALOG = { base: up + 'assets/translations/', v: '1' }</script>
       <link href="/assets/fonts/noto-sans-sc.css?v=font-1">`);
     const page=join(tools,'index.html'),dynamic=join(tools,'ui.js');
-    writeFileSync(page,'<link href="../../assets/brand.css?v=1"><link href="styles.css?v=unrelated">');
+    writeFileSync(page,'<link href="../../assets/brand.css?v=1"><link href="styles.css?v=unrelated"><link href="../../assets/navigation.css?v=nav-1">');
     writeFileSync(dynamic,"link.href = '../../assets/fonts/noto-sans-sc.css?v=font-1';");
     checkSharedAssetVersions(root);
+    writeFileSync(styles,'@import "navigation.css?v=nav-2";');
+    assert.throws(()=>checkSharedAssetVersions(root),/navigation\.css:.*uses nav-1.*uses nav-2/);
+    writeFileSync(styles,'@import url("navigation.css?v=nav-1");');
     writeFileSync(page,'<link href="/assets/brand.css?v=2">');
     assert.throws(()=>checkSharedAssetVersions(root),/brand\.css:.*uses 1.*uses 2/);
     writeFileSync(page,`<script>window.RM_CATALOG = { base: up + 'assets/translations/', v: '2' }</script>`);

@@ -54,9 +54,11 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         if(width===390) {
           const menu = page.locator('[data-service-menu]');
           const overlay = page.locator('#' + await menu.getAttribute('aria-controls'));
+          await expect(menu).toHaveCSS('transition-property','none');
           await menu.click();
           await expect(menu).toHaveAttribute('aria-expanded','true');
           await expect(overlay).toBeVisible();
+          await expect(overlay).toHaveCSS('transition-property','none');
           await expect(overlay.getByRole('link')).toHaveCount(7);
           await expect(overlay.getByRole('link',{name:language==='zh'?'我们':'About',exact:true})).toBeVisible();
           await page.keyboard.press('Escape');
