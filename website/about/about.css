@@ -140,11 +140,11 @@ html[lang="ko"] .ab-manifesto p {
 }
 
 /* ==========================================================================
-   Photographic Interlude — Wide HDR Macro seamlessly emerging from pure black
+   PCB Blueprint Interlude — Transparent cold-graphite trace drawing on pure black
    ========================================================================== */
 .ab-figure-band {
   width: calc(100% - var(--section-x) * 2);
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto clamp(96px, 10vw, 148px);
 }
 
@@ -156,26 +156,14 @@ html[lang="ko"] .ab-manifesto p {
 
 .ab-figure-frame {
   position: relative;
-  aspect-ratio: 21 / 9;
-  overflow: hidden;
   background: transparent;
-  /* Pure alpha mask only (no filter / mix-blend-mode) so native HDR Gain Map stays active */
-  -webkit-mask-image:
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
-    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
-    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-composite: intersect;
 }
 
 .ab-figure-frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
+  height: auto;
+  opacity: 0.82;
 }
 
 /* ==========================================================================
@@ -403,10 +391,6 @@ html[lang="ko"] .ab-manifesto p {
   .ab-stagger-item:nth-child(2),
   .ab-stagger-item:nth-child(3) {
     margin-left: 0;
-  }
-
-  .ab-figure-frame {
-    aspect-ratio: 16 / 10;
   }
 }
 

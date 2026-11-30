@@ -810,5 +810,6 @@
   "Open & Upstream": "Open source et upstream",
   "Core team includes an NVIDIA NVP (Most Valuable Professional) and a founding member of the vLLM Local AI SIG. NVIDIA Inception member. TianshanOS, control layers, data layers, and performance probes fully open-sourced.": "L’équipe principale comprend un NVIDIA NVP (Most Valuable Professional) et un membre fondateur du vLLM Local AI SIG. Membre de NVIDIA Inception. TianshanOS, couches de contrôle, couches de données et sondes de performance sont entièrement open source.",
   "Global Footprint": "Présence internationale",
-  "Featured at the NVIDIA booth at Apsara Conference and CES 2026 (Easy On-premise AI Delivery). Roughly half of our deployments serve customers across North America, Europe, and international markets.": "Présenté sur le stand NVIDIA à l’Apsara Conference et au CES 2026 (Easy On-premise AI Delivery). Environ la moitié de nos déploiements servent des clients en Amérique du Nord, en Europe et sur d’autres marchés internationaux."
+  "Featured at the NVIDIA booth at Apsara Conference and CES 2026 (Easy On-premise AI Delivery). Roughly half of our deployments serve customers across North America, Europe, and international markets.": "Présenté sur le stand NVIDIA à l’Apsara Conference et au CES 2026 (Easy On-premise AI Delivery). Environ la moitié de nos déploiements servent des clients en Amérique du Nord, en Europe et sur d’autres marchés internationaux.",
+  "RM-01 motherboard PCB layout": "Schéma de routage PCB de la carte mère du RM-01"
 }

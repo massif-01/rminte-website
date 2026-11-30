@@ -4419,16 +4419,10 @@
     ]
   },
   {
-    "zh": "RM-01 机身细节实拍",
-    "en": "RM-01 chassis detail photography",
+    "zh": "RM-01 主板布线图",
+    "en": "RM-01 motherboard PCB layout",
     "sources": [
-      "about/index.html:119"
-    ]
-  },
-  {
-    "zh": "RM-01 绒光玻璃与 6063 阳极氧化铝合金接缝微距实拍",
-    "en": "Close-up of RM-01 soft-matte glass meeting the 6063 anodized aluminum chassis",
-    "sources": [
+      "about/index.html:119",
       "about/index.html:122"
     ]
   },
