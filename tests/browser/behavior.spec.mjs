@@ -52,8 +52,19 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         await page.locator('#logout').click();await expect(page.locator('#admin-login')).toBeVisible();
       } else if(descriptor.id==='lamp') {
         if(width===390) {
-          await page.locator('#brandMenu').click();await expect(page.locator('#brandMenu')).toHaveAttribute('aria-expanded','true');
-          await page.keyboard.press('Escape');await expect(page.locator('#brandMenu')).toHaveAttribute('aria-expanded','false');
+          const menu = page.locator('[data-service-menu]');
+          const overlay = page.locator('#' + await menu.getAttribute('aria-controls'));
+          await expect(menu).toHaveCSS('transition-property','none');
+          await menu.click();
+          await expect(menu).toHaveAttribute('aria-expanded','true');
+          await expect(overlay).toBeVisible();
+          await expect(overlay).toHaveCSS('transition-property','none');
+          await expect(overlay.getByRole('link')).toHaveCount(7);
+          await expect(overlay.getByRole('link',{name:language==='zh'?'我们':'About',exact:true})).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(overlay).toBeHidden();
+          await expect(menu).toHaveAttribute('aria-expanded','false');
+          await expect(menu).toBeFocused();
         }
         const other=language==='zh'?'en-US':'zh-CN';await page.locator('#langSelect').selectOption(other);await expect(page.locator('#langSelect')).toHaveValue(other);
         await page.locator('#boardSettingsBtn').click();await expect(page.locator('#boardDialog')).toBeVisible();

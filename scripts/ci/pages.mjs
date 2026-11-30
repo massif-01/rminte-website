@@ -15,10 +15,12 @@ export function workerPages(source) {
   if(!Array.isArray(entries))throw new Error(`${workerPageManifest}: expected an array of HTML routes`);
   return entries.map(entry=>{
     const url=new URL(entry.path,'http://ci.invalid');
-    if(!entry.path.startsWith('/')||url.origin!=='http://ci.invalid'||url.pathname!==entry.path||url.search||url.hash||seen.has(entry.path))throw new Error(`${workerPageManifest}: invalid or duplicate route ${entry.path}`);
+    if(entry.runtime!==undefined&&entry.runtime!=='ota')throw new Error(`${workerPageManifest}: unknown runtime ${entry.runtime}`);
+    const key=`${entry.runtime||'pages'}:${entry.path}`;
+    if(!entry.path.startsWith('/')||url.origin!=='http://ci.invalid'||url.pathname!==entry.path||url.search||url.hash||seen.has(key))throw new Error(`${workerPageManifest}: invalid or duplicate route ${entry.path}`);
     if(!Array.isArray(entry.dependencies)||!entry.dependencies.length||entry.dependencies.some(file=>typeof file!=='string'||!file||posix.isAbsolute(file)||posix.normalize(file)!==file||file.split('/').some(part=>part==='.'||part==='..')))throw new Error(`${workerPageManifest}: ${entry.path} needs canonical repository-relative dependencies`);
-    seen.add(entry.path);
-    return {id:'worker-'+encodeURIComponent(entry.path),path:entry.path,file:null,regions:['body'],generic:true,dependencies:entry.dependencies};
+    seen.add(key);
+    return {id:'worker-'+encodeURIComponent(entry.runtime?key:entry.path),path:entry.path,file:null,regions:['body'],generic:true,dependencies:entry.dependencies,runtime:entry.runtime};
   });
 }
 

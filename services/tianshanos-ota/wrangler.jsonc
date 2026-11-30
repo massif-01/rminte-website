@@ -15,12 +15,19 @@
       "bucket_name": "rminte-downloads"
     }
   ],
-  "triggers": { "crons": ["0 0 * * 1"] },
+  "triggers": { "crons": ["0 0 * * MON"] },
   "observability": { "enabled": true },
   "build": {
     "command": "node scripts/build-service-brand.mjs",
     "watch_dir": [
+      "src/browser.js",
       "../../website/assets/brand.css",
+      "../../website/assets/navigation.css",
+      "../../website/assets/input-mode.js",
+      "../../website/assets/i18n.js",
+      "../../website/assets/motion.js",
+      "../../website/assets/nav-glide.js",
+      "../../website/assets/service-menu.js",
       "../../website/assets/images/logo-white.svg"
     ]
   }

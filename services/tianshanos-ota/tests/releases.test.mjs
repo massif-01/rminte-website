@@ -71,6 +71,31 @@ test('a new asset on the same GitHub release replaces current and preserves the 
  assert.equal(await readRelease(f.bucket,'../current'),null);
 });
 
+test('release notes follow the page snapshot after the current release changes', async t => {
+  const f = await fixture();
+  const { snapshot } = await syncRelease(f.bucket, f.fetcher);
+  const previous = await readRelease(f.bucket);
+  const next = { ...previous, snapshot: snapshot.replace(/^1-/, '2-'), tag: 'v0.7.0' };
+  await f.bucket.put(CURRENT_KEY, JSON.stringify(next));
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const id = Number(url.split('/').at(-1));
+    requests.push(id);
+    return id === 1
+      ? Response.json({ id, tag_name: previous.tag, body: '# TianshanOS v0.6.0\n\n## 原文\n\n**Previous**\n\n<img src=x onerror=alert(1)>' })
+      : Response.json({ id, tag_name: next.tag, body: null });
+  });
+  const notes = path => worker.fetch(new Request('https://ota/release-notes' + path), { DOWNLOADS: f.bucket });
+  const older = await notes('?release=' + snapshot);
+  assert.equal(older.status, 200);
+  const { html } = await older.json();
+  assert.match(html, /<h3>原文<\/h3>/);
+  assert.match(html, /<strong>Previous<\/strong>/);
+  assert.doesNotMatch(html, /<img\b|TianshanOS v0\.6\.0/);
+  assert.deepEqual(await (await notes('')).json(), { html: '' });
+  assert.deepEqual(requests, [1, 2]);
+});
+
 test('device aliases, HEAD, range and scheduled handler retain their contracts',async()=>{
  const f=await fixture();const original=globalThis.fetch;let task;
  try{globalThis.fetch=f.fetcher;await worker.scheduled({}, {DOWNLOADS:f.bucket},{waitUntil(p){task=p;}});await task;}finally{globalThis.fetch=original;}

@@ -25,7 +25,8 @@
     "wrangler": "4.151.0"
   },
   "dependencies": {
-    "@cloudflare/puppeteer": "1.4.0"
+    "@cloudflare/puppeteer": "1.4.0",
+    "markdown-it": "15.0.3"
   },
   "overrides": {
     "get-uri": {

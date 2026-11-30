@@ -318,12 +318,6 @@ class Emoji2Pixel {
             });
         });
         selectPanel(tabs[0]);
-        const menu = document.getElementById('brandMenu');
-        const nav = document.getElementById('brandNav');
-        const closeMenu = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
-        menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('is-open'))));
-        document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); menu.focus(); } });
-        document.addEventListener('click', event => { if (!event.target.closest('.brand-header')) closeMenu(); });
         this.workspaceObserver = new ResizeObserver(() => this.fitWorkspaceCanvas());
         this.workspaceObserver.observe(this.mainCanvas.parentElement);
         window.addEventListener('resize', () => {

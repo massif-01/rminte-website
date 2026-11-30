@@ -68,6 +68,7 @@ await check('official knowledge MCP',run.scope.knowledgeMcp,async()=>{
   return 'Isolated locked dependencies, type check, source build, code/corpus regressions and offline retrieval; no Agent connection.';
 },'No official knowledge runtime or source changed.');
 await check('deployment and operational configurations',run.scope.caseService||run.scope.caseMigrations||run.scope.ota||run.scope.knowledgeMcp||run.scope.configurationFiles.length>0,()=>checkConfigurations(root,run.scope),'No deployment or operational configuration dependency changed.');
+await check('OTA browser operations',run.scope.ota,()=>command(process.execPath,['--test','services/tianshanos-ota/tests/browser.mjs'],'ota-browser'),'No OTA page dependency changed.');
 requirePassing('Build and configuration validation');
 
 let after,before,beforeRoot;

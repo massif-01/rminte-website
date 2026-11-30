@@ -1,5 +1,5 @@
 /* Navigation island: one pill follows the pointer or keyboard focus between the links, and the pill for the current page or chapter glides
-   to its new link instead of jumping (styles.css, ".nav-glide"). Reduced motion: no pills are added, the links keep their own backgrounds. */
+   to its new link instead of jumping (navigation.css, ".nav-glide"). Reduced motion: no pills are added, the links keep their own backgrounds. */
 (() => {
   const island = document.querySelector('.nav-island');
   if (!island || matchMedia('(prefers-reduced-motion:reduce)').matches) return;

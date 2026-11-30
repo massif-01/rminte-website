@@ -67,7 +67,7 @@ export function checkCss(root,file) {
 }
 
 const sharedAssets = new Set([
-  '/assets/brand.css', '/assets/styles.css', '/assets/guides.css',
+  '/assets/brand.css', '/assets/styles.css', '/assets/navigation.css', '/assets/guides.css',
   '/assets/case-ui.css', '/assets/i18n.js', '/assets/site-data.js',
   '/assets/fonts/noto-sans-sc.css', '/assets/translations/'
 ]);
@@ -106,7 +106,15 @@ export function checkSharedAssetVersions(root) {
       }
     }
   }
-  for (const file of ['website/tools/emoji2pixel/ui.js', 'services/tianshanos-ota/src/page.js']) {
+  const siteStyles = 'website/assets/styles.css';
+  if (existsSync(join(root, siteStyles))) {
+    postcss.parse(readFileSync(join(root, siteStyles), 'utf8')).walkAtRules('import', rule => {
+      const reference = rule.params.match(/^url\(\s*(['"]?)([^)'"\s]+)\1\s*\)/)?.[2]
+        ?? rule.params.match(/^(['"])(.*?)\1/)?.[2];
+      check(reference, siteStyles);
+    });
+  }
+  for (const file of ['website/tools/emoji2pixel/ui.js', 'services/tianshanos-ota/src/page.js', 'services/tianshanos-ota/src/browser.js']) {
     if (existsSync(join(root, file))) checkDynamic(readFileSync(join(root, file), 'utf8'), file);
   }
 }
