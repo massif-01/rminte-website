@@ -15,7 +15,7 @@
       "bucket_name": "rminte-downloads"
     }
   ],
-  "triggers": { "crons": ["0 0 * * 1"] },
+  "triggers": { "crons": ["0 0 * * MON"] },
   "observability": { "enabled": true },
   "build": {
     "command": "node scripts/build-service-brand.mjs",
