@@ -56,7 +56,7 @@ export function checkPage(page, body, response, environment) {
     assert.equal(tag.content, pair[language], `${page.path}: ${field} value`);
     for (const lang of ['zh', 'en']) assert.equal(tag[`data-${lang}`], pair[lang], `${page.path}: ${lang} ${field} value`);
   }
-  const image = origin + (page.path === '/gallery/' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/img4.png');
+  const image = origin + (page.path === '/gallery/' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
   for (const [field, expected] of [['og:type', 'website'], ['og:url', origin + page.path], ['og:image', image]]) {
     assert.equal(meta(field, 'property').content, expected, `${page.path}: ${field} value`);
   }

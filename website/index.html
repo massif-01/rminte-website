@@ -58,12 +58,12 @@
   <script src="assets/input-mode.js?v=input-2" defer></script>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=shared-navigation-1">
+  <link rel="stylesheet" href="assets/styles.css?v=media-opt-1">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
   <script src="assets/site-data.js?v=about-20261130" defer></script>
   <script src="assets/home-architecture.js?v=motion-d9-1" defer></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer></script>
-  <script src="assets/main.js?v=system-title-layout-1" defer></script>
+  <script src="assets/main.js?v=media-opt-1" defer></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
   <script src="assets/footer.js?v=copy-20261125" defer></script>
   <script src="assets/nav-glide.js?v=glide-1" defer></script>
@@ -79,8 +79,8 @@
   <meta property="og:description" content="RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。" data-i18n-attr="content" data-zh="RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。" data-en="RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rminte.com/">
-  <meta property="og:image" content="https://rminte.com/assets/images/img4.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/#webpage","url":"https://rminte.com/","isPartOf":{"@id":"https://rminte.com/#website"}},{"@type":"Organization","@id":"https://rminte.com/#organization","name":"RMinte","legalName":"泛灵（成都）人工智能科技有限公司","url":"https://rminte.com/","logo":"https://rminte.com/assets/images/favicon.png"},{"@type":"WebSite","@id":"https://rminte.com/#website","name":"RMinte","url":"https://rminte.com/","publisher":{"@id":"https://rminte.com/#organization"}},{"@type":"Product","@id":"https://rminte.com/#rm-01","name":"RM-01","url":"https://rminte.com/","image":"https://rminte.com/assets/images/img4.png","brand":{"@type":"Brand","name":"RMinte"},"manufacturer":{"@id":"https://rminte.com/#organization"}}]}</script>
+  <meta property="og:image" content="https://rminte.com/assets/images/og-cover.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/#webpage","url":"https://rminte.com/","isPartOf":{"@id":"https://rminte.com/#website"}},{"@type":"Organization","@id":"https://rminte.com/#organization","name":"RMinte","legalName":"泛灵（成都）人工智能科技有限公司","url":"https://rminte.com/","logo":"https://rminte.com/assets/images/favicon.png"},{"@type":"WebSite","@id":"https://rminte.com/#website","name":"RMinte","url":"https://rminte.com/","publisher":{"@id":"https://rminte.com/#organization"}},{"@type":"Product","@id":"https://rminte.com/#rm-01","name":"RM-01","url":"https://rminte.com/","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"},"manufacturer":{"@id":"https://rminte.com/#organization"}}]}</script>
   <!-- /SEO -->
 </head>
 <body class="home-body">
@@ -113,6 +113,8 @@
   <main id="main">
     <section class="hero-section" id="hero" aria-labelledby="heroTitle">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-bg-poster.jpg" aria-hidden="true">
+        <source src="assets/images/hero-bg.av1.mp4?v=20261130" type='video/mp4; codecs="av01.0.08M.10"'>
+        <source src="assets/images/hero-bg.hevc.mp4?v=20261130" type='video/mp4; codecs="hvc1.2.4.L120.90"'>
         <source src="assets/images/hero-bg.mp4?v=20261003-silent" type="video/mp4">
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -210,8 +212,12 @@
                 data-frame-prefix="assets/teardown-frames-v2/frame-"
                 data-frame-count="120"
                 data-frame-pad="3"
-                data-frame-ext=".jpg" data-i18n-aria-label-zh="RM-01 硬件结构滚动帧动画" data-i18n-aria-label-en="Scroll-driven animation of the RM-01 hardware structure"></canvas>
-              <img class="teardown-fallback" src="assets/teardown-frames-v2/frame-001.jpg" alt="RM-01 硬件结构动态分解" data-i18n-alt-zh="RM-01 硬件结构动态分解" data-i18n-alt-en="Animated exploded view of the RM-01 hardware structure">
+                data-frame-ext=".jpg"
+                data-frame-webp="1" data-i18n-aria-label-zh="RM-01 硬件结构滚动帧动画" data-i18n-aria-label-en="Scroll-driven animation of the RM-01 hardware structure"></canvas>
+              <picture>
+                <source srcset="assets/teardown-frames-v2/frame-001.webp" type="image/webp">
+                <img class="teardown-fallback" src="assets/teardown-frames-v2/frame-001.jpg" alt="RM-01 硬件结构动态分解" data-i18n-alt-zh="RM-01 硬件结构动态分解" data-i18n-alt-en="Animated exploded view of the RM-01 hardware structure">
+              </picture>
             </div>
           </div>
         </div>
@@ -235,8 +241,10 @@
     </section>
 
     <section class="thermal-section" id="thermal" aria-labelledby="thermalTitle">
-      <video class="thermal-bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/thermal-airflow-poster.jpg" aria-hidden="true">
-        <source src="assets/images/thermal-airflow-loop-hd.mp4?v=4" type="video/mp4">
+      <video class="thermal-bg-video" muted loop playsinline preload="none" data-lazy-video poster="assets/images/thermal-airflow-poster.jpg" aria-hidden="true">
+        <source src="assets/images/thermal-airflow-loop-hd.av1.mp4?v=20261130" type='video/mp4; codecs="av01.0.08M.10"'>
+        <source src="assets/images/thermal-airflow-loop-hd.hevc.mp4?v=20261130" type='video/mp4; codecs="hvc1.2.4.L120.90"'>
+        <source src="assets/images/thermal-airflow-loop-hd.mp4?v=20261130" type="video/mp4">
       </video>
       <div class="thermal-shade" aria-hidden="true"></div>
       <div class="section-inner thermal-stage">
@@ -247,7 +255,10 @@
         </div>
         <figure class="thermal-detail">
           <div class="thermal-detail-photo">
-            <img src="assets/images/thermal-fan-blade.webp" alt="EricLake 定制风扇叶片微距特写" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt-zh="EricLake 定制风扇叶片微距特写" data-i18n-alt-en="Macro photograph of an EricLake custom fan blade">
+            <picture>
+              <source srcset="assets/images/thermal-fan-blade.avif" type="image/avif">
+              <img src="assets/images/thermal-fan-blade.webp" alt="EricLake 定制风扇叶片微距特写" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt-zh="EricLake 定制风扇叶片微距特写" data-i18n-alt-en="Macro photograph of an EricLake custom fan blade">
+            </picture>
           </div>
           <figcaption><strong>0.13 <small>mm</small></strong><span data-ui="thermalDetailCaption">超高速射出成型叶片，撑起全天候稳定散热</span></figcaption>
         </figure>
@@ -255,8 +266,8 @@
     </section>
 
     <section class="sapphire-section" id="sapphire" aria-labelledby="sapphireTitle">
-      <img class="sapphire-bg-image" src="assets/gallery/DSC00120.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
-      <img class="sapphire-light-image" src="assets/gallery/DSC00120.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="sapphire-bg-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="sapphire-light-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
       <div class="sapphire-shade" aria-hidden="true"></div>
       <div class="section-inner sapphire-stage">
         <div class="sapphire-copy reveal">
@@ -269,7 +280,7 @@
     </section>
 
     <section class="glass-touch-section" id="glass-touch" aria-labelledby="glassTouchTitle">
-      <img class="glass-touch-image" src="assets/gallery/DSC00043.jpg" alt="RM-01 中央绒光肤感玻璃面板特写" width="2000" height="3000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 中央绒光肤感玻璃面板特写" data-i18n-alt-en="Close-up of the central soft-touch glass panel on RM-01">
+      <img class="glass-touch-image" src="assets/images/home-DSC00043-hdr.jpg" alt="RM-01 中央绒光肤感玻璃面板特写" width="2000" height="3000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 中央绒光肤感玻璃面板特写" data-i18n-alt-en="Close-up of the central soft-touch glass panel on RM-01">
       <div class="glass-touch-light" aria-hidden="true"></div>
       <div class="glass-touch-shade" aria-hidden="true"></div>
       <div class="section-inner glass-touch-stage">
@@ -283,7 +294,11 @@
 
     <section class="section agent-terminal-section" id="agent-terminal" aria-labelledby="agentTerminalTitle">
       <figure class="agent-terminal-media">
-        <img class="agent-terminal-image" src="assets/images/ports-rec709-gamma24-sdr.jpg" alt="RM-01 机身侧后方的数据连接与电源输入接口" width="3000" height="2000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 机身侧后方的数据连接与电源输入接口" data-i18n-alt-en="Data connections and power input on the rear side of RM-01">
+        <picture>
+          <source srcset="assets/images/ports-rec709-gamma24-sdr.avif" type="image/avif">
+          <source srcset="assets/images/ports-rec709-gamma24-sdr.webp" type="image/webp">
+          <img class="agent-terminal-image" src="assets/images/ports-rec709-gamma24-sdr.jpg" alt="RM-01 机身侧后方的数据连接与电源输入接口" width="3000" height="2000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 机身侧后方的数据连接与电源输入接口" data-i18n-alt-en="Data connections and power input on the rear side of RM-01">
+        </picture>
       </figure>
       <div class="section-inner agent-terminal-grid">
         <div class="agent-terminal-copy reveal">
@@ -300,14 +315,15 @@
         class="cartridge-bg-video"
         muted
         playsinline
-        preload="auto"
-        poster="assets/images/cartridge-tvc-v2-poster.jpg"
-        autoplay
+        preload="none"
+        data-lazy-video
+        poster="assets/images/cartridge-tvc-v2-poster.jpg?v=20261130"
         loop
-        data-loop-media
         aria-hidden="true"
       >
-        <source src="assets/images/cartridge-tvc-v2.mp4" type="video/mp4">
+        <source src="assets/images/cartridge-tvc-v2.av1.mp4?v=20261130" type='video/mp4; codecs="av01.0.08M.10"'>
+        <source src="assets/images/cartridge-tvc-v2.hevc.mp4?v=20261130" type='video/mp4; codecs="hvc1.2.4.L120.90"'>
+        <source src="assets/images/cartridge-tvc-v2.mp4?v=20261130" type="video/mp4">
       </video>
       <div class="cartridge-shade" aria-hidden="true"></div>
       <div class="section-inner cartridge-stage">
@@ -331,7 +347,7 @@
           <div class="craft-story-panels">
             <article class="craft-story-panel is-active">
               <figure class="craft-story-photo">
-                <img src="assets/gallery/DSC00150.jpg" alt="铝合金机身工艺细节" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminum chassis craftsmanship detail">
+                <img src="assets/images/home-DSC00150-hdr.jpg" alt="铝合金机身工艺细节" loading="lazy" decoding="async" data-i18n-alt-zh="铝合金机身工艺细节" data-i18n-alt-en="Aluminum chassis craftsmanship detail">
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">6063 <small></small></p>
@@ -361,7 +377,10 @@
             </article>
             <article class="craft-story-panel">
               <figure class="craft-story-photo">
-                <img src="assets/images/craft-card-slot-detail.webp" alt="精密装配与公差细节" loading="lazy" decoding="async" data-i18n-alt-zh="精密装配与公差细节" data-i18n-alt-en="Precision assembly and tolerance detail">
+                <picture>
+                  <source srcset="assets/images/craft-card-slot-detail.avif" type="image/avif">
+                  <img src="assets/images/craft-card-slot-detail.webp" alt="精密装配与公差细节" loading="lazy" decoding="async" data-i18n-alt-zh="精密装配与公差细节" data-i18n-alt-en="Precision assembly and tolerance detail">
+                </picture>
               </figure>
               <div class="craft-story-text">
                 <p class="craft-story-value">＜0.03 <small>mm</small></p>

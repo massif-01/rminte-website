@@ -11,7 +11,7 @@ const pairAttributes = pair => `data-zh="${escape(pair.zh)}" data-en="${escape(p
 export function seoHead(key, language = 'zh') {
   const page = pages[key];
   const url = origin + (language === 'en' ? page.englishPath : page.path);
-  const image = origin + (key === 'gallery' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/img4.png');
+  const image = origin + (key === 'gallery' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
   const organization = `${origin}/#organization`;
   const website = `${origin}/#website`;
   const graph = [{ '@type': 'WebPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': website } }];

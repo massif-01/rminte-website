@@ -435,12 +435,20 @@ body.teardown-active .ghost-button {
   opacity: 1;
 }
 
+.teardown-film-core > picture,
+.thermal-detail-photo > picture,
+.agent-terminal-media > picture,
+.craft-story-photo > picture {
+  display: contents;
+}
+
 .teardown-fallback {
   object-fit: contain;
   transition: opacity 420ms var(--motion);
 }
 
-.teardown-canvas.is-ready + .teardown-fallback {
+.teardown-canvas.is-ready + .teardown-fallback,
+.teardown-canvas.is-ready + picture .teardown-fallback {
   opacity: 0;
 }
 
@@ -511,7 +519,7 @@ body.teardown-active .ghost-button {
   position: absolute;
   inset: -3%;
   content: "";
-  background: #020406 url("gallery/DSC00120.jpg") center / cover no-repeat;
+  background: #020406 url("images/sapphire-backdrop-tiny.webp") center / cover no-repeat;
   filter: saturate(0.72) brightness(0.3) blur(18px);
 }
 

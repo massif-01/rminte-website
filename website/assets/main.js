@@ -449,8 +449,12 @@
     const frameCount = Number(canvas.dataset.frameCount) || 0;
     const framePad = Number(canvas.dataset.framePad) || 3;
     const framePrefix = canvas.dataset.framePrefix || '';
-    const frameExt = canvas.dataset.frameExt || '.jpg';
+    const defaultExt = canvas.dataset.frameExt || '.jpg';
+    let frameExt = defaultExt;
+    let extReady = canvas.dataset.frameWebp !== '1';
     const frames = new Array(frameCount);
+    const frameBlobs = new Array(frameCount);
+    const pendingFetches = new Map();
     const queued = new Set();
     const failed = new Set();
     const decodeQueue = [];
@@ -467,6 +471,7 @@
     let animationRunning = false;
     let updatePending = false;
     let teardownActive = false;
+    let prefetchStarted = false;
 
     const frameSrc = (index) => {
       const number = String(index + 1).padStart(framePad, '0');
@@ -561,12 +566,30 @@
       canvas.dataset.decodedFrames = String(held);
     };
 
+    const fetchFrameBlob = (index) => {
+      if (frameBlobs[index]) return Promise.resolve(frameBlobs[index]);
+      if (pendingFetches.has(index)) return pendingFetches.get(index);
+      const task = fetch(frameSrc(index), { cache: 'force-cache' })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.blob();
+        })
+        .then((blob) => {
+          frameBlobs[index] = blob;
+          return blob;
+        })
+        .finally(() => {
+          pendingFetches.delete(index);
+        });
+      pendingFetches.set(index, task);
+      return task;
+    };
+
     const decodeFrame = async (index) => {
       try {
         let image;
         if (window.location.protocol !== 'file:' && 'createImageBitmap' in window && 'fetch' in window) {
-          const response = await fetch(frameSrc(index), { cache: 'force-cache' });
-          const blob = await response.blob();
+          const blob = await fetchFrameBlob(index);
           image = await createImageBitmap(blob);
         } else {
           image = await decodeWithImageElement(index);
@@ -606,7 +629,41 @@
     };
 
     const loadAround = (index) => {
-      for (let offset = -6; offset <= 9; offset += 1) queueFrame(index + offset, true);
+      if (!extReady) return;
+      for (let offset = -6; offset <= 13; offset += 1) queueFrame(index + offset, true);
+    };
+
+    // Warm compressed frame blobs (~4.4 MB total in WebP) after the hero video begins playing,
+    // without decoding or retaining ImageBitmaps in RAM (keeps iOS Safari memory safe while guaranteeing 0ms re-fetch).
+    const startCacheWarmup = () => {
+      if (prefetchStarted || !extReady || window.location.protocol === 'file:' || !('fetch' in window)) return;
+      if (navigator.connection?.saveData) return;
+      prefetchStarted = true;
+      let cursor = 14;
+      const concurrency = 2;
+      const pumpPrefetch = async () => {
+        while (cursor < frameCount) {
+          const index = cursor++;
+          if (frameBlobs[index] || failed.has(index)) continue;
+          try {
+            await fetchFrameBlob(index);
+          } catch {}
+        }
+      };
+      for (let w = 0; w < concurrency; w += 1) pumpPrefetch();
+    };
+
+    const scheduleCacheWarmup = () => {
+      const heroVideo = $('.hero-video');
+      if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        window.setTimeout(startCacheWarmup, 400);
+        return;
+      }
+      const fallbackTimer = window.setTimeout(startCacheWarmup, 1500);
+      heroVideo.addEventListener('playing', () => {
+        window.clearTimeout(fallbackTimer);
+        startCacheWarmup();
+      }, { once: true });
     };
 
     const updateTargetFrame = () => {
@@ -650,12 +707,28 @@
       requestAnimationFrame(updateTargetFrame);
     };
 
-    queueFrame(0, true);
-    loadAround(0);
+    const bootSequence = () => {
+      extReady = true;
+      queueFrame(0, true);
+      loadAround(0);
+      requestUpdate();
+      scheduleCacheWarmup();
+    };
+
+    if (extReady) {
+      bootSequence();
+    } else {
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.width > 0 && probe.height > 0) frameExt = '.webp';
+        bootSequence();
+      };
+      probe.onerror = () => bootSequence();
+      probe.src = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';
+    }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
-    requestUpdate();
   }
 
   // While the full-screen menu is open nothing behind it may be reached from the keyboard (the overlay covers the page and the menu button)
@@ -719,7 +792,7 @@
   }
 
   function setupLoopingMedia() {
-    const videos = $$('video[data-loop-media]');
+    const videos = $$('video[data-loop-media]:not([data-lazy-video])');
     if (!videos.length) return;
 
     videos.forEach((video) => {
@@ -736,6 +809,64 @@
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && video.paused) start();
+      });
+    });
+  }
+
+  function setupLazyVideos() {
+    const videos = $$('video[data-lazy-video]');
+    if (!videos.length) return;
+
+    const tryPlay = (video) => {
+      const playback = video.play();
+      if (playback) playback.catch(() => {});
+    };
+
+    const activate = (video) => {
+      if (video.dataset.lazyLoaded === '1') return;
+      video.dataset.lazyLoaded = '1';
+      video.muted = true;
+      video.defaultMuted = true;
+      video.preload = 'auto';
+      video.load();
+
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) tryPlay(video);
+      else video.addEventListener('canplay', () => tryPlay(video), { once: true });
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(activate);
+      return;
+    }
+
+    // Start buffering 1.5 viewports ahead so playback is ready before the section enters view.
+    const loadObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        activate(entry.target);
+        loadObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '150% 0px' });
+
+    // Retry play once actually in the visible viewport (handles iOS Safari deferring offscreen autoplay).
+    const playObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        if (video.dataset.lazyLoaded !== '1') activate(video);
+        else if (video.paused) tryPlay(video);
+      });
+    }, { threshold: 0.05 });
+
+    videos.forEach((video) => {
+      loadObserver.observe(video);
+      playObserver.observe(video);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      videos.forEach((video) => {
+        if (video.dataset.lazyLoaded === '1' && video.paused) tryPlay(video);
       });
     });
   }
@@ -971,6 +1102,7 @@
     setupCraftStory();
     setupTeardownSequence();
     setupLoopingMedia();
+    setupLazyVideos();
     setupOneShotMedia();
     restoreInitialLocation();
   });

@@ -7,7 +7,7 @@ import worker from '../_worker.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const port=Number(process.argv.find(v=>v.startsWith('--port='))?.split('=')[1] || 8769);
 const country=process.argv.find(v=>v.startsWith('--country='))?.split('=')[1] || 'US';
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp4':'video/mp4','.pdf':'application/pdf','.ttf':'font/ttf','.woff2':'font/woff2','.md':'text/markdown; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.mp4':'video/mp4','.pdf':'application/pdf','.ttf':'font/ttf','.woff2':'font/woff2','.md':'text/markdown; charset=utf-8'};
 createServer(async(req,res)=>{
  try {
   const url=new URL(req.url,`http://127.0.0.1:${port}`);
