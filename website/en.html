@@ -18,7 +18,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'guides-070-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -29,7 +29,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=about-20261130', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=support-20261201', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
   <link rel="stylesheet" href="assets/styles.css?v=media-opt-1">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=about-20261130" defer=""></script>
+  <script src="assets/site-data.js?v=support-20261201" defer=""></script>
   <script src="assets/home-architecture.js?v=motion-d9-1" defer=""></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer=""></script>
   <script src="assets/main.js?v=media-opt-1" defer=""></script>
@@ -89,7 +89,7 @@
     <a class="brand-mark" href="#hero" aria-label="RMinte">
       <img src="assets/images/logo-white.svg" alt="RMinte">
     </a>
-    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Guides</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
     <div class="nav-actions">
       <button class="language-toggle" type="button" data-lang-toggle="">EN</button>
       <button class="menu-button" type="button" aria-label="Open menu" aria-controls="mobileOverlay" aria-expanded="false" data-menu-toggle="" data-i18n-aria-label-zh="打开菜单" data-i18n-aria-label-en="Open menu">
@@ -105,7 +105,7 @@
         <img class="mobile-menu-logo" src="assets/images/logo-white.svg" alt="RMinte">
         <button class="menu-close" type="button" aria-label="Close" data-menu-close="" data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       </div>
-      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Guides</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
     </div>
   </div>
 

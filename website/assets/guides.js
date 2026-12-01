@@ -43,8 +43,11 @@
     }
   }
 
+  const matchesPane = (paneLang, current) => paneLang === current || (paneLang === 'intl' && current !== 'zh');
+  const activeArticlePane = () => $$('[data-lang-pane].guide-article').find((pane) => matchesPane(pane.dataset.langPane, lang)) || null;
+
   function currentHeadingKey() {
-    const pane = $(`[data-lang-pane="${lang}"].guide-article`);
+    const pane = activeArticlePane();
     if (!pane) return null;
     const headings = $$('[data-heading-key]', pane);
     const anchor = window.scrollY + 160;
@@ -56,7 +59,7 @@
   }
 
   function updateToc() {
-    const pane = $(`[data-lang-pane="${lang}"].guide-article`);
+    const pane = activeArticlePane();
     if (!pane) return;
     const headings = $$('[data-heading-key]', pane);
     if (!headings.length) return;
@@ -121,7 +124,10 @@
     });
 
     $$('[data-lang-pane]').forEach((pane) => {
-      pane.hidden = pane.dataset.langPane !== lang;
+      pane.hidden = !matchesPane(pane.dataset.langPane, lang);
+    });
+    $$('[data-intl-translation-note]').forEach((note) => {
+      note.hidden = lang === 'zh' || lang === 'en';
     });
 
     $$('[data-menu-toggle]').forEach((button) => {
@@ -138,7 +144,8 @@
 
     if (headingKey) {
       requestAnimationFrame(() => {
-        const target = $(`[data-lang-pane="${lang}"].guide-article [data-heading-key="${headingKey}"]`);
+        const pane = activeArticlePane();
+        const target = pane ? $(`[data-heading-key="${headingKey}"]`, pane) : null;
         if (target) {
           window.history.replaceState(null, '', `#${target.id}`);
           const top = target.getBoundingClientRect().top + window.scrollY - 132;
@@ -148,7 +155,8 @@
       });
     } else {
       const hashTarget = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
-      if (hashTarget?.closest(`[data-lang-pane="${lang}"]`)) {
+      const targetPane = hashTarget?.closest('[data-lang-pane]');
+      if (targetPane && matchesPane(targetPane.dataset.langPane, lang)) {
         requestAnimationFrame(() => {
           const top = hashTarget.getBoundingClientRect().top + window.scrollY - 132;
           window.scrollTo({ top, behavior: 'auto' });

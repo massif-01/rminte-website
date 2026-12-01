@@ -18,7 +18,7 @@ export const footerPages = [
   'index.html', 'gallery/index.html', 'models/index.html', 'cases/index.html',
   'downloads/index.html', 'about/index.html', 'guides/index.html',
   'guides/admin.html', 'guides/root.html', 'guides/security.html', 'guides/network.html',
-  'guides/api.html'
+  'guides/api.html', 'guides/warranty.html', 'guides/care.html'
 ];
 export const guidePages = footerPages.filter(page => /^guides\/(admin|root|security|network|api)\.html$/.test(page));
 

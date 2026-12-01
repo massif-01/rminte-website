@@ -237,6 +237,10 @@
       "guides/security.html:93",
       "guides/api.html:70",
       "guides/api.html:94",
+      "guides/warranty.html:66",
+      "guides/warranty.html:90",
+      "guides/care.html:66",
+      "guides/care.html:90",
       "cases/index.html:61",
       "cases/index.html:86",
       "scripts/build-guides.mjs:453",
@@ -268,6 +272,10 @@
       "guides/security.html:94",
       "guides/api.html:71",
       "guides/api.html:95",
+      "guides/warranty.html:67",
+      "guides/warranty.html:91",
+      "guides/care.html:67",
+      "guides/care.html:91",
       "cases/index.html:62",
       "cases/index.html:87",
       "scripts/build-guides.mjs:454",
@@ -299,6 +307,10 @@
       "guides/security.html:95",
       "guides/api.html:72",
       "guides/api.html:96",
+      "guides/warranty.html:68",
+      "guides/warranty.html:92",
+      "guides/care.html:68",
+      "guides/care.html:92",
       "cases/index.html:63",
       "cases/index.html:88",
       "scripts/build-guides.mjs:455",
@@ -330,6 +342,10 @@
       "guides/security.html:96",
       "guides/api.html:73",
       "guides/api.html:97",
+      "guides/warranty.html:69",
+      "guides/warranty.html:93",
+      "guides/care.html:69",
+      "guides/care.html:93",
       "cases/index.html:65",
       "cases/index.html:90",
       "cases/index.html:183",
@@ -341,8 +357,8 @@
     ]
   },
   {
-    "zh": "指南",
-    "en": "Guides",
+    "zh": "支持",
+    "en": "Support",
     "sources": [
       "assets/site-data.js.nav.4.1",
       "models/index.html:41",
@@ -365,6 +381,10 @@
       "guides/security.html:97",
       "guides/api.html:74",
       "guides/api.html:98",
+      "guides/warranty.html:70",
+      "guides/warranty.html:94",
+      "guides/care.html:70",
+      "guides/care.html:94",
       "cases/index.html:66",
       "cases/index.html:91",
       "scripts/build-guides.mjs:457",
@@ -396,6 +416,10 @@
       "guides/security.html:98",
       "guides/api.html:75",
       "guides/api.html:99",
+      "guides/warranty.html:71",
+      "guides/warranty.html:95",
+      "guides/care.html:71",
+      "guides/care.html:95",
       "cases/index.html:67",
       "cases/index.html:92",
       "scripts/build-guides.mjs:458",
@@ -427,6 +451,10 @@
       "guides/security.html:99",
       "guides/api.html:76",
       "guides/api.html:100",
+      "guides/warranty.html:72",
+      "guides/warranty.html:96",
+      "guides/care.html:72",
+      "guides/care.html:96",
       "cases/index.html:68",
       "cases/index.html:93",
       "scripts/build-guides.mjs:459",
@@ -740,7 +768,7 @@
     "sources": [
       "assets/site-data.js.ui.closeMenu",
       "index.html:107",
-      "index.html:430",
+      "index.html:449",
       "models/index.html:232",
       "models/index.html:265",
       "gallery/index.html:92",
@@ -751,18 +779,22 @@
       "about/index.html:87",
       "about/index.html:239",
       "guides/index.html:92",
-      "guides/index.html:244",
-      "guides/index.html:277",
+      "guides/index.html:275",
+      "guides/index.html:308",
       "guides/admin.html:90",
-      "guides/admin.html:1828",
+      "guides/admin.html:1894",
       "guides/root.html:90",
-      "guides/root.html:2506",
+      "guides/root.html:2572",
       "guides/network.html:90",
       "guides/network.html:1134",
       "guides/security.html:90",
       "guides/security.html:1678",
       "guides/api.html:91",
       "guides/api.html:24612",
+      "guides/warranty.html:87",
+      "guides/warranty.html:472",
+      "guides/care.html:87",
+      "guides/care.html:483",
       "cases/index.html:83",
       "cases/index.html:150",
       "cases/index.html:183",
@@ -2470,7 +2502,7 @@
     "en": "9 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.chapterCount",
-      "guides/index.html:154",
+      "guides/index.html:155",
       "guides/admin.html:117"
     ]
   },
@@ -2479,7 +2511,7 @@
     "en": "Continue to the root guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.next",
-      "guides/admin.html:1781"
+      "guides/admin.html:1847"
     ]
   },
   {
@@ -2519,7 +2551,7 @@
     "en": "Continue to the Security guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.next",
-      "guides/root.html:2459"
+      "guides/root.html:2525"
     ]
   },
   {
@@ -2527,7 +2559,7 @@
     "en": "Security guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.crumb",
-      "guides/index.html:173",
+      "guides/index.html:174",
       "guides/security.html:109"
     ]
   },
@@ -2578,7 +2610,7 @@
     "en": "Network configuration",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.crumb",
-      "guides/index.html:191",
+      "guides/index.html:192",
       "guides/network.html:109"
     ]
   },
@@ -3096,6 +3128,8 @@
       "guides/network.html:64",
       "guides/security.html:64",
       "guides/api.html:65",
+      "guides/warranty.html:61",
+      "guides/care.html:61",
       "cases/index.html:56",
       "scripts/build-guides.mjs:448",
       "assets/i18n-ui.json"
@@ -3116,6 +3150,8 @@
       "guides/network.html:68",
       "guides/security.html:68",
       "guides/api.html:69",
+      "guides/warranty.html:65",
+      "guides/care.html:65",
       "cases/index.html:60",
       "scripts/build-guides.mjs:452",
       "assets/i18n-ui.json"
@@ -3136,6 +3172,8 @@
       "guides/network.html:79",
       "guides/security.html:79",
       "guides/api.html:80",
+      "guides/warranty.html:76",
+      "guides/care.html:76",
       "cases/index.html:72",
       "scripts/build-guides.mjs:463",
       "assets/i18n-ui.json"
@@ -3156,6 +3194,8 @@
       "guides/network.html:92",
       "guides/security.html:92",
       "guides/api.html:93",
+      "guides/warranty.html:89",
+      "guides/care.html:89",
       "cases/index.html:85",
       "scripts/build-guides.mjs:476",
       "assets/i18n-ui.json"
@@ -3165,112 +3205,112 @@
     "zh": "RM-01 核心指标",
     "en": "RM-01 key specifications",
     "sources": [
-      "index.html:132"
+      "index.html:134"
     ]
   },
   {
     "zh": "两台计算机分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。",
     "en": "Both computers connect to the onboard switch through Ethernet controllers and PHYs. ESP32 connects through W5500 and has configuration storage. Each computer has its own storage.",
     "sources": [
-      "index.html:176"
+      "index.html:178"
     ]
   },
   {
     "zh": "RM-01 硬件结构滚动帧动画",
     "en": "Scroll-driven animation of the RM-01 hardware structure",
     "sources": [
-      "index.html:204"
+      "index.html:206"
     ]
   },
   {
     "zh": "RM-01 硬件结构动态分解",
     "en": "Animated exploded view of the RM-01 hardware structure",
     "sources": [
-      "index.html:214"
+      "index.html:219"
     ]
   },
   {
     "zh": "TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热",
     "en": "How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools",
     "sources": [
-      "index.html:230"
+      "index.html:236"
     ]
   },
   {
     "zh": "EricLake 定制风扇叶片微距特写",
     "en": "Macro photograph of an EricLake custom fan blade",
     "sources": [
-      "index.html:250"
+      "index.html:260"
     ]
   },
   {
     "zh": "RM-01 中央绒光肤感玻璃面板特写",
     "en": "Close-up of the central soft-touch glass panel on RM-01",
     "sources": [
-      "index.html:272"
+      "index.html:283"
     ]
   },
   {
     "zh": "RM-01 机身侧后方的数据连接与电源输入接口",
     "en": "Data connections and power input on the rear side of RM-01",
     "sources": [
-      "index.html:286"
+      "index.html:300"
     ]
   },
   {
     "zh": "铝合金机身工艺细节",
     "en": "Aluminum chassis craftsmanship detail",
     "sources": [
-      "index.html:334"
+      "index.html:350"
     ]
   },
   {
     "zh": "精细喷砂工艺细节",
     "en": "Fine bead-blasted finish detail",
     "sources": [
-      "index.html:344"
+      "index.html:360"
     ]
   },
   {
     "zh": "玻璃圆角与铝合金机身装配细节",
     "en": "Detail of the rounded glass corners and aluminum chassis assembly",
     "sources": [
-      "index.html:354"
+      "index.html:370"
     ]
   },
   {
     "zh": "精密装配与公差细节",
     "en": "Precision assembly and tolerance detail",
     "sources": [
-      "index.html:364"
+      "index.html:382"
     ]
   },
   {
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:409"
+      "index.html:428"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:412"
+      "index.html:431"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:414"
+      "index.html:433"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:416"
+      "index.html:435"
     ]
   },
   {
@@ -3293,7 +3333,12 @@
     "zh": "跳至主要内容",
     "en": "Skip to content",
     "sources": [
-      "models/index.html:33"
+      "models/index.html:33",
+      "guides/warranty.html:59",
+      "guides/care.html:59"
+    ],
+    "zhVariants": [
+      "跳至正文内容"
     ]
   },
   {
@@ -3780,6 +3825,8 @@
       "guides/network.html:65",
       "guides/security.html:65",
       "guides/api.html:66",
+      "guides/warranty.html:62",
+      "guides/care.html:62",
       "cases/index.html:57",
       "scripts/build-guides.mjs:449"
     ]
@@ -4539,47 +4586,38 @@
     ]
   },
   {
-    "zh": "RM-01 使用指南 | TianshanOS 管理、运维与网络配置 | RMinte",
-    "en": "RM-01 Guides | TianshanOS Setup, Security & Operations | RMinte",
+    "zh": "RM-01 支持 | 使用指南、保修与 RM Care | RMinte",
+    "en": "RM-01 Support | Guides, Warranty & RM Care | RMinte",
     "sources": [
       "guides/index.html:52",
       "guides/index.html:55"
     ]
   },
   {
-    "zh": "浏览 RM-01 与 TianshanOS 使用指南，按 admin、root、安全或网络配置查找设备管理、OTA、SSH、HTTPS 与自动化操作说明。",
-    "en": "Browse RM-01 and TianshanOS guides for admin and root operations, security, networking, OTA updates, SSH, HTTPS and automation.",
+    "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南，以及保修条款、维修费用公示与 RM Care 服务计划。",
+    "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, plus commercial hardware warranty, repair services, and RM Care availability.",
     "sources": [
       "guides/index.html:53",
       "guides/index.html:56"
     ]
   },
   {
-    "zh": "跳至指南内容",
-    "en": "Skip to guide content",
+    "zh": "跳至支持内容",
+    "en": "Skip to support content",
     "sources": [
-      "guides/index.html:64",
-      "guides/admin.html:62",
-      "guides/root.html:62",
-      "guides/network.html:62",
-      "guides/security.html:62",
-      "guides/api.html:63",
-      "scripts/build-guides.mjs:549"
-    ],
-    "zhVariants": [
-      "跳至指南正文"
+      "guides/index.html:64"
     ]
   },
   {
-    "zh": "按你的角色，直达所需指南",
-    "en": "Start from your role",
+    "zh": "按你的需要，直达对应支持",
+    "en": "Start from what you need",
     "sources": [
       "guides/index.html:108"
     ]
   },
   {
-    "zh": "日常管理、系统运维与安全配置各有专册。选定你的角色，从手头的任务直接出发。",
-    "en": "Dedicated guides for daily management, system operations, and security configuration. Pick your role and jump straight into the task at hand.",
+    "zh": "日常管理、系统运维、安全配置与硬件服务各有专册。选定入口，从手头的任务直接出发。",
+    "en": "Dedicated resources for daily management, system operations, security configuration, and hardware service. Pick your entry point and jump straight in.",
     "sources": [
       "guides/index.html:109"
     ]
@@ -4653,36 +4691,29 @@
     "zh": "让你的 Agent 帮你用好",
     "en": "Get more from",
     "sources": [
-      "guides/index.html:134"
+      "guides/index.html:135"
     ]
   },
   {
     "zh": "",
     "en": " with your agent",
     "sources": [
-      "guides/index.html:134"
+      "guides/index.html:135"
     ]
   },
   {
     "zh": "从了解产品、申请样机，到系统配置与故障排查，让你的 Agent 直接调用官方资料，随时为你效劳。",
     "en": "From exploring RM-01 and requesting a demo unit to system configuration and troubleshooting, let your agent draw directly on official documentation whenever you need a hand.",
     "sources": [
-      "guides/index.html:135"
-    ]
-  },
-  {
-    "zh": "查看接入说明",
-    "en": "View setup instructions",
-    "sources": [
-      "guides/index.html:137"
+      "guides/index.html:136"
     ]
   },
   {
     "zh": "角色指南",
     "en": "Role guides",
     "sources": [
-      "guides/index.html:143",
-      "guides/index.html:147"
+      "guides/index.html:144",
+      "guides/index.html:148"
     ],
     "zhVariants": [
       "角色指南列表"
@@ -4692,14 +4723,14 @@
     "zh": "面向设备管理员。覆盖系统状态、设备面板、风扇、LED、网络、文件与 OTA 更新。",
     "en": "For device administrators. Covers system status, device panels, fans, LEDs, networking, files, and OTA updates.",
     "sources": [
-      "guides/index.html:152"
+      "guides/index.html:153"
     ]
   },
   {
     "zh": "六种语言",
     "en": "Six languages",
     "sources": [
-      "guides/index.html:154",
+      "guides/index.html:155",
       "guides/admin.html:118",
       "guides/root.html:118",
       "guides/network.html:118",
@@ -4712,36 +4743,36 @@
     "zh": "面向系统运维人员。在日常能力之外，增加终端、远程指令与自动化管理。",
     "en": "For system operators. Adds terminal, remote command, and automation management to the shared daily capabilities.",
     "sources": [
-      "guides/index.html:163"
+      "guides/index.html:164"
     ]
   },
   {
     "zh": "13 个章节 · 高权限操作",
     "en": "13 chapters · Privileged operations",
     "sources": [
-      "guides/index.html:165"
+      "guides/index.html:166"
     ]
   },
   {
     "zh": "面向个人用户与安全管理员。覆盖账号安全、SSH 密钥、主机指纹、HTTPS、mTLS 与 Config Pack。",
     "en": "For individual users and security administrators. Covers account security, SSH keys, host fingerprints, HTTPS, mTLS, and Config Pack.",
     "sources": [
-      "guides/index.html:174"
+      "guides/index.html:175"
     ]
   },
   {
     "zh": "8 个章节 · 安全操作",
     "en": "8 chapters · Security operations",
     "sources": [
-      "guides/index.html:176"
+      "guides/index.html:177"
     ]
   },
   {
     "zh": "专题指南",
     "en": "Topic guides",
     "sources": [
-      "guides/index.html:183",
-      "guides/index.html:187"
+      "guides/index.html:184",
+      "guides/index.html:188"
     ],
     "zhVariants": [
       "专题指南列表"
@@ -4751,21 +4782,21 @@
     "zh": "说明 C1 与 C3 两条网络路径，以及用户设备联网、AI 辅助网络共享和整机接入上层网络的方法。",
     "en": "Covers the C1 and C3 network paths, device connectivity, AI-assisted internet sharing, and upstream access for the complete system.",
     "sources": [
-      "guides/index.html:192"
+      "guides/index.html:193"
     ]
   },
   {
     "zh": "7 个章节 · 网络操作",
     "en": "7 chapters · Network operations",
     "sources": [
-      "guides/index.html:194"
+      "guides/index.html:195"
     ]
   },
   {
     "zh": "API 接入",
     "en": "API integration",
     "sources": [
-      "guides/index.html:200",
+      "guides/index.html:201",
       "guides/api.html:110",
       "guides/api.html:114"
     ]
@@ -4774,56 +4805,98 @@
     "zh": "通过脚本或自有业务系统读取设备状态、下发控制指令并订阅实时事件，配套提供快速接入、任务示例与完整接口参考。",
     "en": "Read device status, send control commands, and subscribe to real-time events from your scripts or business systems—backed by a quickstart, task examples, and full API reference.",
     "sources": [
-      "guides/index.html:201"
+      "guides/index.html:202"
     ]
   },
   {
     "zh": "快速接入 · 任务示例 · 接口参考",
     "en": "Quickstart · Task examples · API reference",
     "sources": [
-      "guides/index.html:202"
+      "guides/index.html:203"
+    ]
+  },
+  {
+    "zh": "硬件服务与支持",
+    "en": "Hardware service & support",
+    "sources": [
+      "guides/index.html:208",
+      "guides/index.html:211",
+      "guides/warranty.html:106",
+      "guides/care.html:106"
+    ],
+    "zhVariants": [
+      "硬件服务与支持列表"
+    ]
+  },
+  {
+    "zh": "保修与维修服务",
+    "en": "Warranty & repair",
+    "sources": [
+      "guides/index.html:217",
+      "guides/warranty.html:108"
+    ]
+  },
+  {
+    "zh": "查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。",
+    "en": "Review the 1-year limited commercial hardware warranty, authorized-dealer and cross-border RMA process, data handling commitments, and regional repair support.",
+    "sources": [
+      "guides/index.html:218"
+    ]
+  },
+  {
+    "zh": "Care 服务计划",
+    "en": "Care service plans",
+    "sources": [
+      "guides/index.html:229"
+    ]
+  },
+  {
+    "zh": "将主机非人为硬件保修延长至 2 年，涵盖散热风扇异响或衰减免费更换、境内双向顺丰包邮，并可选 RM Care+ 获得 2 次意外损坏优惠维修。",
+    "en": "Explore Mainland China 2-year RM Care plans and international commercial extended hardware maintenance options through authorized regional dealers.",
+    "sources": [
+      "guides/index.html:230"
     ]
   },
   {
     "zh": "root 权限涉及设备底层、远程主机与自动化规则的变更，请按实际职责审慎选用对应指南。",
     "en": "root privileges modify low-level device settings, remote hosts, and automation rules—choose the guide that matches your actual responsibilities.",
     "sources": [
-      "guides/index.html:206"
+      "guides/index.html:237"
     ]
   },
   {
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:278"
+      "guides/index.html:309"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:279"
+      "guides/index.html:310"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:280"
+      "guides/index.html:311"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:332"
+      "guides/index.html:363"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:334"
+      "guides/index.html:365"
     ]
   },
   {
@@ -4843,8 +4916,20 @@
     ]
   },
   {
-    "zh": "全部指南",
-    "en": "All guides",
+    "zh": "跳至指南正文",
+    "en": "Skip to guide content",
+    "sources": [
+      "guides/admin.html:62",
+      "guides/root.html:62",
+      "guides/network.html:62",
+      "guides/security.html:62",
+      "guides/api.html:63",
+      "scripts/build-guides.mjs:549"
+    ]
+  },
+  {
+    "zh": "返回支持",
+    "en": "Back to Support",
     "sources": [
       "guides/admin.html:107",
       "guides/root.html:107",
@@ -4852,6 +4937,8 @@
       "guides/security.html:107",
       "guides/api.html:108",
       "guides/api.html:24565",
+      "guides/warranty.html:104",
+      "guides/care.html:104",
       "scripts/build-guides.mjs:555"
     ]
   },
@@ -4871,8 +4958,8 @@
     "zh": "本页目录",
     "en": "On this page",
     "sources": [
-      "guides/admin.html:418",
-      "guides/admin.html:419",
+      "guides/admin.html:424",
+      "guides/admin.html:425",
       "guides/root.html:250",
       "guides/root.html:251",
       "guides/network.html:304",
@@ -4881,6 +4968,10 @@
       "guides/security.html:413",
       "guides/api.html:167",
       "guides/api.html:168",
+      "guides/warranty.html:173",
+      "guides/warranty.html:174",
+      "guides/care.html:296",
+      "guides/care.html:297",
       "scripts/build-guides.mjs:580",
       "scripts/build-guides.mjs:581"
     ]
@@ -4889,8 +4980,8 @@
     "zh": "下一步",
     "en": "Next",
     "sources": [
-      "guides/admin.html:1780",
-      "guides/root.html:2458",
+      "guides/admin.html:1846",
+      "guides/root.html:2524",
       "guides/network.html:1086",
       "guides/security.html:1630",
       "guides/api.html:24564",
@@ -4901,8 +4992,8 @@
     "zh": "阅读提示",
     "en": "Reading note",
     "sources": [
-      "guides/admin.html:1787",
-      "guides/root.html:2465",
+      "guides/admin.html:1853",
+      "guides/root.html:2531",
       "guides/network.html:1093",
       "guides/security.html:1637",
       "guides/api.html:24571",
@@ -4913,8 +5004,8 @@
     "zh": "界面展示可能随设备型号、硬件配置与实时状态略有差异，请以设备实际显示为准。",
     "en": "What you see on screen may vary slightly by device model, hardware configuration, and live status—refer to your device’s actual interface.",
     "sources": [
-      "guides/admin.html:1788",
-      "guides/root.html:2466",
+      "guides/admin.html:1854",
+      "guides/root.html:2532",
       "guides/network.html:1094",
       "guides/security.html:1638",
       "guides/api.html:24572",
@@ -4998,6 +5089,460 @@
     "en": "TianshanOS 0.6.4",
     "sources": [
       "guides/api.html:118"
+    ]
+  },
+  {
+    "zh": "RM-01 保修与维修服务 | 支持 | RMinte",
+    "en": "RM-01 Warranty & Repair | Support | RMinte",
+    "sources": [
+      "guides/warranty.html:47",
+      "guides/warranty.html:50"
+    ]
+  },
+  {
+    "zh": "查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。",
+    "en": "Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support.",
+    "sources": [
+      "guides/warranty.html:48",
+      "guides/warranty.html:51"
+    ]
+  },
+  {
+    "zh": "当前位置",
+    "en": "Breadcrumb",
+    "sources": [
+      "guides/warranty.html:103",
+      "guides/care.html:103"
+    ]
+  },
+  {
+    "zh": "中国大陆地区适用 · 版本 v1.0 · 2026-12-01 生效",
+    "en": "International · Commercial Hardware · v1.0 · Effective 2026-12-01",
+    "sources": [
+      "guides/warranty.html:110"
+    ]
+  },
+  {
+    "zh": "RM-01 保修与维修服务",
+    "en": "RM-01 One-Year Limited Commercial Hardware Warranty",
+    "sources": [
+      "guides/warranty.html:111"
+    ]
+  },
+  {
+    "zh": "本页面公示 RM-01（T234 / T4000 / T5000）在中国大陆地区的标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务标准。所列全部价格均为人民币含税价格。",
+    "en": "Standard 1-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, and essential handling guidelines for RM-01 (T234 / T4000 / T5000) deployed outside Mainland China.",
+    "sources": [
+      "guides/warranty.html:112"
+    ]
+  },
+  {
+    "zh": "展开本页目录",
+    "en": "Table of contents",
+    "sources": [
+      "guides/warranty.html:136",
+      "guides/care.html:264"
+    ]
+  },
+  {
+    "zh": "产品定位与法律适用",
+    "en": "Product Positioning & Legal Scope",
+    "sources": [
+      "guides/warranty.html:137"
+    ]
+  },
+  {
+    "zh": "移动目录",
+    "en": "Mobile table of contents",
+    "sources": [
+      "guides/warranty.html:139",
+      "guides/care.html:267"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "1. Product Positioning & Legal Scope",
+    "sources": [
+      "guides/warranty.html:140",
+      "guides/warranty.html:176",
+      "guides/warranty.html:396"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "2. 1-Year Limited Commercial Warranty",
+    "sources": [
+      "guides/warranty.html:141",
+      "guides/warranty.html:177"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "3. Regional Dealers & Cross-Border RMA",
+    "sources": [
+      "guides/warranty.html:142",
+      "guides/warranty.html:178",
+      "guides/warranty.html:409"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "4. Data Authorization & Confidentiality",
+    "sources": [
+      "guides/warranty.html:143",
+      "guides/warranty.html:179",
+      "guides/warranty.html:417"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "5. Out-of-Warranty & Software Recovery",
+    "sources": [
+      "guides/warranty.html:144",
+      "guides/warranty.html:180"
+    ]
+  },
+  {
+    "zh": "官方售后支持",
+    "en": "Official RMA Support",
+    "sources": [
+      "guides/warranty.html:183"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Include serial number and dealer proof of purchase.",
+    "sources": [
+      "guides/warranty.html:188"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "This translation is provided for reference only. In the event of any discrepancy, the English version governs for international deployments and the Chinese version governs for Mainland China.",
+    "sources": [
+      "guides/warranty.html:389",
+      "guides/care.html:421"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Important Notice",
+    "sources": [
+      "guides/warranty.html:392"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "The three ports beneath the top magnetic cover (USB, Micro SD, and CFexpress Type B) must only be connected or disconnected when the unit is completely powered off and unplugged from power (sleep or standby is not powered off). Before shipping for service, power off the unit, remove storage cards, and back up all data and model weights. If troubleshooting a pre-installed inference engine on a storage card is required, obtain written confirmation from support@rminte.com before including the card.",
+    "sources": [
+      "guides/warranty.html:393"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "RM-01 is a portable AI compute server engineered for commercial deployment, professional computing, and R&D environments. Applicable regional compliance (such as FCC, ISED, or CE) varies by certified SKU and destination market; refer to your unit documentation.",
+    "sources": [
+      "guides/warranty.html:397"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "The warrantor is RMinte (Chengdu) Artificial Intelligence Technology Co., Ltd., Chengdu, Sichuan, China (\"RMinte\"). This commercial warranty is additional to any non-excludable rights and remedies under the law applicable to the transaction, including statutory remedies against the responsible seller or manufacturer and any required extension, suspension, or restart of a warranty or liability period.",
+    "sources": [
+      "guides/warranty.html:398"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "In this document, \"written\" includes email, official electronic service tickets, and other retainable electronic records. Shipment of a unit or issuance of an RMA does not by itself authorize any fee, transfer of part ownership, or data-erasing operation.",
+    "sources": [
+      "guides/warranty.html:399"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "2. 1-Year Limited Commercial Hardware Warranty",
+    "sources": [
+      "guides/warranty.html:401"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Warranty Period & Start Date: 1 year from the date stated on the first valid end-user purchase document issued by an authorized RMinte seller (subject to any mandatory or expressly agreed delivery or installation date). Upstream wholesale transfers between importers and distributors do not start the end-user warranty.",
+    "sources": [
+      "guides/warranty.html:403"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Coverage & Remedy: For a covered hardware defect in materials, workmanship, or assembly arising under normal commercial use during the warranty period, RMinte will repair or replace the affected hardware without charge for covered parts or labor, subject to any remedies required by applicable law. Coverage includes the AI inference module (T234 / T4000 / T5000), x86 application module (N305-16G), ESP32-S3 management module, motherboard, internal LED matrix board, thermal assemblies, enclosure/glass/sapphire/magnetic cover manufacturing defects, and inbox original power adapter and original storage card (manufacturing defects only).",
+    "sources": [
+      "guides/warranty.html:404"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Exclusions (Causal Basis): Exclusions apply only where evidence establishes that the excluded factor caused the fault, including normal wear of consumables (cooling fan bearings, RTC battery depletion, thermal interface aging); purely cosmetic wear; loss of the magnetic cover or damage caused by accidental impact or misuse (manufacturing defects remain covered); drops, impact, liquid ingress or immersion, corrosion, extreme environments, or force majeure; damage caused by hot-plugging the top 3 ports while powered, improper power supplies, or physical port force; unauthorized disassembly or modification; and user software misconfiguration or third-party peripherals.",
+    "sources": [
+      "guides/warranty.html:405"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Identification Verification: Warranty eligibility may be declined on identification grounds only where the unit or its entitlement cannot reasonably be verified through its serial number, internal identifiers, or valid sales records.",
+    "sources": [
+      "guides/warranty.html:406"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Authorized Channel Fulfillment: RM-01 is distributed internationally through authorized regional dealers. Commercial returns, exchanges, and local purchase terms are governed by your agreement with your authorized seller, without limiting mandatory rights under applicable law.",
+    "sources": [
+      "guides/warranty.html:411"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "RMA Instructions Required Before Shipping: Contact your authorized regional dealer or email support@rminte.com with your SN, proof of purchase, and fault description. Do not ship any unit or component internationally until written RMA instructions confirm the authorized destination, applicable customs procedure, responsible import/export parties, and allocation of charges.",
+    "sources": [
+      "guides/warranty.html:412"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Shipping, Customs & Duties: International RMA arrangements do not replace statutory remedies, and customers will not be charged costs that applicable law requires the responsible seller or RMinte to bear. Otherwise, cross-border shipping, customs clearance, brokerage, taxes, and duties follow the applicable regional dealer agreement and written RMA confirmation.",
+    "sources": [
+      "guides/warranty.html:413"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Parts, Exchange & Post-Repair Warranty: Repaired or replaced parts and workmanship carry the remainder of the original warranty or 90 days from return delivery, whichever is longer (subject to any longer period required by applicable law). Proprietary core assemblies such as the motherboard are serviced on an exchange basis: defective parts must be surrendered via the authorized route specified in the RMA instructions, and where cross-border return is not lawful, RMinte will arrange an authorized local return or disposal method without reducing warranty rights.",
+    "sources": [
+      "guides/warranty.html:414"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Hardware service does not include user data backup, data recovery, or business continuity. Repair may result in the loss of user-generated data; please back up all important data and model weights before submitting your unit for service.",
+    "sources": [
+      "guides/warranty.html:418"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "RMinte will access or process user data and model weights only to the extent necessary for the specifically authorized service or required by law, and will not otherwise copy, retain, or disclose them. Any storage wipe, format, or OS/firmware reflash requires prior explicit written approval, and where service involves regulated personal data transfers, required safeguards will be established beforehand.",
+    "sources": [
+      "guides/warranty.html:419"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "5. Out-of-Warranty Repair & Software Recovery",
+    "sources": [
+      "guides/warranty.html:421"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Prior Written Approval for Chargeable Work: Any chargeable diagnosis, disassembly, out-of-warranty repair, or additional work requires prior written approval of the regional quotation and charging conditions. No diagnostic or repair charge applies to work covered by this warranty or mandatory law.",
+    "sources": [
+      "guides/warranty.html:423"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Regional Pricing Scope: Published RMB repair price schedules apply exclusively to Mainland China. Bringing a unit purchased outside Mainland China into Mainland China does not by itself convert its warranty terms or establish eligibility for Mainland China RM Care plans or RMB repair pricing; Mainland China service may be arranged after RMinte confirms model eligibility, lawful entry, and applicable written service terms.",
+    "sources": [
+      "guides/warranty.html:424"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Software & Engine Restoration: Official software restoration required to complete a covered repair, or already included in an approved hardware exchange, is included in that service. Standalone restoration of TianshanOS, x86 Linux Server, or the official inference runtime due to user misconfiguration is quoted regionally; restoration of user model weights, third-party licenses, and custom configurations is not included unless separately agreed.",
+    "sources": [
+      "guides/warranty.html:425"
+    ]
+  },
+  {
+    "zh": "进一步了解",
+    "en": "Extended Maintenance",
+    "sources": [
+      "guides/warranty.html:429"
+    ]
+  },
+  {
+    "zh": "了解 RM Care 服务计划",
+    "en": "Explore RM Care Regional Availability",
+    "sources": [
+      "guides/warranty.html:430"
+    ]
+  },
+  {
+    "zh": "RM Care 服务计划 | 支持 | RMinte",
+    "en": "RM Care Service Plans | Support | RMinte",
+    "sources": [
+      "guides/care.html:47",
+      "guides/care.html:50"
+    ]
+  },
+  {
+    "zh": "了解 RM Care 与 RM Care+ 两年期官方硬件维护服务计划：主机延保至 2 年、散热风扇免费更换、境内双向顺丰包邮，以及 2 次意外损坏优惠维修。",
+    "en": "Explore Mainland China RM Care and RM Care+ 2-year hardware maintenance plans and international commercial extended maintenance options through authorized regional dealers.",
+    "sources": [
+      "guides/care.html:48",
+      "guides/care.html:51"
+    ]
+  },
+  {
+    "zh": "RM Care 服务计划",
+    "en": "RM Care service plans",
+    "sources": [
+      "guides/care.html:108"
+    ]
+  },
+  {
+    "zh": "中国大陆地区适用 · 版本 v1.0 · 2 年期官方硬件维护服务计划",
+    "en": "Regional Availability · Mainland China & International B2B",
+    "sources": [
+      "guides/care.html:110"
+    ]
+  },
+  {
+    "zh": "Care 服务计划",
+    "en": "Care Service Plans",
+    "sources": [
+      "guides/care.html:111"
+    ]
+  },
+  {
+    "zh": "在标准 1 年商业保修基础上，提供两档 2 年期官方硬件维护服务计划（非保险合同）。覆盖长期固定部署与频繁移动携机场景，仅适用于 RM-01 主机本体（不含电源适配器、存储卡、外置线缆及外设）。所列全部价格均为人民币含税价格。",
+    "en": "The published Mainland China RM Care and RM Care+ plans run for a total of 24 months from the standard warranty start date (including the first year) and are exclusively available in Mainland China. International commercial maintenance enquiries are scoped separately by region.",
+    "sources": [
+      "guides/care.html:112"
+    ]
+  },
+  {
+    "zh": "地域适用",
+    "en": "Regional Availability",
+    "sources": [
+      "guides/care.html:265"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "1. Regional Availability",
+    "sources": [
+      "guides/care.html:268",
+      "guides/care.html:299",
+      "guides/care.html:428"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "2. International Commercial Maintenance",
+    "sources": [
+      "guides/care.html:269",
+      "guides/care.html:300"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "3. Mainland China Plan Summary",
+    "sources": [
+      "guides/care.html:270",
+      "guides/care.html:301"
+    ]
+  },
+  {
+    "zh": "企业维护咨询",
+    "en": "Commercial Enquiries",
+    "sources": [
+      "guides/care.html:304"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Or contact your authorized regional dealer.",
+    "sources": [
+      "guides/care.html:309"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Regional Scope",
+    "sources": [
+      "guides/care.html:424"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "The published Mainland China RM Care and RM Care+ plans are not available for purchase or activation outside Mainland China, whether directly or through dealers.",
+    "sources": [
+      "guides/care.html:425"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "RM Care and RM Care+ are published RMB hardware maintenance service plans offered and fulfilled exclusively within Mainland China for eligible RM-01 units sold through authorized Mainland China channels.",
+    "sources": [
+      "guides/care.html:429"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Units purchased outside Mainland China (including North America, Europe, and other Asia-Pacific markets) are covered by the RM-01 One-Year Limited Commercial Hardware Warranty and applicable regional dealer terms. Bringing an internationally purchased unit into Mainland China does not establish eligibility for Mainland China RM Care plans.",
+    "sources": [
+      "guides/care.html:430"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "2. International Commercial Maintenance Enquiries",
+    "sources": [
+      "guides/care.html:432"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "International enquiries concern separately scoped business maintenance services, which may be offered only under jurisdiction-specific written agreements identifying the responsible provider and after any applicable regulatory requirements or exemptions have been confirmed.",
+    "sources": [
+      "guides/care.html:433"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "Enterprise and commercial organizations deploying RM-01 outside Mainland China who require multi-year hardware maintenance, priority RMA coordination, or regional spare-unit arrangements should contact their authorized regional dealer or email support@rminte.com.",
+    "sources": [
+      "guides/care.html:434"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "3. Mainland China Plan Overview (Reference)",
+    "sources": [
+      "guides/care.html:436"
+    ]
+  },
+  {
+    "zh": "",
+    "en": "For reference, the Mainland China RM Care plans run for a total of 24 months from the standard warranty start date (including the first year of standard warranty), cover the RM-01 main unit only, and are structured as non-insurance hardware maintenance service contracts. Switch the page language to Chinese (中文) to review the complete Mainland China terms and RMB pricing.",
+    "sources": [
+      "guides/care.html:437"
+    ]
+  },
+  {
+    "zh": "关联条款",
+    "en": "Related Policy",
+    "sources": [
+      "guides/care.html:440"
+    ]
+  },
+  {
+    "zh": "查看 RM-01 保修与维修服务",
+    "en": "Review RM-01 One-Year Limited Commercial Hardware Warranty",
+    "sources": [
+      "guides/care.html:441"
     ]
   },
   {

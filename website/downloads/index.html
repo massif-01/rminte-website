@@ -15,12 +15,12 @@
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
   <link rel="stylesheet" href="../assets/styles.css?v=media-opt-1">
-  <link rel="stylesheet" href="../assets/guides.css?v=search-label-size-1">
+  <link rel="stylesheet" href="../assets/guides.css?v=support-20261201">
   <link rel="stylesheet" href="../assets/downloads.css?v=polish-20261130">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'guides-070-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -31,7 +31,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=about-20261130', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=support-20261201', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -43,7 +43,7 @@
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/downloads.js?v=about-20261130" defer></script>
-  <script src="../assets/site-data.js?v=about-20261130" defer></script>
+  <script src="../assets/site-data.js?v=support-20261201" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
   <script src="../assets/support-motion.js?v=support-1" defer></script>
@@ -75,7 +75,7 @@
       <a href="../models/index.html" data-download-text data-zh="模型" data-en="Models">模型</a>
       <a href="../index.html#engine" data-download-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-download-text data-zh="案例" data-en="Application cases">案例</a>
-      <a href="../guides/" data-download-text data-zh="指南" data-en="Guides">指南</a>
+      <a href="../guides/" data-download-text data-zh="支持" data-en="Support">支持</a>
       <a class="active" href="#downloadMain" aria-current="page" data-download-text data-zh="下载" data-en="Downloads">下载</a>
       <a href="../about/index.html" data-download-text data-zh="我们" data-en="About">我们</a>
     </nav>
@@ -99,7 +99,7 @@
         <a href="../models/index.html" data-download-text data-zh="模型" data-en="Models">模型</a>
         <a href="../index.html#engine" data-download-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-download-text data-zh="案例" data-en="Application cases">案例</a>
-        <a href="../guides/" data-download-text data-zh="指南" data-en="Guides">指南</a>
+        <a href="../guides/" data-download-text data-zh="支持" data-en="Support">支持</a>
         <a class="active" href="#downloadMain" aria-current="page" data-download-text data-zh="下载" data-en="Downloads">下载</a>
         <a href="../about/index.html" data-download-text data-zh="我们" data-en="About">我们</a>
       </nav>
@@ -170,7 +170,7 @@
             <h3 data-download-text data-zh="TianshanOS admin 日常使用指南（中英双语）" data-en="TianshanOS admin User Guide (Bilingual)">TianshanOS admin 日常使用指南（中英双语）</h3>
             <p data-download-text data-zh="admin 用户日常操作指南 · 中英双语 · 31 页 · PDF · 624 KB · 2026-12-01" data-en="Daily operations guide for admin users · Chinese and English · 31 pages · PDF · 624 KB · 2026-12-01">admin 用户日常操作指南 · 中英双语 · 31 页 · PDF · 624 KB · 2026-12-01</p>
           </div>
-          <a class="download-action" href="../assets/downloads/tianshanos-admin-user-guide-bilingual.pdf?v=guides-070-20261201" download="TianshanOS Admin User Guide - 中英双语.pdf">
+          <a class="download-action" href="../assets/downloads/tianshanos-admin-user-guide-bilingual.pdf?v=support-20261201" download="TianshanOS Admin User Guide - 中英双语.pdf">
             <span data-download-text data-zh="下载" data-en="Download">下载</span>
             <span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span>
           </a>
@@ -181,7 +181,7 @@
             <h3 data-download-text data-zh="TianshanOS root 运维指南（中英双语）" data-en="TianshanOS root Operations Guide (Bilingual)">TianshanOS root 运维指南（中英双语）</h3>
             <p data-download-text data-zh="root 用户运维操作指南 · 中英双语 · 67 页 · PDF · 816 KB · 2026-12-01" data-en="Operations guide for root users · Chinese and English · 67 pages · PDF · 816 KB · 2026-12-01">root 用户运维操作指南 · 中英双语 · 67 页 · PDF · 816 KB · 2026-12-01</p>
           </div>
-          <a class="download-action" href="../assets/downloads/tianshanos-root-operations-guide-bilingual.pdf?v=guides-070-20261201" download="TianshanOS Root Operations Guide - 中英双语.pdf">
+          <a class="download-action" href="../assets/downloads/tianshanos-root-operations-guide-bilingual.pdf?v=support-20261201" download="TianshanOS Root Operations Guide - 中英双语.pdf">
             <span data-download-text data-zh="下载" data-en="Download">下载</span>
             <span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span>
           </a>

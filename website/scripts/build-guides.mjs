@@ -454,7 +454,7 @@ function siteNavigationTemplate() {
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
       <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
-      <a class="active" href="./" aria-current="page" data-guide-text data-zh="指南" data-en="Guides">指南</a>
+      <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
       <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
       <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
     </nav>
@@ -478,7 +478,7 @@ function siteNavigationTemplate() {
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
         <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
-        <a class="active" href="./" aria-current="page" data-guide-text data-zh="指南" data-en="Guides">指南</a>
+        <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
         <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
         <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
       </nav>
@@ -487,9 +487,9 @@ function siteNavigationTemplate() {
 }
 
 function pageTemplate(config, rendered) {
-  const guideAssetVersion = 'search-label-size-1';
+  const guideAssetVersion = 'support-20261201';
   const catalogVersion = 'about-20261130';
-  const scFontVersion = '?v=about-20261130';
+  const scFontVersion = '?v=support-20261201';
   const pageData = JSON.stringify({
     title: config.title,
     copy: { zh: '已复制', en: 'Copied' },
@@ -518,7 +518,7 @@ function pageTemplate(config, rendered) {
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'guides-070-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -540,8 +540,8 @@ function pageTemplate(config, rendered) {
     })('../');
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
-  <script src="../assets/guides.js?v=canonical-20261121" defer></script>
-  <script src="../assets/site-data.js?v=about-20261130" defer></script>
+  <script src="../assets/guides.js?v=support-20261201" defer></script>
+  <script src="../assets/site-data.js?v=support-20261201" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
@@ -552,7 +552,7 @@ ${siteNavigationTemplate()}
   <main id="guideContent" class="guide-doc-main">
     <section class="guide-doc-hero">
       <div class="guide-breadcrumb">
-        <a href="./" data-guide-text data-zh="全部指南" data-en="All guides">全部指南</a>
+        <a href="./" data-guide-text data-zh="返回支持" data-en="Back to Support">返回支持</a>
         <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
         ${typeof config.crumb === 'string' ? `<span>${escapeHtml(config.crumb)}</span>` : `<span data-guide-text data-zh="${escapeHtml(config.crumb.zh)}" data-en="${escapeHtml(config.crumb.en)}">${escapeHtml(config.crumb.zh)}</span>`}
         <span class="guide-breadcrumb-sep" aria-hidden="true" data-guide-crumb-sep hidden>/</span>

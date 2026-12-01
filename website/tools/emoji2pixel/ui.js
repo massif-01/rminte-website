@@ -51,7 +51,7 @@
     if (!/^zh/i.test(document.documentElement.lang) || document.querySelector('link[data-sc]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '../../assets/fonts/noto-sans-sc.css?v=about-20261130';
+    link.href = '../../assets/fonts/noto-sans-sc.css?v=support-20261201';
     link.setAttribute('data-sc', '');
     document.head.appendChild(link);
   }
