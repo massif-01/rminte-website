@@ -2,7 +2,7 @@
 
 本指南面向使用 admin 账户的用户，介绍系统查看、设备控制、网络、文件和固件升级。终端、远程指令与自动化配置由 root 运维指南说明；安全管理请参阅单独的安全指南。
 
-对应版本：0.6.4 · 修订日期：2026-11-03。
+对应版本：0.7.0 · 修订日期：2026-12-01。
 
 按设备页面显示的功能操作。部分选项需要指定硬件或配置才会出现。电脑上将指针停在图标按钮上，可查看按钮名称。手机表格较宽时，在表格内左右滑动查看其他列。
 
@@ -16,6 +16,10 @@
 4. 点击“登录”。登录成功后，右上角会显示当前用户名。
 
 使用默认密码登录后，页面会显示“安全提醒”。输入当前密码，再输入两次新密码，点击“立即修改”。两次新密码必须一致。点击“稍后修改”可关闭提醒。
+
+改密成功后，用新密码重新登录。若提示“密码更新结果尚未确认”，新密码可能已生效。先尝试用新密码登录，避免反复提交改密。
+
+连续输错密码导致账户锁定时，保持设备开机，等 5 分钟再试。重启会重新开始计时。
 
 使用完毕后，点击右上角的“退出登录”。再次操作设备时需要重新登录。
 
@@ -163,11 +167,11 @@ admin 日常使用的主要入口如下：
 
 ### 查看风扇状态
 
-顶部显示“有效温度”和“当前输出”。卡片上的大百分比是设备确认已设置的调速值，不是实测转速。RPM 表示测得的每分钟转数，没有有效读数时不显示。大百分比显示 `--`，表示当前输出尚未确认。
+第一张风扇卡片显示“有效温度”。每张卡片的大百分比是设备确认的调速值。实际转速单独用 RPM 显示。百分比显示 `--` 时，当前输出尚未确认。
 
 拖动手动滑块时，滑块旁显示准备设置的值，大百分比仍显示当前输出。松开滑块后，查看提示和更新后的读数。“请求设置”与当前输出不同，说明不能只凭请求值判断调速已经生效。
 
-智能模式会显示运行状态，例如“智能模式”“按曲线运行”“保护介入”或“温度失效”。页面还提供“安全参考”“45 秒预测”和“升温速度”。
+智能模式会逐步调整输出。卡片会显示“按曲线运行”“保护介入”或“温度失效”等状态。可用的温度参考包括“安全参考”“45 秒预测”和“升温速度”。
 
 出现“温度失效”时，检查温度来源是否仍在更新。设备会采用温度失效时的保护调速。点击“TTI”可查看智能热控说明。
 
@@ -182,7 +186,9 @@ admin 日常使用的主要入口如下：
 | “曲线” | 按已设置的温度与调速百分比对应关系运行。 |
 | “智能” | 以基础曲线为参考，根据温度趋势和过去的调速情况调整散热；需要保护时采用保护调速。 |
 
-关闭风扇或设置过低的手动值会降低散热能力。执行前确认设备负载和温度，并持续观察。只有在手动模式且当前输出已确认时，滑块才可调节。
+关闭风扇或将调速值设得太低会影响散热。先检查设备负载和温度，调整后继续观察。切换模式后等设备确认。“转速调节”滑块只在手动模式显示，当前输出未确认时不可调节。
+
+如果提示“风扇模式已切换，但未保存”，先查看卡片上的模式和调速值。重启后可能恢复旧模式。
 
 ### 设置风扇曲线
 
@@ -190,7 +196,7 @@ admin 日常使用的主要入口如下：
 
 1. 在“风扇”中选择要调整的编号，并与系统页卡片核对。
 2. 在“温度变量绑定”中点击“添加变量”，选择温度来源并填写权重。
-3. 点击“绑定”。绑定的温度来源由曲线、智能模式的风扇共用，修改会影响使用该来源的风扇。
+3. 点击“绑定”。曲线和智能模式共用这组温度来源。绑定多个变量时，逐个确认读数仍在更新。有一个来源失效，剩余读数就不能作为这组变量的完整加权温度。
 4. 在“曲线节点”中添加或编辑节点。每条曲线至少需要 2 个节点，最多支持 10 个。
 5. 设置“最小转速”和“最大转速”。这里填写的是调速百分比，最小值不能高于最大值。
 6. 设置“温度回差”和“最小调节间隔”。回差范围为 0-20°C，可减少温度小幅波动造成的频繁调速。间隔范围为 500-30000 ms，1000 ms 等于 1 秒。
@@ -324,7 +330,7 @@ SD 卡是可插拔存储，SPIFFS 是设备内部文件存储。点击“SD 卡�
 - 点击“新建文件夹”，输入文件夹名称并创建。
 - 点击刷新按钮重新加载当前目录和存储状态。
 
-上传、删除、重命名、新建文件夹及挂载、卸载 SD 卡需要有效登录。受保护的自动化配置文件还限制读取和下载；Admin 遇到无权访问时，请 root 用户从正式配置入口处理。不要改路径或换入口绕过权限。
+浏览和下载文件前，请先登录。上传、删除、重命名、新建文件夹和挂载或卸载 SD 卡需要 Admin 或 Root 权限。受保护的配置请从对应的配置页面管理。
 
 ### 上传文件
 
@@ -336,7 +342,9 @@ SD 卡是可插拔存储，SPIFFS 是设备内部文件存储。点击“SD 卡�
 4. 检查上传列表，移除不需要的文件。
 5. 点击“上传”，等待每个文件显示完成状态。
 
-上传 `.tscfg` 配置包后，页面会显示配置包的验证和应用步骤。但当前文件上传入口不会应用包中的设置；上传或验证成功，不代表设置已经生效。
+如果提示文件替换结果未确认，先检查目标文件和保留的旧副本。确认恢复前，保留临时文件。核对后再决定是否重新上传。
+
+上传 `.tscfg` 配置包后，页面可能显示验证结果。“已验证”只说明检查通过。通用配置包的一键应用在此版本不可用，请从对应的配置页面导入受支持的包。
 
 规则配置包请交给 root 用户，从“自动化”页面导入。不要用普通文件上传代替规则导入。其他配置包的来源和签名说明见安全指南。
 
@@ -370,11 +378,17 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 
 更新过程中设备会重启，WebUI 会暂时断开。开始前应保存正在进行的工作，并保持设备供电稳定。升级进度尚未完成时不要关闭设备。
 
-### 首次从旧版本升级到 0.6.3
+### 选择升级方式
 
-首次从 0.6.2 等旧存储布局升级时，需要发行方确认的配套 USB／串口升级包。只上传主固件或 WebUI，不能完成这次升级。请设备管理员或提供方按包内说明操作，不要自行全片擦除或使用旧分区表。
+升级前先备份配置和重要文件，再确认设备采用哪种存储布局。
 
-升级前保存重要文件。配套工具保留密钥和 SD 卡，不会自动清空卡内配置；首次启动仍可能读取或迁移原配置。客户交付按“清空旧配置、重新配置”流程实施，由设备管理员或提供方按交付说明处理。不要自行全片擦除，也不要把保留文件当作已经完成重新配置。
+- 已采用 0.6.3 引入的新分区布局时，可根据发布说明通过 WebUI 升级到 0.7.0。使用同一发布版的 `TianshanOS.bin` 和 `www.bin`。
+- 仍使用 0.6.2 等旧分区布局时，请设备管理员或提供方按 0.7.0 的 USB／串口升级包说明操作。网页升级不能完成这次布局迁移。
+- 不清楚设备布局或使用定制固件时，先请设备提供方确认升级方式。
+
+### 首次从旧分区布局升级
+
+串口配套工具保留密钥和 SD 卡。首次启动可能读取或迁移旧配置。如果交付要求“清空旧配置、重新配置”，请设备管理员或提供方按交付说明处理。不要全片擦除或使用旧分区表。
 
 升级和首次启动期间不要断电。完成后，检查登录、网络、风扇、灯光、SSH 主机和自动化规则。不要在尚未确认规则内容时测试带有断电、重启或远程命令的任务。
 
@@ -384,9 +398,9 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 
 ### 从 OTA 服务器检查更新
 
-1. 查看页面显示的“当前版本”。同为 0.6.3 也可能是不同修订构建；同时核对完整版本、构建时间和发行方说明，不要只比较前三位数字。
-2. 在“OTA 服务器”中输入管理员或发行方提供的服务器地址。
-3. 点击“保存”，随后点击“检查更新”。
+1. 查看“当前版本”。同为 0.6.3 也可能是不同修订构建。核对完整版本、构建时间和发行方说明。
+2. 0.7.0 的默认服务器是 `https://ota.rminte.com`。从旧版升级时，先按发布说明核对页面上的地址。要使用管理员提供的服务器，在“OTA 服务器”填写地址并点击“保存”。在 0.7.0 中，清空该字段再保存可恢复默认地址。
+3. 点击“检查更新”。
 4. 页面会显示“发现新版本”“已是最新版本”“服务器版本较旧”或错误信息。
 5. 确认目标版本后，点击“立即升级”或页面显示的升级按钮。
 6. 等待下载、安装和重启完成。需要中止时，使用页面显示的中止按钮；只在按钮可用的阶段操作。
@@ -395,6 +409,8 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 “升级进度”单独显示当前阶段。进度达到 100% 或显示文件已写入，不代表重启和版本核对已完成。出现“升级结果未确认”或“启动的固件与升级目标不符”时，保留提示，检查设备当前版本；不要直接重复升级。无法确认时，请 root 用户或设备提供方检查。
 
 升级同时包含 WebUI 时，固件和 WebUI 会依次更新。请使用同一发布版本的配套主固件和 WebUI 资源。升级后仍显示旧界面时，尝试强制刷新浏览器，再核对版本和页面。
+
+如果固件已写入、WebUI 更新失败，先检查配套的 `www.bin` 是否可用。页面提供“重试 WebUI 升级”时，可用它继续网页更新。
 
 ### 手动升级
 
@@ -407,7 +423,7 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 
 ### 分区管理与回滚
 
-“分区管理”显示当前运行分区和其他可用分区。
+登录后，在“分区管理”查看当前运行分区和其他可用分区。
 
 - “标记有效”会确认当前运行版本，并取消该版本的自动回滚保护。确认当前版本运行正常后再执行。
 - “回滚到此版本”会选择另一可启动版本，并通过重启切换。回滚会中断当前服务，执行前应确认目标版本和相关数据兼容。
@@ -420,9 +436,13 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 
 ## 9. 安全管理入口
 
-点击顶部导航中的“安全”进入安全管理页面。SSH 密钥、远程主机、主机指纹、HTTPS 证书、配置包和账户管理的操作请查看《TianshanOS 安全指南》。本指南不重复这些内容。
+点击顶部导航中的“安全”进入安全管理页面。SSH 密钥、远程主机、主机指纹、HTTPS 证书、配置包和账户管理的详细步骤见《TianshanOS 安全指南》。
+
+Root 可在“安全”中展开“账号安全”管理密码。修改 Root 密码后，Root 需要重新登录。设置或重置 Admin 密码后，Admin 需要重新登录，当前 Root 登录仍可使用。
 
 ### 遇到失败或结果未确认
+
+页面加载失败时，点击“重试”。如果刚提交过操作，页面恢复后先核对结果，再决定是否重做。
 
 字段旁出现红色错误说明时，按提示修正后再保存。标记消失不代表已经保存成功；还要检查保存提示和列表。
 
@@ -440,7 +460,7 @@ SD 卡未挂载时，页面会显示“挂载 SD”。点击该按钮，等待�
 
 This guide covers system checks, device controls, networking, files, and firmware updates for the admin account. The Root Operations Guide covers terminal access, remote commands, and Automation configuration. See the separate Security Guide for security management.
 
-Version covered: 0.6.4. Revised November 3, 2026.
+Version covered: 0.7.0. Revised December 1, 2026.
 
 Use the controls shown on your device. Some need specific hardware or configuration. On a computer, hover over an icon button to see its name. On a phone, swipe within a wide table to view its other columns.
 
@@ -454,6 +474,10 @@ Use the controls shown on your device. Some need specific hardware or configurat
 4. Select “Login.” After a successful login, the current username appears in the upper-right corner.
 
 Logging in with the default password opens a “Security Reminder.” Enter the current password, then enter the new password twice and select “Change Now.” Both new-password entries must match. Select “Later” to close the reminder.
+
+After changing your password, sign in again with the new one. If the page cannot confirm the change, the new password may already work. Try signing in with it before submitting another change.
+
+If too many incorrect attempts lock your account, keep the device on and wait 5 minutes. Restarting resets the timer.
 
 When you have finished, select “Logout” in the upper-right corner. You will need to sign in again to use the device.
 
@@ -601,11 +625,11 @@ Existing widgets can be edited, deleted, and reordered. You can also select a wi
 
 ### View Fan Status
 
-The status bar shows “Effective Temp” and “Current output.” The large percentage is the control setting confirmed by the device, not the measured speed. RPM is the measured speed in revolutions per minute and is hidden without a valid reading. A large `--` means the current output is unconfirmed.
+The first fan card shows “Effective Temp.” Each card shows the confirmed fan output as a large percentage. The measured speed appears separately in RPM. A percentage of `--` means the current output is unconfirmed.
 
 While you drag the manual slider, the value beside it shows the proposed setting. The large percentage continues to show the current output. Release the slider, then check the message and updated reading to confirm the change. If a requested setting differs from the current output, do not assume it has already taken effect.
 
-Smart mode shows its operating state, such as “Smart Mode,” “Following curve,” protection, or an invalid temperature. It also provides a safety reference, a 45-second forecast, and the rate of temperature change.
+Smart mode adjusts the output in steps. The card shows states such as “Following curve,” “Protection active,” or “Temperature stale.” It can also show “Safety reference,” “45 s forecast,” and the rate of temperature change.
 
 If the temperature becomes invalid, check that its source is still updating. The device switches to protective control for temperature loss. Select “TTI” for an explanation of Smart thermal control.
 
@@ -620,7 +644,9 @@ Use the refresh button in the section header to fetch the current state. If adju
 | “Curve” | Follows the configured temperature-to-control-percentage curve. |
 | “Smart” | Uses the base curve, temperature trends, and past adjustments to control cooling. Uses protective control when needed. |
 
-Stopping a fan or setting a low manual value reduces cooling. Check the load and temperature first, and keep monitoring them. The slider is available only in Manual mode when the current output is confirmed.
+Stopping a fan or setting its output too low reduces cooling. Check the load and temperature before and after changing the setting. Wait for the device to confirm a mode change. The “Speed Adjust” slider appears only in Manual mode. It is disabled when the output is unconfirmed.
+
+If the page says the mode changed but could not be saved, check the mode and output on the card. A restart may restore the previous mode.
 
 ### Configure a Fan Curve
 
@@ -628,7 +654,7 @@ Select “Curve” in the Fan Control section header to open “Fan Curve Manage
 
 1. Under “Fan,” choose the number to adjust and check it against the System page.
 2. Under “Temperature variable binding,” add temperature variables and assign weights.
-3. Select “Bind.” The temperature source is shared by fans in Curve and Smart modes, so changing it affects the fans using that source.
+3. Select “Bind.” Curve and Smart modes share these temperature sources. If you bind several variables, check that each reading still updates. If one source stops reporting, the remaining readings cannot provide the full weighted temperature.
 4. Add or edit “Curve nodes.” Each curve needs at least 2 nodes and supports up to 10.
 5. Set “Minimum speed” and “Maximum speed” as control percentages. The minimum must not exceed the maximum.
 6. Set “Temperature hysteresis” and “Minimum interval.” Hysteresis accepts 0-20°C and reduces frequent adjustments caused by small temperature changes. The interval accepts 500-30000 ms; 1000 ms is 1 second.
@@ -762,7 +788,7 @@ The SD Card is removable storage, and SPIFFS is internal device file storage. Se
 - Select “New Folder,” enter a folder name, and create it.
 - Select the refresh button to reload the current directory and storage state.
 
-Uploading, deleting, renaming, creating folders, and mounting or unmounting the SD card require a valid login. Reading and downloading protected Automation files also has a root permission check. If access is denied to admin, ask a root user to use the configuration pages. Do not change the path or use another entry to bypass permission checks.
+Sign in to browse or download files. Uploading, deleting, renaming, creating folders, and mounting or unmounting the SD Card require Admin or Root access. Use the relevant configuration page to manage protected settings.
 
 ### Upload Files
 
@@ -774,7 +800,9 @@ Files can only be uploaded to the SD Card, not SPIFFS. Confirm that the SD Card 
 4. Review the upload list and remove unwanted files.
 5. Select “Upload” and wait for each file to show completion.
 
-Uploading a `.tscfg` package opens verification and application steps. However, this file-upload page does not yet apply the package's settings. Successful upload or verification does not mean the settings are in effect.
+If file replacement is unconfirmed, check the destination file and the retained copy. Keep temporary files until you have confirmed recovery. Check the files before deciding whether to upload again.
+
+After you upload a `.tscfg` package, the page may show the verification result. “Verified” means the package passed the check. This version cannot apply a generic package in one step. Import supported packages from the relevant configuration page.
 
 Give rule packages to a root user to import on Automation. Ordinary file upload is not a substitute for rule import. See the Security Guide for source and signature guidance for other packages.
 
@@ -808,11 +836,17 @@ On the “System” page, select “OTA Update” in the “Network & Time” se
 
 The device reboots during an update, temporarily disconnecting the WebUI. Save active work and keep device power stable before starting. Do not power off the device while update progress is incomplete.
 
-### First Upgrade from an Older Version to 0.6.3
+### Choose an Upgrade Method
 
-The first upgrade from an older storage layout, such as 0.6.2, needs a matched USB / serial package approved by the publisher. Uploading only the firmware or WebUI cannot complete this upgrade. Ask the device administrator or provider to follow the package instructions. Do not erase the whole flash or use an old partition table.
+Back up your settings and important files. Then check which storage layout the device uses.
 
-Save important files before upgrading. The matched tool preserves keys and the SD card; it does not clear configuration on the card. The first startup may still read or migrate existing configuration. Customer delivery follows the “clear old configuration and configure again” procedure. The device administrator or provider must follow the delivery instructions. Do not erase the whole flash yourself or treat preserved files as completed configuration.
+- If the device uses the layout introduced in 0.6.3, follow the release instructions to upgrade to 0.7.0 through the WebUI. Use `TianshanOS.bin` and `www.bin` from the same release.
+- If the device still uses an older layout, such as the one in 0.6.2, ask the device administrator or provider to follow the instructions in the 0.7.0 USB / serial upgrade package. A WebUI update cannot migrate that layout.
+- If the layout is unknown or the device runs custom firmware, ask the device provider to confirm the upgrade method.
+
+### First Upgrade from an Older Storage Layout
+
+The serial upgrade tool preserves the keys and SD Card. The device may read or migrate existing settings on first startup. If your delivery instructions require you to clear old configuration and configure again, ask the device administrator or provider to follow those instructions. Do not erase the whole flash or use an old partition table.
 
 Keep power connected during the upgrade and first startup. Afterward, check login, networking, fans, lighting, SSH hosts, and Automation rules. Review rules before testing any task that controls power, restarts a device, or runs remote commands.
 
@@ -822,9 +856,9 @@ The web update methods below apply only to versions the publisher has approved f
 
 ### Check for Updates from an OTA Server
 
-1. Review the “Current Version.” Two 0.6.3 installations can be different revision builds. Check the full version, build time, and publisher's instructions rather than only the first three numbers.
-2. Enter the OTA server address supplied by an administrator or publisher.
-3. Select “Save,” then select “Check Update.”
+1. Check “Current Version.” Two devices showing 0.6.3 can run different builds. Check the full version, build time, and release instructions.
+2. The default server in 0.7.0 is `https://ota.rminte.com`. When upgrading from an older version, check the address against the release instructions. To use a server supplied by your administrator, enter it in “OTA Server” and select “Save.” In 0.7.0, clearing the field and saving restores the default.
+3. Select “Check Update.”
 4. The page reports “Update Available,” “Already up to date,” an older server version, or an error.
 5. Confirm the target version, then select “Upgrade Now” or the upgrade control shown by the page.
 6. Wait for download, installation, and reboot to finish. To cancel, use the “Abort” button when it is available. Not every stage supports cancellation.
@@ -833,6 +867,8 @@ The web update methods below apply only to versions the publisher has approved f
 “Upgrade Progress” shows the current stage in its own section. A 100% reading or a message that files were written does not confirm a completed restart and version check. If the result is unconfirmed or the running firmware differs from the target, keep the message and check the current version. Do not repeat the upgrade without checking. Ask a root user or the provider to investigate if needed.
 
 When “Also upgrade www” is enabled, the firmware and WebUI are updated in sequence. Use matched firmware and WebUI resources from the same release. If the old interface remains after upgrading, force-refresh the browser and check the version and page again.
+
+If the firmware was written but the WebUI update failed, check that the matching `www.bin` is available. If the page offers “Retry WebUI upgrade,” use it to continue the WebUI update.
 
 ### Manual Upgrade
 
@@ -845,7 +881,7 @@ For an upgrade from a URL, “Skip certificate check” skips verification of th
 
 ### Partition Management and Rollback
 
-“Partition Management” shows the running partition and other available partitions.
+Sign in to view the running partition and other available partitions under “Partition Management.”
 
 - “Mark Valid” confirms the running version and disables automatic rollback protection for that version. Use it after confirming that the current version operates correctly.
 - “Rollback to This Version” selects another bootable version and switches through a reboot. Rollback interrupts current services. Confirm the target version and data compatibility first.
@@ -858,9 +894,13 @@ Rollback does not restore the old configuration format or guarantee that old rul
 
 ## 9. Security Management Entry
 
-Select “Security” in the top navigation to open security management. Use the TianshanOS Security Guide for SSH keys, remote hosts, known-host fingerprints, HTTPS certificates, configuration packages, and account management. These procedures are not repeated here.
+Select “Security” in the top navigation. See the TianshanOS Security Guide for steps on SSH keys, remote hosts, host fingerprints, HTTPS certificates, configuration packages, and account management.
+
+Root can expand “Account Security” on the “Security” page to manage passwords. Changing the Root password signs out Root. Setting or resetting the Admin password signs out Admin. The current Root login stays active.
 
 ### Failed or Unconfirmed Operations
+
+If a page fails to load, select “Retry.” If you just submitted an operation, check its result after the page reloads before repeating it.
 
 A red field error tells you what to correct. Fix it, then save. A cleared error mark does not confirm a successful save; check the message and list.
 

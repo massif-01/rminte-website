@@ -408,7 +408,7 @@
         "https://rminte.com/downloads/"
       ],
       "path": "zh/downloads.md",
-      "sha256": "ea15951bbdd0e1f3d2e12b472202ecadf43904a2815263837402505610902148",
+      "sha256": "cd06e78a4cc8f6ee96c88ec66cf2ec130f500d049833f94b50964437666382a4",
       "default_retrieval": true,
       "evidence_status": "published source text; qualification retained"
     },
@@ -799,7 +799,7 @@
         "https://rminte.com/downloads/"
       ],
       "path": "en/downloads.md",
-      "sha256": "44d54a24783b57f0e7a80ee084c4488f7368a9ebf33ef443db7b83395e8d3ca9",
+      "sha256": "3eaaaeb8ea11c70be631471292f0e4b97527711b209f59554ae04955cb2abdcd",
       "default_retrieval": true,
       "evidence_status": "published source text; qualification retained"
     },

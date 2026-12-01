@@ -44,9 +44,9 @@ PDF
 
 Daily operations guide for Admin users
 
-Chinese and English 29 pages PDF 596 KB 2026-10-28
+Chinese and English PDF
 
-[Download](https://rminte.com/assets/downloads/tianshanos-admin-user-guide-bilingual.pdf?v=guides-063-20261028)
+[Open the download center](https://rminte.com/downloads/?lang=en#documents)
 
 PDF
 
@@ -54,9 +54,9 @@ PDF
 
 Operations guide for root users
 
-Chinese and English 61 pages PDF 782 KB 2026-10-28
+Chinese and English PDF
 
-[Download](https://rminte.com/assets/downloads/tianshanos-root-operations-guide-bilingual.pdf?v=guides-063-20261028)
+[Open the download center](https://rminte.com/downloads/?lang=en#documents)
 
 PDF
 

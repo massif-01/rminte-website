@@ -44,9 +44,9 @@ PDF
 
 Admin 用户日常操作指南
 
-中英双语 29 页 PDF 596 KB 2026-10-28
+中英双语 PDF
 
-[下载](https://rminte.com/assets/downloads/tianshanos-admin-user-guide-bilingual.pdf?v=guides-063-20261028)
+[前往下载中心](https://rminte.com/downloads/#documents)
 
 PDF
 
@@ -54,9 +54,9 @@ PDF
 
 root 用户运维操作指南
 
-中英双语 61 页 PDF 782 KB 2026-10-28
+中英双语 PDF
 
-[下载](https://rminte.com/assets/downloads/tianshanos-root-operations-guide-bilingual.pdf?v=guides-063-20261028)
+[前往下载中心](https://rminte.com/downloads/#documents)
 
 PDF
 
