@@ -84,8 +84,10 @@
       const separator = $('[data-guide-crumb-sep]');
       if (separator) separator.hidden = !chapterName;
     }
-    const current = $('[data-guide-toc-current]');
-    if (current) current.textContent = active.textContent.replace(/^\s*\d+\.\s*/, '').trim();
+    const activeLabel = active.textContent.replace(/^\s*\d+\.\s*/, '').trim();
+    $$('[data-guide-toc-current]').forEach((current) => {
+      current.textContent = activeLabel;
+    });
     window.RM_API_GUIDE?.updateToc(active, chapter, headings);
   }
 

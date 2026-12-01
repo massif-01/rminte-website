@@ -280,6 +280,7 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 .guide-table-wrap .table-group-row td { background: var(--panel); color: var(--text-3); font-family: var(--font-mono), var(--font-ui); font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; padding-block: 10px; }
 .guide-article .support-table-note { font-size: var(--fs-note); color: var(--text-3); }
 .intl-translation-note { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--line-1); border-radius: var(--radius-control); background: var(--panel); color: var(--text-3); font-size: var(--fs-note); line-height: 1.75; }
+.intl-translation-note[hidden] { display: none; }
 
 .guide-doc-layout--support { grid-template-columns: minmax(190px, 224px) minmax(0, 720px) minmax(140px, 180px); margin-top: 56px; }
 @media (max-width: 1120px) { .guide-doc-layout--support { grid-template-columns: 190px minmax(0, 720px); } }
