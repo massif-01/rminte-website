@@ -42,12 +42,12 @@
     "path": "/guides/",
     "englishPath": "/guides/en",
     "title": {
-      "zh": "RM-01 使用指南 | TianshanOS 管理、运维与网络配置 | RMinte",
-      "en": "RM-01 Guides | TianshanOS Setup, Security & Operations | RMinte"
+      "zh": "RM-01 支持 | 使用指南、保修与 RM Care | RMinte",
+      "en": "RM-01 Support | Guides, Warranty & RM Care | RMinte"
     },
     "description": {
-      "zh": "浏览 RM-01 与 TianshanOS 使用指南，按 admin、root、安全或网络配置查找设备管理、OTA、SSH、HTTPS 与自动化操作说明。",
-      "en": "Browse RM-01 and TianshanOS guides for admin and root operations, security, networking, OTA updates, SSH, HTTPS and automation."
+      "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南，以及保修条款、维修费用公示与 RM Care 服务计划。",
+      "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, plus commercial hardware warranty, repair services, and RM Care availability."
     }
   },
   "admin": {
@@ -132,6 +132,30 @@
     "description": {
       "zh": "TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。",
       "en": "TianshanOS 0.6.4 API guide: quickstart, task examples, and complete API reference."
+    }
+  },
+  "warranty": {
+    "file": "guides/warranty.html",
+    "path": "/guides/warranty",
+    "title": {
+      "zh": "RM-01 保修与维修服务 | 支持 | RMinte",
+      "en": "RM-01 Warranty & Repair | Support | RMinte"
+    },
+    "description": {
+      "zh": "查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。",
+      "en": "Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support."
+    }
+  },
+  "care": {
+    "file": "guides/care.html",
+    "path": "/guides/care",
+    "title": {
+      "zh": "RM Care 服务计划 | 支持 | RMinte",
+      "en": "RM Care Service Plans | Support | RMinte"
+    },
+    "description": {
+      "zh": "了解 RM Care 与 RM Care+ 两年期官方硬件维护服务计划：主机延保至 2 年、散热风扇免费更换、境内双向顺丰包邮，以及 2 次意外损坏优惠维修。",
+      "en": "Explore Mainland China RM Care and RM Care+ 2-year hardware maintenance plans and international commercial extended maintenance options through authorized regional dealers."
     }
   }
 }

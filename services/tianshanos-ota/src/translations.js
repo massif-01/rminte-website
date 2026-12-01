@@ -17,7 +17,7 @@ export const translations = {
     versionInfo: '查看版本信息', health: '服务接口信息', readNotes: '阅读更新说明',
     notes: '更新说明', notesLoading: '正在加载更新说明…', notesEmpty: '这个版本没有发布说明。',
     notesFailed: '暂时无法加载更新说明。', retry: '重试', viewOnGitHub: '在 GitHub 查看',
-    gallery: '图册', models: '模型', product: '产品', cases: '案例', guides: '指南', downloads: '下载', about: '我们',
+    gallery: '图册', models: '模型', product: '产品', cases: '案例', guides: '支持', downloads: '下载', about: '我们',
     mainNav: '主导航', menu: '打开菜单', close: '关闭', contact: '联系我们', home: '返回主站'
   },
   en: {
@@ -35,7 +35,7 @@ export const translations = {
     versionInfo: 'Version information', health: 'Service API information', readNotes: 'Read release notes',
     notes: 'Release notes', notesLoading: 'Loading release notes…', notesEmpty: 'This release has no notes.',
     notesFailed: 'Release notes could not be loaded.', retry: 'Retry', viewOnGitHub: 'View on GitHub',
-    gallery: 'Gallery', models: 'Models', product: 'Product', cases: 'Application cases', guides: 'Guides', downloads: 'Downloads', about: 'About',
+    gallery: 'Gallery', models: 'Models', product: 'Product', cases: 'Application cases', guides: 'Support', downloads: 'Downloads', about: 'About',
     mainNav: 'Main navigation', menu: 'Open menu', close: 'Close', contact: 'Contact us', home: 'Back to RMinte'
   },
   ja: {
@@ -53,7 +53,7 @@ export const translations = {
     versionInfo: 'バージョン情報', health: 'サービス API 情報', readNotes: '更新内容を読む',
     notes: '更新内容', notesLoading: '更新内容を読み込み中…', notesEmpty: 'このリリースには更新内容がありません。',
     notesFailed: '更新内容を読み込めませんでした。', retry: '再試行', viewOnGitHub: 'GitHub で見る',
-    gallery: 'ギャラリー', models: 'モデル', product: '製品', cases: '活用事例', guides: 'ガイド', downloads: 'ダウンロード', about: '私たち',
+    gallery: 'ギャラリー', models: 'モデル', product: '製品', cases: '活用事例', guides: 'サポート', downloads: 'ダウンロード', about: '私たち',
     mainNav: 'メインナビゲーション', menu: 'メニューを開く', close: '閉じる', contact: 'お問い合わせ', home: 'RMinte に戻る'
   },
   ko: {
@@ -71,7 +71,7 @@ export const translations = {
     versionInfo: '버전 정보', health: '서비스 API 정보', readNotes: '릴리스 노트 읽기',
     notes: '릴리스 노트', notesLoading: '릴리스 노트를 불러오는 중…', notesEmpty: '이 버전의 릴리스 노트가 없습니다.',
     notesFailed: '릴리스 노트를 불러올 수 없습니다.', retry: '다시 시도', viewOnGitHub: 'GitHub에서 보기',
-    gallery: '갤러리', models: '모델', product: '제품', cases: '적용 사례', guides: '가이드', downloads: '다운로드', about: '소개',
+    gallery: '갤러리', models: '모델', product: '제품', cases: '적용 사례', guides: '지원', downloads: '다운로드', about: '소개',
     mainNav: '주 탐색', menu: '메뉴 열기', close: '닫기', contact: '문의하기', home: 'RMinte로 돌아가기'
   },
   es: {
@@ -89,7 +89,7 @@ export const translations = {
     versionInfo: 'Información de versión', health: 'API del servicio', readNotes: 'Leer notas de la versión',
     notes: 'Notas de la versión', notesLoading: 'Cargando notas de la versión…', notesEmpty: 'Esta versión no tiene notas.',
     notesFailed: 'No se pudieron cargar las notas de la versión.', retry: 'Reintentar', viewOnGitHub: 'Ver en GitHub',
-    gallery: 'Galería', models: 'Modelos', product: 'Producto', cases: 'Casos de aplicación', guides: 'Guías', downloads: 'Descargas', about: 'Nosotros',
+    gallery: 'Galería', models: 'Modelos', product: 'Producto', cases: 'Casos de aplicación', guides: 'Soporte', downloads: 'Descargas', about: 'Nosotros',
     mainNav: 'Navegación principal', menu: 'Abrir menú', close: 'Cerrar', contact: 'Contáctanos', home: 'Volver a RMinte'
   },
   fr: {
@@ -107,7 +107,7 @@ export const translations = {
     versionInfo: 'Informations de version', health: 'API du service', readNotes: 'Lire les notes de version',
     notes: 'Notes de version', notesLoading: 'Chargement des notes de version…', notesEmpty: 'Cette version ne comporte aucune note.',
     notesFailed: 'Impossible de charger les notes de version.', retry: 'Réessayer', viewOnGitHub: 'Voir sur GitHub',
-    gallery: 'Galerie', models: 'Modèles', product: 'Produit', cases: "Cas d'application", guides: 'Guides', downloads: 'Téléchargements', about: 'À propos',
+    gallery: 'Galerie', models: 'Modèles', product: 'Produit', cases: "Cas d'application", guides: 'Assistance', downloads: 'Téléchargements', about: 'À propos',
     mainNav: 'Navigation principale', menu: 'Ouvrir le menu', close: 'Fermer', contact: 'Nous contacter', home: 'Retour à RMinte'
   }
 };
