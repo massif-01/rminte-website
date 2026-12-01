@@ -44,6 +44,24 @@
   }
 
   const matchesPane = (paneLang, current) => paneLang === current || (paneLang === 'intl' && current !== 'zh');
+  function languageFromTargetHash(hash = window.location.hash) {
+    const direct = languageFromHash(hash);
+    if (direct) return direct;
+    if (!hash) return null;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+    const target = id ? document.getElementById(id) : null;
+    const paneLang = target?.closest('[data-lang-pane]')?.dataset.langPane;
+    if (!paneLang || matchesPane(paneLang, lang)) return null;
+    return paneLang === 'intl' ? 'en' : (RM_I18N.valid(paneLang) ? paneLang : null);
+  }
+
+  function clearUrlHash() {
+    if (!window.location.hash) return;
+    const url = new URL(window.location.href);
+    url.hash = '';
+    window.history.replaceState(window.history.state, '', url);
+  }
   const activeArticlePane = () => $$('[data-lang-pane].guide-article').find((pane) => matchesPane(pane.dataset.langPane, lang)) || null;
 
   function currentHeadingKey() {
@@ -145,36 +163,51 @@
     updateScrollableRegions();
 
     if (headingKey) {
+      const pane = activeArticlePane();
+      const target = pane ? $(`[data-heading-key="${headingKey}"]`, pane) : null;
+      if (target) {
+        window.history.replaceState(window.history.state, '', `#${target.id}`);
+      } else {
+        clearUrlHash();
+      }
       requestAnimationFrame(() => {
-        const pane = activeArticlePane();
-        const target = pane ? $(`[data-heading-key="${headingKey}"]`, pane) : null;
         if (target) {
-          window.history.replaceState(null, '', `#${target.id}`);
           const top = target.getBoundingClientRect().top + window.scrollY - 132;
-          window.scrollTo({ top, behavior: 'auto' });
+          window.scrollTo({ top, behavior: 'instant' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
         }
         updateToc();
       });
     } else {
-      const hashTarget = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+      let hashTarget = null;
+      if (window.location.hash) {
+        try { hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch {}
+      }
       const targetPane = hashTarget?.closest('[data-lang-pane]');
       if (targetPane && matchesPane(targetPane.dataset.langPane, lang)) {
         requestAnimationFrame(() => {
           const top = hashTarget.getBoundingClientRect().top + window.scrollY - 132;
-          window.scrollTo({ top, behavior: 'auto' });
+          window.scrollTo({ top, behavior: 'instant' });
           updateToc();
         });
       } else {
+        if (window.location.hash && (!hashTarget || targetPane)) clearUrlHash();
         updateToc();
       }
     }
   }
 
   function setupLanguage() {
+    if (!new URL(window.location.href).searchParams.get('lang')) {
+      const hashLang = languageFromTargetHash();
+      if (hashLang) lang = hashLang;
+    }
+
     RM_I18N.mount('[data-guide-lang-toggle]', applyLanguage, currentHeadingKey);
 
     window.addEventListener('hashchange', () => {
-      const hashLanguage = languageFromHash();
+      const hashLanguage = languageFromTargetHash();
       if (hashLanguage && hashLanguage !== lang) applyLanguage(hashLanguage);
     });
 
