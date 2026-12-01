@@ -31,7 +31,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'about-20261130' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'guides-070-20261201' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -180,7 +180,8 @@
 <a class="toc-link toc-depth-1" href="#zh-section-41" data-toc-target="zh-section-41">删除文件或文件夹</a>
 <a class="toc-link toc-depth-1" href="#zh-section-42" data-toc-target="zh-section-42">挂载和卸载 SD 卡</a>
 <a class="toc-link toc-depth-0" href="#zh-section-43" data-toc-target="zh-section-43">8. OTA 更新</a>
-<a class="toc-link toc-depth-1" href="#zh-section-44" data-toc-target="zh-section-44">首次从旧版本升级到 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#zh-section-upgrade-method" data-toc-target="zh-section-upgrade-method">选择升级方式</a>
+<a class="toc-link toc-depth-1" href="#zh-section-44" data-toc-target="zh-section-44">首次从旧分区布局升级</a>
 <a class="toc-link toc-depth-1" href="#zh-section-45" data-toc-target="zh-section-45">从 OTA 服务器检查更新</a>
 <a class="toc-link toc-depth-1" href="#zh-section-46" data-toc-target="zh-section-46">手动升级</a>
 <a class="toc-link toc-depth-1" href="#zh-section-47" data-toc-target="zh-section-47">分区管理与回滚</a>
@@ -225,7 +226,8 @@
 <a class="toc-link toc-depth-1" href="#en-section-41" data-toc-target="en-section-41">Delete a File or Folder</a>
 <a class="toc-link toc-depth-1" href="#en-section-42" data-toc-target="en-section-42">Mount and Unmount the SD Card</a>
 <a class="toc-link toc-depth-0" href="#en-section-43" data-toc-target="en-section-43">8. OTA Updates</a>
-<a class="toc-link toc-depth-1" href="#en-section-44" data-toc-target="en-section-44">First Upgrade from an Older Version to 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#en-section-upgrade-method" data-toc-target="en-section-upgrade-method">Choose an Upgrade Method</a>
+<a class="toc-link toc-depth-1" href="#en-section-44" data-toc-target="en-section-44">First Upgrade from an Older Storage Layout</a>
 <a class="toc-link toc-depth-1" href="#en-section-45" data-toc-target="en-section-45">Check for Updates from an OTA Server</a>
 <a class="toc-link toc-depth-1" href="#en-section-46" data-toc-target="en-section-46">Manual Upgrade</a>
 <a class="toc-link toc-depth-1" href="#en-section-47" data-toc-target="en-section-47">Partition Management and Rollback</a>
@@ -270,7 +272,8 @@
 <a class="toc-link toc-depth-1" href="#ja-section-41" data-toc-target="ja-section-41">ファイルまたはフォルダーを削除する</a>
 <a class="toc-link toc-depth-1" href="#ja-section-42" data-toc-target="ja-section-42">SD カードのマウントとアンマウント</a>
 <a class="toc-link toc-depth-0" href="#ja-section-43" data-toc-target="ja-section-43">8. OTA アップデート</a>
-<a class="toc-link toc-depth-1" href="#ja-section-44" data-toc-target="ja-section-44">旧バージョンから 0.6.3 への初回アップグレード</a>
+<a class="toc-link toc-depth-1" href="#ja-section-upgrade-method" data-toc-target="ja-section-upgrade-method">アップグレード方法を選ぶ</a>
+<a class="toc-link toc-depth-1" href="#ja-section-44" data-toc-target="ja-section-44">旧パーティション構成からの初回アップグレード</a>
 <a class="toc-link toc-depth-1" href="#ja-section-45" data-toc-target="ja-section-45">OTA サーバーからのアップデートを確認する</a>
 <a class="toc-link toc-depth-1" href="#ja-section-46" data-toc-target="ja-section-46">手動アップグレード</a>
 <a class="toc-link toc-depth-1" href="#ja-section-47" data-toc-target="ja-section-47">パーティション管理とロールバック</a>
@@ -315,7 +318,8 @@
 <a class="toc-link toc-depth-1" href="#ko-section-41" data-toc-target="ko-section-41">파일 또는 폴더 삭제</a>
 <a class="toc-link toc-depth-1" href="#ko-section-42" data-toc-target="ko-section-42">SD 카드 마운트 및 마운트 해제</a>
 <a class="toc-link toc-depth-0" href="#ko-section-43" data-toc-target="ko-section-43">8. OTA 업데이트</a>
-<a class="toc-link toc-depth-1" href="#ko-section-44" data-toc-target="ko-section-44">이전 버전에서 0.6.3으로 처음 업그레이드</a>
+<a class="toc-link toc-depth-1" href="#ko-section-upgrade-method" data-toc-target="ko-section-upgrade-method">업그레이드 방법 선택</a>
+<a class="toc-link toc-depth-1" href="#ko-section-44" data-toc-target="ko-section-44">이전 파티션 레이아웃에서 처음 업그레이드</a>
 <a class="toc-link toc-depth-1" href="#ko-section-45" data-toc-target="ko-section-45">OTA 서버에서 업데이트 확인</a>
 <a class="toc-link toc-depth-1" href="#ko-section-46" data-toc-target="ko-section-46">수동 업그레이드</a>
 <a class="toc-link toc-depth-1" href="#ko-section-47" data-toc-target="ko-section-47">파티션 관리 및 롤백</a>
@@ -360,7 +364,8 @@
 <a class="toc-link toc-depth-1" href="#es-section-41" data-toc-target="es-section-41">Eliminar un archivo o carpeta</a>
 <a class="toc-link toc-depth-1" href="#es-section-42" data-toc-target="es-section-42">Montar y desmontar la tarjeta SD</a>
 <a class="toc-link toc-depth-0" href="#es-section-43" data-toc-target="es-section-43">8. Actualizaciones de OTA</a>
-<a class="toc-link toc-depth-1" href="#es-section-44" data-toc-target="es-section-44">Primera actualización de una versión anterior a 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#es-section-upgrade-method" data-toc-target="es-section-upgrade-method">Elegir un método de actualización</a>
+<a class="toc-link toc-depth-1" href="#es-section-44" data-toc-target="es-section-44">Primera actualización desde un esquema de particiones anterior</a>
 <a class="toc-link toc-depth-1" href="#es-section-45" data-toc-target="es-section-45">Buscar actualizaciones desde un servidor OTA</a>
 <a class="toc-link toc-depth-1" href="#es-section-46" data-toc-target="es-section-46">Actualización manual</a>
 <a class="toc-link toc-depth-1" href="#es-section-47" data-toc-target="es-section-47">Gestión de particiones y reversión</a>
@@ -405,7 +410,8 @@
 <a class="toc-link toc-depth-1" href="#fr-section-41" data-toc-target="fr-section-41">Supprimer un fichier ou un dossier</a>
 <a class="toc-link toc-depth-1" href="#fr-section-42" data-toc-target="fr-section-42">Monter et démonter la carte SD</a>
 <a class="toc-link toc-depth-0" href="#fr-section-43" data-toc-target="fr-section-43">8. Mises à jour OTA</a>
-<a class="toc-link toc-depth-1" href="#fr-section-44" data-toc-target="fr-section-44">Première mise à niveau d'une ancienne version vers 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#fr-section-upgrade-method" data-toc-target="fr-section-upgrade-method">Choisir une méthode de mise à niveau</a>
+<a class="toc-link toc-depth-1" href="#fr-section-44" data-toc-target="fr-section-44">Première mise à niveau depuis un partitionnement ancien</a>
 <a class="toc-link toc-depth-1" href="#fr-section-45" data-toc-target="fr-section-45">Rechercher des mises à jour à partir d'un serveur OTA</a>
 <a class="toc-link toc-depth-1" href="#fr-section-46" data-toc-target="fr-section-46">Mise à jour manuelle</a>
 <a class="toc-link toc-depth-1" href="#fr-section-47" data-toc-target="fr-section-47">Gestion des partitions et retour à une version précédente</a>
@@ -455,7 +461,8 @@
 <a class="toc-link toc-depth-1" href="#zh-section-41" data-toc-target="zh-section-41">删除文件或文件夹</a>
 <a class="toc-link toc-depth-1" href="#zh-section-42" data-toc-target="zh-section-42">挂载和卸载 SD 卡</a>
 <a class="toc-link toc-depth-0" href="#zh-section-43" data-toc-target="zh-section-43">8. OTA 更新</a>
-<a class="toc-link toc-depth-1" href="#zh-section-44" data-toc-target="zh-section-44">首次从旧版本升级到 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#zh-section-upgrade-method" data-toc-target="zh-section-upgrade-method">选择升级方式</a>
+<a class="toc-link toc-depth-1" href="#zh-section-44" data-toc-target="zh-section-44">首次从旧分区布局升级</a>
 <a class="toc-link toc-depth-1" href="#zh-section-45" data-toc-target="zh-section-45">从 OTA 服务器检查更新</a>
 <a class="toc-link toc-depth-1" href="#zh-section-46" data-toc-target="zh-section-46">手动升级</a>
 <a class="toc-link toc-depth-1" href="#zh-section-47" data-toc-target="zh-section-47">分区管理与回滚</a>
@@ -500,7 +507,8 @@
 <a class="toc-link toc-depth-1" href="#en-section-41" data-toc-target="en-section-41">Delete a File or Folder</a>
 <a class="toc-link toc-depth-1" href="#en-section-42" data-toc-target="en-section-42">Mount and Unmount the SD Card</a>
 <a class="toc-link toc-depth-0" href="#en-section-43" data-toc-target="en-section-43">8. OTA Updates</a>
-<a class="toc-link toc-depth-1" href="#en-section-44" data-toc-target="en-section-44">First Upgrade from an Older Version to 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#en-section-upgrade-method" data-toc-target="en-section-upgrade-method">Choose an Upgrade Method</a>
+<a class="toc-link toc-depth-1" href="#en-section-44" data-toc-target="en-section-44">First Upgrade from an Older Storage Layout</a>
 <a class="toc-link toc-depth-1" href="#en-section-45" data-toc-target="en-section-45">Check for Updates from an OTA Server</a>
 <a class="toc-link toc-depth-1" href="#en-section-46" data-toc-target="en-section-46">Manual Upgrade</a>
 <a class="toc-link toc-depth-1" href="#en-section-47" data-toc-target="en-section-47">Partition Management and Rollback</a>
@@ -545,7 +553,8 @@
 <a class="toc-link toc-depth-1" href="#ja-section-41" data-toc-target="ja-section-41">ファイルまたはフォルダーを削除する</a>
 <a class="toc-link toc-depth-1" href="#ja-section-42" data-toc-target="ja-section-42">SD カードのマウントとアンマウント</a>
 <a class="toc-link toc-depth-0" href="#ja-section-43" data-toc-target="ja-section-43">8. OTA アップデート</a>
-<a class="toc-link toc-depth-1" href="#ja-section-44" data-toc-target="ja-section-44">旧バージョンから 0.6.3 への初回アップグレード</a>
+<a class="toc-link toc-depth-1" href="#ja-section-upgrade-method" data-toc-target="ja-section-upgrade-method">アップグレード方法を選ぶ</a>
+<a class="toc-link toc-depth-1" href="#ja-section-44" data-toc-target="ja-section-44">旧パーティション構成からの初回アップグレード</a>
 <a class="toc-link toc-depth-1" href="#ja-section-45" data-toc-target="ja-section-45">OTA サーバーからのアップデートを確認する</a>
 <a class="toc-link toc-depth-1" href="#ja-section-46" data-toc-target="ja-section-46">手動アップグレード</a>
 <a class="toc-link toc-depth-1" href="#ja-section-47" data-toc-target="ja-section-47">パーティション管理とロールバック</a>
@@ -590,7 +599,8 @@
 <a class="toc-link toc-depth-1" href="#ko-section-41" data-toc-target="ko-section-41">파일 또는 폴더 삭제</a>
 <a class="toc-link toc-depth-1" href="#ko-section-42" data-toc-target="ko-section-42">SD 카드 마운트 및 마운트 해제</a>
 <a class="toc-link toc-depth-0" href="#ko-section-43" data-toc-target="ko-section-43">8. OTA 업데이트</a>
-<a class="toc-link toc-depth-1" href="#ko-section-44" data-toc-target="ko-section-44">이전 버전에서 0.6.3으로 처음 업그레이드</a>
+<a class="toc-link toc-depth-1" href="#ko-section-upgrade-method" data-toc-target="ko-section-upgrade-method">업그레이드 방법 선택</a>
+<a class="toc-link toc-depth-1" href="#ko-section-44" data-toc-target="ko-section-44">이전 파티션 레이아웃에서 처음 업그레이드</a>
 <a class="toc-link toc-depth-1" href="#ko-section-45" data-toc-target="ko-section-45">OTA 서버에서 업데이트 확인</a>
 <a class="toc-link toc-depth-1" href="#ko-section-46" data-toc-target="ko-section-46">수동 업그레이드</a>
 <a class="toc-link toc-depth-1" href="#ko-section-47" data-toc-target="ko-section-47">파티션 관리 및 롤백</a>
@@ -635,7 +645,8 @@
 <a class="toc-link toc-depth-1" href="#es-section-41" data-toc-target="es-section-41">Eliminar un archivo o carpeta</a>
 <a class="toc-link toc-depth-1" href="#es-section-42" data-toc-target="es-section-42">Montar y desmontar la tarjeta SD</a>
 <a class="toc-link toc-depth-0" href="#es-section-43" data-toc-target="es-section-43">8. Actualizaciones de OTA</a>
-<a class="toc-link toc-depth-1" href="#es-section-44" data-toc-target="es-section-44">Primera actualización de una versión anterior a 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#es-section-upgrade-method" data-toc-target="es-section-upgrade-method">Elegir un método de actualización</a>
+<a class="toc-link toc-depth-1" href="#es-section-44" data-toc-target="es-section-44">Primera actualización desde un esquema de particiones anterior</a>
 <a class="toc-link toc-depth-1" href="#es-section-45" data-toc-target="es-section-45">Buscar actualizaciones desde un servidor OTA</a>
 <a class="toc-link toc-depth-1" href="#es-section-46" data-toc-target="es-section-46">Actualización manual</a>
 <a class="toc-link toc-depth-1" href="#es-section-47" data-toc-target="es-section-47">Gestión de particiones y reversión</a>
@@ -680,7 +691,8 @@
 <a class="toc-link toc-depth-1" href="#fr-section-41" data-toc-target="fr-section-41">Supprimer un fichier ou un dossier</a>
 <a class="toc-link toc-depth-1" href="#fr-section-42" data-toc-target="fr-section-42">Monter et démonter la carte SD</a>
 <a class="toc-link toc-depth-0" href="#fr-section-43" data-toc-target="fr-section-43">8. Mises à jour OTA</a>
-<a class="toc-link toc-depth-1" href="#fr-section-44" data-toc-target="fr-section-44">Première mise à niveau d'une ancienne version vers 0.6.3</a>
+<a class="toc-link toc-depth-1" href="#fr-section-upgrade-method" data-toc-target="fr-section-upgrade-method">Choisir une méthode de mise à niveau</a>
+<a class="toc-link toc-depth-1" href="#fr-section-44" data-toc-target="fr-section-44">Première mise à niveau depuis un partitionnement ancien</a>
 <a class="toc-link toc-depth-1" href="#fr-section-45" data-toc-target="fr-section-45">Rechercher des mises à jour à partir d'un serveur OTA</a>
 <a class="toc-link toc-depth-1" href="#fr-section-46" data-toc-target="fr-section-46">Mise à jour manuelle</a>
 <a class="toc-link toc-depth-1" href="#fr-section-47" data-toc-target="fr-section-47">Gestion des partitions et retour à une version précédente</a>
@@ -693,12 +705,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="zh">
 <p>本指南面向使用 admin 账户的用户，介绍系统查看、设备控制、网络、文件和固件升级。终端、远程指令与自动化配置由 root 运维指南说明；安全管理请参阅单独的安全指南。</p>
-<p>对应版本：0.6.4 · 修订日期：2026-11-03。</p>
+<p>对应版本：0.7.0 · 修订日期：2026-12-01。</p>
 <p>按设备页面显示的功能操作。部分选项需要指定硬件或配置才会出现。电脑上将指针停在图标按钮上，可查看按钮名称。手机表格较宽时，在表格内左右滑动查看其他列。</p>
 <h2 id="zh-section-1" data-heading-key="section-1"><a href="#zh-section-1">1. 开始使用</a></h2>
 <h3 id="zh-section-2" data-heading-key="section-2"><a href="#zh-section-2">进入 WebUI</a></h3>
 <ol><li>在浏览器中打开管理员提供的设备网页地址（WebUI）。</li><li>点击页面右上角的“登录”。</li><li>用户名保持为 <code>admin</code>，输入设备提供的 admin 密码。</li><li>点击“登录”。登录成功后，右上角会显示当前用户名。</li></ol>
 <p>使用默认密码登录后，页面会显示“安全提醒”。输入当前密码，再输入两次新密码，点击“立即修改”。两次新密码必须一致。点击“稍后修改”可关闭提醒。</p>
+<p>改密成功后，用新密码重新登录。若提示“密码更新结果尚未确认”，新密码可能已生效。先尝试用新密码登录，避免反复提交改密。</p>
+<p>连续输错密码导致账户锁定时，保持设备开机，等 5 分钟再试。重启会重新开始计时。</p>
 <p>使用完毕后，点击右上角的“退出登录”。再次操作设备时需要重新登录。</p>
 <p>页面提示没有权限时，先确认当前账户；登录失效时重新登录。随后检查刚才的操作结果。登录恢复不会重做之前的任务；不要直接重复上传、删除或升级。</p>
 <h3 id="zh-section-3" data-heading-key="section-3"><a href="#zh-section-3">切换语言</a></h3>
@@ -761,17 +775,18 @@
 <h2 id="zh-section-18" data-heading-key="section-18"><a href="#zh-section-18">4. 风扇管理</a></h2>
 <p>“风扇控制”位于“系统”页面。卡片显示设备提供的风扇。设置曲线前，核对风扇编号。</p>
 <h3 id="zh-section-19" data-heading-key="section-19"><a href="#zh-section-19">查看风扇状态</a></h3>
-<p>顶部显示“有效温度”和“当前输出”。卡片上的大百分比是设备确认已设置的调速值，不是实测转速。RPM 表示测得的每分钟转数，没有有效读数时不显示。大百分比显示 <code>--</code>，表示当前输出尚未确认。</p>
+<p>第一张风扇卡片显示“有效温度”。每张卡片的大百分比是设备确认的调速值。实际转速单独用 RPM 显示。百分比显示 <code>--</code> 时，当前输出尚未确认。</p>
 <p>拖动手动滑块时，滑块旁显示准备设置的值，大百分比仍显示当前输出。松开滑块后，查看提示和更新后的读数。“请求设置”与当前输出不同，说明不能只凭请求值判断调速已经生效。</p>
-<p>智能模式会显示运行状态，例如“智能模式”“按曲线运行”“保护介入”或“温度失效”。页面还提供“安全参考”“45 秒预测”和“升温速度”。</p>
+<p>智能模式会逐步调整输出。卡片会显示“按曲线运行”“保护介入”或“温度失效”等状态。可用的温度参考包括“安全参考”“45 秒预测”和“升温速度”。</p>
 <p>出现“温度失效”时，检查温度来源是否仍在更新。设备会采用温度失效时的保护调速。点击“TTI”可查看智能热控说明。</p>
 <p>点击区域顶部的刷新按钮，重新获取状态。出现“未能完成风扇调节”或输出未确认时，检查设备状态后再决定是否重试。</p>
 <h3 id="zh-section-20" data-heading-key="section-20"><a href="#zh-section-20">选择运行模式</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>模式</th><th>作用</th></tr></thead><tbody><tr><td>“关闭”</td><td>停止风扇。</td></tr><tr><td>“手动”</td><td>用滑块设置固定的调速百分比，范围为 0-100%。</td></tr><tr><td>“曲线”</td><td>按已设置的温度与调速百分比对应关系运行。</td></tr><tr><td>“智能”</td><td>以基础曲线为参考，根据温度趋势和过去的调速情况调整散热；需要保护时采用保护调速。</td></tr></tbody></table></div>
-<p>关闭风扇或设置过低的手动值会降低散热能力。执行前确认设备负载和温度，并持续观察。只有在手动模式且当前输出已确认时，滑块才可调节。</p>
+<p>关闭风扇或将调速值设得太低会影响散热。先检查设备负载和温度，调整后继续观察。切换模式后等设备确认。“转速调节”滑块只在手动模式显示，当前输出未确认时不可调节。</p>
+<p>如果提示“风扇模式已切换，但未保存”，先查看卡片上的模式和调速值。重启后可能恢复旧模式。</p>
 <h3 id="zh-section-21" data-heading-key="section-21"><a href="#zh-section-21">设置风扇曲线</a></h3>
 <p>点击“风扇控制”区域顶部的“曲线”，打开“风扇曲线管理”。卡片内的“曲线”只切换运行模式。</p>
-<ol><li>在“风扇”中选择要调整的编号，并与系统页卡片核对。</li><li>在“温度变量绑定”中点击“添加变量”，选择温度来源并填写权重。</li><li>点击“绑定”。绑定的温度来源由曲线、智能模式的风扇共用，修改会影响使用该来源的风扇。</li><li>在“曲线节点”中添加或编辑节点。每条曲线至少需要 2 个节点，最多支持 10 个。</li><li>设置“最小转速”和“最大转速”。这里填写的是调速百分比，最小值不能高于最大值。</li><li>设置“温度回差”和“最小调节间隔”。回差范围为 0-20°C，可减少温度小幅波动造成的频繁调速。间隔范围为 500-30000 ms，1000 ms 等于 1 秒。</li><li>点击“保存曲线”。成功后，设置被保存，所选风扇切换到曲线模式。若希望继续使用智能热控，返回风扇卡片点击“智能”。</li></ol>
+<ol><li>在“风扇”中选择要调整的编号，并与系统页卡片核对。</li><li>在“温度变量绑定”中点击“添加变量”，选择温度来源并填写权重。</li><li>点击“绑定”。曲线和智能模式共用这组温度来源。绑定多个变量时，逐个确认读数仍在更新。有一个来源失效，剩余读数就不能作为这组变量的完整加权温度。</li><li>在“曲线节点”中添加或编辑节点。每条曲线至少需要 2 个节点，最多支持 10 个。</li><li>设置“最小转速”和“最大转速”。这里填写的是调速百分比，最小值不能高于最大值。</li><li>设置“温度回差”和“最小调节间隔”。回差范围为 0-20°C，可减少温度小幅波动造成的频繁调速。间隔范围为 500-30000 ms，1000 ms 等于 1 秒。</li><li>点击“保存曲线”。成功后，设置被保存，所选风扇切换到曲线模式。若希望继续使用智能热控，返回风扇卡片点击“智能”。</li></ol>
 <p>保存失败时，先查看具体提示并检查当前状态，再决定是否重试。解除温度绑定后，也应检查有效温度和风扇状态。</p>
 <p>打开设置或切换风扇后，等待当前设置读取完成。页面提示显示默认值或此前草稿时，这些值不代表设备当前设置，核对后再保存。温度绑定也要确认读取和绑定结果。</p>
 <p>出现“风扇设置已应用，但配置未全部保存”时，当前调节可能已经生效，重启后却可能恢复旧设置。检查风扇实际状态，确认设备内部存储可用后再保存；不要靠重启判断是否保存成功。</p>
@@ -820,11 +835,12 @@
 <p>SD 卡是可插拔存储，SPIFFS 是设备内部文件存储。点击“SD 卡”或“SPIFFS”切换位置。页面上方显示当前文件夹路径；点击路径中的文件夹名称，可以返回上一级或更早的目录。</p>
 <h3 id="zh-section-38" data-heading-key="section-38"><a href="#zh-section-38">浏览和管理文件</a></h3>
 <ul><li>点击文件夹名称进入该目录。</li><li>点击文件右侧的下载按钮，将文件保存到浏览器的下载位置。</li><li>点击重命名按钮，输入新名称并确认。</li><li>点击“新建文件夹”，输入文件夹名称并创建。</li><li>点击刷新按钮重新加载当前目录和存储状态。</li></ul>
-<p>上传、删除、重命名、新建文件夹及挂载、卸载 SD 卡需要有效登录。受保护的自动化配置文件还限制读取和下载；Admin 遇到无权访问时，请 root 用户从正式配置入口处理。不要改路径或换入口绕过权限。</p>
+<p>浏览和下载文件前，请先登录。上传、删除、重命名、新建文件夹和挂载或卸载 SD 卡需要 Admin 或 Root 权限。受保护的配置请从对应的配置页面管理。</p>
 <h3 id="zh-section-39" data-heading-key="section-39"><a href="#zh-section-39">上传文件</a></h3>
 <p>文件只能上传到 SD 卡，不能上传到 SPIFFS。先确认 SD 卡已挂载。</p>
 <ol><li>点击“SD 卡”，进入要上传文件的目录。</li><li>点击“上传文件”。</li><li>点击上传区域选择一个或多个文件，或将文件拖入该区域。</li><li>检查上传列表，移除不需要的文件。</li><li>点击“上传”，等待每个文件显示完成状态。</li></ol>
-<p>上传 <code>.tscfg</code> 配置包后，页面会显示配置包的验证和应用步骤。但当前文件上传入口不会应用包中的设置；上传或验证成功，不代表设置已经生效。</p>
+<p>如果提示文件替换结果未确认，先检查目标文件和保留的旧副本。确认恢复前，保留临时文件。核对后再决定是否重新上传。</p>
+<p>上传 <code>.tscfg</code> 配置包后，页面可能显示验证结果。“已验证”只说明检查通过。通用配置包的一键应用在此版本不可用，请从对应的配置页面导入受支持的包。</p>
 <p>规则配置包请交给 root 用户，从“自动化”页面导入。不要用普通文件上传代替规则导入。其他配置包的来源和签名说明见安全指南。</p>
 <h3 id="zh-section-40" data-heading-key="section-40"><a href="#zh-section-40">批量操作</a></h3>
 <p>勾选文件或文件夹后，页面会显示批量工具栏。</p>
@@ -840,29 +856,34 @@
 <h2 id="zh-section-43" data-heading-key="section-43"><a href="#zh-section-43">8. OTA 更新</a></h2>
 <p>在“系统”页面的“网络与时间”区域点击“OTA 升级”，进入“固件升级”。</p>
 <p>更新过程中设备会重启，WebUI 会暂时断开。开始前应保存正在进行的工作，并保持设备供电稳定。升级进度尚未完成时不要关闭设备。</p>
-<h3 id="zh-section-44" data-heading-key="section-44"><a href="#zh-section-44">首次从旧版本升级到 0.6.3</a></h3>
-<p>首次从 0.6.2 等旧存储布局升级时，需要发行方确认的配套 USB／串口升级包。只上传主固件或 WebUI，不能完成这次升级。请设备管理员或提供方按包内说明操作，不要自行全片擦除或使用旧分区表。</p>
-<p>升级前保存重要文件。配套工具保留密钥和 SD 卡，不会自动清空卡内配置；首次启动仍可能读取或迁移原配置。客户交付按“清空旧配置、重新配置”流程实施，由设备管理员或提供方按交付说明处理。不要自行全片擦除，也不要把保留文件当作已经完成重新配置。</p>
+<h3 id="zh-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#zh-section-upgrade-method">选择升级方式</a></h3>
+<p>升级前先备份配置和重要文件，再确认设备采用哪种存储布局。</p>
+<ul><li>已采用 0.6.3 引入的新分区布局时，可根据发布说明通过 WebUI 升级到 0.7.0。使用同一发布版的 <code>TianshanOS.bin</code> 和 <code>www.bin</code>。</li><li>仍使用 0.6.2 等旧分区布局时，请设备管理员或提供方按 0.7.0 的 USB／串口升级包说明操作。网页升级不能完成这次布局迁移。</li><li>不清楚设备布局或使用定制固件时，先请设备提供方确认升级方式。</li></ul>
+<h3 id="zh-section-44" data-heading-key="section-44"><a href="#zh-section-44">首次从旧分区布局升级</a></h3>
+<p>串口配套工具保留密钥和 SD 卡。首次启动可能读取或迁移旧配置。如果交付要求“清空旧配置、重新配置”，请设备管理员或提供方按交付说明处理。不要全片擦除或使用旧分区表。</p>
 <p>升级和首次启动期间不要断电。完成后，检查登录、网络、风扇、灯光、SSH 主机和自动化规则。不要在尚未确认规则内容时测试带有断电、重启或远程命令的任务。</p>
 <p>该配套包会更新两个应用槽，不能假定另一个槽仍保留旧版本。忘记 root 密码时，只使用提供方确认与 0.6.3 布局匹配的恢复方案，不要刷入旧版密码重置固件。</p>
 <p>下面的网页更新方法用于发行方确认可通过 OTA 安装的版本，不能代替首次布局升级。</p>
 <h3 id="zh-section-45" data-heading-key="section-45"><a href="#zh-section-45">从 OTA 服务器检查更新</a></h3>
-<ol><li>查看页面显示的“当前版本”。同为 0.6.3 也可能是不同修订构建；同时核对完整版本、构建时间和发行方说明，不要只比较前三位数字。</li><li>在“OTA 服务器”中输入管理员或发行方提供的服务器地址。</li><li>点击“保存”，随后点击“检查更新”。</li><li>页面会显示“发现新版本”“已是最新版本”“服务器版本较旧”或错误信息。</li><li>确认目标版本后，点击“立即升级”或页面显示的升级按钮。</li><li>等待下载、安装和重启完成。需要中止时，使用页面显示的中止按钮；只在按钮可用的阶段操作。</li><li>等待页面确认升级后的固件，再重新连接 WebUI，核对“当前版本”和设备状态。</li></ol>
+<ol><li>查看“当前版本”。同为 0.6.3 也可能是不同修订构建。核对完整版本、构建时间和发行方说明。</li><li>0.7.0 的默认服务器是 <code>https://ota.rminte.com</code>。从旧版升级时，先按发布说明核对页面上的地址。要使用管理员提供的服务器，在“OTA 服务器”填写地址并点击“保存”。在 0.7.0 中，清空该字段再保存可恢复默认地址。</li><li>点击“检查更新”。</li><li>页面会显示“发现新版本”“已是最新版本”“服务器版本较旧”或错误信息。</li><li>确认目标版本后，点击“立即升级”或页面显示的升级按钮。</li><li>等待下载、安装和重启完成。需要中止时，使用页面显示的中止按钮；只在按钮可用的阶段操作。</li><li>等待页面确认升级后的固件，再重新连接 WebUI，核对“当前版本”和设备状态。</li></ol>
 <p>“升级进度”单独显示当前阶段。进度达到 100% 或显示文件已写入，不代表重启和版本核对已完成。出现“升级结果未确认”或“启动的固件与升级目标不符”时，保留提示，检查设备当前版本；不要直接重复升级。无法确认时，请 root 用户或设备提供方检查。</p>
 <p>升级同时包含 WebUI 时，固件和 WebUI 会依次更新。请使用同一发布版本的配套主固件和 WebUI 资源。升级后仍显示旧界面时，尝试强制刷新浏览器，再核对版本和页面。</p>
+<p>如果固件已写入、WebUI 更新失败，先检查配套的 <code>www.bin</code> 是否可用。页面提供“重试 WebUI 升级”时，可用它继续网页更新。</p>
 <h3 id="zh-section-46" data-heading-key="section-46"><a href="#zh-section-46">手动升级</a></h3>
 <p>展开“手动升级”后，可以选择以下方式：</p>
 <ul><li>“从 URL 升级”：填写固件 URL，根据发布说明勾选“同时升级 www”，然后点击“升级”。www 指设备网页界面的资源文件。</li><li>“从 SD 卡升级”：填写固件文件路径，例如 <code>/sdcard/firmware.bin</code>。勾选“同时升级 www”时，确保同目录中也有该版本的 <code>www.bin</code>。</li></ul>
 <p>从 URL 升级时，“跳过证书校验”用于跳过 HTTPS 服务器证书验证。勾选后，设备无法通过该证书确认下载服务器的身份。日常升级请保持未勾选；遇到证书错误时，请先联系管理员检查服务器地址和证书。</p>
 <h3 id="zh-section-47" data-heading-key="section-47"><a href="#zh-section-47">分区管理与回滚</a></h3>
-<p>“分区管理”显示当前运行分区和其他可用分区。</p>
+<p>登录后，在“分区管理”查看当前运行分区和其他可用分区。</p>
 <ul><li>“标记有效”会确认当前运行版本，并取消该版本的自动回滚保护。确认当前版本运行正常后再执行。</li><li>“回滚到此版本”会选择另一可启动版本，并通过重启切换。回滚会中断当前服务，执行前应确认目标版本和相关数据兼容。</li></ul>
 <p>操作完成并重启后，重新打开 WebUI，核对当前版本和设备状态。</p>
 <p>0.6.3 改变了配置保存方式和设备分区布局。不要直接回退到不兼容的旧固件。确需降级时，请设备提供方确认完整的固件、布局和配置恢复方案。</p>
 <p>回滚不会恢复旧配置格式，也不保证旧规则可用。</p>
 <h2 id="zh-section-48" data-heading-key="section-48"><a href="#zh-section-48">9. 安全管理入口</a></h2>
-<p>点击顶部导航中的“安全”进入安全管理页面。SSH 密钥、远程主机、主机指纹、HTTPS 证书、配置包和账户管理的操作请查看《TianshanOS 安全指南》。本指南不重复这些内容。</p>
+<p>点击顶部导航中的“安全”进入安全管理页面。SSH 密钥、远程主机、主机指纹、HTTPS 证书、配置包和账户管理的详细步骤见《TianshanOS 安全指南》。</p>
+<p>Root 可在“安全”中展开“账号安全”管理密码。修改 Root 密码后，Root 需要重新登录。设置或重置 Admin 密码后，Admin 需要重新登录，当前 Root 登录仍可使用。</p>
 <h3 id="zh-section-49" data-heading-key="section-49"><a href="#zh-section-49">遇到失败或结果未确认</a></h3>
+<p>页面加载失败时，点击“重试”。如果刚提交过操作，页面恢复后先核对结果，再决定是否重做。</p>
 <p>字段旁出现红色错误说明时，按提示修正后再保存。标记消失不代表已经保存成功；还要检查保存提示和列表。</p>
 <p>先看哪项操作失败，再阅读原因和下一步。提示没有说明原因时，不要猜测。</p>
 <p>有“详情”时，点击查看。点击“收起”可隐藏详情。页面提供 × 时，可点击它关闭提示。需要求助时，保留提示和详情，交给 root 用户检查。</p>
@@ -874,12 +895,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="en" hidden>
 <p>This guide covers system checks, device controls, networking, files, and firmware updates for the admin account. The Root Operations Guide covers terminal access, remote commands, and Automation configuration. See the separate Security Guide for security management.</p>
-<p>Version covered: 0.6.4. Revised November 3, 2026.</p>
+<p>Version covered: 0.7.0. Revised December 1, 2026.</p>
 <p>Use the controls shown on your device. Some need specific hardware or configuration. On a computer, hover over an icon button to see its name. On a phone, swipe within a wide table to view its other columns.</p>
 <h2 id="en-section-1" data-heading-key="section-1"><a href="#en-section-1">1. Getting Started</a></h2>
 <h3 id="en-section-2" data-heading-key="section-2"><a href="#en-section-2">Open the WebUI</a></h3>
 <ol><li>Open the device’s web interface (WebUI) using the address provided by your administrator.</li><li>Select “Login” in the upper-right corner.</li><li>Keep <code>admin</code> as the username and enter the admin password supplied with the device.</li><li>Select “Login.” After a successful login, the current username appears in the upper-right corner.</li></ol>
 <p>Logging in with the default password opens a “Security Reminder.” Enter the current password, then enter the new password twice and select “Change Now.” Both new-password entries must match. Select “Later” to close the reminder.</p>
+<p>After changing your password, sign in again with the new one. If the page cannot confirm the change, the new password may already work. Try signing in with it before submitting another change.</p>
+<p>If too many incorrect attempts lock your account, keep the device on and wait 5 minutes. Restarting resets the timer.</p>
 <p>When you have finished, select “Logout” in the upper-right corner. You will need to sign in again to use the device.</p>
 <p>If permission is denied, check the account. If the login has expired, sign in again. Then check the result of the previous operation. Signing in does not repeat an earlier task. Do not immediately upload, delete, or upgrade again.</p>
 <h3 id="en-section-3" data-heading-key="section-3"><a href="#en-section-3">Switch Languages</a></h3>
@@ -942,17 +965,18 @@
 <h2 id="en-section-18" data-heading-key="section-18"><a href="#en-section-18">4. Fan Management</a></h2>
 <aside class="guide-notice"><span>Operational note</span><p>“Fan Control” is on the “System” page. Fan cards show the fans provided by your device. Check the fan number before changing a curve.</p></aside>
 <h3 id="en-section-19" data-heading-key="section-19"><a href="#en-section-19">View Fan Status</a></h3>
-<p>The status bar shows “Effective Temp” and “Current output.” The large percentage is the control setting confirmed by the device, not the measured speed. RPM is the measured speed in revolutions per minute and is hidden without a valid reading. A large <code>--</code> means the current output is unconfirmed.</p>
+<p>The first fan card shows “Effective Temp.” Each card shows the confirmed fan output as a large percentage. The measured speed appears separately in RPM. A percentage of <code>--</code> means the current output is unconfirmed.</p>
 <p>While you drag the manual slider, the value beside it shows the proposed setting. The large percentage continues to show the current output. Release the slider, then check the message and updated reading to confirm the change. If a requested setting differs from the current output, do not assume it has already taken effect.</p>
-<p>Smart mode shows its operating state, such as “Smart Mode,” “Following curve,” protection, or an invalid temperature. It also provides a safety reference, a 45-second forecast, and the rate of temperature change.</p>
+<p>Smart mode adjusts the output in steps. The card shows states such as “Following curve,” “Protection active,” or “Temperature stale.” It can also show “Safety reference,” “45 s forecast,” and the rate of temperature change.</p>
 <p>If the temperature becomes invalid, check that its source is still updating. The device switches to protective control for temperature loss. Select “TTI” for an explanation of Smart thermal control.</p>
 <p>Use the refresh button in the section header to fetch the current state. If adjustment fails or the output is unconfirmed, check the device before deciding whether to retry.</p>
 <h3 id="en-section-20" data-heading-key="section-20"><a href="#en-section-20">Select an Operating Mode</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>Mode</th><th>Purpose</th></tr></thead><tbody><tr><td>“Off”</td><td>Stops the fan.</td></tr><tr><td>“Manual”</td><td>Uses a fixed control percentage set with the 0-100% slider.</td></tr><tr><td>“Curve”</td><td>Follows the configured temperature-to-control-percentage curve.</td></tr><tr><td>“Smart”</td><td>Uses the base curve, temperature trends, and past adjustments to control cooling. Uses protective control when needed.</td></tr></tbody></table></div>
-<p>Stopping a fan or setting a low manual value reduces cooling. Check the load and temperature first, and keep monitoring them. The slider is available only in Manual mode when the current output is confirmed.</p>
+<p>Stopping a fan or setting its output too low reduces cooling. Check the load and temperature before and after changing the setting. Wait for the device to confirm a mode change. The “Speed Adjust” slider appears only in Manual mode. It is disabled when the output is unconfirmed.</p>
+<p>If the page says the mode changed but could not be saved, check the mode and output on the card. A restart may restore the previous mode.</p>
 <h3 id="en-section-21" data-heading-key="section-21"><a href="#en-section-21">Configure a Fan Curve</a></h3>
 <p>Select “Curve” in the Fan Control section header to open “Fan Curve Management.” The “Curve” button inside a card only changes the operating mode.</p>
-<ol><li>Under “Fan,” choose the number to adjust and check it against the System page.</li><li>Under “Temperature variable binding,” add temperature variables and assign weights.</li><li>Select “Bind.” The temperature source is shared by fans in Curve and Smart modes, so changing it affects the fans using that source.</li><li>Add or edit “Curve nodes.” Each curve needs at least 2 nodes and supports up to 10.</li><li>Set “Minimum speed” and “Maximum speed” as control percentages. The minimum must not exceed the maximum.</li><li>Set “Temperature hysteresis” and “Minimum interval.” Hysteresis accepts 0-20°C and reduces frequent adjustments caused by small temperature changes. The interval accepts 500-30000 ms; 1000 ms is 1 second.</li><li>Select “Save curve.” After a successful save, the selected fan switches to Curve mode. To use Smart thermal control, return to the card and select “Smart.”</li></ol>
+<ol><li>Under “Fan,” choose the number to adjust and check it against the System page.</li><li>Under “Temperature variable binding,” add temperature variables and assign weights.</li><li>Select “Bind.” Curve and Smart modes share these temperature sources. If you bind several variables, check that each reading still updates. If one source stops reporting, the remaining readings cannot provide the full weighted temperature.</li><li>Add or edit “Curve nodes.” Each curve needs at least 2 nodes and supports up to 10.</li><li>Set “Minimum speed” and “Maximum speed” as control percentages. The minimum must not exceed the maximum.</li><li>Set “Temperature hysteresis” and “Minimum interval.” Hysteresis accepts 0-20°C and reduces frequent adjustments caused by small temperature changes. The interval accepts 500-30000 ms; 1000 ms is 1 second.</li><li>Select “Save curve.” After a successful save, the selected fan switches to Curve mode. To use Smart thermal control, return to the card and select “Smart.”</li></ol>
 <p>If saving fails, read the message and check the current state before retrying. After unbinding temperature variables, check the effective temperature and fan state as well.</p>
 <aside class="guide-notice"><span>Operational note</span><p>After opening settings or choosing another fan, wait for its current settings to load. If the page says it is showing defaults or an earlier draft, those values do not confirm the device's current settings. Review them before saving. Check the read and save results for temperature bindings too.</p></aside>
 <p>If the message says the fan settings were applied but not fully saved, the current adjustment may already be in effect. A restart may restore earlier settings. Check the actual fan state, confirm that device storage is available, then save again. Do not restart the device just to test whether the save worked.</p>
@@ -1001,11 +1025,12 @@
 <p>The SD Card is removable storage, and SPIFFS is internal device file storage. Select “SD Card” or “SPIFFS” to switch locations. The path at the top shows your current folder. Select a folder name in the path to go back to it.</p>
 <h3 id="en-section-38" data-heading-key="section-38"><a href="#en-section-38">Browse and Manage Files</a></h3>
 <ul><li>Select a folder name to open it.</li><li>Select the download button beside a file to save it to the browser's download location.</li><li>Select the rename button, enter a new name, and confirm.</li><li>Select “New Folder,” enter a folder name, and create it.</li><li>Select the refresh button to reload the current directory and storage state.</li></ul>
-<p>Uploading, deleting, renaming, creating folders, and mounting or unmounting the SD card require a valid login. Reading and downloading protected Automation files also has a root permission check. If access is denied to admin, ask a root user to use the configuration pages. Do not change the path or use another entry to bypass permission checks.</p>
+<p>Sign in to browse or download files. Uploading, deleting, renaming, creating folders, and mounting or unmounting the SD Card require Admin or Root access. Use the relevant configuration page to manage protected settings.</p>
 <h3 id="en-section-39" data-heading-key="section-39"><a href="#en-section-39">Upload Files</a></h3>
 <p>Files can only be uploaded to the SD Card, not SPIFFS. Confirm that the SD Card is mounted first.</p>
 <ol><li>Select “SD Card” and open the folder where you want to upload the files.</li><li>Select “Upload Files.”</li><li>Select one or more files, or drag files into the upload area.</li><li>Review the upload list and remove unwanted files.</li><li>Select “Upload” and wait for each file to show completion.</li></ol>
-<p>Uploading a <code>.tscfg</code> package opens verification and application steps. However, this file-upload page does not yet apply the package's settings. Successful upload or verification does not mean the settings are in effect.</p>
+<p>If file replacement is unconfirmed, check the destination file and the retained copy. Keep temporary files until you have confirmed recovery. Check the files before deciding whether to upload again.</p>
+<p>After you upload a <code>.tscfg</code> package, the page may show the verification result. “Verified” means the package passed the check. This version cannot apply a generic package in one step. Import supported packages from the relevant configuration page.</p>
 <p>Give rule packages to a root user to import on Automation. Ordinary file upload is not a substitute for rule import. See the Security Guide for source and signature guidance for other packages.</p>
 <h3 id="en-section-40" data-heading-key="section-40"><a href="#en-section-40">Batch Operations</a></h3>
 <p>After selecting files or folders, the batch toolbar appears.</p>
@@ -1021,29 +1046,34 @@
 <h2 id="en-section-43" data-heading-key="section-43"><a href="#en-section-43">8. OTA Updates</a></h2>
 <p>On the “System” page, select “OTA Update” in the “Network &amp; Time” section to open “Firmware Upgrade.”</p>
 <aside class="guide-notice"><span>Operational note</span><p>The device reboots during an update, temporarily disconnecting the WebUI. Save active work and keep device power stable before starting. Do not power off the device while update progress is incomplete.</p></aside>
-<h3 id="en-section-44" data-heading-key="section-44"><a href="#en-section-44">First Upgrade from an Older Version to 0.6.3</a></h3>
-<p>The first upgrade from an older storage layout, such as 0.6.2, needs a matched USB / serial package approved by the publisher. Uploading only the firmware or WebUI cannot complete this upgrade. Ask the device administrator or provider to follow the package instructions. Do not erase the whole flash or use an old partition table.</p>
-<p>Save important files before upgrading. The matched tool preserves keys and the SD card; it does not clear configuration on the card. The first startup may still read or migrate existing configuration. Customer delivery follows the “clear old configuration and configure again” procedure. The device administrator or provider must follow the delivery instructions. Do not erase the whole flash yourself or treat preserved files as completed configuration.</p>
+<h3 id="en-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#en-section-upgrade-method">Choose an Upgrade Method</a></h3>
+<p>Back up your settings and important files. Then check which storage layout the device uses.</p>
+<ul><li>If the device uses the layout introduced in 0.6.3, follow the release instructions to upgrade to 0.7.0 through the WebUI. Use <code>TianshanOS.bin</code> and <code>www.bin</code> from the same release.</li><li>If the device still uses an older layout, such as the one in 0.6.2, ask the device administrator or provider to follow the instructions in the 0.7.0 USB / serial upgrade package. A WebUI update cannot migrate that layout.</li><li>If the layout is unknown or the device runs custom firmware, ask the device provider to confirm the upgrade method.</li></ul>
+<h3 id="en-section-44" data-heading-key="section-44"><a href="#en-section-44">First Upgrade from an Older Storage Layout</a></h3>
+<p>The serial upgrade tool preserves the keys and SD Card. The device may read or migrate existing settings on first startup. If your delivery instructions require you to clear old configuration and configure again, ask the device administrator or provider to follow those instructions. Do not erase the whole flash or use an old partition table.</p>
 <p>Keep power connected during the upgrade and first startup. Afterward, check login, networking, fans, lighting, SSH hosts, and Automation rules. Review rules before testing any task that controls power, restarts a device, or runs remote commands.</p>
 <p>The matched package updates both application slots. Do not assume that the other slot still contains the old version. If the root password is lost, use only a recovery method confirmed by the provider to match the 0.6.3 layout. Do not flash an old password-reset image.</p>
 <p>The web update methods below apply only to versions the publisher has approved for OTA. They do not replace the first layout upgrade.</p>
 <h3 id="en-section-45" data-heading-key="section-45"><a href="#en-section-45">Check for Updates from an OTA Server</a></h3>
-<ol><li>Review the “Current Version.” Two 0.6.3 installations can be different revision builds. Check the full version, build time, and publisher's instructions rather than only the first three numbers.</li><li>Enter the OTA server address supplied by an administrator or publisher.</li><li>Select “Save,” then select “Check Update.”</li><li>The page reports “Update Available,” “Already up to date,” an older server version, or an error.</li><li>Confirm the target version, then select “Upgrade Now” or the upgrade control shown by the page.</li><li>Wait for download, installation, and reboot to finish. To cancel, use the “Abort” button when it is available. Not every stage supports cancellation.</li><li>Wait for the page to confirm the firmware after the upgrade. Reconnect to the WebUI and check “Current Version” and device status.</li></ol>
+<ol><li>Check “Current Version.” Two devices showing 0.6.3 can run different builds. Check the full version, build time, and release instructions.</li><li>The default server in 0.7.0 is <code>https://ota.rminte.com</code>. When upgrading from an older version, check the address against the release instructions. To use a server supplied by your administrator, enter it in “OTA Server” and select “Save.” In 0.7.0, clearing the field and saving restores the default.</li><li>Select “Check Update.”</li><li>The page reports “Update Available,” “Already up to date,” an older server version, or an error.</li><li>Confirm the target version, then select “Upgrade Now” or the upgrade control shown by the page.</li><li>Wait for download, installation, and reboot to finish. To cancel, use the “Abort” button when it is available. Not every stage supports cancellation.</li><li>Wait for the page to confirm the firmware after the upgrade. Reconnect to the WebUI and check “Current Version” and device status.</li></ol>
 <p>“Upgrade Progress” shows the current stage in its own section. A 100% reading or a message that files were written does not confirm a completed restart and version check. If the result is unconfirmed or the running firmware differs from the target, keep the message and check the current version. Do not repeat the upgrade without checking. Ask a root user or the provider to investigate if needed.</p>
 <p>When “Also upgrade www” is enabled, the firmware and WebUI are updated in sequence. Use matched firmware and WebUI resources from the same release. If the old interface remains after upgrading, force-refresh the browser and check the version and page again.</p>
+<p>If the firmware was written but the WebUI update failed, check that the matching <code>www.bin</code> is available. If the page offers “Retry WebUI upgrade,” use it to continue the WebUI update.</p>
 <h3 id="en-section-46" data-heading-key="section-46"><a href="#en-section-46">Manual Upgrade</a></h3>
 <p>Expand “Manual Upgrade” and choose one of these methods:</p>
 <ul><li>“Upgrade from URL”: Enter the firmware URL, set “Also upgrade www” according to the release instructions, then select “Upgrade.” Here, www refers to the device’s web-interface resources.</li><li>“Upgrade from SD Card”: Enter a firmware path such as <code>/sdcard/firmware.bin</code>. If “Also upgrade www” is enabled, ensure that <code>www.bin</code> from the same release is in that directory.</li></ul>
 <p>For an upgrade from a URL, “Skip certificate check” skips verification of the HTTPS server certificate. This removes the certificate check used to confirm the download server’s identity. Leave it unchecked for routine updates. If you see a certificate error, ask your administrator to check the server address and certificate.</p>
 <h3 id="en-section-47" data-heading-key="section-47"><a href="#en-section-47">Partition Management and Rollback</a></h3>
-<p>“Partition Management” shows the running partition and other available partitions.</p>
+<p>Sign in to view the running partition and other available partitions under “Partition Management.”</p>
 <ul><li>“Mark Valid” confirms the running version and disables automatic rollback protection for that version. Use it after confirming that the current version operates correctly.</li><li>“Rollback to This Version” selects another bootable version and switches through a reboot. Rollback interrupts current services. Confirm the target version and data compatibility first.</li></ul>
 <p>After the operation and reboot complete, reopen the WebUI and verify the current version and device state.</p>
 <p>Version 0.6.3 changes configuration storage and the device partition layout. Do not return directly to incompatible old firmware. If a downgrade is needed, ask the device provider to confirm a complete firmware, layout, and configuration recovery procedure.</p>
 <p>Rollback does not restore the old configuration format or guarantee that old rules will work.</p>
 <h2 id="en-section-48" data-heading-key="section-48"><a href="#en-section-48">9. Security Management Entry</a></h2>
-<p>Select “Security” in the top navigation to open security management. Use the TianshanOS Security Guide for SSH keys, remote hosts, known-host fingerprints, HTTPS certificates, configuration packages, and account management. These procedures are not repeated here.</p>
+<p>Select “Security” in the top navigation. See the TianshanOS Security Guide for steps on SSH keys, remote hosts, host fingerprints, HTTPS certificates, configuration packages, and account management.</p>
+<p>Root can expand “Account Security” on the “Security” page to manage passwords. Changing the Root password signs out Root. Setting or resetting the Admin password signs out Admin. The current Root login stays active.</p>
 <h3 id="en-section-49" data-heading-key="section-49"><a href="#en-section-49">Failed or Unconfirmed Operations</a></h3>
+<p>If a page fails to load, select “Retry.” If you just submitted an operation, check its result after the page reloads before repeating it.</p>
 <p>A red field error tells you what to correct. Fix it, then save. A cleared error mark does not confirm a successful save; check the message and list.</p>
 <p>Check which operation failed, then read the reason and next step. If the message gives no reason, do not guess.</p>
 <p>Select “Details” when available. Select “Hide” to hide the details. If a × button is shown, select it to dismiss the message. When asking for help, keep a record of the message and details for a root user to check.</p>
@@ -1055,12 +1085,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="ja" hidden>
 <p>このガイドでは、admin アカウントのシステム チェック、デバイス コントロール、ネットワーク、ファイル、およびファームウェアのアップデートについて説明します。ルート操作ガイドでは、端末アクセス、リモート コマンド、および自動化構成について説明します。セキュリティ管理については、別冊の「セキュリティガイド」を参照してください。</p>
-<p>対象バージョン：0.6.4。改訂日：2026 年 11 月 3 日。</p>
+<p>対象バージョン：0.7.0。改訂日：2026 年 12 月 1 日。</p>
 <p>お使いのデバイスに表示されている項目に従って操作してください。項目によっては、特定のハードウェアや設定が必要です。パソコンでは、アイコンにポインターを合わせるとボタン名を確認できます。スマートフォンで表が画面に収まらない場合は、表の中を左右にスワイプすると他の列を確認できます。</p>
 <h2 id="ja-section-1" data-heading-key="section-1"><a href="#ja-section-1">1. はじめに</a></h2>
 <h3 id="ja-section-2" data-heading-key="section-2"><a href="#ja-section-2">WebUI を開く</a></h3>
 <ol><li>管理者から提供されたアドレスを使用して、デバイスの Web インターフェイス (WebUI) を開きます。</li><li>右上隅の「ログイン」を選択します。</li><li>ユーザー名は <code>admin</code> のままにし、デバイスに付属の admin パスワードを入力します。</li><li>「ログイン」を選択します。ログインに成功すると、現在のユーザー名が右上隅に表示されます。</li></ol>
 <p>デフォルトのパスワードでログインすると、「セキュリティリマインダー」が開きます。現在のパスワードを入力し、新しいパスワードを 2 回入力して、「今すぐ変更」を選択します。両方の新しいパスワードのエントリが一致する必要があります。 「後で」を選択してリマインダーを閉じます。</p>
+<p>パスワードを変更したら、新しいパスワードで再度ログインします。変更結果を確認できないと表示されても、新しいパスワードが有効になっている場合があります。変更を再送信する前に、新しいパスワードでログインしてみてください。</p>
+<p>パスワードの入力ミスが続いてアカウントがロックされた場合は、デバイスの電源を入れたまま 5 分待ってから再試行します。再起動すると待ち時間は最初からになります。</p>
 <p>完了したら、右上隅の「ログアウト」を選択します。デバイスを使用するには、再度サインインする必要があります。</p>
 <p>許可が拒否された場合は、アカウントを確認してください。ログインの有効期限が切れている場合は、再度サインインしてください。次に、前の操作の結果を確認します。サインインしても、以前のタスクは繰り返されません。すぐにアップロード、削除、または再度アップグレードしないでください。</p>
 <h3 id="ja-section-3" data-heading-key="section-3"><a href="#ja-section-3">言語を切り替える</a></h3>
@@ -1123,17 +1155,18 @@
 <h2 id="ja-section-18" data-heading-key="section-18"><a href="#ja-section-18">4. ファン管理</a></h2>
 <p>「ファンコントロール」は「システム」ページにあります。ファン カードには、デバイスが提供するファンが表示されます。カーブを変更する前にファン番号を確認してください。</p>
 <h3 id="ja-section-19" data-heading-key="section-19"><a href="#ja-section-19">ファンステータスの表示</a></h3>
-<p>状態バーには「有効温度」と「現在の出力」が表示されます。大きなパーセント表示は、デバイスが設定を確認した調速値です。実測の回転数ではありません。RPM は 1 分間の実測回転数で、有効な測定値がないときは表示されません。大きな表示が <code>--</code> の場合、現在の出力は未確認です。</p>
+<p>最初のファンカードに「有効温度」が表示されます。各カードの大きなパーセント表示は、デバイスが確認した調速値です。実測の回転数は別に RPM で表示されます。パーセント表示が <code>--</code> の場合、現在の出力は未確認です。</p>
 <p>手動スライダーを動かすと、横にこれから設定する値が表示されます。大きなパーセント表示は現在の出力のままです。スライダーを離したら、メッセージと更新された表示で結果を確認してください。要求した値と現在の出力が違う場合は、設定が反映されたと判断しないでください。</p>
-<p>スマート モードでは、「スマート モード」「曲線に従う」「保護中」「温度無効」などの状態を確認できます。安全基準温度、45 秒後の予測温度、温度の変化速度も表示されます。</p>
+<p>スマートモードでは出力が段階的に調整されます。カードには「曲線に従う」「保護中」「温度無効」などの状態が表示されます。安全基準温度、45 秒後の予測温度、温度の上昇速度も表示される場合があります。</p>
 <p>温度が無効になった場合は、そのソースがまだ更新中であることを確認してください。デバイスは温度損失に対する保護制御に切り替わります。 「TTI」を選択すると、スマート温度制御の説明が表示されます。</p>
 <p>セクション ヘッダーの更新ボタンを使用して、現在の状態を取得します。調整に失敗したり、出力が確認できない場合は、機器を確認してから再試行するかどうかを判断してください。</p>
 <h3 id="ja-section-20" data-heading-key="section-20"><a href="#ja-section-20">動作モードの選択</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>モード</th><th>目的</th></tr></thead><tbody><tr><td>「オフ」</td><td>ファンを停止します。</td></tr><tr><td>「マニュアル」</td><td>0 ～ 100% スライダーで設定された固定制御パーセンテージを使用します。</td></tr><tr><td>「カーブ」</td><td>設定された温度対制御パーセンテージ曲線に従います。</td></tr><tr><td>「スマート」</td><td>ベースカーブ、温度傾向、過去の調整を使用して冷却を制御します。必要に応じて保護制御を使用します。</td></tr></tbody></table></div>
-<p>ファンを停止するか、手動値を低く設定すると、冷却が低下します。まず負荷と温度を確認し、常に監視してください。スライダーは、現在の出力が確認されている場合のマニュアルモードでのみ使用できます。</p>
+<p>ファンを停止したり出力を低く設定しすぎたりすると、冷却性能が低下します。変更の前後に負荷と温度を確認してください。モード変更後はデバイスの確認を待ちます。「速度調整」スライダーは手動モードでのみ表示され、現在の出力が未確認の間は操作できません。</p>
+<p>モードは変更されたものの保存できなかったと表示されたら、カードに表示されたモードと出力を確認してください。再起動すると以前のモードに戻る場合があります。</p>
 <h3 id="ja-section-21" data-heading-key="section-21"><a href="#ja-section-21">ファンカーブの構成</a></h3>
 <p>ファン制御セクションのヘッダーで「曲線」を選択し、「ファン曲線管理」を開きます。カード内の「Curve」ボタンは動作モードを変更するだけです。</p>
-<ol><li>「ファン」で調整する数値を選択し、システムページと照らし合わせて確認します。</li><li>「温度変数バインディング」で、温度変数を追加し、重みを割り当てます。</li><li>「バインド」を選択します。温度ソースはカーブ モードとスマート モードのファンによって共有されるため、温度ソースを変更すると、そのソースを使用するファンに影響します。</li><li>「曲線ノード」を追加または編集します。各カーブには少なくとも 2 つのノードが必要で、最大 10 個のノードがサポートされます。</li><li>「最低速度」と「最高速度」を制御パーセンテージとして設定します。最小値が最大値を超えてはなりません。</li><li>「温度ヒステリシス」と「最小インターバル」を設定します。ヒステリシスは 0-20°C で設定でき、温度の小さな変化による頻繁な調整を抑えます。最小インターバルは 500-30000 ms です。1000 ms は 1 秒です。</li><li>「カーブを保存」を選択します。保存が成功すると、選択したファンが曲線モードに切り替わります。スマート温度制御を使用するには、カードに戻って「スマート」を選択します。</li></ol>
+<ol><li>「ファン」で調整する数値を選択し、システムページと照らし合わせて確認します。</li><li>「温度変数バインディング」で、温度変数を追加し、重みを割り当てます。</li><li>「バインド」を選択します。カーブモードとスマートモードでは、この温度ソースを共用します。複数の変数をバインドした場合は、それぞれの測定値が更新されていることを確認してください。いずれかのソースからデータが届かなくなると、残りの測定値だけではそのグループ全体の加重温度を求められません。</li><li>「曲線ノード」を追加または編集します。各カーブには少なくとも 2 つのノードが必要で、最大 10 個のノードがサポートされます。</li><li>「最低速度」と「最高速度」を制御パーセンテージとして設定します。最小値が最大値を超えてはなりません。</li><li>「温度ヒステリシス」と「最小インターバル」を設定します。ヒステリシスは 0-20°C で設定でき、温度の小さな変化による頻繁な調整を抑えます。最小インターバルは 500-30000 ms です。1000 ms は 1 秒です。</li><li>「カーブを保存」を選択します。保存が成功すると、選択したファンが曲線モードに切り替わります。スマート温度制御を使用するには、カードに戻って「スマート」を選択します。</li></ol>
 <p>保存に失敗した場合は、メッセージを読み、現在の状態を確認してから再試行してください。温度変数のバインドを解除した後、実効温度とファンの状態も確認します。</p>
 <p>設定を開くか、別のファンを選択した後、現在の設定が読み込まれるまで待ちます。ページにデフォルトまたは以前のドラフトが表示されていると記載されている場合、それらの値はデバイスの現在の設定を確認するものではありません。保存する前に確認してください。温度バインディングの読み取り結果と保存結果も確認してください。</p>
 <p>ファン設定は適用されたが完全には保存されていないというメッセージが表示された場合は、現在の調整がすでに有効になっている可能性があります。再起動すると以前の設定が復元される場合があります。実際のファンの状態を確認し、デバイスのストレージが利用可能であることを確認してから、再度保存します。保存が機能したかどうかをテストするためだけにデバイスを再起動しないでください。</p>
@@ -1182,11 +1215,12 @@
 <p>SD カードはリムーバブル ストレージであり、SPIFFS は内部デバイス ファイル ストレージです。場所を切り替えるには、「SD カード」または「SPIFFS」を選択します。上部のパスは現在のフォルダーを示しています。パス内のフォルダー名を選択すると、そのフォルダーに戻ります。</p>
 <h3 id="ja-section-38" data-heading-key="section-38"><a href="#ja-section-38">ファイルの参照と管理</a></h3>
 <ul><li>フォルダー名を選択して開きます。</li><li>ファイルの横にあるダウンロード ボタンを選択して、ファイルをブラウザのダウンロード場所に保存します。</li><li>名前変更ボタンを選択し、新しい名前を入力して確認します。</li><li>「新しいフォルダー」を選択し、フォルダー名を入力して作成します。</li><li>[更新] ボタンを選択して、現在のディレクトリとストレージの状態を再ロードします。</li></ul>
-<p>ファイルのアップロード、削除、名前変更、フォルダー作成、SD カードのマウントと解除には、有効なログインが必要です。保護された自動化ファイルの読み取りとダウンロードには root 権限も必要です。admin が拒否された場合は、root ユーザーに設定ページから操作してもらってください。パスや入口を変えて権限確認を回避しないでください。</p>
+<p>ファイルの参照やダウンロードの前にログインしてください。アップロード、削除、名前変更、フォルダー作成、SD カードのマウントまたはマウント解除には Admin または Root の権限が必要です。保護された設定は対応する設定ページで管理します。</p>
 <h3 id="ja-section-39" data-heading-key="section-39"><a href="#ja-section-39">ファイルをアップロードする</a></h3>
 <p>ファイルのアップロード先は SD カードだけです。SPIFFS にはアップロードできません。先に SD カードがマウントされていることを確認してください。</p>
 <ol><li>「SD カード」を選択し、ファイルをアップロードするフォルダーを開きます。</li><li>「ファイルをアップロード」を選択します。</li><li>1 つ以上のファイルを選択するか、ファイルをアップロード領域にドラッグします。</li><li>アップロード リストを確認し、不要なファイルを削除します。</li><li>「アップロード」を選択し、各ファイルが完了を示すまで待ち​​ます。</li></ol>
-<p><code>.tscfg</code> パッケージをアップロードすると、検証と適用の画面が開きます。ただし、このファイル画面からは、パッケージ内の設定をまだ適用できません。アップロードや検証に成功しても、設定が反映されたとは限りません。</p>
+<p>ファイルの置き換え結果を確認できないと表示されたら、置き換え先のファイルと保持された旧ファイルを確認します。復旧を確認するまで一時ファイルは残してください。確認したうえで、再アップロードするか判断します。</p>
+<p><code>.tscfg</code> パッケージのアップロード後、検証結果が表示されることがあります。「検証済み」は検証に合格したことを示します。このバージョンでは汎用パッケージを一括適用できません。対応するパッケージは該当する設定ページからインポートしてください。</p>
 <p>オートメーションにインポートするルール パッケージを root ユーザーに提供します。通常のファイルのアップロードは、ルールのインポートの代わりにはなりません。他のパッケージのソースと署名のガイダンスについては、『セキュリティ ガイド』を参照してください。</p>
 <h3 id="ja-section-40" data-heading-key="section-40"><a href="#ja-section-40">バッチ操作</a></h3>
 <p>ファイルまたはフォルダーを選択すると、バッチ ツールバーが表示されます。</p>
@@ -1202,29 +1236,34 @@
 <h2 id="ja-section-43" data-heading-key="section-43"><a href="#ja-section-43">8. OTA アップデート</a></h2>
 <p>「システム」ページの「ネットワークと時間」セクションで「OTA アップデート」を選択し、「ファームウェアのアップグレード」を開きます。</p>
 <p>アップデート中にデバイスが再起動し、WebUI が一時的に切断されます。アクティブな作業を保存し、開始する前にデバイスの電源を安定させます。アップデートの進行が不完全な間はデバイスの電源を切らないでください。</p>
-<h3 id="ja-section-44" data-heading-key="section-44"><a href="#ja-section-44">旧バージョンから 0.6.3 への初回アップグレード</a></h3>
-<p>0.6.2 など、旧ストレージ構成からの初回アップグレードには、提供元が承認した対応する USB／シリアル用パッケージが必要です。ファームウェアまたは WebUI だけをアップロードしても、アップグレードは完了しません。デバイスの管理者または提供元に、パッケージ内の手順に従った作業を依頼してください。フラッシュ全体を消去したり、古いパーティションテーブルを使用したりしないでください。</p>
-<p>更新前に重要なファイルを保存してください。対応する更新ツールは鍵と SD カードを保持しますが、カード上の設定は消去しません。初回起動では既存設定の読み込みや移行が行われることがあります。顧客への納品は「古い設定を消して再設定する」手順に従います。デバイス管理者や提供元が納品手順を実施してください。自分でフラッシュ全体を消去したり、ファイルが残っているだけで設定が完了したと判断したりしないでください。</p>
+<h3 id="ja-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#ja-section-upgrade-method">アップグレード方法を選ぶ</a></h3>
+<p>設定と重要なファイルをバックアップしてから、デバイスのストレージ構成を確認します。</p>
+<ul><li>0.6.3 で導入されたパーティション構成を使用している場合は、リリースの手順に従って WebUI から 0.7.0 に更新できます。同じリリースの <code>TianshanOS.bin</code> と <code>www.bin</code> を使用してください。</li><li>0.6.2 などの旧パーティション構成を使用している場合は、デバイスの管理者または提供元に 0.7.0 の USB／シリアル更新パッケージの手順に従ってもらってください。WebUI からの更新ではこの構成を移行できません。</li><li>ストレージ構成が不明な場合やカスタムファームウェアを使用している場合は、更新方法を提供元に確認してください。</li></ul>
+<h3 id="ja-section-44" data-heading-key="section-44"><a href="#ja-section-44">旧パーティション構成からの初回アップグレード</a></h3>
+<p>シリアル更新ツールは鍵と SD カードを保持します。初回起動時に既存の設定が読み込まれたり移行されたりする場合があります。納品時の指示で既存の設定を消去して再設定する必要がある場合は、デバイスの管理者または提供元にその手順に従ってもらってください。フラッシュ全体の消去や旧パーティションテーブルの使用は避けてください。</p>
 <p>アップグレード中および最初の起動中は、電源を接続したままにしてください。その後、ログイン、ネットワーク、ファン、照明、SSH ホスト、および自動化ルールを確認します。電源の制御、デバイスの再起動、リモート コマンドの実行などのタスクをテストする前に、ルールを確認してください。</p>
 <p>対応パッケージは両方のアプリケーションスロットを更新します。もう一方のスロットに旧バージョンが残っていると決めつけないでください。root パスワードを忘れた場合は、0.6.3 の構成に対応すると提供元が確認した復旧方法だけを使用してください。旧版のパスワードリセット用イメージを書き込まないでください。</p>
 <p>以下の Web 更新方法は、提供元が OTA でのインストールを承認したバージョンにのみ使用できます。初回のストレージ構成移行の代わりにはなりません。</p>
 <h3 id="ja-section-45" data-heading-key="section-45"><a href="#ja-section-45">OTA サーバーからのアップデートを確認する</a></h3>
-<ol><li>「現在のバージョン」を確認してください。 2 つの 0.6.3 インストールは、異なるリビジョン ビルドにすることができます。最初の 3 つの数字だけではなく、完全なバージョン、ビルド時間、発行者の指示を確認してください。</li><li>管理者または提供元から指定された OTA サーバーのアドレスを入力します。</li><li>「Save」を選び、続けて「Check Update」を選びます。</li><li>新しいバージョンが見つかったか、最新であるか、サーバー側が古いか、またはエラーが表示されます。</li><li>更新先のバージョンを確認し、「Upgrade Now」または画面に表示された更新ボタンを選びます。</li><li>ダウンロード、インストール、再起動の完了を待ちます。中止する場合は、「Abort」ボタンが使用可能なときに操作します。すべての段階で中止できるわけではありません。</li><li>更新後のファームウェアが画面で確認されるまで待ちます。WebUI に再接続し、「Current Version」とデバイスの状態を確認します。</li></ol>
+<ol><li>「現在のバージョン」を確認します。同じ 0.6.3 と表示されるデバイスでも、ビルドが異なる場合があります。完全なバージョン、ビルド時刻、リリースの手順を確認してください。</li><li>0.7.0 の既定のサーバーは <code>https://ota.rminte.com</code> です。旧バージョンから更新する場合は、リリースの手順と画面上のアドレスを照合します。管理者から指定されたサーバーを使う場合は「OTA サーバー」にアドレスを入力し、「Save」を選択します。0.7.0 ではこの欄を空にして保存すると既定値に戻ります。</li><li>「Check Update」を選択します。</li><li>新しいバージョンが見つかったか、最新であるか、サーバー側が古いか、またはエラーが表示されます。</li><li>更新先のバージョンを確認し、「Upgrade Now」または画面に表示された更新ボタンを選びます。</li><li>ダウンロード、インストール、再起動の完了を待ちます。中止する場合は、「Abort」ボタンが使用可能なときに操作します。すべての段階で中止できるわけではありません。</li><li>更新後のファームウェアが画面で確認されるまで待ちます。WebUI に再接続し、「Current Version」とデバイスの状態を確認します。</li></ol>
 <p>「Upgrade Progress」には、現在の段階が専用の領域に表示されます。100% の表示やファイル書き込み完了のメッセージだけでは、再起動とバージョン確認が完了したとはいえません。結果が未確認の場合や、実行中のファームウェアが更新先と異なる場合は、メッセージを控え、現在のバージョンを確認してください。確認せずにアップグレードを繰り返さないでください。必要に応じて root ユーザーまたは提供元に調査を依頼してください。</p>
 <p>「Also upgrade www」を有効にすると、ファームウェアと WebUI が順に更新されます。同じリリースの対応するファームウェアと WebUI リソースを使用してください。更新後も旧画面が表示される場合は、ブラウザーを強制再読み込みし、バージョンと画面を再確認してください。</p>
+<p>ファームウェアの書き込み後に WebUI の更新が失敗した場合は、対応する <code>www.bin</code> が使用できることを確認してください。「WebUI アップグレードを再試行」が表示される場合は、そのボタンで更新を続けられます。</p>
 <h3 id="ja-section-46" data-heading-key="section-46"><a href="#ja-section-46">手動アップグレード</a></h3>
 <p>「手動アップグレード」を展開し、次のいずれかの方法を選択します。</p>
 <ul><li>「URL からアップグレード」: ファームウェアの URL を入力し、リリースの指示に従って「www もアップグレードする」を設定し、「アップグレード」を選択します。ここで、www はデバイスの Web インターフェイス リソースを指します。</li><li>「SD カードからアップグレード」: <code>/sdcard/firmware.bin</code> などのファームウェア パスを入力します。 「www もアップグレードする」が有効になっている場合は、同じリリースの <code>www.bin</code> がそのディレクトリにあることを確認してください。</li></ul>
 <p>URL からのアップグレードの場合、「証明書チェックをスキップ」すると、HTTPS サーバー証明書の検証がスキップされます。これにより、ダウンロード サーバーの ID を確認するために使用される証明書チェックが削除されます。定期的な更新の場合はチェックを外したままにしておきます。証明書エラーが表示された場合は、管理者にサーバー アドレスと証明書を確認するように依頼してください。</p>
 <h3 id="ja-section-47" data-heading-key="section-47"><a href="#ja-section-47">パーティション管理とロールバック</a></h3>
-<p>「パーティション管理」には、実行中のパーティションとその他の使用可能なパーティションが表示されます。</p>
+<p>ログインして「パーティション管理」を開くと、稼働中のパーティションと他の利用可能なパーティションを確認できます。</p>
 <ul><li>「有効としてマーク」は、実行中のバージョンを確認し、そのバージョンの自動ロールバック保護を無効にします。現バージョンで正しく動作することを確認の上、ご利用ください。</li><li>「このバージョンにロールバック」は、別の起動可能なバージョンを選択し、再起動によって切り替えます。ロールバックは現在のサービスを中断します。まずは対象バージョンとデータの互換性を確認してください。</li></ul>
 <p>操作と再起動が完了したら、WebUI を再度開き、現在のバージョンとデバイスの状態を確認します。</p>
 <p>0.6.3 では、設定の保存方式とデバイスのパーティション構成が変更されています。互換性のない旧ファームウェアに直接戻さないでください。ダウングレードが必要な場合は、ファームウェア、構成、設定の復旧方法を含む手順全体をデバイス提供元に確認してください。</p>
 <p>ロールバックしても旧形式の設定が復元されるわけではなく、旧ルールが動作する保証もありません。</p>
 <h2 id="ja-section-48" data-heading-key="section-48"><a href="#ja-section-48">9. セキュリティ管理エントリ</a></h2>
-<p>上部のナビゲーションで [セキュリティ] を選択し、セキュリティ管理を開きます。 SSH キー、リモート ホスト、既知のホストのフィンガープリント、HTTPS 証明書、構成パッケージ、およびアカウント管理については、TianshanOS セキュリティ ガイドを使用してください。これらの手順はここでは繰り返しません。</p>
+<p>上部メニューの「セキュリティ」を選択します。SSH 鍵、リモートホスト、ホストのフィンガープリント、HTTPS 証明書、設定パッケージ、アカウント管理の手順は、TianshanOS セキュリティガイドを参照してください。</p>
+<p>Root は「セキュリティ」ページの「アカウントセキュリティ」を展開してパスワードを管理できます。Root のパスワードを変更すると、Root は再度ログインする必要があります。Admin のパスワードを設定またはリセットすると、Admin は再度ログインする必要があります。現在の Root セッションは引き続き使用できます。</p>
 <h3 id="ja-section-49" data-heading-key="section-49"><a href="#ja-section-49">失敗または未確認の操作</a></h3>
+<p>ページの読み込みに失敗したら「再試行」を選択します。操作を送信した直後なら、再読み込み後に結果を確認してから、その操作を繰り返すか判断してください。</p>
 <p>入力欄に赤いエラーが表示された場合は、指示に従って修正し、保存してください。エラー表示が消えても保存成功を意味するわけではありません。メッセージと一覧を確認してください。</p>
 <p>どの操作が失敗したかを確認し、理由と次の手順を読んでください。理由が表示されていない場合は、推測で対処しないでください。</p>
 <p>「Details」がある場合は選択して詳細を確認します。「Hide」を選ぶと詳細を閉じられます。× ボタンが表示されている場合は、選択するとメッセージを閉じられます。助けを求める場合は、root ユーザーが確認できるようメッセージと詳細を控えておいてください。</p>
@@ -1236,12 +1275,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="ko" hidden>
 <p>이 가이드에서는 admin 계정에 대한 시스템 검사, 장치 제어, 네트워킹, 파일 및 펌웨어 업데이트를 다룹니다. 루트 운영 가이드에서는 터미널 액세스, 원격 명령 및 자동화 구성을 다룹니다. 보안 관리는 별도의 보안 가이드를 참조하세요.</p>
-<p>대상 버전: 0.6.4. 개정일: 2026년 11월 3일.</p>
+<p>대상 버전: 0.7.0. 개정일: 2026년 12월 1일.</p>
 <p>장치에 표시된 컨트롤을 사용하십시오. 일부는 특정 하드웨어나 구성이 필요합니다. 컴퓨터에서는 아이콘 버튼 위로 마우스를 가져가면 해당 이름을 볼 수 있습니다. 휴대전화에서는 넓은 표 내에서 스와이프하여 다른 열을 볼 수 있습니다.</p>
 <h2 id="ko-section-1" data-heading-key="section-1"><a href="#ko-section-1">1. 시작하기</a></h2>
 <h3 id="ko-section-2" data-heading-key="section-2"><a href="#ko-section-2">WebUI 열기</a></h3>
 <ol><li>관리자가 제공한 주소를 사용하여 장치의 웹 인터페이스(WebUI)를 엽니다.</li><li>오른쪽 상단에서 &quot;로그인&quot;을 선택합니다.</li><li><code>admin</code>를 사용자 이름으로 유지하고 장치와 함께 제공된 admin 비밀번호를 입력하십시오.</li><li>&quot;로그인&quot;을 선택합니다. 로그인에 성공하면 현재 사용자 이름이 오른쪽 상단에 나타납니다.</li></ol>
 <p>기본 비밀번호로 로그인하면 &quot;보안 알림&quot;이 열립니다. 현재 비밀번호를 입력한 후 새 비밀번호를 두 번 입력하고 '지금 변경'을 선택하세요. 두 새 비밀번호 항목이 모두 일치해야 합니다. 알림을 닫으려면 “나중에”를 선택하세요.</p>
+<p>비밀번호를 변경한 후에는 새 비밀번호로 다시 로그인하세요. 변경 결과를 확인할 수 없다는 메시지가 나오더라도 새 비밀번호가 이미 적용되었을 수 있습니다. 변경을 다시 제출하기 전에 새 비밀번호로 로그인해 보세요.</p>
+<p>비밀번호를 여러 번 틀려 계정이 잠긴 경우, 기기를 켜 둔 상태로 5분 기다린 후 다시 시도하세요. 재시작하면 대기 시간이 처음부터 다시 시작됩니다.</p>
 <p>작업이 끝나면 오른쪽 상단에 있는 “로그아웃”을 선택하세요. 기기를 사용하려면 다시 로그인해야 합니다.</p>
 <p>권한이 거부된 경우 계정을 확인하세요. 로그인이 만료된 경우 다시 로그인하세요. 그런 다음 이전 작업의 결과를 확인합니다. 로그인해도 이전 작업이 반복되지 않습니다. 즉시 업로드하거나 삭제하거나 다시 업그레이드하지 마세요.</p>
 <h3 id="ko-section-3" data-heading-key="section-3"><a href="#ko-section-3">언어 전환</a></h3>
@@ -1304,17 +1345,18 @@
 <h2 id="ko-section-18" data-heading-key="section-18"><a href="#ko-section-18">4. 팬 관리</a></h2>
 <p>&quot;팬 제어&quot;는 &quot;시스템&quot; 페이지에 있습니다. 팬 카드에는 장치에서 제공하는 팬이 표시됩니다. 곡선을 변경하기 전에 팬 수를 확인하십시오.</p>
 <h3 id="ko-section-19" data-heading-key="section-19"><a href="#ko-section-19">팬 상태 보기</a></h3>
-<p>상태 표시줄에는 “유효 온도”와 “현재 출력”이 표시됩니다. 큰 백분율은 장치가 설정을 확인한 팬 조절값이며, 측정된 회전수가 아닙니다. RPM은 1분 동안의 실제 회전수입니다. 유효한 측정값이 없으면 표시되지 않습니다. 큰 표시가 <code>--</code>이면 현재 출력이 확인되지 않은 상태입니다.</p>
+<p>첫 번째 팬 카드에 “유효 온도”가 표시됩니다. 각 카드의 큰 백분율은 기기가 확인한 팬 출력 설정값입니다. 실제 회전수는 RPM으로 별도 표시됩니다. 백분율이 <code>--</code>이면 현재 출력이 확인되지 않은 상태입니다.</p>
 <p>수동 슬라이더를 움직이면 옆에 설정하려는 값이 표시됩니다. 큰 백분율은 현재 출력을 계속 보여줍니다. 슬라이더를 놓은 뒤 메시지와 갱신된 값을 확인하세요. 요청한 값과 현재 출력이 다르면 설정이 적용됐다고 판단하지 마세요.</p>
-<p>스마트 모드는 “스마트 모드”, “곡선에 따라 작동”, 보호 상태, 유효하지 않은 온도 등의 상태를 표시합니다. 안전 기준 온도, 45초 후 예상 온도, 온도 변화 속도도 확인할 수 있습니다.</p>
+<p>스마트 모드는 출력을 단계적으로 조정합니다. 카드에 “곡선에 따라 작동”, “보호 작동 중”, “온도 데이터 만료” 등의 상태가 표시됩니다. 안전 기준 온도, 45초 후 예상 온도, 온도 상승 속도도 표시될 수 있습니다.</p>
 <p>온도가 유효하지 않게 되면 소스가 계속 업데이트되고 있는지 확인하세요. 장치는 온도 손실에 대한 보호 제어로 전환됩니다. 스마트 열 제어에 대한 설명을 보려면 “TTI”를 선택하세요.</p>
 <p>현재 상태를 가져오려면 섹션 헤더의 새로 고침 버튼을 사용하세요. 조정이 실패하거나 출력이 확인되지 않는 경우, 재시도 여부를 결정하기 전에 장치를 확인하십시오.</p>
 <h3 id="ko-section-20" data-heading-key="section-20"><a href="#ko-section-20">작동 모드 선택</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>모드</th><th>목적</th></tr></thead><tbody><tr><td>&quot;끄기&quot;</td><td>팬을 중지합니다.</td></tr><tr><td>&quot;수동&quot;</td><td>0-100% 슬라이더로 설정된 고정 제어 비율을 사용합니다.</td></tr><tr><td>“곡선”</td><td>구성된 온도-제어 백분율 곡선을 따릅니다.</td></tr><tr><td>“스마트”</td><td>기본 곡선, 온도 추세 및 과거 조정을 사용하여 냉각을 제어합니다. 필요할 때 보호 제어를 사용합니다.</td></tr></tbody></table></div>
-<p>팬을 중지하거나 수동 값을 낮게 설정하면 냉각 성능이 저하됩니다. 부하와 온도를 먼저 확인하고 계속 모니터링하세요. 슬라이더는 현재 출력이 확인된 경우 수동 모드에서만 사용할 수 있습니다.</p>
+<p>팬을 멈추거나 출력을 너무 낮게 설정하면 냉각 성능이 떨어집니다. 변경 전후에 부하와 온도를 확인하세요. 모드를 변경한 후에는 기기의 확인을 기다리세요. “속도 조절” 슬라이더는 수동 모드에서만 표시되며, 현재 출력이 확인되지 않은 상태에서는 조작할 수 없습니다.</p>
+<p>모드는 변경되었지만 저장하지 못했다는 메시지가 나오면 카드에 표시된 모드와 출력을 확인하세요. 다시 시작하면 이전 모드로 돌아갈 수 있습니다.</p>
 <h3 id="ko-section-21" data-heading-key="section-21"><a href="#ko-section-21">팬 곡선 구성</a></h3>
 <p>팬 제어 섹션 헤더에서 &quot;곡선&quot;을 선택하여 &quot;팬 곡선 관리&quot;를 엽니다. 카드 내부의 &quot;곡선&quot; 버튼은 작동 모드만 변경합니다.</p>
-<ol><li>&quot;Fan&quot;에서 조정할 숫자를 선택하고 시스템 페이지에서 확인합니다.</li><li>'온도 변수 바인딩'에서 온도 변수를 추가하고 가중치를 할당합니다.</li><li>&quot;바인딩&quot;을 선택합니다. 온도 소스는 곡선 및 스마트 모드의 팬이 공유하므로 온도 소스를 변경하면 해당 소스를 사용하는 팬에 영향을 줍니다.</li><li>&quot;곡선 노드&quot;를 추가하거나 편집합니다. 각 곡선에는 최소 2 노드가 필요하며 최대 10를 지원합니다.</li><li>&quot;최소 속도&quot;와 &quot;최대 속도&quot;를 제어 비율로 설정합니다. 최소값은 최대값을 초과하면 안 됩니다.</li><li>“온도 히스테리시스”와 “최소 간격”을 설정하세요. 히스테리시스 범위는 0-20°C이며, 작은 온도 변화로 팬이 자주 조절되는 것을 줄입니다. 최소 간격은 500-30000 ms입니다. 1000 ms는 1초입니다.</li><li>&quot;곡선 저장&quot;을 선택합니다. 성공적으로 저장되면 선택한 팬이 곡선 모드로 전환됩니다. 스마트 열 제어를 사용하려면 카드로 돌아가서 '스마트'를 선택하세요.</li></ol>
+<ol><li>&quot;Fan&quot;에서 조정할 숫자를 선택하고 시스템 페이지에서 확인합니다.</li><li>'온도 변수 바인딩'에서 온도 변수를 추가하고 가중치를 할당합니다.</li><li>“바인딩”을 선택합니다. 곡선 모드와 스마트 모드는 이 온도 소스를 공유합니다. 변수를 여러 개 연결할 때는 각각의 측정값이 계속 갱신되는지 확인하세요. 한 소스의 값이 더 이상 갱신되지 않으면 나머지 값만으로는 전체 변수의 가중 온도를 구할 수 없습니다.</li><li>&quot;곡선 노드&quot;를 추가하거나 편집합니다. 각 곡선에는 최소 2 노드가 필요하며 최대 10를 지원합니다.</li><li>&quot;최소 속도&quot;와 &quot;최대 속도&quot;를 제어 비율로 설정합니다. 최소값은 최대값을 초과하면 안 됩니다.</li><li>“온도 히스테리시스”와 “최소 간격”을 설정하세요. 히스테리시스 범위는 0-20°C이며, 작은 온도 변화로 팬이 자주 조절되는 것을 줄입니다. 최소 간격은 500-30000 ms입니다. 1000 ms는 1초입니다.</li><li>&quot;곡선 저장&quot;을 선택합니다. 성공적으로 저장되면 선택한 팬이 곡선 모드로 전환됩니다. 스마트 열 제어를 사용하려면 카드로 돌아가서 '스마트'를 선택하세요.</li></ol>
 <p>저장에 실패하면 메시지를 읽고 현재 상태를 확인한 후 다시 시도하세요. 온도 변수 바인딩을 해제한 후 유효 온도와 팬 상태도 확인하세요.</p>
 <p>설정을 열거나 다른 팬을 선택한 후 현재 설정이 로드될 때까지 기다립니다. 페이지에 기본값이나 이전 초안이 표시되고 있다고 표시되면 해당 값은 장치의 현재 설정을 확인하지 않는 것입니다. 저장하기 전에 검토하세요. 온도 바인딩에 대한 읽기 및 저장 결과도 확인하세요.</p>
 <p>팬 설정이 적용되었지만 완전히 저장되지 않았다는 메시지가 나타나면 현재 조정이 이미 적용되었을 수 있습니다. 다시 시작하면 이전 설정이 복원될 수 있습니다. 실제 팬 상태를 확인하고 기기 저장 공간이 사용 가능한지 확인한 후 다시 저장하세요. 저장이 작동했는지 테스트하기 위해 장치를 다시 시작하지 마십시오.</p>
@@ -1363,11 +1405,12 @@
 <p>SD 카드는 이동식 저장소이고 SPIFFS는 내부 장치 파일 저장소입니다. 위치를 전환하려면 “SD 카드” 또는 “SPIFFS”를 선택하세요. 상단의 경로에는 현재 폴더가 표시됩니다. 경로에서 폴더 이름을 선택하면 해당 폴더로 돌아갑니다.</p>
 <h3 id="ko-section-38" data-heading-key="section-38"><a href="#ko-section-38">파일 찾아보기 및 관리</a></h3>
 <ul><li>폴더 이름을 선택하여 엽니다.</li><li>파일 옆에 있는 다운로드 버튼을 선택하여 브라우저의 다운로드 위치에 저장합니다.</li><li>이름 바꾸기 버튼을 선택하고 새 이름을 입력한 후 확인합니다.</li><li>“새 폴더”를 선택하고 폴더 이름을 입력한 후 생성합니다.</li><li>현재 디렉터리와 저장소 상태를 다시 로드하려면 새로 고침 버튼을 선택하세요.</li></ul>
-<p>파일 업로드, 삭제, 이름 변경, 폴더 생성, SD 카드 마운트와 해제에는 유효한 로그인이 필요합니다. 보호된 자동화 파일의 읽기와 다운로드에는 root 권한도 필요합니다. admin 접근이 거부되면 root 사용자에게 설정 페이지에서 처리해 달라고 요청하세요. 경로나 진입점을 바꿔 권한 검사를 우회하지 마세요.</p>
+<p>파일을 찾아보거나 다운로드하려면 먼저 로그인하세요. 파일 업로드, 삭제, 이름 변경, 폴더 생성, SD 카드 마운트 또는 해제에는 Admin 또는 Root 권한이 필요합니다. 보호된 설정은 해당 설정 페이지에서 관리하세요.</p>
 <h3 id="ko-section-39" data-heading-key="section-39"><a href="#ko-section-39">파일 업로드</a></h3>
 <p>파일은 SD 카드에만 업로드할 수 있습니다. SPIFFS에는 업로드할 수 없습니다. 먼저 SD 카드가 마운트되어 있는지 확인하세요.</p>
 <ol><li>“SD 카드”를 선택하고 파일을 업로드할 폴더를 여세요.</li><li>&quot;파일 업로드&quot;를 선택합니다.</li><li>하나 이상의 파일을 선택하거나 파일을 업로드 영역으로 끌어다 놓습니다.</li><li>업로드 목록을 검토하고 원하지 않는 파일을 제거합니다.</li><li>&quot;업로드&quot;를 선택하고 각 파일이 완료될 때까지 기다립니다.</li></ol>
-<p><code>.tscfg</code> 패키지를 업로드하면 검증과 적용 화면이 열립니다. 하지만 현재 파일 업로드 페이지는 패키지의 설정을 적용하지 않습니다. 업로드나 검증에 성공해도 설정이 적용된 것은 아닙니다.</p>
+<p>파일 교체 결과가 확인되지 않으면 대상 파일과 보관된 이전 사본을 먼저 확인하세요. 복구를 확인할 때까지 임시 파일을 보관하고, 파일을 점검한 후 다시 업로드할지 결정하세요.</p>
+<p><code>.tscfg</code> 패키지를 업로드하면 검증 결과가 표시될 수 있습니다. “검증 완료”는 검사에 통과했다는 뜻입니다. 이 버전에서는 일반 구성 패키지를 한 번에 적용할 수 없습니다. 지원되는 패키지는 해당 설정 페이지에서 가져오세요.</p>
 <p>자동화에서 가져올 수 있도록 root 사용자에게 규칙 패키지를 제공합니다. 일반 파일 업로드는 규칙 가져오기를 대체할 수 없습니다. 다른 패키지에 대한 소스 및 서명 지침은 보안 가이드를 참조하세요.</p>
 <h3 id="ko-section-40" data-heading-key="section-40"><a href="#ko-section-40">배치 작업</a></h3>
 <p>파일이나 폴더를 선택하면 일괄 도구 모음이 나타납니다.</p>
@@ -1383,29 +1426,34 @@
 <h2 id="ko-section-43" data-heading-key="section-43"><a href="#ko-section-43">8. OTA 업데이트</a></h2>
 <p>&quot;시스템&quot; 페이지의 &quot;네트워크 및 시간&quot; 섹션에서 &quot;OTA 업데이트&quot;를 선택하여 &quot;펌웨어 업그레이드&quot;를 엽니다.</p>
 <p>업데이트 중에 장치가 재부팅되어 WebUI 연결이 일시적으로 끊어집니다. 시작하기 전에 활성 작업을 저장하고 장치 전원을 안정적으로 유지하세요. 업데이트 진행이 완료되지 않은 동안 장치의 전원을 끄지 마십시오.</p>
-<h3 id="ko-section-44" data-heading-key="section-44"><a href="#ko-section-44">이전 버전에서 0.6.3으로 처음 업그레이드</a></h3>
-<p>0.6.2와 같은 이전 스토리지 레이아웃의 첫 번째 업그레이드에는 배포자가 승인한 호환 USB/시리얼 패키지가 필요합니다. 펌웨어 또는 WebUI만 업로드하면 이 업그레이드를 완료할 수 없습니다. 장치 관리자나 공급자에게 패키지 지침을 따르도록 요청하세요. 전체 플래시를 지우거나 오래된 파티션 테이블을 사용하지 마십시오.</p>
-<p>업그레이드하기 전에 중요한 파일을 저장하세요. 일치하는 도구는 키와 SD 카드를 보존합니다. 카드의 구성은 지워지지 않습니다. 처음 시작할 때 기존 구성을 읽거나 마이그레이션할 수 있습니다. 고객 배송은 &quot;이전 구성을 지우고 다시 구성&quot; 절차를 따릅니다. 장치 관리자 또는 공급자는 배송 지침을 따라야 합니다. 전체 플래시를 직접 삭제하거나 보존된 파일을 완료된 구성으로 취급하지 마십시오.</p>
+<h3 id="ko-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#ko-section-upgrade-method">업그레이드 방법 선택</a></h3>
+<p>설정과 중요한 파일을 백업한 다음 기기의 저장소 레이아웃을 확인하세요.</p>
+<ul><li>0.6.3에서 도입된 파티션 레이아웃을 사용 중이면 릴리스 안내에 따라 WebUI에서 0.7.0으로 업그레이드할 수 있습니다. 같은 릴리스의 <code>TianshanOS.bin</code>과 <code>www.bin</code>을 사용하세요.</li><li>0.6.2 등 이전 파티션 레이아웃을 사용 중이면 기기 관리자나 공급업체에 0.7.0 USB/시리얼 업그레이드 패키지의 안내에 따라 작업해 달라고 요청하세요. WebUI 업데이트로는 이 레이아웃을 마이그레이션할 수 없습니다.</li><li>레이아웃을 모르거나 사용자 지정 펌웨어를 사용하는 경우 기기 공급업체에 업그레이드 방법을 확인하세요.</li></ul>
+<h3 id="ko-section-44" data-heading-key="section-44"><a href="#ko-section-44">이전 파티션 레이아웃에서 처음 업그레이드</a></h3>
+<p>시리얼 업그레이드 도구는 키와 SD 카드를 보존합니다. 기기가 처음 시작할 때 기존 설정을 읽거나 마이그레이션할 수 있습니다. 납품 안내에서 기존 구성을 지우고 다시 설정하라고 명시하면 기기 관리자나 공급업체에 해당 안내를 따르도록 요청하세요. 플래시 전체를 지우거나 이전 파티션 테이블을 사용하지 마세요.</p>
 <p>업그레이드 및 처음 시작하는 동안 전원을 연결된 상태로 유지하세요. 그런 다음 로그인, 네트워킹, 팬, 조명, SSH 호스트 및 자동화 규칙을 확인하세요. 전원을 제어하거나 장치를 다시 시작하거나 원격 명령을 실행하는 작업을 테스트하기 전에 규칙을 검토하세요.</p>
 <p>일치하는 패키지는 두 애플리케이션 슬롯을 모두 업데이트합니다. 다른 슬롯에 여전히 이전 버전이 포함되어 있다고 가정하지 마십시오. root 비밀번호를 분실한 경우 0.6.3 레이아웃과 일치하도록 공급자가 확인한 복구 방법만 사용하세요. 이전 비밀번호 재설정 이미지를 플래시하지 마세요.</p>
 <p>아래 웹 업데이트 방법은 게시자가 OTA에 대해 승인한 버전에만 적용됩니다. 첫 번째 레이아웃 업그레이드를 대체하지 않습니다.</p>
 <h3 id="ko-section-45" data-heading-key="section-45"><a href="#ko-section-45">OTA 서버에서 업데이트 확인</a></h3>
-<ol><li>&quot;현재 버전&quot;을 검토하십시오. 두 개의 0.6.3 설치는 서로 다른 개정 빌드일 수 있습니다. 처음 세 숫자만 확인하기보다는 정식 버전, 빌드 시간, 게시자의 지침을 확인하세요.</li><li>관리자나 게시자가 제공한 OTA 서버 주소를 입력하세요.</li><li>“Save”를 선택한 다음 “Check Update”를 선택합니다.</li><li>페이지에서는 “Update Available” “Already up to date” 이전 서버 버전 또는 오류를 보고합니다.</li><li>대상 버전을 확인한 다음 “Upgrade Now” 또는 페이지에 표시된 업그레이드 제어를 선택하십시오.</li><li>다운로드, 설치, 재부팅이 완료될 때까지 기다립니다. 취소하려면 사용 가능한 경우 “Abort” 버튼을 사용하십시오. 모든 단계에서 취소가 지원되는 것은 아닙니다.</li><li>업그레이드 후 펌웨어를 확인하는 페이지를 기다립니다. WebUI에 다시 연결하여 “Current Version” 및 장치 상태를 확인하세요.</li></ol>
+<ol><li>“현재 버전”을 확인합니다. 같은 0.6.3으로 표시되는 기기라도 빌드가 다를 수 있습니다. 전체 버전과 빌드 시간, 릴리스 안내를 확인하세요.</li><li>0.7.0의 기본 서버는 <code>https://ota.rminte.com</code>입니다. 이전 버전에서 업그레이드할 때는 화면에 표시된 주소를 릴리스 안내와 대조하세요. 관리자가 제공한 서버를 사용하려면 “OTA 서버”에 주소를 입력하고 “Save”를 선택합니다. 0.7.0에서는 주소를 지우고 저장하면 기본값으로 돌아갑니다.</li><li>“Check Update”를 선택합니다.</li><li>페이지에서는 “Update Available” “Already up to date” 이전 서버 버전 또는 오류를 보고합니다.</li><li>대상 버전을 확인한 다음 “Upgrade Now” 또는 페이지에 표시된 업그레이드 제어를 선택하십시오.</li><li>다운로드, 설치, 재부팅이 완료될 때까지 기다립니다. 취소하려면 사용 가능한 경우 “Abort” 버튼을 사용하십시오. 모든 단계에서 취소가 지원되는 것은 아닙니다.</li><li>업그레이드 후 펌웨어를 확인하는 페이지를 기다립니다. WebUI에 다시 연결하여 “Current Version” 및 장치 상태를 확인하세요.</li></ol>
 <p>“Upgrade Progress”는 자체 섹션에 현재 단계를 표시합니다.100% 읽거나 파일이 작성되었다는 메시지는 재시작 및 버전 확인이 완료되었음을 확인하지 않습니다. 결과가 확인되지 않거나 실행 중인 펌웨어가 대상과 다른 경우 메시지를 유지하고 현재 버전을 확인하십시오. 확인하지 않고 업그레이드를 반복하지 마십시오. 필요한 경우 root 사용자나 공급자에게 조사를 요청하세요.</p>
 <p>“Also upgrade www”가 활성화되면 펌웨어와 WebUI가 순차적으로 업데이트됩니다. 동일한 릴리스의 일치하는 펌웨어 및 WebUI 리소스를 사용하십시오. 업그레이드 후에도 이전 인터페이스가 남아 있는 경우 브라우저를 강제 새로 고침한 후 버전과 페이지를 다시 확인하세요.</p>
+<p>펌웨어 기록은 완료되었지만 WebUI 업데이트가 실패했다면 같은 릴리스의 <code>www.bin</code>을 사용할 수 있는지 확인하세요. 화면에 “WebUI 업그레이드 재시도”가 표시되면 이를 선택해 WebUI 업데이트를 계속할 수 있습니다.</p>
 <h3 id="ko-section-46" data-heading-key="section-46"><a href="#ko-section-46">수동 업그레이드</a></h3>
 <p>&quot;수동 업그레이드&quot;를 확장하고 다음 방법 중 하나를 선택합니다.</p>
 <ul><li>&quot;URL에서 업그레이드&quot;: 펌웨어 URL을 입력하고 릴리스 지침에 따라 &quot;www도 업그레이드&quot;를 설정한 다음 &quot;업그레이드&quot;를 선택합니다. 여기서 www는 장치의 웹 인터페이스 리소스를 나타냅니다.</li><li>&quot;SD 카드에서 업그레이드&quot;: <code>/sdcard/firmware.bin</code>와 같은 펌웨어 경로를 입력합니다. &quot;www도 업그레이드&quot;가 활성화된 경우 동일한 릴리스의 <code>www.bin</code>가 해당 디렉터리에 있는지 확인하십시오.</li></ul>
 <p>URL에서 업그레이드하는 경우 &quot;인증서 확인 건너뛰기&quot;는 HTTPS 서버 인증서 확인을 건너뜁니다. 그러면 다운로드 서버의 신원을 확인하는 데 사용되는 인증서 검사가 제거됩니다. 정기적인 업데이트를 위해서는 선택하지 않은 상태로 두세요. 인증서 오류가 표시되면 관리자에게 서버 주소와 인증서를 확인하도록 요청하세요.</p>
 <h3 id="ko-section-47" data-heading-key="section-47"><a href="#ko-section-47">파티션 관리 및 롤백</a></h3>
-<p>&quot;파티션 관리&quot;는 실행 중인 파티션과 기타 사용 가능한 파티션을 보여줍니다.</p>
+<p>로그인한 후 “파티션 관리”에서 실행 중인 파티션과 사용 가능한 다른 파티션을 확인하세요.</p>
 <ul><li>&quot;유효 표시&quot;는 실행 중인 버전을 확인하고 해당 버전에 대한 자동 롤백 보호를 비활성화합니다. 현재 버전이 정상적으로 동작하는지 확인 후 사용하세요.</li><li>&quot;이 버전으로 롤백&quot;은 부팅 가능한 다른 버전을 선택하고 재부팅을 통해 전환합니다. 롤백은 현재 서비스를 중단시킵니다. 먼저 대상 버전과 데이터 호환성을 확인하세요.</li></ul>
 <p>작업 및 재부팅이 완료된 후 WebUI를 다시 열고 현재 버전과 장치 상태를 확인합니다.</p>
 <p>버전 0.6.3에서는 구성 저장소와 장치 파티션 레이아웃이 변경되었습니다. 호환되지 않는 이전 펌웨어로 직접 돌아가지 마십시오. 다운그레이드가 필요한 경우 장치 제공업체에 전체 펌웨어, 레이아웃 및 구성 복구 절차를 확인하도록 요청하세요.</p>
 <p>롤백은 이전 구성 형식을 복원하거나 이전 규칙의 작동을 보장하지 않습니다.</p>
 <h2 id="ko-section-48" data-heading-key="section-48"><a href="#ko-section-48">9. 보안관리 항목</a></h2>
-<p>상단 탐색에서 &quot;보안&quot;을 선택하여 보안 관리를 엽니다. SSH 키, 원격 호스트, 알려진 호스트 지문, HTTPS 인증서, 구성 패키지 및 계정 관리에 대해서는 TianshanOS 보안 가이드를 사용하세요. 이러한 절차는 여기서 반복되지 않습니다.</p>
+<p>상단 메뉴에서 “보안”을 선택합니다. SSH 키, 원격 호스트, 호스트 지문, HTTPS 인증서, 설정 패키지 및 계정 관리 절차는 TianshanOS 보안 가이드를 참조하세요.</p>
+<p>Root는 “보안” 페이지에서 “계정 보안”을 펼쳐 비밀번호를 관리할 수 있습니다. Root 비밀번호를 변경하면 Root가 로그아웃됩니다. Admin 비밀번호를 설정하거나 재설정하면 Admin이 로그아웃되며, 현재 Root 세션은 유지됩니다.</p>
 <h3 id="ko-section-49" data-heading-key="section-49"><a href="#ko-section-49">실패 또는 확인되지 않은 작업</a></h3>
+<p>페이지를 불러오지 못하면 “다시 시도”를 선택하세요. 작업을 막 제출한 경우에는 페이지를 다시 불러온 후 결과를 확인한 다음 작업을 다시 실행할지 결정하세요.</p>
 <p>빨간색 필드 오류는 수정해야 할 사항을 알려줍니다. 수정한 후 저장하세요. 오류 표시가 지워졌다고 해서 성공적으로 저장되었다는 의미는 아닙니다. 메시지와 목록을 확인하세요.</p>
 <p>어떤 작업이 실패했는지 확인한 뒤 이유와 다음 조치를 읽으세요. 이유가 표시되지 않으면 추측하지 마세요.</p>
 <p>사용 가능한 경우 “Details”를 선택합니다. 세부정보를 숨기려면 “Hide”를 선택하세요. × 버튼이 표시되면 이를 선택하여 메시지를 닫습니다. 도움을 요청할 때 root 사용자가 확인할 수 있도록 메시지와 세부 정보를 기록해 두십시오.</p>
@@ -1417,12 +1465,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="es" hidden>
 <p>Esta guía cubre comprobaciones del sistema, controles de dispositivos, redes, archivos y actualizaciones de firmware para la cuenta admin. La Guía de operaciones raíz cubre el acceso al terminal, los comandos remotos y la configuración de automatización. Consulte la Guía de seguridad separada para conocer la gestión de la seguridad.</p>
-<p>Versión cubierta: 0.6.4. Revisado el 3 de noviembre de 2026.</p>
+<p>Versión cubierta: 0.7.0. Revisión del 1 de diciembre de 2026.</p>
 <p>Utilice los controles que se muestran en su dispositivo. Algunos necesitan hardware o configuración específicos. En una computadora, coloque el cursor sobre un botón con un ícono para ver su nombre. En un teléfono, deslícese dentro de una tabla amplia para ver sus otras columnas.</p>
 <h2 id="es-section-1" data-heading-key="section-1"><a href="#es-section-1">1. Empezando</a></h2>
 <h3 id="es-section-2" data-heading-key="section-2"><a href="#es-section-2">Abra la interfaz de usuario web</a></h3>
 <ol><li>Abra la interfaz web del dispositivo (WebUI) utilizando la dirección proporcionada por su administrador.</li><li>Seleccione &quot;Iniciar sesión&quot; en la esquina superior derecha.</li><li>Mantenga <code>admin</code> como nombre de usuario e ingrese la contraseña admin proporcionada con el dispositivo.</li><li>Seleccione &quot;Iniciar sesión&quot;. Después de iniciar sesión correctamente, el nombre de usuario actual aparece en la esquina superior derecha.</li></ol>
 <p>Al iniciar sesión con la contraseña predeterminada se abre un &quot;Recordatorio de seguridad&quot;. Ingrese la contraseña actual, luego ingrese la nueva contraseña dos veces y seleccione &quot;Cambiar ahora&quot;. Ambas entradas de nueva contraseña deben coincidir. Seleccione &quot;Más tarde&quot; para cerrar el recordatorio.</p>
+<p>Después de cambiar la contraseña, vuelva a iniciar sesión con la nueva. Si la página no puede confirmar el cambio, es posible que la nueva contraseña ya funcione. Pruébela antes de volver a enviar el cambio.</p>
+<p>Si la cuenta se bloquea por demasiados intentos fallidos, deje el dispositivo encendido y espere 5 minutos. Reiniciarlo vuelve a poner el temporizador a cero.</p>
 <p>Cuando haya terminado, seleccione &quot;Cerrar sesión&quot; en la esquina superior derecha. Deberá iniciar sesión nuevamente para usar el dispositivo.</p>
 <p>Si se le niega el permiso, verifique la cuenta. Si el inicio de sesión ha caducado, inicie sesión nuevamente. Luego verifique el resultado de la operación anterior. Iniciar sesión no repite una tarea anterior. No cargue, elimine ni actualice de nuevo inmediatamente.</p>
 <h3 id="es-section-3" data-heading-key="section-3"><a href="#es-section-3">Cambiar idioma</a></h3>
@@ -1485,17 +1535,18 @@
 <h2 id="es-section-18" data-heading-key="section-18"><a href="#es-section-18">4. Gestión de ventiladores</a></h2>
 <aside class="guide-notice"><span>Nota de operación</span><p>&quot;Control del ventilador&quot; está en la página &quot;Sistema&quot;. Las tarjetas de fans muestran los fans proporcionados por su dispositivo. Verifique el número del ventilador antes de cambiar una curva.</p></aside>
 <h3 id="es-section-19" data-heading-key="section-19"><a href="#es-section-19">Ver estado del ventilador</a></h3>
-<p>La barra de estado muestra «Temperatura efectiva» y «Salida actual». El porcentaje grande es el ajuste de regulación confirmado por el dispositivo, no la velocidad medida. RPM indica las revoluciones por minuto medidas y no aparece si no hay una lectura válida. Si el porcentaje muestra <code>--</code>, la salida actual no está confirmada.</p>
+<p>La primera tarjeta de ventilador muestra «Temperatura efectiva». El porcentaje destacado de cada tarjeta indica la salida confirmada del ventilador. La velocidad medida se muestra por separado en RPM. Si el porcentaje aparece como <code>--</code>, la salida actual está sin confirmar.</p>
 <p>Al mover el deslizador manual, el valor situado a su lado muestra el ajuste que va a solicitar. El porcentaje grande sigue mostrando la salida actual. Suelte el deslizador y compruebe el mensaje y el valor actualizado. Si el valor solicitado no coincide con la salida actual, no dé el ajuste por aplicado.</p>
-<p>El modo inteligente muestra su estado: «Modo inteligente», «Siguiendo la curva», protección o temperatura no válida. También muestra la temperatura de referencia de seguridad, la prevista dentro de 45 segundos y la velocidad de cambio de temperatura.</p>
+<p>El modo inteligente ajusta la salida por etapas. La tarjeta muestra estados como «Siguiendo la curva», «Protección activa» o «Temperatura sin actualizar». También puede mostrar la referencia de seguridad, la previsión a 45 segundos y la velocidad de aumento de la temperatura.</p>
 <p>Si la temperatura deja de ser válida, verifique que su fuente aún se esté actualizando. El dispositivo cambia al control de protección en caso de pérdida de temperatura. Seleccione “TTI” para obtener una explicación del control térmico inteligente.</p>
 <p>Utilice el botón de actualización en el encabezado de la sección para obtener el estado actual. Si el ajuste falla o la salida no está confirmada, verifique el dispositivo antes de decidir si desea volver a intentarlo.</p>
 <h3 id="es-section-20" data-heading-key="section-20"><a href="#es-section-20">Seleccione un modo de funcionamiento</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>Propósito de</th><th>Función</th></tr></thead><tbody><tr><td>“Apagado”</td><td>Detiene el ventilador.</td></tr><tr><td>“Manual”</td><td>Utiliza un porcentaje de control fijo establecido con el control deslizante 0-100%.</td></tr><tr><td>“Curva”</td><td>Sigue la curva de porcentaje de temperatura a control configurada.</td></tr><tr><td>“inteligente”</td><td>Utiliza la curva base, las tendencias de temperatura y los ajustes anteriores para controlar el enfriamiento. Utiliza control protector cuando es necesario.</td></tr></tbody></table></div>
-<p>Detener un ventilador o establecer un valor manual bajo reduce la refrigeración. Primero verifique la carga y la temperatura y siga monitoreándolas. El control deslizante solo está disponible en el modo Manual cuando se confirma la salida actual.</p>
+<p>Detener un ventilador o fijar su salida demasiado baja reduce la refrigeración. Compruebe la carga y la temperatura antes y después del cambio. Espere a que el dispositivo confirme el cambio de modo. El control deslizante «Ajuste de velocidad» solo aparece en modo manual y se desactiva mientras la salida esté sin confirmar.</p>
+<p>Si la página avisa de que el modo cambió pero no pudo guardarse, compruebe el modo y la salida en la tarjeta. Un reinicio puede restaurar el modo anterior.</p>
 <h3 id="es-section-21" data-heading-key="section-21"><a href="#es-section-21">Configurar una curva de ventilador</a></h3>
 <p>Seleccione &quot;Curva&quot; en el encabezado de la sección Control del ventilador para abrir &quot;Gestión de la curva del ventilador&quot;. El botón “Curva” dentro de una tarjeta solo cambia el modo de funcionamiento.</p>
-<ol><li>En &quot;Ventilador&quot;, elija el número que desea ajustar y compárelo con la página Sistema.</li><li>En “Enlace de variable de temperatura”, agregue variables de temperatura y asigne pesos.</li><li>Seleccione &quot;Enlazar&quot;. La fuente de temperatura es compartida por los ventiladores en los modos Curva e Inteligente, por lo que cambiarla afecta a los ventiladores que usan esa fuente.</li><li>Agregue o edite “Nodos de curva”. Cada curva necesita al menos nodos 2 y admite hasta 10.</li><li>Establezca “Velocidad mínima” y “Velocidad máxima” como porcentajes de control. El mínimo no debe exceder el máximo.</li><li>Ajuste «Histéresis de temperatura» e «Intervalo mínimo». La histéresis admite 0-20°C y evita ajustes frecuentes ante pequeños cambios de temperatura. El intervalo admite 500-30000 ms. 1000 ms equivalen a 1 segundo.</li><li>Seleccione &quot;Guardar curva&quot;. Después de guardar correctamente, el ventilador seleccionado cambia al modo Curva. Para utilizar el control térmico inteligente, regrese a la tarjeta y seleccione &quot;Inteligente&quot;.</li></ol>
+<ol><li>En &quot;Ventilador&quot;, elija el número que desea ajustar y compárelo con la página Sistema.</li><li>En “Enlace de variable de temperatura”, agregue variables de temperatura y asigne pesos.</li><li>Seleccione «Enlazar». Los modos de curva e inteligente comparten estas fuentes de temperatura. Si enlaza varias variables, compruebe que todas se sigan actualizando. Si una fuente deja de enviar datos, las demás lecturas ya no permiten calcular la temperatura ponderada del conjunto completo.</li><li>Agregue o edite “Nodos de curva”. Cada curva necesita al menos nodos 2 y admite hasta 10.</li><li>Establezca “Velocidad mínima” y “Velocidad máxima” como porcentajes de control. El mínimo no debe exceder el máximo.</li><li>Ajuste «Histéresis de temperatura» e «Intervalo mínimo». La histéresis admite 0-20°C y evita ajustes frecuentes ante pequeños cambios de temperatura. El intervalo admite 500-30000 ms. 1000 ms equivalen a 1 segundo.</li><li>Seleccione &quot;Guardar curva&quot;. Después de guardar correctamente, el ventilador seleccionado cambia al modo Curva. Para utilizar el control térmico inteligente, regrese a la tarjeta y seleccione &quot;Inteligente&quot;.</li></ol>
 <p>Si falla el guardado, lea el mensaje y verifique el estado actual antes de volver a intentarlo. Después de desvincular las variables de temperatura, verifique también la temperatura efectiva y el estado del ventilador.</p>
 <aside class="guide-notice"><span>Nota de operación</span><p>Después de abrir los ajustes o elegir otro ventilador, espere a que se cargue su configuración. Si se muestran valores predeterminados o un borrador anterior, no los tome como los valores actuales del dispositivo. Revíselos antes de guardar. Compruebe también los resultados de lectura y guardado de las asociaciones de temperatura.</p></aside>
 <p>Si el mensaje dice que la configuración del ventilador se aplicó pero no se guardó por completo, es posible que el ajuste actual ya esté vigente. Un reinicio puede restaurar la configuración anterior. Verifique el estado real del ventilador, confirme que el almacenamiento del dispositivo esté disponible y luego guarde nuevamente. No reinicie el dispositivo solo para probar si el guardado funcionó.</p>
@@ -1544,11 +1595,12 @@
 <p>La tarjeta SD es un almacenamiento extraíble y SPIFFS es un almacenamiento de archivos interno del dispositivo. Seleccione “Tarjeta SD” o “SPIFFS” para cambiar de ubicación. La ruta en la parte superior muestra su carpeta actual. Seleccione un nombre de carpeta en la ruta para volver a ella.</p>
 <h3 id="es-section-38" data-heading-key="section-38"><a href="#es-section-38">Explorar y administrar archivos</a></h3>
 <ul><li>Seleccione un nombre de carpeta para abrirla.</li><li>Seleccione el botón de descarga al lado de un archivo para guardarlo en la ubicación de descarga del navegador.</li><li>Seleccione el botón de cambio de nombre, ingrese un nuevo nombre y confirme.</li><li>Seleccione “Nueva carpeta”, ingrese un nombre de carpeta y créela.</li><li>Seleccione el botón Actualizar para recargar el directorio actual y el estado de almacenamiento.</li></ul>
-<p>Subir archivos, eliminarlos, renombrarlos, crear carpetas y montar o desmontar la tarjeta SD requiere una sesión válida. Leer y descargar archivos protegidos de Automatización también requiere permiso root. Si se deniega el acceso a admin, pida a root que use las páginas de configuración. No cambie la ruta ni use otra entrada para eludir los permisos.</p>
+<p>Inicie sesión para explorar o descargar archivos. Subir, eliminar y renombrar archivos, crear carpetas y montar o desmontar la tarjeta SD requiere permisos de Admin o Root. Gestione los ajustes protegidos desde la página de configuración correspondiente.</p>
 <h3 id="es-section-39" data-heading-key="section-39"><a href="#es-section-39">Cargar archivos</a></h3>
 <p>Los archivos solo se pueden subir a la tarjeta SD, no a SPIFFS. Compruebe primero que la tarjeta SD esté montada.</p>
 <ol><li>Seleccione «Tarjeta SD» y abra la carpeta donde desea subir los archivos.</li><li>Seleccione &quot;Cargar archivos&quot;.</li><li>Seleccione uno o más archivos o arrastre archivos al área de carga.</li><li>Revise la lista de carga y elimine archivos no deseados.</li><li>Seleccione &quot;Cargar&quot; y espere a que cada archivo muestre su finalización.</li></ol>
-<p>Al subir un paquete <code>.tscfg</code>, se abren los pasos de verificación y aplicación. Esta página de archivos todavía no aplica los ajustes del paquete. Que la carga o la verificación se complete no significa que los ajustes estén activos.</p>
+<p>Si no se confirma el reemplazo de un archivo, compruebe el archivo de destino y la copia anterior conservada. Guarde los archivos temporales hasta confirmar la recuperación. Revise los archivos antes de decidir si debe volver a subirlos.</p>
+<p>Tras subir un paquete <code>.tscfg</code>, la página puede mostrar el resultado de la verificación. «Verificado» indica que el paquete ha superado la comprobación. En esta versión, los paquetes genéricos no se pueden aplicar en un solo paso. Importe los paquetes compatibles desde la página de configuración correspondiente.</p>
 <p>Proporciona paquetes de reglas a un usuario de root para importarlos en Automatización. La carga normal de archivos no sustituye a la importación de reglas. Consulte la Guía de seguridad para obtener orientación sobre fuentes y firmas para otros paquetes.</p>
 <h3 id="es-section-40" data-heading-key="section-40"><a href="#es-section-40">Operaciones por lotes</a></h3>
 <p>Después de seleccionar archivos o carpetas, aparece la barra de herramientas por lotes.</p>
@@ -1564,29 +1616,34 @@
 <h2 id="es-section-43" data-heading-key="section-43"><a href="#es-section-43">8. Actualizaciones de OTA</a></h2>
 <p>En la página &quot;Sistema&quot;, seleccione &quot;Actualización OTA&quot; en la sección &quot;Red y hora&quot; para abrir &quot;Actualización de firmware&quot;.</p>
 <aside class="guide-notice"><span>Nota de operación</span><p>El dispositivo se reinicia durante una actualización, desconectando temporalmente la WebUI. Guarde el trabajo activo y mantenga estable la energía del dispositivo antes de comenzar. No apague el dispositivo mientras el progreso de la actualización esté incompleto.</p></aside>
-<h3 id="es-section-44" data-heading-key="section-44"><a href="#es-section-44">Primera actualización de una versión anterior a 0.6.3</a></h3>
-<p>La primera actualización desde una estructura de almacenamiento anterior, como 0.6.2, necesita un paquete USB/serial compatible aprobado por el proveedor. Cargar solo el firmware o WebUI no puede completar esta actualización. Pídale al administrador o proveedor del dispositivo que siga las instrucciones del paquete. No borre toda la memoria flash ni utilice una tabla de particiones antigua.</p>
-<p>Guarde los archivos importantes antes de actualizar. La herramienta combinada conserva las claves y la tarjeta SD; No borra la configuración de la tarjeta. El primer inicio aún puede leer o migrar la configuración existente. La entrega al cliente sigue el procedimiento de “borrar la configuración anterior y configurarla nuevamente”. El administrador o proveedor del dispositivo debe seguir las instrucciones de entrega. No borre toda la memoria flash usted mismo ni trate los archivos conservados como una configuración completa.</p>
+<h3 id="es-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#es-section-upgrade-method">Elegir un método de actualización</a></h3>
+<p>Haga una copia de seguridad de los ajustes y los archivos importantes. Después, compruebe qué esquema de almacenamiento usa el dispositivo.</p>
+<ul><li>Si el dispositivo usa el esquema de particiones introducido en 0.6.3, siga las instrucciones de la versión para actualizar a 0.7.0 desde la WebUI. Use <code>TianshanOS.bin</code> y <code>www.bin</code> de la misma versión.</li><li>Si todavía usa un esquema anterior, como el de 0.6.2, pida al administrador o proveedor del dispositivo que siga las instrucciones del paquete de actualización por USB o puerto serie de 0.7.0. La actualización desde la WebUI no puede migrar ese esquema.</li><li>Si desconoce el esquema o el dispositivo usa firmware personalizado, pida al proveedor que confirme cómo actualizarlo.</li></ul>
+<h3 id="es-section-44" data-heading-key="section-44"><a href="#es-section-44">Primera actualización desde un esquema de particiones anterior</a></h3>
+<p>La herramienta de actualización por puerto serie conserva las claves y la tarjeta SD. En el primer arranque, el dispositivo puede leer o migrar los ajustes existentes. Si las instrucciones de entrega requieren borrar la configuración anterior y volver a configurar el dispositivo, pida al administrador o proveedor que las siga. Evite borrar toda la memoria flash o usar una tabla de particiones anterior.</p>
 <p>Mantenga la alimentación conectada durante la actualización y el primer inicio. Luego, verifique el inicio de sesión, las redes, los ventiladores, la iluminación, los hosts SSH y las reglas de automatización. Revise las reglas antes de probar cualquier tarea que controle la energía, reinicie un dispositivo o ejecute comandos remotos.</p>
 <p>El paquete compatible actualiza ambas ranuras de aplicaciones. No asuma que la otra ranura todavía contiene la versión anterior. Si se pierde la contraseña root, utilice únicamente un método de recuperación confirmado por el proveedor para que coincida con la estructura de 0.6.3. No instale una imagen antigua para restablecer la contraseña.</p>
 <p>Los métodos de actualización web que aparecen a continuación se aplican únicamente a las versiones que el proveedor ha aprobado para OTA. No sustituyen la primera actualización de la estructura de almacenamiento.</p>
 <h3 id="es-section-45" data-heading-key="section-45"><a href="#es-section-45">Buscar actualizaciones desde un servidor OTA</a></h3>
-<ol><li>Revise la “Versión actual”. Dos instalaciones de 0.6.3 pueden ser versiones de revisión diferentes. Consulte la versión completa, el tiempo de compilación y las instrucciones del editor en lugar de solo los tres primeros números.</li><li>Introduzca la dirección del servidor OTA proporcionada por un administrador o proveedor.</li><li>Seleccione “Save” y luego seleccione “Check Update”.</li><li>La página informa “Update Available” “Already up to date” de una versión anterior del servidor o de un error.</li><li>Confirme la versión de destino, luego seleccione “Upgrade Now” o el control de actualización que se muestra en la página.</li><li>Espere a que finalice la descarga, la instalación y el reinicio. Para cancelar utilice el botón “Abort” cuando esté disponible. No todas las etapas admiten la cancelación.</li><li>Espere a que la página confirme el firmware después de la actualización. Vuelva a conectarse al WebUI y verifique el “Current Version” y el estado del dispositivo.</li></ol>
+<ol><li>Compruebe la «Versión actual». Dos dispositivos que indican 0.6.3 pueden usar compilaciones diferentes. Compruebe la versión completa, la hora de compilación y las instrucciones de la versión.</li><li>El servidor predeterminado en 0.7.0 es <code>https://ota.rminte.com</code>. Si actualiza desde una versión anterior, coteje la dirección con las instrucciones de la versión. Para usar un servidor indicado por el administrador, escriba la dirección en «Servidor OTA» y seleccione «Save». En 0.7.0, puede restaurar la dirección predeterminada al vaciar el campo y guardar.</li><li>Seleccione «Check Update».</li><li>La página informa “Update Available” “Already up to date” de una versión anterior del servidor o de un error.</li><li>Confirme la versión de destino, luego seleccione “Upgrade Now” o el control de actualización que se muestra en la página.</li><li>Espere a que finalice la descarga, la instalación y el reinicio. Para cancelar utilice el botón “Abort” cuando esté disponible. No todas las etapas admiten la cancelación.</li><li>Espere a que la página confirme el firmware después de la actualización. Vuelva a conectarse al WebUI y verifique el “Current Version” y el estado del dispositivo.</li></ol>
 <p>“Upgrade Progress” muestra la etapa actual en su propia sección. Una lectura del 100% o un mensaje de que se escribieron archivos no confirma que se haya completado el reinicio y la verificación de la versión. Si el resultado no está confirmado o el firmware en ejecución difiere del objetivo, conserve el mensaje y verifique la versión actual. No repita la actualización sin verificar. Pídale a un usuario de root o al proveedor que investigue si es necesario.</p>
 <p>Cuando “Also upgrade www” está habilitado, el firmware y WebUI se actualizan en secuencia. Utilice firmware coincidente y recursos WebUI de la misma versión. Si la interfaz anterior permanece después de la actualización, fuerce la actualización del navegador y verifique la versión y la página nuevamente.</p>
+<p>Si se escribió el firmware pero falló la actualización de la WebUI, compruebe que el archivo <code>www.bin</code> correspondiente esté disponible. Si aparece la opción de reintentar la actualización de la WebUI, úsela para continuar.</p>
 <h3 id="es-section-46" data-heading-key="section-46"><a href="#es-section-46">Actualización manual</a></h3>
 <p>Expanda “Actualización manual” y elija uno de estos métodos:</p>
 <ul><li>“Actualizar desde URL”: Ingrese la URL del firmware, configure “Actualizar también www” de acuerdo con las instrucciones de la versión y luego seleccione “Actualizar”. Aquí, www se refiere a los recursos de la interfaz web del dispositivo.</li><li>“Actualización desde tarjeta SD”: Ingrese una ruta de firmware como <code>/sdcard/firmware.bin</code>. Si está habilitado &quot;Actualizar también www&quot;, asegúrese de que <code>www.bin</code> de la misma versión esté en ese directorio.</li></ul>
 <p>Para una actualización desde una URL, &quot;Omitir verificación de certificado&quot; omite la verificación del certificado del servidor HTTPS. Esto elimina la verificación del certificado utilizada para confirmar la identidad del servidor de descarga. Déjelo sin marcar para actualizaciones de rutina. Si ve un error de certificado, solicite a su administrador que verifique la dirección del servidor y el certificado.</p>
 <h3 id="es-section-47" data-heading-key="section-47"><a href="#es-section-47">Gestión de particiones y reversión</a></h3>
-<p>“Administración de particiones” muestra la partición en ejecución y otras particiones disponibles.</p>
+<p>Inicie sesión para ver la partición en uso y las demás particiones disponibles en «Administración de particiones».</p>
 <ul><li>“Marcar válido” confirma la versión en ejecución y deshabilita la protección de reversión automática para esa versión. Úselo después de confirmar que la versión actual funciona correctamente.</li><li>“Revertir a esta versión” selecciona otra versión de arranque y cambia mediante un reinicio. La reversión interrumpe los servicios actuales. Primero confirme la versión de destino y la compatibilidad de datos.</li></ul>
 <p>Una vez completada la operación y el reinicio, vuelva a abrir la WebUI y verifique la versión actual y el estado del dispositivo.</p>
 <p>La versión 0.6.3 cambia el almacenamiento de configuración y el diseño de la partición del dispositivo. No vuelva directamente a una versión anterior de firmware incompatible. Si necesita volver a una versión anterior, solicite al proveedor del dispositivo que confirme un procedimiento completo de recuperación de firmware, diseño y configuración.</p>
 <p>La reversión no restaura el formato de configuración anterior ni garantiza que las reglas antiguas funcionen.</p>
 <h2 id="es-section-48" data-heading-key="section-48"><a href="#es-section-48">9. Entrada de gestión de seguridad</a></h2>
-<p>Seleccione &quot;Seguridad&quot; en la navegación superior para abrir la administración de seguridad. Utilice la Guía de seguridad TianshanOS para claves SSH, hosts remotos, huellas digitales de host conocidos, certificados HTTPS, paquetes de configuración y administración de cuentas. Estos procedimientos no se repiten aquí.</p>
+<p>Seleccione «Seguridad» en la barra superior. La Guía de seguridad de TianshanOS explica cómo gestionar las claves SSH, los hosts remotos, las huellas de host, los certificados HTTPS, los paquetes de configuración y las cuentas.</p>
+<p>Root puede desplegar «Seguridad de la cuenta» en la página «Seguridad» para gestionar las contraseñas. Si se cambia la contraseña de Root, Root debe volver a iniciar sesión. Si se establece o restablece la contraseña de Admin, Admin debe volver a iniciar sesión. La sesión actual de Root permanece activa.</p>
 <h3 id="es-section-49" data-heading-key="section-49"><a href="#es-section-49">Operaciones fallidas o no confirmadas</a></h3>
+<p>Si una página no se carga, seleccione «Reintentar». Si acaba de enviar una operación, compruebe el resultado cuando la página vuelva a cargar antes de repetirla.</p>
 <p>Un error en el campo rojo le indica qué corregir. Arréglelo y luego guárdelo. Una marca de error borrada no confirma que se haya guardado correctamente; revisa el mensaje y la lista.</p>
 <p>Compruebe qué operación falló y lea el motivo y el siguiente paso. Si el mensaje no da un motivo, no lo suponga.</p>
 <p>Seleccione “Details” cuando esté disponible. Seleccione “Hide” para ocultar los detalles. Si se muestra un botón ×, selecciónelo para descartar el mensaje. Cuando solicite ayuda, mantenga un registro del mensaje y los detalles para que un usuario de root los revise.</p>
@@ -1598,12 +1655,14 @@
 
           <article class="guide-article lang-pane" data-lang-pane="fr" hidden>
 <p>Ce guide couvre les vérifications du système, les contrôles des appareils, la mise en réseau, les fichiers et les mises à jour du micrologiciel pour le compte admin. Le Guide des opérations racine couvre l'accès au terminal, les commandes à distance et la configuration de l'automatisation. Consultez le Guide de sécurité séparé pour la gestion de la sécurité.</p>
-<p>Version couverte : 0.6.4. Révisé le 3 novembre 2026.</p>
+<p>Version couverte : 0.7.0. Révision du 1er décembre 2026.</p>
 <p>Utilisez les commandes affichées sur votre appareil. Certains nécessitent un matériel ou une configuration spécifique. Sur un ordinateur, passez la souris sur un bouton icône pour voir son nom. Sur un téléphone, faites glisser votre doigt dans un large tableau pour afficher ses autres colonnes.</p>
 <h2 id="fr-section-1" data-heading-key="section-1"><a href="#fr-section-1">1. Commencer</a></h2>
 <h3 id="fr-section-2" data-heading-key="section-2"><a href="#fr-section-2">Ouvrez l'interface Web</a></h3>
 <ol><li>Ouvrez l'interface Web de l'appareil (WebUI) à l'aide de l'adresse fournie par votre administrateur.</li><li>Sélectionnez « Connexion » dans le coin supérieur droit.</li><li>Conservez <code>admin</code> comme nom d'utilisateur et saisissez le mot de passe admin fourni avec l'appareil.</li><li>Sélectionnez « Connexion ». Après une connexion réussie, le nom d'utilisateur actuel apparaît dans le coin supérieur droit.</li></ol>
 <p>La connexion avec le mot de passe par défaut ouvre un « rappel de sécurité ». Saisissez le mot de passe actuel, puis saisissez le nouveau mot de passe deux fois et sélectionnez « Modifier maintenant ». Les deux entrées de nouveau mot de passe doivent correspondre. Sélectionnez « Plus tard » pour fermer le rappel.</p>
+<p>Après avoir changé le mot de passe, reconnectez-vous avec le nouveau. Si la page ne peut pas confirmer le changement, le nouveau mot de passe est peut-être déjà actif. Essayez de vous connecter avec celui-ci avant de soumettre une nouvelle demande.</p>
+<p>Si plusieurs tentatives incorrectes bloquent le compte, laissez l’appareil allumé et attendez 5 minutes. Un redémarrage remet le compteur à zéro.</p>
 <p>Lorsque vous avez terminé, sélectionnez « Déconnexion » dans le coin supérieur droit. Vous devrez vous reconnecter pour utiliser l'appareil.</p>
 <p>Si l’accès est refusé, vérifiez le compte. Si la session a expiré, reconnectez-vous, puis vérifiez le résultat de l’opération précédente. Se reconnecter ne relance pas la tâche. Ne répétez pas aussitôt un envoi de fichier, une suppression ou une mise à jour.</p>
 <h3 id="fr-section-3" data-heading-key="section-3"><a href="#fr-section-3">Changer de langue</a></h3>
@@ -1666,17 +1725,18 @@
 <h2 id="fr-section-18" data-heading-key="section-18"><a href="#fr-section-18">4. Gestion des ventilateurs</a></h2>
 <aside class="guide-notice"><span>Note d’utilisation</span><p>« Contrôle du ventilateur » se trouve sur la page « Système ». Les cartes de ventilateur montrent les ventilateurs fournis par votre appareil. Vérifiez le numéro du ventilateur avant de modifier une courbe.</p></aside>
 <h3 id="fr-section-19" data-heading-key="section-19"><a href="#fr-section-19">Afficher l'état du ventilateur</a></h3>
-<p>La barre d’état affiche « Température effective » et « Sortie actuelle ». Le grand pourcentage indique le réglage de régulation confirmé par l’appareil, pas la vitesse mesurée. RPM indique le nombre de tours par minute mesuré et reste masqué sans mesure valide. Si le grand affichage indique <code>--</code>, la sortie actuelle n’est pas confirmée.</p>
+<p>La première carte de ventilateur affiche la « Température effective ». Le pourcentage affiché en grand sur chaque carte indique la sortie confirmée du ventilateur. La vitesse mesurée est affichée séparément en tr/min (RPM). Un pourcentage affiché comme <code>--</code> signifie que la sortie actuelle reste à confirmer.</p>
 <p>Lorsque vous déplacez le curseur manuel, la valeur à côté indique le réglage que vous allez demander. Le grand pourcentage indique toujours la sortie actuelle. Relâchez le curseur, puis vérifiez le message et la valeur actualisée. Si la demande et la sortie actuelle diffèrent, ne considérez pas le réglage comme appliqué.</p>
-<p>Le mode intelligent affiche son état : « Mode intelligent », « Suivi de la courbe », protection ou température non valide. Il affiche aussi la température de référence de sécurité, la température prévue dans 45 secondes et la vitesse de variation de la température.</p>
+<p>En mode intelligent, la sortie est ajustée par paliers. La carte affiche des états tels que « Suivi de la courbe », « Protection active » ou « Température non actualisée ». Elle peut aussi afficher la référence de sécurité, la prévision à 45 secondes et la vitesse de montée en température.</p>
 <p>Si la température devient invalide, vérifier que sa source est toujours à jour. L'appareil passe en contrôle de protection contre la perte de température. Sélectionnez « TTI » pour une explication du contrôle thermique intelligent.</p>
 <p>Utilisez le bouton d'actualisation dans l'en-tête de section pour récupérer l'état actuel. Si le réglage échoue ou si la sortie n'est pas confirmée, vérifiez l'appareil avant de décider de réessayer.</p>
 <h3 id="fr-section-20" data-heading-key="section-20"><a href="#fr-section-20">Sélectionnez un mode de fonctionnement</a></h3>
 <div class="guide-table-wrap"><table><thead><tr><th>Mode</th><th>Objectif</th></tr></thead><tbody><tr><td>« Désactivé »</td><td>Arrête le ventilateur.</td></tr><tr><td>« Manuel »</td><td>Utilise un pourcentage de contrôle fixe défini avec le curseur 0-100%.</td></tr><tr><td>« Courbe »</td><td>Suit la courbe configurée entre la température et le pourcentage de contrôle.</td></tr><tr><td>« Intelligent »</td><td>Utilise la courbe de base, les tendances de température et les ajustements passés pour contrôler le refroidissement. Utilise un contrôle de protection en cas de besoin.</td></tr></tbody></table></div>
-<p>L'arrêt d'un ventilateur ou le réglage d'une valeur manuelle basse réduit le refroidissement. Vérifiez d’abord la charge et la température et continuez à les surveiller. Le curseur est disponible uniquement en mode manuel lorsque la sortie actuelle est confirmée.</p>
+<p>Arrêter un ventilateur ou régler sa sortie trop bas réduit le refroidissement. Vérifiez la charge et la température avant et après le réglage. Attendez que l’appareil confirme le changement de mode. Le curseur de réglage de la vitesse s’affiche uniquement en mode manuel et reste désactivé tant que la sortie actuelle reste à confirmer.</p>
+<p>Si la page indique que le mode a changé sans pouvoir être enregistré, vérifiez le mode et la sortie sur la carte. Un redémarrage peut rétablir le mode précédent.</p>
 <h3 id="fr-section-21" data-heading-key="section-21"><a href="#fr-section-21">Configurer une courbe de ventilateur</a></h3>
 <p>Sélectionnez « Courbe » dans l'en-tête de la section Contrôle du ventilateur pour ouvrir « Gestion des courbes de ventilateur ». Le bouton « Courbe » à l’intérieur d’une carte change uniquement le mode de fonctionnement.</p>
-<ol><li>Sous « Ventilateur », choisissez le nombre à ajuster et vérifiez-le par rapport à la page Système.</li><li>Sous « Liaison des variables de température », ajoutez des variables de température et attribuez des poids.</li><li>Sélectionnez « Relier ». La source de température est partagée par les ventilateurs en modes Courbe et Intelligent, donc sa modification affecte les ventilateurs utilisant cette source.</li><li>Ajoutez ou modifiez des « nœuds de courbe ». Chaque courbe nécessite au moins des nœuds 2 et prend en charge jusqu'à 10.</li><li>Définissez la « Vitesse minimale » et la « Vitesse maximale » comme pourcentages de contrôle. Le minimum ne doit pas dépasser le maximum.</li><li>Réglez « Hystérésis de température » et « Intervalle minimum ». L’hystérésis accepte 0-20°C et limite les réglages fréquents dus à de petites variations de température. L’intervalle accepte 500-30000 ms. 1000 ms correspondent à 1 seconde.</li><li>Sélectionnez « Enregistrer la courbe ». Après une sauvegarde réussie, le ventilateur sélectionné passe en mode Courbe. Pour utiliser le contrôle thermique intelligent, revenez à la carte et sélectionnez « Smart ».</li></ol>
+<ol><li>Sous « Ventilateur », choisissez le nombre à ajuster et vérifiez-le par rapport à la page Système.</li><li>Sous « Liaison des variables de température », ajoutez des variables de température et attribuez des poids.</li><li>Sélectionnez « Relier ». Les modes Courbe et Intelligent partagent ces sources de température. Si vous associez plusieurs variables, vérifiez que chaque mesure continue de s’actualiser. Si une source ne transmet plus de données, les mesures restantes ne permettent plus de calculer la température pondérée de l’ensemble.</li><li>Ajoutez ou modifiez des « nœuds de courbe ». Chaque courbe nécessite au moins des nœuds 2 et prend en charge jusqu'à 10.</li><li>Définissez la « Vitesse minimale » et la « Vitesse maximale » comme pourcentages de contrôle. Le minimum ne doit pas dépasser le maximum.</li><li>Réglez « Hystérésis de température » et « Intervalle minimum ». L’hystérésis accepte 0-20°C et limite les réglages fréquents dus à de petites variations de température. L’intervalle accepte 500-30000 ms. 1000 ms correspondent à 1 seconde.</li><li>Sélectionnez « Enregistrer la courbe ». Après une sauvegarde réussie, le ventilateur sélectionné passe en mode Courbe. Pour utiliser le contrôle thermique intelligent, revenez à la carte et sélectionnez « Smart ».</li></ol>
 <p>Si l'enregistrement échoue, lisez le message et vérifiez l'état actuel avant de réessayer. Après avoir dissocié les variables de température, vérifiez également la température effective et l’état du ventilateur.</p>
 <aside class="guide-notice"><span>Note d’utilisation</span><p>Après avoir ouvert les paramètres ou choisi un autre ventilateur, attendez que ses paramètres actuels se chargent. Si la page indique qu'elle affiche les valeurs par défaut ou une version antérieure, ces valeurs ne confirment pas les paramètres actuels de l'appareil. Vérifiez-les avant de les enregistrer. Vérifiez également les résultats de lecture et d'enregistrement pour les liaisons de température.</p></aside>
 <p>Si le message indique que les paramètres du ventilateur ont été appliqués mais pas entièrement enregistrés, le réglage actuel est peut-être déjà en vigueur. Un redémarrage peut restaurer les paramètres antérieurs. Vérifiez l'état réel du ventilateur, confirmez que le stockage de l'appareil est disponible, puis enregistrez à nouveau. Ne redémarrez pas l'appareil uniquement pour tester si la sauvegarde a fonctionné.</p>
@@ -1725,11 +1785,12 @@
 <p>La carte SD est un stockage amovible et SPIFFS est un stockage de fichiers interne à l'appareil. Sélectionnez « Carte SD » ou « SPIFFS » pour changer d'emplacement. Le chemin en haut montre votre dossier actuel. Sélectionnez un nom de dossier dans le chemin pour y revenir.</p>
 <h3 id="fr-section-38" data-heading-key="section-38"><a href="#fr-section-38">Parcourir et gérer les fichiers</a></h3>
 <ul><li>Sélectionnez un nom de dossier pour l'ouvrir.</li><li>Sélectionnez le bouton de téléchargement à côté d'un fichier pour l'enregistrer à l'emplacement de téléchargement du navigateur.</li><li>Sélectionnez le bouton Renommer, saisissez un nouveau nom et confirmez.</li><li>Sélectionnez « Nouveau dossier », saisissez un nom de dossier et créez-le.</li><li>Sélectionnez le bouton d'actualisation pour recharger le répertoire actuel et l'état de stockage.</li></ul>
-<p>L’envoi, la suppression, le renommage de fichiers, la création de dossiers et le montage ou démontage de la carte SD exigent une session valide. Lire et télécharger des fichiers protégés d’Automatisation exige aussi les droits root. Si l’accès est refusé à admin, demandez à root d’utiliser les pages de configuration. Ne changez pas de chemin ou d’entrée pour contourner les permissions.</p>
+<p>Connectez-vous pour parcourir ou télécharger des fichiers. L’envoi, la suppression, le renommage des fichiers, la création de dossiers et le montage ou le démontage de la carte SD nécessitent les droits Admin ou Root. Gérez les réglages protégés depuis la page de configuration correspondante.</p>
 <h3 id="fr-section-39" data-heading-key="section-39"><a href="#fr-section-39">Envoyer des fichiers</a></h3>
 <p>Les fichiers peuvent être envoyés uniquement sur la carte SD, pas dans SPIFFS. Vérifiez d’abord que la carte SD est montée.</p>
 <ol><li>Sélectionnez « Carte SD » et ouvrez le dossier où vous souhaitez envoyer les fichiers.</li><li>Sélectionnez « Envoyer des fichiers ».</li><li>Sélectionnez un ou plusieurs fichiers, ou faites-les glisser dans la zone d’envoi.</li><li>Vérifiez la liste des fichiers à envoyer et retirez ceux dont vous n’avez pas besoin.</li><li>Sélectionnez « Envoyer » et attendez la confirmation pour chaque fichier.</li></ol>
-<p>L’envoi d’un paquet <code>.tscfg</code> ouvre les étapes de vérification et d’application. Cette page de fichiers n’applique pas encore les réglages du paquet. Un envoi ou une vérification réussi ne signifie pas que les réglages sont actifs.</p>
+<p>Si le remplacement d’un fichier reste à confirmer, vérifiez le fichier de destination et l’ancienne copie conservée. Gardez les fichiers temporaires jusqu’à ce que la récupération soit confirmée. Vérifiez les fichiers avant de décider de les renvoyer.</p>
+<p>Après l’envoi d’un paquet <code>.tscfg</code>, la page peut afficher le résultat de la vérification. « Vérifié » indique que le paquet a passé le contrôle. Cette version ne permet pas d’appliquer un paquet générique en une seule étape. Importez les paquets pris en charge depuis la page de configuration correspondante.</p>
 <p>Confiez les paquets de règles à un utilisateur root, qui les importera depuis « Automatisation ». Un simple envoi de fichiers ne remplace pas l’importation de règles. Pour l’origine et la signature des autres paquets, consultez le Guide de sécurité.</p>
 <h3 id="fr-section-40" data-heading-key="section-40"><a href="#fr-section-40">Opérations par lots</a></h3>
 <p>Après avoir sélectionné des fichiers ou des dossiers, la barre d'outils batch apparaît.</p>
@@ -1745,29 +1806,34 @@
 <h2 id="fr-section-43" data-heading-key="section-43"><a href="#fr-section-43">8. Mises à jour OTA</a></h2>
 <p>Sur la page « Système », sélectionnez « Mise à jour OTA » dans la section « Réseau et heure » pour ouvrir « Mise à niveau du micrologiciel ».</p>
 <aside class="guide-notice"><span>Note d’utilisation</span><p>L'appareil redémarre lors d'une mise à jour, déconnectant temporairement l'interface Web. Enregistrez le travail actif et maintenez la alimentation de l’appareil stable avant de commencer. N'éteignez pas l'appareil tant que la progression de la mise à jour est incomplète.</p></aside>
-<h3 id="fr-section-44" data-heading-key="section-44"><a href="#fr-section-44">Première mise à niveau d'une ancienne version vers 0.6.3</a></h3>
-<p>La première mise à niveau à partir d'une ancienne configuration de stockage, telle que la version 0.6.2, nécessite un package USB/série correspondant approuvé par le fournisseur. L’envoi du micrologiciel ou de WebUI seul ne suffit pas pour effectuer cette mise à niveau. Demandez à l'administrateur de l'appareil ou au fournisseur de suivre les instructions du package. N'effacez pas l'intégralité du flash et n'utilisez pas une ancienne table de partition.</p>
-<p>Enregistrez les fichiers importants avant la mise à niveau. L'outil correspondant préserve les clés et la carte SD ; cela n'efface pas la configuration sur la carte. Le premier démarrage peut toujours lire ou migrer la configuration existante. La livraison au client suit la procédure « effacer l'ancienne configuration et configurer à nouveau ». L'administrateur de l'appareil ou le fournisseur doit suivre les instructions de livraison. N'effacez pas l'intégralité du flash vous-même et ne traitez pas les fichiers conservés comme une configuration terminée.</p>
+<h3 id="fr-section-upgrade-method" data-heading-key="section-upgrade-method"><a href="#fr-section-upgrade-method">Choisir une méthode de mise à niveau</a></h3>
+<p>Sauvegardez les réglages et les fichiers importants, puis vérifiez la structure de stockage utilisée par l’appareil.</p>
+<ul><li>Si l’appareil utilise le partitionnement introduit en 0.6.3, suivez les instructions de la version pour passer à 0.7.0 via la WebUI. Utilisez <code>TianshanOS.bin</code> et <code>www.bin</code> provenant de la même version.</li><li>Si l’appareil utilise encore un partitionnement ancien, comme celui de la 0.6.2, demandez à son administrateur ou fournisseur de suivre les instructions du paquet de mise à niveau USB ou série de la 0.7.0. La mise à niveau via la WebUI ne permet pas de migrer ce partitionnement.</li><li>Si le partitionnement est inconnu ou si le micrologiciel est personnalisé, demandez au fournisseur de confirmer la méthode de mise à niveau.</li></ul>
+<h3 id="fr-section-44" data-heading-key="section-44"><a href="#fr-section-44">Première mise à niveau depuis un partitionnement ancien</a></h3>
+<p>L’outil de mise à niveau par liaison série conserve les clés et la carte SD. Au premier démarrage, l’appareil peut lire ou migrer les réglages existants. Si les consignes de livraison demandent d’effacer l’ancienne configuration et de reconfigurer l’appareil, demandez à son administrateur ou à son fournisseur de les suivre. Évitez d’effacer toute la mémoire flash ou d’utiliser une ancienne table de partitions.</p>
 <p>Gardez l'alimentation connectée pendant la mise à niveau et le premier démarrage. Ensuite, vérifiez la connexion, la mise en réseau, les ventilateurs, l'éclairage, les hôtes SSH et les règles d'automatisation. Passez en revue les règles avant de tester une tâche qui contrôle l’alimentation, redémarre un appareil ou exécute des commandes à distance.</p>
 <p>Le package correspondant met à jour les deux emplacements d’application. Ne présumez pas que l’autre emplacement contient toujours l’ancienne version. Si le mot de passe root est perdu, utilisez uniquement une méthode de récupération confirmée par le fournisseur pour correspondre à la mise en page 0.6.3. Ne flashez pas une ancienne image de réinitialisation de mot de passe.</p>
 <p>Les méthodes de mise à jour Web ci-dessous s'appliquent uniquement aux versions que l'éditeur a approuvées pour OTA. Ils ne remplacent pas la première mise à niveau de la mise en page.</p>
 <h3 id="fr-section-45" data-heading-key="section-45"><a href="#fr-section-45">Rechercher des mises à jour à partir d'un serveur OTA</a></h3>
-<ol><li>Consultez la « version actuelle ». Deux installations 0.6.3 peuvent être des versions de révision différentes. Vérifiez la version complète, la durée de construction et les instructions de l'éditeur plutôt que seulement les trois premiers chiffres.</li><li>Saisissez l'adresse du serveur OTA fournie par un administrateur ou un éditeur.</li><li>Sélectionnez “Save” puis sélectionnez “Check Update”.</li><li>La page signale “Update Available” “Already up to date” une ancienne version du serveur ou une erreur.</li><li>Confirmez la version cible, puis sélectionnez “Upgrade Now” ou le contrôle de mise à niveau affiché sur la page.</li><li>Attendez la fin du téléchargement, de l'installation et du redémarrage. Pour annuler, utilisez le bouton “Abort” lorsqu'il est disponible. Toutes les étapes ne prennent pas en charge l'annulation.</li><li>Attendez la page pour confirmer le firmware après la mise à niveau. Reconnectez-vous au WebUI et vérifiez le “Current Version” et l'état de l'appareil.</li></ol>
+<ol><li>Vérifiez la « Version actuelle ». Deux appareils qui affichent 0.6.3 peuvent utiliser des compilations différentes. Vérifiez la version complète, l’heure de compilation et les instructions de la version.</li><li>Le serveur par défaut de la 0.7.0 est <code>https://ota.rminte.com</code>. Si vous effectuez la mise à niveau depuis une version plus ancienne, comparez l’adresse affichée à celle des instructions de la version. Pour utiliser le serveur indiqué par votre administrateur, saisissez son adresse dans « Serveur OTA » et sélectionnez « Save ». Dans la 0.7.0, videz le champ et enregistrez pour rétablir l’adresse par défaut.</li><li>Sélectionnez « Check Update ».</li><li>La page signale “Update Available” “Already up to date” une ancienne version du serveur ou une erreur.</li><li>Confirmez la version cible, puis sélectionnez “Upgrade Now” ou le contrôle de mise à niveau affiché sur la page.</li><li>Attendez la fin du téléchargement, de l'installation et du redémarrage. Pour annuler, utilisez le bouton “Abort” lorsqu'il est disponible. Toutes les étapes ne prennent pas en charge l'annulation.</li><li>Attendez la page pour confirmer le firmware après la mise à niveau. Reconnectez-vous au WebUI et vérifiez le “Current Version” et l'état de l'appareil.</li></ol>
 <p>“Upgrade Progress” affiche l'étape actuelle dans sa propre section. Une lecture à 100 % ou un message indiquant que les fichiers ont été écrits ne confirme pas un redémarrage et une vérification de version terminés. Si le résultat n'est pas confirmé ou si le micrologiciel en cours d'exécution diffère de la cible, conservez le message et vérifiez la version actuelle. Ne répétez pas la mise à niveau sans vérifier. Demandez à un utilisateur root ou au fournisseur d'enquêter si nécessaire.</p>
 <p>Lorsque “Also upgrade www” est activé, le micrologiciel et WebUI sont mis à jour en séquence. Utilisez le micrologiciel correspondant et les ressources WebUI de la même version. Si l'ancienne interface reste après la mise à niveau, actualisez de force le navigateur et vérifiez à nouveau la version et la page.</p>
+<p>Si le micrologiciel a été écrit mais que la mise à jour de la WebUI a échoué, vérifiez que le fichier <code>www.bin</code> correspondant est disponible. Si la page propose de réessayer la mise à niveau de la WebUI, sélectionnez cette option pour reprendre la mise à jour.</p>
 <h3 id="fr-section-46" data-heading-key="section-46"><a href="#fr-section-46">Mise à jour manuelle</a></h3>
 <p>Développez « Mise à niveau manuelle » et choisissez l'une de ces méthodes :</p>
 <ul><li>« Mise à niveau à partir de l'URL » : saisissez l'URL du micrologiciel, définissez « Mise à niveau également www » conformément aux instructions de publication, puis sélectionnez « Mise à niveau ». Ici, www fait référence aux ressources de l’interface Web de l’appareil.</li><li>« Mise à niveau depuis la carte SD » : saisissez un chemin de micrologiciel tel que <code>/sdcard/firmware.bin</code>. Si « Mettre également à niveau www » est activé, assurez-vous que <code>www.bin</code> de la même version se trouve dans ce répertoire.</li></ul>
 <p>Pour une mise à niveau à partir d'une URL, « Ignorer la vérification du certificat » ignore la vérification du certificat du serveur HTTPS. Cela supprime la vérification du certificat utilisée pour confirmer l’identité du serveur de téléchargement. Laissez-le décoché pour les mises à jour de routine. Si vous voyez une erreur de certificat, demandez à votre administrateur de vérifier l'adresse du serveur et le certificat.</p>
 <h3 id="fr-section-47" data-heading-key="section-47"><a href="#fr-section-47">Gestion des partitions et retour à une version précédente</a></h3>
-<p>« Gestion des partitions » affiche la partition en cours d'exécution et les autres partitions disponibles.</p>
+<p>Connectez-vous pour consulter la partition active et les autres partitions disponibles dans « Gestion des partitions ».</p>
 <ul><li>« Mark Valid » confirme la version en cours d'exécution et désactive la protection automatique contre la restauration pour cette version. Utilisez-le après avoir confirmé que la version actuelle fonctionne correctement.</li><li>« Revenir à cette version » sélectionne une autre version amorçable et passe par un redémarrage. La restauration interrompt les services actuels. Confirmez d'abord la version cible et la compatibilité des données.</li></ul>
 <p>Une fois l'opération et le redémarrage terminés, rouvrez l'interface utilisateur Web et vérifiez la version actuelle et l'état de l'appareil.</p>
 <p>La version 0.6.3 modifie le stockage de la configuration et la disposition des partitions de périphérique. Ne revenez pas directement à un ancien firmware incompatible. Si une rétrogradation est nécessaire, demandez au fournisseur de l'appareil de confirmer une procédure complète de récupération du micrologiciel, de la configuration et de la configuration.</p>
 <p>La restauration ne restaure pas l'ancien format de configuration et ne garantit pas que les anciennes règles fonctionneront.</p>
 <h2 id="fr-section-48" data-heading-key="section-48"><a href="#fr-section-48">9. Entrée de gestion de la sécurité</a></h2>
-<p>Sélectionnez « Sécurité » dans la navigation supérieure pour ouvrir la gestion de la sécurité. Utilisez le Guide de sécurité TianshanOS pour les clés SSH, les hôtes distants, les empreintes d'hôte connu, les certificats HTTPS, les packages de configuration et la gestion des comptes. Ces procédures ne sont pas répétées ici.</p>
+<p>Sélectionnez « Sécurité » dans le menu supérieur. Consultez le Guide de sécurité de TianshanOS pour gérer les clés SSH, les hôtes distants, les empreintes d’hôte, les certificats HTTPS, les paquets de configuration et les comptes.</p>
+<p>Sur la page « Sécurité », Root peut ouvrir la section « Sécurité du compte » pour gérer les mots de passe. Un changement du mot de passe de Root déconnecte Root. La définition ou la réinitialisation du mot de passe d’Admin déconnecte Admin. La session en cours de Root reste active.</p>
 <h3 id="fr-section-49" data-heading-key="section-49"><a href="#fr-section-49">Échec ou opérations non confirmées</a></h3>
+<p>Si une page ne se charge pas, sélectionnez « Réessayer ». Si vous venez de soumettre une opération, vérifiez son résultat après le rechargement de la page avant de la répéter.</p>
 <p>Un champ d'erreur rouge vous indique ce qu'il faut corriger. Corrigez-le, puis enregistrez. Une marque d'erreur effacée ne confirme pas une sauvegarde réussie ; vérifiez le message et la liste.</p>
 <p>Identifiez l’opération qui a échoué, puis lisez le motif et l’étape suivante. Si le message ne donne aucun motif, ne le devinez pas.</p>
 <p>Sélectionnez “Details” lorsque disponible. Sélectionnez “Hide” pour masquer les détails. Si un bouton × s'affiche, sélectionnez-le pour ignorer le message. Lorsque vous demandez de l'aide, conservez une trace du message et des détails pour qu'un utilisateur root puisse les vérifier.</p>

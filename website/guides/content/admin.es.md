@@ -2,7 +2,7 @@
 
 Esta guía cubre comprobaciones del sistema, controles de dispositivos, redes, archivos y actualizaciones de firmware para la cuenta admin. La Guía de operaciones raíz cubre el acceso al terminal, los comandos remotos y la configuración de automatización. Consulte la Guía de seguridad separada para conocer la gestión de la seguridad.
 
-Versión cubierta: 0.6.4. Revisado el 3 de noviembre de 2026.
+Versión cubierta: 0.7.0. Revisión del 1 de diciembre de 2026.
 
 Utilice los controles que se muestran en su dispositivo. Algunos necesitan hardware o configuración específicos. En una computadora, coloque el cursor sobre un botón con un ícono para ver su nombre. En un teléfono, deslícese dentro de una tabla amplia para ver sus otras columnas.
 
@@ -16,6 +16,10 @@ Utilice los controles que se muestran en su dispositivo. Algunos necesitan hardw
 4. Seleccione "Iniciar sesión". Después de iniciar sesión correctamente, el nombre de usuario actual aparece en la esquina superior derecha.
 
 Al iniciar sesión con la contraseña predeterminada se abre un "Recordatorio de seguridad". Ingrese la contraseña actual, luego ingrese la nueva contraseña dos veces y seleccione "Cambiar ahora". Ambas entradas de nueva contraseña deben coincidir. Seleccione "Más tarde" para cerrar el recordatorio.
+
+Después de cambiar la contraseña, vuelva a iniciar sesión con la nueva. Si la página no puede confirmar el cambio, es posible que la nueva contraseña ya funcione. Pruébela antes de volver a enviar el cambio.
+
+Si la cuenta se bloquea por demasiados intentos fallidos, deje el dispositivo encendido y espere 5 minutos. Reiniciarlo vuelve a poner el temporizador a cero.
 
 Cuando haya terminado, seleccione "Cerrar sesión" en la esquina superior derecha. Deberá iniciar sesión nuevamente para usar el dispositivo.
 
@@ -167,11 +171,11 @@ Los widgets existentes se pueden editar, eliminar y reordenar. También puede se
 
 ### Ver estado del ventilador
 
-La barra de estado muestra «Temperatura efectiva» y «Salida actual». El porcentaje grande es el ajuste de regulación confirmado por el dispositivo, no la velocidad medida. RPM indica las revoluciones por minuto medidas y no aparece si no hay una lectura válida. Si el porcentaje muestra `--`, la salida actual no está confirmada.
+La primera tarjeta de ventilador muestra «Temperatura efectiva». El porcentaje destacado de cada tarjeta indica la salida confirmada del ventilador. La velocidad medida se muestra por separado en RPM. Si el porcentaje aparece como `--`, la salida actual está sin confirmar.
 
 Al mover el deslizador manual, el valor situado a su lado muestra el ajuste que va a solicitar. El porcentaje grande sigue mostrando la salida actual. Suelte el deslizador y compruebe el mensaje y el valor actualizado. Si el valor solicitado no coincide con la salida actual, no dé el ajuste por aplicado.
 
-El modo inteligente muestra su estado: «Modo inteligente», «Siguiendo la curva», protección o temperatura no válida. También muestra la temperatura de referencia de seguridad, la prevista dentro de 45 segundos y la velocidad de cambio de temperatura.
+El modo inteligente ajusta la salida por etapas. La tarjeta muestra estados como «Siguiendo la curva», «Protección activa» o «Temperatura sin actualizar». También puede mostrar la referencia de seguridad, la previsión a 45 segundos y la velocidad de aumento de la temperatura.
 
 Si la temperatura deja de ser válida, verifique que su fuente aún se esté actualizando. El dispositivo cambia al control de protección en caso de pérdida de temperatura. Seleccione “TTI” para obtener una explicación del control térmico inteligente.
 
@@ -186,7 +190,9 @@ Utilice el botón de actualización en el encabezado de la sección para obtener
 | “Curva” | Sigue la curva de porcentaje de temperatura a control configurada. |
 | “inteligente” | Utiliza la curva base, las tendencias de temperatura y los ajustes anteriores para controlar el enfriamiento. Utiliza control protector cuando es necesario. |
 
-Detener un ventilador o establecer un valor manual bajo reduce la refrigeración. Primero verifique la carga y la temperatura y siga monitoreándolas. El control deslizante solo está disponible en el modo Manual cuando se confirma la salida actual.
+Detener un ventilador o fijar su salida demasiado baja reduce la refrigeración. Compruebe la carga y la temperatura antes y después del cambio. Espere a que el dispositivo confirme el cambio de modo. El control deslizante «Ajuste de velocidad» solo aparece en modo manual y se desactiva mientras la salida esté sin confirmar.
+
+Si la página avisa de que el modo cambió pero no pudo guardarse, compruebe el modo y la salida en la tarjeta. Un reinicio puede restaurar el modo anterior.
 
 ### Configurar una curva de ventilador
 
@@ -194,7 +200,7 @@ Seleccione "Curva" en el encabezado de la sección Control del ventilador para a
 
 1. En "Ventilador", elija el número que desea ajustar y compárelo con la página Sistema.
 2. En “Enlace de variable de temperatura”, agregue variables de temperatura y asigne pesos.
-3. Seleccione "Enlazar". La fuente de temperatura es compartida por los ventiladores en los modos Curva e Inteligente, por lo que cambiarla afecta a los ventiladores que usan esa fuente.
+3. Seleccione «Enlazar». Los modos de curva e inteligente comparten estas fuentes de temperatura. Si enlaza varias variables, compruebe que todas se sigan actualizando. Si una fuente deja de enviar datos, las demás lecturas ya no permiten calcular la temperatura ponderada del conjunto completo.
 4. Agregue o edite “Nodos de curva”. Cada curva necesita al menos nodos 2 y admite hasta 10.
 5. Establezca “Velocidad mínima” y “Velocidad máxima” como porcentajes de control. El mínimo no debe exceder el máximo.
 6. Ajuste «Histéresis de temperatura» e «Intervalo mínimo». La histéresis admite 0-20°C y evita ajustes frecuentes ante pequeños cambios de temperatura. El intervalo admite 500-30000 ms. 1000 ms equivalen a 1 segundo.
@@ -330,7 +336,7 @@ La tarjeta SD es un almacenamiento extraíble y SPIFFS es un almacenamiento de a
 - Seleccione “Nueva carpeta”, ingrese un nombre de carpeta y créela.
 - Seleccione el botón Actualizar para recargar el directorio actual y el estado de almacenamiento.
 
-Subir archivos, eliminarlos, renombrarlos, crear carpetas y montar o desmontar la tarjeta SD requiere una sesión válida. Leer y descargar archivos protegidos de Automatización también requiere permiso root. Si se deniega el acceso a admin, pida a root que use las páginas de configuración. No cambie la ruta ni use otra entrada para eludir los permisos.
+Inicie sesión para explorar o descargar archivos. Subir, eliminar y renombrar archivos, crear carpetas y montar o desmontar la tarjeta SD requiere permisos de Admin o Root. Gestione los ajustes protegidos desde la página de configuración correspondiente.
 
 ### Cargar archivos
 
@@ -342,7 +348,9 @@ Los archivos solo se pueden subir a la tarjeta SD, no a SPIFFS. Compruebe primer
 4. Revise la lista de carga y elimine archivos no deseados.
 5. Seleccione "Cargar" y espere a que cada archivo muestre su finalización.
 
-Al subir un paquete `.tscfg`, se abren los pasos de verificación y aplicación. Esta página de archivos todavía no aplica los ajustes del paquete. Que la carga o la verificación se complete no significa que los ajustes estén activos.
+Si no se confirma el reemplazo de un archivo, compruebe el archivo de destino y la copia anterior conservada. Guarde los archivos temporales hasta confirmar la recuperación. Revise los archivos antes de decidir si debe volver a subirlos.
+
+Tras subir un paquete `.tscfg`, la página puede mostrar el resultado de la verificación. «Verificado» indica que el paquete ha superado la comprobación. En esta versión, los paquetes genéricos no se pueden aplicar en un solo paso. Importe los paquetes compatibles desde la página de configuración correspondiente.
 
 Proporciona paquetes de reglas a un usuario de root para importarlos en Automatización. La carga normal de archivos no sustituye a la importación de reglas. Consulte la Guía de seguridad para obtener orientación sobre fuentes y firmas para otros paquetes.
 
@@ -377,11 +385,17 @@ En la página "Sistema", seleccione "Actualización OTA" en la sección "Red y h
 <!-- operational-note -->
 El dispositivo se reinicia durante una actualización, desconectando temporalmente la WebUI. Guarde el trabajo activo y mantenga estable la energía del dispositivo antes de comenzar. No apague el dispositivo mientras el progreso de la actualización esté incompleto.
 
-### Primera actualización de una versión anterior a 0.6.3
+### Elegir un método de actualización
 
-La primera actualización desde una estructura de almacenamiento anterior, como 0.6.2, necesita un paquete USB/serial compatible aprobado por el proveedor. Cargar solo el firmware o WebUI no puede completar esta actualización. Pídale al administrador o proveedor del dispositivo que siga las instrucciones del paquete. No borre toda la memoria flash ni utilice una tabla de particiones antigua.
+Haga una copia de seguridad de los ajustes y los archivos importantes. Después, compruebe qué esquema de almacenamiento usa el dispositivo.
 
-Guarde los archivos importantes antes de actualizar. La herramienta combinada conserva las claves y la tarjeta SD; No borra la configuración de la tarjeta. El primer inicio aún puede leer o migrar la configuración existente. La entrega al cliente sigue el procedimiento de “borrar la configuración anterior y configurarla nuevamente”. El administrador o proveedor del dispositivo debe seguir las instrucciones de entrega. No borre toda la memoria flash usted mismo ni trate los archivos conservados como una configuración completa.
+- Si el dispositivo usa el esquema de particiones introducido en 0.6.3, siga las instrucciones de la versión para actualizar a 0.7.0 desde la WebUI. Use `TianshanOS.bin` y `www.bin` de la misma versión.
+- Si todavía usa un esquema anterior, como el de 0.6.2, pida al administrador o proveedor del dispositivo que siga las instrucciones del paquete de actualización por USB o puerto serie de 0.7.0. La actualización desde la WebUI no puede migrar ese esquema.
+- Si desconoce el esquema o el dispositivo usa firmware personalizado, pida al proveedor que confirme cómo actualizarlo.
+
+### Primera actualización desde un esquema de particiones anterior
+
+La herramienta de actualización por puerto serie conserva las claves y la tarjeta SD. En el primer arranque, el dispositivo puede leer o migrar los ajustes existentes. Si las instrucciones de entrega requieren borrar la configuración anterior y volver a configurar el dispositivo, pida al administrador o proveedor que las siga. Evite borrar toda la memoria flash o usar una tabla de particiones anterior.
 
 Mantenga la alimentación conectada durante la actualización y el primer inicio. Luego, verifique el inicio de sesión, las redes, los ventiladores, la iluminación, los hosts SSH y las reglas de automatización. Revise las reglas antes de probar cualquier tarea que controle la energía, reinicie un dispositivo o ejecute comandos remotos.
 
@@ -391,9 +405,9 @@ Los métodos de actualización web que aparecen a continuación se aplican únic
 
 ### Buscar actualizaciones desde un servidor OTA
 
-1. Revise la “Versión actual”. Dos instalaciones de 0.6.3 pueden ser versiones de revisión diferentes. Consulte la versión completa, el tiempo de compilación y las instrucciones del editor en lugar de solo los tres primeros números.
-2. Introduzca la dirección del servidor OTA proporcionada por un administrador o proveedor.
-3. Seleccione “Save” y luego seleccione “Check Update”.
+1. Compruebe la «Versión actual». Dos dispositivos que indican 0.6.3 pueden usar compilaciones diferentes. Compruebe la versión completa, la hora de compilación y las instrucciones de la versión.
+2. El servidor predeterminado en 0.7.0 es `https://ota.rminte.com`. Si actualiza desde una versión anterior, coteje la dirección con las instrucciones de la versión. Para usar un servidor indicado por el administrador, escriba la dirección en «Servidor OTA» y seleccione «Save». En 0.7.0, puede restaurar la dirección predeterminada al vaciar el campo y guardar.
+3. Seleccione «Check Update».
 4. La página informa “Update Available” “Already up to date” de una versión anterior del servidor o de un error.
 5. Confirme la versión de destino, luego seleccione “Upgrade Now” o el control de actualización que se muestra en la página.
 6. Espere a que finalice la descarga, la instalación y el reinicio. Para cancelar utilice el botón “Abort” cuando esté disponible. No todas las etapas admiten la cancelación.
@@ -402,6 +416,8 @@ Los métodos de actualización web que aparecen a continuación se aplican únic
 “Upgrade Progress” muestra la etapa actual en su propia sección. Una lectura del 100% o un mensaje de que se escribieron archivos no confirma que se haya completado el reinicio y la verificación de la versión. Si el resultado no está confirmado o el firmware en ejecución difiere del objetivo, conserve el mensaje y verifique la versión actual. No repita la actualización sin verificar. Pídale a un usuario de root o al proveedor que investigue si es necesario.
 
 Cuando “Also upgrade www” está habilitado, el firmware y WebUI se actualizan en secuencia. Utilice firmware coincidente y recursos WebUI de la misma versión. Si la interfaz anterior permanece después de la actualización, fuerce la actualización del navegador y verifique la versión y la página nuevamente.
+
+Si se escribió el firmware pero falló la actualización de la WebUI, compruebe que el archivo `www.bin` correspondiente esté disponible. Si aparece la opción de reintentar la actualización de la WebUI, úsela para continuar.
 
 ### Actualización manual
 
@@ -414,7 +430,7 @@ Para una actualización desde una URL, "Omitir verificación de certificado" omi
 
 ### Gestión de particiones y reversión
 
-“Administración de particiones” muestra la partición en ejecución y otras particiones disponibles.
+Inicie sesión para ver la partición en uso y las demás particiones disponibles en «Administración de particiones».
 
 - “Marcar válido” confirma la versión en ejecución y deshabilita la protección de reversión automática para esa versión. Úselo después de confirmar que la versión actual funciona correctamente.
 - “Revertir a esta versión” selecciona otra versión de arranque y cambia mediante un reinicio. La reversión interrumpe los servicios actuales. Primero confirme la versión de destino y la compatibilidad de datos.
@@ -427,9 +443,13 @@ La reversión no restaura el formato de configuración anterior ni garantiza que
 
 ## 9. Entrada de gestión de seguridad
 
-Seleccione "Seguridad" en la navegación superior para abrir la administración de seguridad. Utilice la Guía de seguridad TianshanOS para claves SSH, hosts remotos, huellas digitales de host conocidos, certificados HTTPS, paquetes de configuración y administración de cuentas. Estos procedimientos no se repiten aquí.
+Seleccione «Seguridad» en la barra superior. La Guía de seguridad de TianshanOS explica cómo gestionar las claves SSH, los hosts remotos, las huellas de host, los certificados HTTPS, los paquetes de configuración y las cuentas.
+
+Root puede desplegar «Seguridad de la cuenta» en la página «Seguridad» para gestionar las contraseñas. Si se cambia la contraseña de Root, Root debe volver a iniciar sesión. Si se establece o restablece la contraseña de Admin, Admin debe volver a iniciar sesión. La sesión actual de Root permanece activa.
 
 ### Operaciones fallidas o no confirmadas
+
+Si una página no se carga, seleccione «Reintentar». Si acaba de enviar una operación, compruebe el resultado cuando la página vuelva a cargar antes de repetirla.
 
 Un error en el campo rojo le indica qué corregir. Arréglelo y luego guárdelo. Una marca de error borrada no confirma que se haya guardado correctamente; revisa el mensaje y la lista.
 

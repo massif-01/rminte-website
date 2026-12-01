@@ -2,7 +2,7 @@
 
 Ce guide couvre les vérifications du système, les contrôles des appareils, la mise en réseau, les fichiers et les mises à jour du micrologiciel pour le compte admin. Le Guide des opérations racine couvre l'accès au terminal, les commandes à distance et la configuration de l'automatisation. Consultez le Guide de sécurité séparé pour la gestion de la sécurité.
 
-Version couverte : 0.6.4. Révisé le 3 novembre 2026.
+Version couverte : 0.7.0. Révision du 1er décembre 2026.
 
 Utilisez les commandes affichées sur votre appareil. Certains nécessitent un matériel ou une configuration spécifique. Sur un ordinateur, passez la souris sur un bouton icône pour voir son nom. Sur un téléphone, faites glisser votre doigt dans un large tableau pour afficher ses autres colonnes.
 
@@ -16,6 +16,10 @@ Utilisez les commandes affichées sur votre appareil. Certains nécessitent un m
 4. Sélectionnez « Connexion ». Après une connexion réussie, le nom d'utilisateur actuel apparaît dans le coin supérieur droit.
 
 La connexion avec le mot de passe par défaut ouvre un « rappel de sécurité ». Saisissez le mot de passe actuel, puis saisissez le nouveau mot de passe deux fois et sélectionnez « Modifier maintenant ». Les deux entrées de nouveau mot de passe doivent correspondre. Sélectionnez « Plus tard » pour fermer le rappel.
+
+Après avoir changé le mot de passe, reconnectez-vous avec le nouveau. Si la page ne peut pas confirmer le changement, le nouveau mot de passe est peut-être déjà actif. Essayez de vous connecter avec celui-ci avant de soumettre une nouvelle demande.
+
+Si plusieurs tentatives incorrectes bloquent le compte, laissez l’appareil allumé et attendez 5 minutes. Un redémarrage remet le compteur à zéro.
 
 Lorsque vous avez terminé, sélectionnez « Déconnexion » dans le coin supérieur droit. Vous devrez vous reconnecter pour utiliser l'appareil.
 
@@ -167,11 +171,11 @@ Les widgets existants peuvent être modifiés, supprimés et réorganisés. Vous
 
 ### Afficher l'état du ventilateur
 
-La barre d’état affiche « Température effective » et « Sortie actuelle ». Le grand pourcentage indique le réglage de régulation confirmé par l’appareil, pas la vitesse mesurée. RPM indique le nombre de tours par minute mesuré et reste masqué sans mesure valide. Si le grand affichage indique `--`, la sortie actuelle n’est pas confirmée.
+La première carte de ventilateur affiche la « Température effective ». Le pourcentage affiché en grand sur chaque carte indique la sortie confirmée du ventilateur. La vitesse mesurée est affichée séparément en tr/min (RPM). Un pourcentage affiché comme `--` signifie que la sortie actuelle reste à confirmer.
 
 Lorsque vous déplacez le curseur manuel, la valeur à côté indique le réglage que vous allez demander. Le grand pourcentage indique toujours la sortie actuelle. Relâchez le curseur, puis vérifiez le message et la valeur actualisée. Si la demande et la sortie actuelle diffèrent, ne considérez pas le réglage comme appliqué.
 
-Le mode intelligent affiche son état : « Mode intelligent », « Suivi de la courbe », protection ou température non valide. Il affiche aussi la température de référence de sécurité, la température prévue dans 45 secondes et la vitesse de variation de la température.
+En mode intelligent, la sortie est ajustée par paliers. La carte affiche des états tels que « Suivi de la courbe », « Protection active » ou « Température non actualisée ». Elle peut aussi afficher la référence de sécurité, la prévision à 45 secondes et la vitesse de montée en température.
 
 Si la température devient invalide, vérifier que sa source est toujours à jour. L'appareil passe en contrôle de protection contre la perte de température. Sélectionnez « TTI » pour une explication du contrôle thermique intelligent.
 
@@ -186,7 +190,9 @@ Utilisez le bouton d'actualisation dans l'en-tête de section pour récupérer l
 | « Courbe » | Suit la courbe configurée entre la température et le pourcentage de contrôle. |
 | « Intelligent » | Utilise la courbe de base, les tendances de température et les ajustements passés pour contrôler le refroidissement. Utilise un contrôle de protection en cas de besoin. |
 
-L'arrêt d'un ventilateur ou le réglage d'une valeur manuelle basse réduit le refroidissement. Vérifiez d’abord la charge et la température et continuez à les surveiller. Le curseur est disponible uniquement en mode manuel lorsque la sortie actuelle est confirmée.
+Arrêter un ventilateur ou régler sa sortie trop bas réduit le refroidissement. Vérifiez la charge et la température avant et après le réglage. Attendez que l’appareil confirme le changement de mode. Le curseur de réglage de la vitesse s’affiche uniquement en mode manuel et reste désactivé tant que la sortie actuelle reste à confirmer.
+
+Si la page indique que le mode a changé sans pouvoir être enregistré, vérifiez le mode et la sortie sur la carte. Un redémarrage peut rétablir le mode précédent.
 
 ### Configurer une courbe de ventilateur
 
@@ -194,7 +200,7 @@ Sélectionnez « Courbe » dans l'en-tête de la section Contrôle du ventilateu
 
 1. Sous « Ventilateur », choisissez le nombre à ajuster et vérifiez-le par rapport à la page Système.
 2. Sous « Liaison des variables de température », ajoutez des variables de température et attribuez des poids.
-3. Sélectionnez « Relier ». La source de température est partagée par les ventilateurs en modes Courbe et Intelligent, donc sa modification affecte les ventilateurs utilisant cette source.
+3. Sélectionnez « Relier ». Les modes Courbe et Intelligent partagent ces sources de température. Si vous associez plusieurs variables, vérifiez que chaque mesure continue de s’actualiser. Si une source ne transmet plus de données, les mesures restantes ne permettent plus de calculer la température pondérée de l’ensemble.
 4. Ajoutez ou modifiez des « nœuds de courbe ». Chaque courbe nécessite au moins des nœuds 2 et prend en charge jusqu'à 10.
 5. Définissez la « Vitesse minimale » et la « Vitesse maximale » comme pourcentages de contrôle. Le minimum ne doit pas dépasser le maximum.
 6. Réglez « Hystérésis de température » et « Intervalle minimum ». L’hystérésis accepte 0-20°C et limite les réglages fréquents dus à de petites variations de température. L’intervalle accepte 500-30000 ms. 1000 ms correspondent à 1 seconde.
@@ -330,7 +336,7 @@ La carte SD est un stockage amovible et SPIFFS est un stockage de fichiers inter
 - Sélectionnez « Nouveau dossier », saisissez un nom de dossier et créez-le.
 - Sélectionnez le bouton d'actualisation pour recharger le répertoire actuel et l'état de stockage.
 
-L’envoi, la suppression, le renommage de fichiers, la création de dossiers et le montage ou démontage de la carte SD exigent une session valide. Lire et télécharger des fichiers protégés d’Automatisation exige aussi les droits root. Si l’accès est refusé à admin, demandez à root d’utiliser les pages de configuration. Ne changez pas de chemin ou d’entrée pour contourner les permissions.
+Connectez-vous pour parcourir ou télécharger des fichiers. L’envoi, la suppression, le renommage des fichiers, la création de dossiers et le montage ou le démontage de la carte SD nécessitent les droits Admin ou Root. Gérez les réglages protégés depuis la page de configuration correspondante.
 
 ### Envoyer des fichiers
 
@@ -342,7 +348,9 @@ Les fichiers peuvent être envoyés uniquement sur la carte SD, pas dans SPIFFS.
 4. Vérifiez la liste des fichiers à envoyer et retirez ceux dont vous n’avez pas besoin.
 5. Sélectionnez « Envoyer » et attendez la confirmation pour chaque fichier.
 
-L’envoi d’un paquet `.tscfg` ouvre les étapes de vérification et d’application. Cette page de fichiers n’applique pas encore les réglages du paquet. Un envoi ou une vérification réussi ne signifie pas que les réglages sont actifs.
+Si le remplacement d’un fichier reste à confirmer, vérifiez le fichier de destination et l’ancienne copie conservée. Gardez les fichiers temporaires jusqu’à ce que la récupération soit confirmée. Vérifiez les fichiers avant de décider de les renvoyer.
+
+Après l’envoi d’un paquet `.tscfg`, la page peut afficher le résultat de la vérification. « Vérifié » indique que le paquet a passé le contrôle. Cette version ne permet pas d’appliquer un paquet générique en une seule étape. Importez les paquets pris en charge depuis la page de configuration correspondante.
 
 Confiez les paquets de règles à un utilisateur root, qui les importera depuis « Automatisation ». Un simple envoi de fichiers ne remplace pas l’importation de règles. Pour l’origine et la signature des autres paquets, consultez le Guide de sécurité.
 
@@ -377,11 +385,17 @@ Sur la page « Système », sélectionnez « Mise à jour OTA » dans la section
 <!-- operational-note -->
 L'appareil redémarre lors d'une mise à jour, déconnectant temporairement l'interface Web. Enregistrez le travail actif et maintenez la alimentation de l’appareil stable avant de commencer. N'éteignez pas l'appareil tant que la progression de la mise à jour est incomplète.
 
-### Première mise à niveau d'une ancienne version vers 0.6.3
+### Choisir une méthode de mise à niveau
 
-La première mise à niveau à partir d'une ancienne configuration de stockage, telle que la version 0.6.2, nécessite un package USB/série correspondant approuvé par le fournisseur. L’envoi du micrologiciel ou de WebUI seul ne suffit pas pour effectuer cette mise à niveau. Demandez à l'administrateur de l'appareil ou au fournisseur de suivre les instructions du package. N'effacez pas l'intégralité du flash et n'utilisez pas une ancienne table de partition.
+Sauvegardez les réglages et les fichiers importants, puis vérifiez la structure de stockage utilisée par l’appareil.
 
-Enregistrez les fichiers importants avant la mise à niveau. L'outil correspondant préserve les clés et la carte SD ; cela n'efface pas la configuration sur la carte. Le premier démarrage peut toujours lire ou migrer la configuration existante. La livraison au client suit la procédure « effacer l'ancienne configuration et configurer à nouveau ». L'administrateur de l'appareil ou le fournisseur doit suivre les instructions de livraison. N'effacez pas l'intégralité du flash vous-même et ne traitez pas les fichiers conservés comme une configuration terminée.
+- Si l’appareil utilise le partitionnement introduit en 0.6.3, suivez les instructions de la version pour passer à 0.7.0 via la WebUI. Utilisez `TianshanOS.bin` et `www.bin` provenant de la même version.
+- Si l’appareil utilise encore un partitionnement ancien, comme celui de la 0.6.2, demandez à son administrateur ou fournisseur de suivre les instructions du paquet de mise à niveau USB ou série de la 0.7.0. La mise à niveau via la WebUI ne permet pas de migrer ce partitionnement.
+- Si le partitionnement est inconnu ou si le micrologiciel est personnalisé, demandez au fournisseur de confirmer la méthode de mise à niveau.
+
+### Première mise à niveau depuis un partitionnement ancien
+
+L’outil de mise à niveau par liaison série conserve les clés et la carte SD. Au premier démarrage, l’appareil peut lire ou migrer les réglages existants. Si les consignes de livraison demandent d’effacer l’ancienne configuration et de reconfigurer l’appareil, demandez à son administrateur ou à son fournisseur de les suivre. Évitez d’effacer toute la mémoire flash ou d’utiliser une ancienne table de partitions.
 
 Gardez l'alimentation connectée pendant la mise à niveau et le premier démarrage. Ensuite, vérifiez la connexion, la mise en réseau, les ventilateurs, l'éclairage, les hôtes SSH et les règles d'automatisation. Passez en revue les règles avant de tester une tâche qui contrôle l’alimentation, redémarre un appareil ou exécute des commandes à distance.
 
@@ -391,9 +405,9 @@ Les méthodes de mise à jour Web ci-dessous s'appliquent uniquement aux version
 
 ### Rechercher des mises à jour à partir d'un serveur OTA
 
-1. Consultez la « version actuelle ». Deux installations 0.6.3 peuvent être des versions de révision différentes. Vérifiez la version complète, la durée de construction et les instructions de l'éditeur plutôt que seulement les trois premiers chiffres.
-2. Saisissez l'adresse du serveur OTA fournie par un administrateur ou un éditeur.
-3. Sélectionnez “Save” puis sélectionnez “Check Update”.
+1. Vérifiez la « Version actuelle ». Deux appareils qui affichent 0.6.3 peuvent utiliser des compilations différentes. Vérifiez la version complète, l’heure de compilation et les instructions de la version.
+2. Le serveur par défaut de la 0.7.0 est `https://ota.rminte.com`. Si vous effectuez la mise à niveau depuis une version plus ancienne, comparez l’adresse affichée à celle des instructions de la version. Pour utiliser le serveur indiqué par votre administrateur, saisissez son adresse dans « Serveur OTA » et sélectionnez « Save ». Dans la 0.7.0, videz le champ et enregistrez pour rétablir l’adresse par défaut.
+3. Sélectionnez « Check Update ».
 4. La page signale “Update Available” “Already up to date” une ancienne version du serveur ou une erreur.
 5. Confirmez la version cible, puis sélectionnez “Upgrade Now” ou le contrôle de mise à niveau affiché sur la page.
 6. Attendez la fin du téléchargement, de l'installation et du redémarrage. Pour annuler, utilisez le bouton “Abort” lorsqu'il est disponible. Toutes les étapes ne prennent pas en charge l'annulation.
@@ -402,6 +416,8 @@ Les méthodes de mise à jour Web ci-dessous s'appliquent uniquement aux version
 “Upgrade Progress” affiche l'étape actuelle dans sa propre section. Une lecture à 100 % ou un message indiquant que les fichiers ont été écrits ne confirme pas un redémarrage et une vérification de version terminés. Si le résultat n'est pas confirmé ou si le micrologiciel en cours d'exécution diffère de la cible, conservez le message et vérifiez la version actuelle. Ne répétez pas la mise à niveau sans vérifier. Demandez à un utilisateur root ou au fournisseur d'enquêter si nécessaire.
 
 Lorsque “Also upgrade www” est activé, le micrologiciel et WebUI sont mis à jour en séquence. Utilisez le micrologiciel correspondant et les ressources WebUI de la même version. Si l'ancienne interface reste après la mise à niveau, actualisez de force le navigateur et vérifiez à nouveau la version et la page.
+
+Si le micrologiciel a été écrit mais que la mise à jour de la WebUI a échoué, vérifiez que le fichier `www.bin` correspondant est disponible. Si la page propose de réessayer la mise à niveau de la WebUI, sélectionnez cette option pour reprendre la mise à jour.
 
 ### Mise à jour manuelle
 
@@ -414,7 +430,7 @@ Pour une mise à niveau à partir d'une URL, « Ignorer la vérification du cer
 
 ### Gestion des partitions et retour à une version précédente
 
-« Gestion des partitions » affiche la partition en cours d'exécution et les autres partitions disponibles.
+Connectez-vous pour consulter la partition active et les autres partitions disponibles dans « Gestion des partitions ».
 
 - « Mark Valid » confirme la version en cours d'exécution et désactive la protection automatique contre la restauration pour cette version. Utilisez-le après avoir confirmé que la version actuelle fonctionne correctement.
 - « Revenir à cette version » sélectionne une autre version amorçable et passe par un redémarrage. La restauration interrompt les services actuels. Confirmez d'abord la version cible et la compatibilité des données.
@@ -427,9 +443,13 @@ La restauration ne restaure pas l'ancien format de configuration et ne garantit 
 
 ## 9. Entrée de gestion de la sécurité
 
-Sélectionnez « Sécurité » dans la navigation supérieure pour ouvrir la gestion de la sécurité. Utilisez le Guide de sécurité TianshanOS pour les clés SSH, les hôtes distants, les empreintes d'hôte connu, les certificats HTTPS, les packages de configuration et la gestion des comptes. Ces procédures ne sont pas répétées ici.
+Sélectionnez « Sécurité » dans le menu supérieur. Consultez le Guide de sécurité de TianshanOS pour gérer les clés SSH, les hôtes distants, les empreintes d’hôte, les certificats HTTPS, les paquets de configuration et les comptes.
+
+Sur la page « Sécurité », Root peut ouvrir la section « Sécurité du compte » pour gérer les mots de passe. Un changement du mot de passe de Root déconnecte Root. La définition ou la réinitialisation du mot de passe d’Admin déconnecte Admin. La session en cours de Root reste active.
 
 ### Échec ou opérations non confirmées
+
+Si une page ne se charge pas, sélectionnez « Réessayer ». Si vous venez de soumettre une opération, vérifiez son résultat après le rechargement de la page avant de la répéter.
 
 Un champ d'erreur rouge vous indique ce qu'il faut corriger. Corrigez-le, puis enregistrez. Une marque d'erreur effacée ne confirme pas une sauvegarde réussie ; vérifiez le message et la liste.
 

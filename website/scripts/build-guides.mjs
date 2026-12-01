@@ -190,7 +190,7 @@ function isCaution(text, lang) {
   return /(?:may (?:interrupt|disconnect|affect|cause)|force power|high-impact|before (?:changing|running|saving|starting)|during the test)/i.test(text);
 }
 
-function renderMarkdown(source, lang, noticeSource = null) {
+function renderMarkdown(source, lang, noticeSource = null, keyForHeading = index => `section-${index}`) {
   const lines = source.replaceAll('\r\n', '\n').split('\n');
   const headings = [];
   const output = [];
@@ -251,8 +251,8 @@ function renderMarkdown(source, lang, noticeSource = null) {
       const text = headingMatch[2].trim();
       headingIndex += 1;
       paragraphIndex = 0;
-      const id = `${lang}-section-${headingIndex}`;
-      const key = `section-${headingIndex}`;
+      const key = keyForHeading(headingIndex, text);
+      const id = `${lang}-${key}`;
       headings.push({ level, text, id, key });
       output.push(`<h${level} id="${id}" data-heading-key="${key}"><a href="#${id}">${inlineMarkdown(text)}</a></h${level}>`);
       index += 1;
@@ -346,7 +346,7 @@ function plainSearchText(value) {
     .trim();
 }
 
-function buildSearchEntries(source, lang, slug, config) {
+function buildSearchEntries(source, lang, slug, config, headings) {
   const lines = source.replaceAll('\r\n', '\n').split('\n');
   const entries = [];
   let current = null;
@@ -377,7 +377,7 @@ function buildSearchEntries(source, lang, slug, config) {
         guideLabel: config.label[lang],
         title: plainSearchText(headingMatch[2]),
         level: headingMatch[1].length,
-        href: `${slug}#${lang}-section-${headingIndex}`,
+        href: `${slug}#${headings ? headings[headingIndex - 1].id : `${lang}-section-${headingIndex}`}`,
         parts: []
       };
       return;
@@ -518,7 +518,7 @@ function pageTemplate(config, rendered) {
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'about-20261130' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'guides-070-20261201' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -620,17 +620,30 @@ for (const [slug, config] of Object.entries(guideConfig)) {
   for (const lang of languages.slice(2)) {
     split[lang] = documentBody(readFileSync(join(guidesDir, 'content', `${slug}.${lang}.md`), 'utf8'));
   }
-  const rendered = {zh: renderMarkdown(split.zh, 'zh'), en: renderMarkdown(split.en, 'en')};
+  // Give the new upgrade overview its own key so old links retain their section numbers.
+  const hasUpgradeOverview = slug === 'admin' || slug === 'root';
+  let upgradeOverviewIndex = Infinity;
+  const englishHeadingKey = hasUpgradeOverview ? (index, text) => {
+    if (text === 'Choose an Upgrade Method') {
+      upgradeOverviewIndex = index;
+      return 'section-upgrade-method';
+    }
+    return `section-${index > upgradeOverviewIndex ? index - 1 : index}`;
+  } : undefined;
+  const en = renderMarkdown(split.en, 'en', null, englishHeadingKey);
+  if (hasUpgradeOverview && !Number.isFinite(upgradeOverviewIndex)) throw new Error(`${slug}: missing upgrade overview heading.`);
+  const keyForHeading = hasUpgradeOverview ? index => en.headings[index - 1].key : undefined;
+  const rendered = {zh: renderMarkdown(split.zh, 'zh', null, keyForHeading), en};
   for (const lang of languages.slice(2)) {
     const reference = rendered[lang === 'ja' || lang === 'ko' ? 'zh' : 'en'];
-    rendered[lang] = renderMarkdown(split[lang], lang, reference);
+    rendered[lang] = renderMarkdown(split[lang], lang, reference, keyForHeading);
   }
   const referenceLevels = rendered.zh.headings.map(heading => heading.level).join(',');
   for (const lang of languages) {
     if (rendered[lang].headings.map(heading => heading.level).join(',') !== referenceLevels) {
       throw new Error(`${config.output}: ${lang} heading structure differs from Chinese.`);
     }
-    searchEntries.push(...buildSearchEntries(split[lang], lang, slug, config));
+    searchEntries.push(...buildSearchEntries(split[lang], lang, slug, config, rendered[lang].headings));
   }
   writeFileSync(config.output, pageTemplate(config, rendered));
   console.log(`Built ${config.output} (${rendered.zh.headings.length} headings per language)`);
