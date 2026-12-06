@@ -138,7 +138,6 @@ window.RM_SOFT = {
     tiers: [
       {
         name: 'Core',
-        highlight: false,
         tagline: { zh: '单模型入口 · 前端处理节点', en: 'Single-model entry · Front-end pipeline node' },
         vram: '32',
         compute: { zh: '275 TOPS INT8 稠密', en: '275 TOPS INT8 dense' },
@@ -155,7 +154,6 @@ window.RM_SOFT = {
       },
       {
         name: 'Plus',
-        highlight: false,
         tagline: { zh: '多模型办公套组 · 桌面主力', en: 'Multi-model office suite · Desktop workhorse' },
         vram: '64',
         compute: { zh: '275 TOPS INT8 稠密', en: '275 TOPS INT8 dense' },
@@ -172,7 +170,6 @@ window.RM_SOFT = {
       },
       {
         name: 'Pro',
-        highlight: true,
         tagline: { zh: '原生 FP4 加速 · 高并发主力', en: 'Native FP4 acceleration · High-concurrency workhorse' },
         vram: '64',
         compute: { zh: '1200 TFLOPS FP4 稀疏', en: '1200 TFLOPS FP4 sparse' },
@@ -189,7 +186,6 @@ window.RM_SOFT = {
       },
       {
         name: 'Prime',
-        highlight: true,
         tagline: { zh: '大型模型与多模态全能旗舰', en: 'Large-model & multimodal flagship' },
         vram: '128',
         compute: { zh: '2070 TFLOPS FP4 稀疏', en: '2070 TFLOPS FP4 sparse' },
@@ -273,7 +269,6 @@ window.RM_SOFT = {
       heroLead: 'RM-01 将独立的推理计算机与应用计算机融于一体，让智能扎根业务现场，持续运转、交付结果。',
       exploreSpecs: '探索型号规格',
       scroll: '继续向下',
-      specsTitle: '四档配置，同一套整机标准',
       specsKicker: 'RM-01 · 型号与规格',
       specsClose: '关闭规格窗口',
       specsInferenceLabel: '独立推理计算机',
@@ -375,7 +370,6 @@ window.RM_SOFT = {
       heroLead: 'RM-01 unites a dedicated inference computer and a dedicated application computer inside one chassis—so intelligence takes root on site, working continuously and delivering real results.',
       exploreSpecs: 'Explore models & specs',
       scroll: 'Continue',
-      specsTitle: 'Four tiers. One uncompromising standard.',
       specsKicker: 'RM-01 · MODELS & SPECS',
       specsClose: 'Close specifications',
       specsInferenceLabel: 'Dedicated inference computer',

@@ -234,7 +234,7 @@
 
     tiersRoot.replaceChildren(...data.specs.tiers.map((tier) => {
       const col = document.createElement('article');
-      col.className = `tier-col${tier.highlight ? ' is-highlight' : ''}`;
+      col.className = 'tier-col';
 
       const top = document.createElement('div');
       top.className = 'tier-top';

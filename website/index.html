@@ -21,7 +21,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'contact-20261207' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'specs-20261207' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -61,12 +61,12 @@
   <script src="assets/motion.js?v=stage2-2" defer></script>
   <script src="assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=contact-20261207">
+  <link rel="stylesheet" href="assets/styles.css?v=specs-20261207">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=contact-20261207" defer></script>
+  <script src="assets/site-data.js?v=specs-20261207" defer></script>
   <script src="assets/home-architecture.js?v=narrative-20261206" defer></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer></script>
-  <script src="assets/main.js?v=narrative-20261207" defer></script>
+  <script src="assets/main.js?v=specs-20261207" defer></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
   <script src="assets/footer.js?v=contact-20261207" defer></script>
   <script src="assets/nav-glide.js?v=glide-1" defer></script>
@@ -492,10 +492,7 @@
   <dialog class="specs-dialog" id="specsModal" aria-labelledby="specsTitle">
     <div class="specs-panel">
       <div class="specs-head">
-        <div>
-          <p class="specs-kicker" data-ui="specsKicker">RM-01 · 型号与规格</p>
-          <h2 id="specsTitle" data-ui="specsTitle">四档配置，同一套整机标准</h2>
-        </div>
+        <h2 id="specsTitle" class="specs-kicker" data-ui="specsKicker">RM-01 · 型号与规格</h2>
         <button class="contact-close" type="button" aria-label="关闭规格窗口" data-i18n-aria-label-zh="关闭规格窗口" data-i18n-aria-label-en="Close specifications" data-specs-close>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -516,14 +513,14 @@
             </div>
             <p class="tier-vram">64 <small>GB VRAM</small></p>
           </article>
-          <article class="tier-col is-highlight">
+          <article class="tier-col">
             <div class="tier-top">
               <h3 class="tier-name">Pro</h3>
               <p class="tier-tagline" data-zh="原生 FP4 加速 · 高并发主力" data-en="Native FP4 acceleration · High-concurrency workhorse">原生 FP4 加速 · 高并发主力</p>
             </div>
             <p class="tier-vram">64 <small>GB VRAM</small></p>
           </article>
-          <article class="tier-col is-highlight">
+          <article class="tier-col">
             <div class="tier-top">
               <h3 class="tier-name">Prime</h3>
               <p class="tier-tagline" data-zh="大型模型与多模态全能旗舰" data-en="Large-model &amp; multimodal flagship">大型模型与多模态全能旗舰</p>
