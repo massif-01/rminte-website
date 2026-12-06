@@ -542,7 +542,7 @@ function pageTemplate(config, rendered) {
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
   <script src="../assets/site-data.js?v=contact-20261207" defer></script>
-  <script src="../assets/footer.js?v=copy-20261125" defer></script>
+  <script src="../assets/footer.js?v=contact-20261207" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
 <body class="guide-body guide-doc-body guide-accent-${config.accent}">

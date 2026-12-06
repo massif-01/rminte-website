@@ -2,6 +2,7 @@
   const popover = document.querySelector('[data-contact-popover]');
   const toggle = document.querySelector('[data-contact-toggle]');
   const close = document.querySelector('[data-contact-close]');
+  const links = popover?.querySelector('.contact-links');
 
   function updateLanguage() {
     const lang = document.documentElement.lang.split('-')[0];
@@ -57,8 +58,10 @@
     popover.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
     setBehind(open);
-    if (open) close.focus({ preventScroll: true });
-    else if (restoreFocus) toggle.focus({ preventScroll: true });
+    if (open) {
+      if (links) links.scrollTop = 0;
+      close.focus({ preventScroll: true });
+    } else if (restoreFocus) toggle.focus({ preventScroll: true });
   }
 
   toggle.addEventListener('click', (event) => {
