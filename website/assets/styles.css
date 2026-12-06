@@ -503,6 +503,17 @@ body.teardown-active .ghost-button {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
+.teardown-section.is-compact-unfold .teardown-mobile-pin {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  transition: opacity 320ms var(--ease-reveal), transform 360ms var(--ease-reveal);
+}
+
+.teardown-section.is-compact-unfold .teardown-callouts.is-pins-visible .teardown-mobile-pin {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 .teardown-mobile-legend {
   position: static;
   width: auto;
@@ -1908,6 +1919,10 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 .cta-button {
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
   border-radius: var(--radius-button);
   min-height: 48px;
   padding: 8px 20px;
