@@ -116,7 +116,7 @@
     const sections = $$('main > section');
     const section = sections.filter((item) => item.getBoundingClientRect().top <= 132).at(-1) || sections[0];
     const rect = section.getBoundingClientRect();
-    const pinned = (section.id === 'teardown' || section.id === 'led-matrix' || section.classList.contains('is-scroll-story')) && rect.top <= 0 && rect.bottom >= innerHeight;
+    const pinned = (section.classList.contains('is-scroll-teardown') || section.classList.contains('is-scroll-led') || section.classList.contains('is-scroll-story')) && rect.top <= 0 && rect.bottom >= innerHeight;
     return { section, pinned, progress: pinned ? -rect.top / (rect.height - innerHeight) : (132 - rect.top) / rect.height };
   }
 
@@ -433,6 +433,7 @@
 
     if (stepsRoot && data.teardownGroups) {
       const currentGroup = root.dataset.activeGroup || '0';
+      const stepsVisible = stepsRoot.classList.contains('is-visible') && currentGroup !== '0';
       stepsRoot.replaceChildren(...data.teardownGroups.map((group) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -446,6 +447,10 @@
         btn.addEventListener('click', () => scrollToTeardownGroup(group.id));
         return btn;
       }));
+      stepsRoot.classList.toggle('is-visible', stepsVisible);
+      stepsRoot.inert = !stepsVisible;
+      if (stepsVisible) stepsRoot.removeAttribute('aria-hidden');
+      else stepsRoot.setAttribute('aria-hidden', 'true');
     }
 
     if (legend) {
@@ -653,8 +658,10 @@
     };
     let currentUnderGlow = 0.35;
 
+    const isScrollLed = () => !motion.matches && window.innerHeight >= (window.innerWidth <= 900 ? 700 : 620);
+
     const loadFrontChassis = () => {
-      if (frontImgStarted || motion.matches) return;
+      if (frontImgStarted || !isScrollLed()) return;
       frontImgStarted = true;
       const frontImg = new Image();
       frontImg.decoding = 'async';
@@ -672,6 +679,13 @@
       frontImg.src = 'assets/images/led-front-chassis.webp';
     };
 
+    const syncStageInteractivity = (interactive) => {
+      stageLayer.classList.toggle('is-interactive', interactive);
+      stageLayer.inert = !interactive;
+      if (interactive) stageLayer.removeAttribute('aria-hidden');
+      else stageLayer.setAttribute('aria-hidden', 'true');
+    };
+
     const clearInlineScrollStyles = () => {
       chassisStage.style.transform = '';
       introHead.style.opacity = '';
@@ -679,12 +693,14 @@
       introLayer.style.opacity = '';
       stageLayer.style.opacity = '';
       stageLayer.style.transform = '';
-      stageLayer.classList.remove('is-interactive');
     };
 
     const updateScroll = () => {
-      if (motion.matches) {
+      const scrollMode = isScrollLed();
+      section.classList.toggle('is-scroll-led', scrollMode);
+      if (!scrollMode) {
         clearInlineScrollStyles();
+        syncStageInteractivity(true);
         return;
       }
       const rect = section.getBoundingClientRect();
@@ -707,7 +723,7 @@
       const stageAlpha = Math.min(1, Math.max(0, (p - 0.42) / 0.20));
       stageLayer.style.opacity = stageAlpha.toFixed(3);
       stageLayer.style.transform = `translateY(${((1 - stageAlpha) * 16).toFixed(1)}px)`;
-      stageLayer.classList.toggle('is-interactive', stageAlpha > 0.55);
+      syncStageInteractivity(stageAlpha > 0.55);
     };
 
     const fctx = frontCanvas.getContext('2d');
@@ -723,7 +739,7 @@
     const renderFrameOnce = (now) => {
       const time = motion.matches ? 0.5 : now * 0.001;
       drawMatrix(sctx, 0, 0, stageCanvas.width, time, 1, true, motion.matches ? 'logo' : null);
-      if (cleanChassis && fctx && !motion.matches) {
+      if (cleanChassis && fctx && isScrollLed()) {
         fctx.clearRect(0, 0, frontCanvas.width, frontCanvas.height);
         fctx.drawImage(cleanChassis, 0, 0);
         gctx.clearRect(0, 0, glowBuf.width, glowBuf.height);
@@ -758,7 +774,6 @@
     const syncLoop = () => {
       if (motion.matches) {
         stopLoop();
-        clearInlineScrollStyles();
         renderFrameOnce(0);
         return;
       }
@@ -774,7 +789,7 @@
       const lazyObs = new IntersectionObserver((entries) => {
         if (!entries[0]?.isIntersecting) return;
         loadFrontChassis();
-        lazyObs.disconnect();
+        if (frontImgStarted) lazyObs.disconnect();
       }, { rootMargin: '150% 0px' });
       lazyObs.observe(section);
 
@@ -789,12 +804,14 @@
       syncLoop();
     }
 
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('resize', updateScroll);
-    motion.addEventListener('change', () => {
+    const onViewportChange = () => {
       updateScroll();
       syncLoop();
-    });
+    };
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', onViewportChange);
+    motion.addEventListener('change', onViewportChange);
     updateScroll();
     renderFrameOnce(0);
   }
@@ -914,8 +931,19 @@
     let displayedFrame = 0;
     let renderedFrame = -1;
     let animationRunning = false;
+    let animationFrameId = 0;
     let updatePending = false;
     let teardownActive = false;
+    const fallbackImg = $('.teardown-fallback', section);
+    const isStaticExploded = () => motion.matches || window.innerWidth <= 900 || window.innerHeight < 640;
+
+    const stopAnimation = () => {
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+      animationRunning = false;
+    };
 
     const frameSrc = (index) => {
       const number = String(index + 1).padStart(framePad, '0');
@@ -994,6 +1022,7 @@
     const renderFrame = (index) => {
       const image = frames[index];
       if (!image) {
+        if (isStaticExploded()) return;
         const nearest = nearestLoadedFrame(index);
         if (nearest >= 0 && nearest !== renderedFrame) renderFrame(nearest);
         return;
@@ -1011,7 +1040,9 @@
       image.src = frameSrc(index);
     });
 
-    const isKept = (index) => !pastSection && Math.abs(index - Math.round(targetFrame)) <= keepFrames;
+    const isKept = (index) => isStaticExploded()
+      ? index === frameCount - 1
+      : (!pastSection && Math.abs(index - Math.round(targetFrame)) <= keepFrames);
 
     const trimFrames = () => {
       for (let index = 0; index < frameCount; index += 1) {
@@ -1048,6 +1079,14 @@
         frames[index] = image;
         held += 1;
         canvas.dataset.decodedFrames = String(held);
+        if (isStaticExploded()) {
+          if (index === frameCount - 1) {
+            stopAnimation();
+            displayedFrame = index;
+            renderFrame(index);
+          }
+          return;
+        }
         if (index === Math.round(targetFrame) || renderedFrame < 0) requestUpdate();
       } catch (error) {
         failed.add(index);
@@ -1095,27 +1134,31 @@
     };
 
     const scheduleCacheWarmup = () => {
+      if (isStaticExploded()) return;
       const heroVideo = $('.hero-video');
       if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-        window.setTimeout(startCacheWarmup, 400);
+        window.setTimeout(() => { if (!isStaticExploded()) startCacheWarmup(); }, 400);
         return;
       }
-      const fallbackTimer = window.setTimeout(startCacheWarmup, 1500);
+      const fallbackTimer = window.setTimeout(() => { if (!isStaticExploded()) startCacheWarmup(); }, 1500);
       heroVideo.addEventListener('playing', () => {
         window.clearTimeout(fallbackTimer);
-        startCacheWarmup();
+        if (!isStaticExploded()) startCacheWarmup();
       }, { once: true });
     };
 
-    const isStaticExploded = () => motion.matches || window.innerWidth <= 900;
-
-    const setActiveGroup = (group) => {
+    const setActiveGroup = (group, forceSync = false) => {
       if (!calloutsRoot) return;
       const value = String(group);
-      if (calloutsRoot.dataset.activeGroup === value) return;
+      const changed = calloutsRoot.dataset.activeGroup !== value;
+      if (!changed && !forceSync) return;
       calloutsRoot.dataset.activeGroup = value;
       if (stepsRoot) {
-        stepsRoot.classList.toggle('is-visible', group > 0);
+        const stepsVisible = !isStaticExploded() && group > 0;
+        stepsRoot.classList.toggle('is-visible', stepsVisible);
+        stepsRoot.inert = !stepsVisible;
+        if (stepsVisible) stepsRoot.removeAttribute('aria-hidden');
+        else stepsRoot.setAttribute('aria-hidden', 'true');
         stepsRoot.querySelectorAll('[data-step-group]').forEach((btn) => {
           const active = btn.dataset.stepGroup === value;
           btn.classList.toggle('is-active', active);
@@ -1126,31 +1169,49 @@
 
     const updateTargetFrame = () => {
       const staticMode = isStaticExploded();
+      section.classList.toggle('is-scroll-teardown', !staticMode);
+
+      if (staticMode) {
+        stopAnimation();
+        const lastIndex = frameCount - 1;
+        targetFrame = lastIndex;
+        displayedFrame = lastIndex;
+        pastSection = false;
+        setTeardownActive(false);
+        canvas.dataset.progress = '1.000';
+        setActiveGroup(0, true);
+        if (fallbackImg && !canvas.classList.contains('is-ready')) {
+          const lastUrl = frameSrc(lastIndex);
+          if (fallbackImg.getAttribute('src') !== lastUrl) fallbackImg.setAttribute('src', lastUrl);
+        }
+        trimFrames();
+        if (frames[lastIndex]) {
+          if (renderedFrame !== lastIndex) renderFrame(lastIndex);
+        } else {
+          queueFrame(lastIndex, true);
+        }
+        updatePending = false;
+        return;
+      }
+
+      startCacheWarmup();
       const scrollRange = section.offsetHeight - window.innerHeight;
       const rect = section.getBoundingClientRect();
-      const rawProgress = scrollRange > 0
+      const progress = scrollRange > 0
         ? Math.min(1, Math.max(0, -rect.top / scrollRange))
         : 0;
-      const progress = staticMode ? 1 : rawProgress;
       setTeardownActive(rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1);
-      pastSection = !staticMode && rect.bottom < -window.innerHeight * 1.5;
+      pastSection = rect.bottom < -window.innerHeight * 1.5;
 
       // Beat 0 (0..0.34): smooth hardware explosion; Beats 1..3 (0.34..1.0): progressive 3-group callout reveal
       const unfoldProgress = Math.min(1, progress / 0.34);
       targetFrame = unfoldProgress * (frameCount - 1);
       if (progress) canvas.dataset.progress = progress.toFixed(3);
 
-      if (staticMode) {
-        setActiveGroup(0);
-      } else if (progress < 0.34) {
-        setActiveGroup(0);
-      } else if (progress < 0.56) {
-        setActiveGroup(1);
-      } else if (progress < 0.78) {
-        setActiveGroup(2);
-      } else {
-        setActiveGroup(3);
-      }
+      if (progress < 0.34) setActiveGroup(0);
+      else if (progress < 0.56) setActiveGroup(1);
+      else if (progress < 0.78) setActiveGroup(2);
+      else setActiveGroup(3);
 
       trimFrames();
       if (!pastSection) loadAround(Math.round(targetFrame));
@@ -1159,6 +1220,11 @@
     };
 
     const animate = () => {
+      animationFrameId = 0;
+      if (isStaticExploded()) {
+        animationRunning = false;
+        return;
+      }
       const distance = targetFrame - displayedFrame;
       if (Math.abs(distance) < 0.035) {
         displayedFrame = targetFrame;
@@ -1168,13 +1234,13 @@
       }
       displayedFrame += distance * 0.24;
       renderFrame(Math.round(displayedFrame));
-      window.requestAnimationFrame(animate);
+      animationFrameId = window.requestAnimationFrame(animate);
     };
 
     const startAnimation = () => {
-      if (animationRunning) return;
+      if (animationRunning || isStaticExploded()) return;
       animationRunning = true;
-      window.requestAnimationFrame(animate);
+      animationFrameId = window.requestAnimationFrame(animate);
     };
 
     const requestUpdate = () => {
@@ -1184,11 +1250,15 @@
     };
 
     if (isStaticExploded()) {
-      queueFrame(frameCount - 1, true);
+      const lastIndex = frameCount - 1;
+      targetFrame = lastIndex;
+      displayedFrame = lastIndex;
+      queueFrame(lastIndex, true);
     } else {
       queueFrame(0, true);
       loadAround(0);
     }
+    setActiveGroup(0, true);
     scheduleCacheWarmup();
 
     window.addEventListener('scroll', requestUpdate, { passive: true });

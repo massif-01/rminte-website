@@ -72,6 +72,11 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       await expect(page.locator('.footer-contact')).toBeVisible();
       await page.emulateMedia({reducedMotion:'reduce'});
       await expect(page.locator('#craft')).not.toHaveClass(/is-scroll-story/);
+      await expect(page.locator('#led-matrix')).not.toHaveClass(/is-scroll-led/);
+      await expect(page.locator('#ledStageLayer')).not.toHaveAttribute('inert');
+      await expect(page.locator('#teardown')).not.toHaveClass(/is-scroll-teardown/);
+      await expect(page.locator('#teardownSteps')).toHaveAttribute('inert');
+      await expect.poll(async()=>Number(await canvas.getAttribute('data-current-frame')),{timeout:10000}).toBe(totalFrames);
       for(const panel of await page.locator('.craft-story-panel').all())await expect(panel).not.toHaveAttribute('aria-hidden','true');
       for(const text of await page.locator('.craft-story-text').all())await expect(text).toHaveCSS('visibility','visible');
       expect(audit.problems).toEqual([]);
