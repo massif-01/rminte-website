@@ -56,7 +56,13 @@ export function checkHtml(root,file) {
     if(node.tagName==='style')postcss.parse((node.childNodes||[]).map(child=>child.value||'').join(''),{from:file});
     if(attr(node,'style'))postcss.parse(`x{${attr(node,'style')}}`,{from:file});
     const prefix=attr(node,'data-frame-prefix');
-    if(prefix) {resourceFile(root,file,prefix+'001.jpg');resourceFile(root,file,prefix+String(attr(node,'data-frame-count')||120).padStart(3,'0')+'.jpg');}
+    if(prefix) {
+      const ext=attr(node,'data-frame-ext')||'.jpg';
+      const pad=Number(attr(node,'data-frame-pad'))||3;
+      const count=Number(attr(node,'data-frame-count'))||120;
+      resourceFile(root,file,prefix+String(1).padStart(pad,'0')+ext);
+      resourceFile(root,file,prefix+String(count).padStart(pad,'0')+ext);
+    }
   }
   return [...navigation];
 }

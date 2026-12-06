@@ -8,8 +8,8 @@
       "en": "RM-01 Portable AI Supercomputer | Local LLM Inference & AI Agents | RMinte"
     },
     "description": {
-      "zh": "RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。",
-      "en": "RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device."
+      "zh": "RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。",
+      "en": "RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS."
     }
   },
   "models": {

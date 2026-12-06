@@ -12,11 +12,18 @@
   <title data-zh="TianshanOS API 使用手册 | RMinte" data-en="TianshanOS API User Guide | RMinte">TianshanOS API 使用手册 | RMinte</title>
   <meta name="description" content="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-i18n-attr="content" data-zh="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-en="TianshanOS 0.6.4 API guide: quickstart, task examples, and complete API reference.">
   <link rel="canonical" href="https://rminte.com/guides/api">
+  <meta property="og:site_name" content="RMinte">
   <meta property="og:title" content="TianshanOS API 使用手册 | RMinte" data-i18n-attr="content" data-zh="TianshanOS API 使用手册 | RMinte" data-en="TianshanOS API User Guide | RMinte">
   <meta property="og:description" content="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-i18n-attr="content" data-zh="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-en="TianshanOS 0.6.4 API guide: quickstart, task examples, and complete API reference.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rminte.com/guides/api">
   <meta property="og:image" content="https://rminte.com/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TianshanOS API 使用手册 | RMinte" data-i18n-attr="content" data-zh="TianshanOS API 使用手册 | RMinte" data-en="TianshanOS API User Guide | RMinte">
+  <meta name="twitter:description" content="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-i18n-attr="content" data-zh="TianshanOS 0.6.4 API 使用手册：快速接入、任务示例与完整接口参考。" data-en="TianshanOS 0.6.4 API guide: quickstart, task examples, and complete API reference.">
+  <meta name="twitter:image" content="https://rminte.com/assets/images/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/guides/api#webpage","url":"https://rminte.com/guides/api","isPartOf":{"@id":"https://rminte.com/#website"}}]}</script>
   <!-- /SEO -->
   <meta name="theme-color" content="#0d0f12">
@@ -25,13 +32,13 @@
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=media-opt-1">
+  <link rel="stylesheet" href="../assets/styles.css?v=narrative-20261206">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261201">
   <script id="guidePageData" type="application/json">{"title":{"zh":"TianshanOS API 使用手册","en":"TianshanOS API User Guide","ja":"TianshanOS API 使用ガイド","ko":"TianshanOS API 사용 가이드","es":"Guía de la API de TianshanOS","fr":"Guide de l’API TianshanOS"},"copy":{"zh":"已复制","en":"Copied"},"copyDefault":{"zh":"复制","en":"Copy"}}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'narrative-20261206' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -42,7 +49,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=support-20261201', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=narrative-20261206', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -54,7 +61,7 @@
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
-  <script src="../assets/site-data.js?v=support-20261201" defer></script>
+  <script src="../assets/site-data.js?v=narrative-20261206" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 <script src="../assets/api-guide.js?v=api-readable-20261107" defer></script>
@@ -69,7 +76,7 @@
     <nav class="nav-island" data-bevel aria-label="页面导航" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation">
       <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-      <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+      <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
       <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
       <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
@@ -93,7 +100,7 @@
       <nav class="mobile-links" aria-label="移动导航" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation">
         <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-        <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+        <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
         <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
         <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>

@@ -217,30 +217,30 @@
     "en": "Gallery",
     "sources": [
       "assets/site-data.js.nav.0.1",
-      "models/index.html:37",
-      "models/index.html:265",
-      "gallery/index.html:71",
-      "gallery/index.html:95",
-      "downloads/index.html:74",
-      "downloads/index.html:98",
-      "about/index.html:66",
-      "about/index.html:90",
-      "guides/index.html:71",
-      "guides/index.html:95",
-      "guides/admin.html:69",
-      "guides/admin.html:93",
-      "guides/root.html:69",
-      "guides/root.html:93",
-      "guides/network.html:69",
-      "guides/network.html:93",
-      "guides/security.html:69",
-      "guides/security.html:93",
-      "guides/api.html:70",
-      "guides/api.html:94",
-      "guides/warranty.html:66",
-      "guides/warranty.html:90",
-      "guides/care.html:66",
-      "guides/care.html:90",
+      "models/index.html:44",
+      "models/index.html:272",
+      "gallery/index.html:78",
+      "gallery/index.html:102",
+      "downloads/index.html:81",
+      "downloads/index.html:105",
+      "about/index.html:73",
+      "about/index.html:97",
+      "guides/index.html:78",
+      "guides/index.html:102",
+      "guides/admin.html:76",
+      "guides/admin.html:100",
+      "guides/root.html:76",
+      "guides/root.html:100",
+      "guides/network.html:76",
+      "guides/network.html:100",
+      "guides/security.html:76",
+      "guides/security.html:100",
+      "guides/api.html:77",
+      "guides/api.html:101",
+      "guides/warranty.html:73",
+      "guides/warranty.html:97",
+      "guides/care.html:73",
+      "guides/care.html:97",
       "cases/index.html:61",
       "cases/index.html:86",
       "scripts/build-guides.mjs:453",
@@ -252,30 +252,30 @@
     "en": "Models",
     "sources": [
       "assets/site-data.js.nav.1.1",
-      "models/index.html:38",
-      "models/index.html:265",
-      "gallery/index.html:72",
-      "gallery/index.html:96",
-      "downloads/index.html:75",
-      "downloads/index.html:99",
-      "about/index.html:67",
-      "about/index.html:91",
-      "guides/index.html:72",
-      "guides/index.html:96",
-      "guides/admin.html:70",
-      "guides/admin.html:94",
-      "guides/root.html:70",
-      "guides/root.html:94",
-      "guides/network.html:70",
-      "guides/network.html:94",
-      "guides/security.html:70",
-      "guides/security.html:94",
-      "guides/api.html:71",
-      "guides/api.html:95",
-      "guides/warranty.html:67",
-      "guides/warranty.html:91",
-      "guides/care.html:67",
-      "guides/care.html:91",
+      "models/index.html:45",
+      "models/index.html:272",
+      "gallery/index.html:79",
+      "gallery/index.html:103",
+      "downloads/index.html:82",
+      "downloads/index.html:106",
+      "about/index.html:74",
+      "about/index.html:98",
+      "guides/index.html:79",
+      "guides/index.html:103",
+      "guides/admin.html:77",
+      "guides/admin.html:101",
+      "guides/root.html:77",
+      "guides/root.html:101",
+      "guides/network.html:77",
+      "guides/network.html:101",
+      "guides/security.html:77",
+      "guides/security.html:101",
+      "guides/api.html:78",
+      "guides/api.html:102",
+      "guides/warranty.html:74",
+      "guides/warranty.html:98",
+      "guides/care.html:74",
+      "guides/care.html:98",
       "cases/index.html:62",
       "cases/index.html:87",
       "scripts/build-guides.mjs:454",
@@ -287,30 +287,30 @@
     "en": "Product",
     "sources": [
       "assets/site-data.js.nav.2.1",
-      "models/index.html:39",
-      "models/index.html:265",
-      "gallery/index.html:73",
-      "gallery/index.html:97",
-      "downloads/index.html:76",
-      "downloads/index.html:100",
-      "about/index.html:68",
-      "about/index.html:92",
-      "guides/index.html:73",
-      "guides/index.html:97",
-      "guides/admin.html:71",
-      "guides/admin.html:95",
-      "guides/root.html:71",
-      "guides/root.html:95",
-      "guides/network.html:71",
-      "guides/network.html:95",
-      "guides/security.html:71",
-      "guides/security.html:95",
-      "guides/api.html:72",
-      "guides/api.html:96",
-      "guides/warranty.html:68",
-      "guides/warranty.html:92",
-      "guides/care.html:68",
-      "guides/care.html:92",
+      "models/index.html:46",
+      "models/index.html:272",
+      "gallery/index.html:80",
+      "gallery/index.html:104",
+      "downloads/index.html:83",
+      "downloads/index.html:107",
+      "about/index.html:75",
+      "about/index.html:99",
+      "guides/index.html:80",
+      "guides/index.html:104",
+      "guides/admin.html:78",
+      "guides/admin.html:102",
+      "guides/root.html:78",
+      "guides/root.html:102",
+      "guides/network.html:78",
+      "guides/network.html:102",
+      "guides/security.html:78",
+      "guides/security.html:102",
+      "guides/api.html:79",
+      "guides/api.html:103",
+      "guides/warranty.html:75",
+      "guides/warranty.html:99",
+      "guides/care.html:75",
+      "guides/care.html:99",
       "cases/index.html:63",
       "cases/index.html:88",
       "scripts/build-guides.mjs:455",
@@ -322,30 +322,30 @@
     "en": "Application cases",
     "sources": [
       "assets/site-data.js.nav.3.1",
-      "models/index.html:40",
-      "models/index.html:265",
-      "gallery/index.html:74",
-      "gallery/index.html:98",
-      "downloads/index.html:77",
-      "downloads/index.html:101",
-      "about/index.html:69",
-      "about/index.html:93",
-      "guides/index.html:74",
-      "guides/index.html:98",
-      "guides/admin.html:72",
-      "guides/admin.html:96",
-      "guides/root.html:72",
-      "guides/root.html:96",
-      "guides/network.html:72",
-      "guides/network.html:96",
-      "guides/security.html:72",
-      "guides/security.html:96",
-      "guides/api.html:73",
-      "guides/api.html:97",
-      "guides/warranty.html:69",
-      "guides/warranty.html:93",
-      "guides/care.html:69",
-      "guides/care.html:93",
+      "models/index.html:47",
+      "models/index.html:272",
+      "gallery/index.html:81",
+      "gallery/index.html:105",
+      "downloads/index.html:84",
+      "downloads/index.html:108",
+      "about/index.html:76",
+      "about/index.html:100",
+      "guides/index.html:81",
+      "guides/index.html:105",
+      "guides/admin.html:79",
+      "guides/admin.html:103",
+      "guides/root.html:79",
+      "guides/root.html:103",
+      "guides/network.html:79",
+      "guides/network.html:103",
+      "guides/security.html:79",
+      "guides/security.html:103",
+      "guides/api.html:80",
+      "guides/api.html:104",
+      "guides/warranty.html:76",
+      "guides/warranty.html:100",
+      "guides/care.html:76",
+      "guides/care.html:100",
       "cases/index.html:65",
       "cases/index.html:90",
       "cases/index.html:183",
@@ -361,30 +361,30 @@
     "en": "Support",
     "sources": [
       "assets/site-data.js.nav.4.1",
-      "models/index.html:41",
-      "models/index.html:265",
-      "gallery/index.html:75",
-      "gallery/index.html:99",
-      "downloads/index.html:78",
-      "downloads/index.html:102",
-      "about/index.html:70",
-      "about/index.html:94",
-      "guides/index.html:75",
-      "guides/index.html:99",
-      "guides/admin.html:73",
-      "guides/admin.html:97",
-      "guides/root.html:73",
-      "guides/root.html:97",
-      "guides/network.html:73",
-      "guides/network.html:97",
-      "guides/security.html:73",
-      "guides/security.html:97",
-      "guides/api.html:74",
-      "guides/api.html:98",
-      "guides/warranty.html:70",
-      "guides/warranty.html:94",
-      "guides/care.html:70",
-      "guides/care.html:94",
+      "models/index.html:48",
+      "models/index.html:272",
+      "gallery/index.html:82",
+      "gallery/index.html:106",
+      "downloads/index.html:85",
+      "downloads/index.html:109",
+      "about/index.html:77",
+      "about/index.html:101",
+      "guides/index.html:82",
+      "guides/index.html:106",
+      "guides/admin.html:80",
+      "guides/admin.html:104",
+      "guides/root.html:80",
+      "guides/root.html:104",
+      "guides/network.html:80",
+      "guides/network.html:104",
+      "guides/security.html:80",
+      "guides/security.html:104",
+      "guides/api.html:81",
+      "guides/api.html:105",
+      "guides/warranty.html:77",
+      "guides/warranty.html:101",
+      "guides/care.html:77",
+      "guides/care.html:101",
       "cases/index.html:66",
       "cases/index.html:91",
       "scripts/build-guides.mjs:457",
@@ -396,30 +396,30 @@
     "en": "Downloads",
     "sources": [
       "assets/site-data.js.nav.5.1",
-      "models/index.html:42",
-      "models/index.html:265",
-      "gallery/index.html:76",
-      "gallery/index.html:100",
-      "downloads/index.html:79",
-      "downloads/index.html:103",
-      "about/index.html:71",
-      "about/index.html:95",
-      "guides/index.html:76",
-      "guides/index.html:100",
-      "guides/admin.html:74",
-      "guides/admin.html:98",
-      "guides/root.html:74",
-      "guides/root.html:98",
-      "guides/network.html:74",
-      "guides/network.html:98",
-      "guides/security.html:74",
-      "guides/security.html:98",
-      "guides/api.html:75",
-      "guides/api.html:99",
-      "guides/warranty.html:71",
-      "guides/warranty.html:95",
-      "guides/care.html:71",
-      "guides/care.html:95",
+      "models/index.html:49",
+      "models/index.html:272",
+      "gallery/index.html:83",
+      "gallery/index.html:107",
+      "downloads/index.html:86",
+      "downloads/index.html:110",
+      "about/index.html:78",
+      "about/index.html:102",
+      "guides/index.html:83",
+      "guides/index.html:107",
+      "guides/admin.html:81",
+      "guides/admin.html:105",
+      "guides/root.html:81",
+      "guides/root.html:105",
+      "guides/network.html:81",
+      "guides/network.html:105",
+      "guides/security.html:81",
+      "guides/security.html:105",
+      "guides/api.html:82",
+      "guides/api.html:106",
+      "guides/warranty.html:78",
+      "guides/warranty.html:102",
+      "guides/care.html:78",
+      "guides/care.html:102",
       "cases/index.html:67",
       "cases/index.html:92",
       "scripts/build-guides.mjs:458",
@@ -431,30 +431,30 @@
     "en": "About",
     "sources": [
       "assets/site-data.js.nav.6.1",
-      "models/index.html:43",
-      "models/index.html:265",
-      "gallery/index.html:77",
-      "gallery/index.html:101",
-      "downloads/index.html:80",
-      "downloads/index.html:104",
-      "about/index.html:72",
-      "about/index.html:96",
-      "guides/index.html:77",
-      "guides/index.html:101",
-      "guides/admin.html:75",
-      "guides/admin.html:99",
-      "guides/root.html:75",
-      "guides/root.html:99",
-      "guides/network.html:75",
-      "guides/network.html:99",
-      "guides/security.html:75",
-      "guides/security.html:99",
-      "guides/api.html:76",
-      "guides/api.html:100",
-      "guides/warranty.html:72",
-      "guides/warranty.html:96",
-      "guides/care.html:72",
-      "guides/care.html:96",
+      "models/index.html:50",
+      "models/index.html:272",
+      "gallery/index.html:84",
+      "gallery/index.html:108",
+      "downloads/index.html:87",
+      "downloads/index.html:111",
+      "about/index.html:79",
+      "about/index.html:103",
+      "guides/index.html:84",
+      "guides/index.html:108",
+      "guides/admin.html:82",
+      "guides/admin.html:106",
+      "guides/root.html:82",
+      "guides/root.html:106",
+      "guides/network.html:82",
+      "guides/network.html:106",
+      "guides/security.html:82",
+      "guides/security.html:106",
+      "guides/api.html:83",
+      "guides/api.html:107",
+      "guides/warranty.html:79",
+      "guides/warranty.html:103",
+      "guides/care.html:79",
+      "guides/care.html:103",
       "cases/index.html:68",
       "cases/index.html:93",
       "scripts/build-guides.mjs:459",
@@ -465,189 +465,513 @@
     "zh": "整机功耗",
     "en": "total power",
     "sources": [
-      "assets/site-data.js.metrics.0.label"
+      "assets/site-data.js.metrics.0.label",
+      "index.html:145"
     ]
   },
   {
     "zh": "路峰值并发",
     "en": "peak sessions",
     "sources": [
-      "assets/site-data.js.metrics.1.label"
+      "assets/site-data.js.metrics.1.label",
+      "index.html:146"
+    ],
+    "zhVariants": [
+      "峰值并发"
     ]
   },
   {
     "zh": "工业级运行",
     "en": "industrial runtime",
     "sources": [
-      "assets/site-data.js.metrics.2.label"
+      "assets/site-data.js.metrics.2.label",
+      "index.html:147"
     ]
   },
   {
     "zh": "模型参数规模",
     "en": "model scale",
     "sources": [
-      "assets/site-data.js.metrics.3.label"
+      "assets/site-data.js.metrics.3.label",
+      "index.html:148"
     ]
   },
   {
-    "zh": "配置驱动硬件",
-    "en": "Configuration-driven hardware",
+    "zh": "拔卡即离场，机身不留痕",
+    "en": "Unplug it. Nothing stays behind.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.0.title",
+      "index.html:181"
+    ]
+  },
+  {
+    "zh": "从单纯的模型权重，到完整的 Agent 应用、知识库与私有数据，装什么由你决定。需要绝对私密时，将它们全部留在卡内——拔卡离场，机身不留痕。",
+    "en": "From model weights alone to complete agents, knowledge bases, and private data—you decide what lives on the card. Keep everything on it when privacy matters most: pull the card, and nothing stays behind.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.0.text",
+      "index.html:182"
+    ]
+  },
+  {
+    "zh": "卡机硬件绑定，他机不可读",
+    "en": "Bound to your machine. Unreadable anywhere else.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.1.title",
+      "index.html:185"
+    ]
+  },
+  {
+    "zh": "首次插入本机激活后，存储卡即与机身内的独立安全芯片自动完成加密绑定。即便存储卡意外遗失或被他人取走，插入另一台 RM-01 或任何电脑都无法解密读取。",
+    "en": "The moment a card is activated in your RM-01, it cryptographically binds to the dedicated security chip inside. Even if lost or taken, it cannot be decrypted on another RM-01—or any other computer.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.1.text",
+      "index.html:186"
+    ]
+  },
+  {
+    "zh": "一机多场景，也支持自行封装",
+    "en": "One machine, many worlds—yours to build.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.2.title",
+      "index.html:189"
+    ]
+  },
+  {
+    "zh": "不同项目、不同成员各自持卡，同一台 RM-01 秒级切换，零环境冲突与数据串扰。既可直接启用交付的方案卡，也可自行封装专属卡。",
+    "en": "Give every project or team member their own isolated card and switch in seconds, with zero environment conflicts. Use turnkey solution cards, or package and bind your own.",
+    "sources": [
+      "assets/site-data.js.cartridgePillars.2.text",
+      "index.html:190"
+    ]
+  },
+  {
+    "zh": "一台系统，统管双机",
+    "en": "One OS, two computers in concert",
     "sources": [
       "assets/site-data.js.pillars.0.title"
     ]
   },
   {
-    "zh": "引脚、服务与系统行为皆可由 JSON 声明定义。现场部署不必反复改代码，每一项设备配置也清晰可溯。",
-    "en": "Pins, services, and system behavior are all defined declaratively in JSON. On-site deployment requires fewer code changes, and every device configuration stays clear and traceable.",
+    "zh": "同步调度独立推理计算机与应用计算机，两套系统协同如一，无需改动现场供电、布线或搭建机房即可直接投入运行。",
+    "en": "Orchestrates the dedicated inference computer and application computer as one unified system—ready to run on site with no rewiring, power upgrades, or server room.",
     "sources": [
-      "assets/site-data.js.pillars.0.text"
+      "assets/site-data.js.pillars.0.text",
+      "index.html:228"
     ]
   },
   {
-    "zh": "南北向设备控制",
-    "en": "North-south device control",
+    "zh": "声明式配置，清晰可溯",
+    "en": "Declarative configuration, clear to trace",
     "sources": [
       "assets/site-data.js.pillars.1.title"
     ]
   },
   {
-    "zh": "北向调度推理算力，南向统筹通用计算与存储。TianshanOS 贯通两端，让机内每个模组各安其位、各尽其责。",
-    "en": "Northbound control orchestrates inference compute; southbound control manages general-purpose compute and storage. TianshanOS bridges both sides so every internal module stays in its lane and performs at its best.",
+    "zh": "硬件接口、服务策略与系统行为均由 JSON 结构化声明定义，现场交付免改代码，每一项配置变更清晰可溯。",
+    "en": "Pins, services, and system behavior are defined declaratively in JSON. Field deployment requires fewer code changes, and every configuration stays clear and traceable.",
     "sources": [
       "assets/site-data.js.pillars.1.text"
     ]
   },
   {
-    "zh": "安全配置包",
-    "en": "Secure config packs",
+    "zh": "加密配置包，守住边界",
+    "en": "Encrypted config packs, firm boundaries",
     "sources": [
       "assets/site-data.js.pillars.2.title"
     ]
   },
   {
-    "zh": "模型、密钥与现场参数的下发，容不得模糊边界。配置包内置 ECDH、AES-256-GCM 加密与 ECDSA 签名校验，每一次交付都边界分明。",
-    "en": "Delivering models, keys, and site parameters leaves no room for ambiguity. Config packs combine ECDH, AES-256-GCM encryption, and ECDSA signature verification so every deployment keeps a clear boundary.",
+    "zh": "模型、密钥与现场参数通过 ECDH、AES-256-GCM 加密与 ECDSA 签名校验下发，每一次交付都边界分明。",
+    "en": "Models, keys, and site parameters ship inside config packs protected by ECDH, AES-256-GCM encryption, and ECDSA verification—establishing an uncompromising security boundary.",
     "sources": [
       "assets/site-data.js.pillars.2.text"
     ]
   },
   {
-    "zh": "OTA 与自动化",
-    "en": "OTA and automation",
+    "zh": "双通道 OTA，自动回滚",
+    "en": "Dual-path OTA with automatic rollback",
     "sources": [
       "assets/site-data.js.pillars.3.title"
     ]
   },
   {
-    "zh": "支持 HTTPS 与 SD 卡双通道升级，异常自动回滚。WebUI、CLI 与 API 多入口齐备，把重复运维交给规则引擎，人只管关键决策。",
-    "en": "Update over HTTPS or SD card with automatic rollback on failure. Manage the device through WebUI, CLI, or API. The rule engine handles routine operations while people focus on key decisions.",
+    "zh": "支持 HTTPS 与存储卡双通道升级，异常自动回退；WebUI、CLI 与 API 齐备，把重复运维交给规则引擎，人只管关键决策。",
+    "en": "Update over HTTPS or removable storage with automatic rollback on fault. Manage via WebUI, CLI, or API while the rule engine handles routine operations.",
     "sources": [
       "assets/site-data.js.pillars.3.text"
     ]
   },
   {
-    "zh": "Agent 与应用模组",
-    "en": "Agent and application module",
+    "zh": "双机计算核心",
+    "en": "Dual compute cores",
     "sources": [
-      "assets/site-data.js.modules.0.name"
+      "assets/site-data.js.teardownGroups.0.label"
     ]
   },
   {
-    "zh": "x86 / 8 核 8 线程 / 16GB–32GB ECC / 512GB–2TB NVMe",
-    "en": "x86 / 8 cores, 8 threads / 16GB–32GB ECC / 512GB–2TB NVMe",
+    "zh": "安全与板载互联",
+    "en": "Security & interconnect",
     "sources": [
-      "assets/site-data.js.modules.0.spec"
+      "assets/site-data.js.teardownGroups.1.label"
     ]
   },
   {
-    "zh": "内置独立 x86 计算单元，为 Agent 与业务应用提供专属运行环境。工具调用、代码执行与数据库读写尽在应用侧完成，不抢占推理算力；完整兼容主流 x86 软件生态，现有业务系统与工具链可直接接入 Agent 工作流。",
-    "en": "An independent x86 computer gives agents and business applications their own dedicated runtime. Tool calls, code execution, and database access run on the application side without competing for inference compute. Broad x86 compatibility lets existing tools and business systems connect directly to agent workflows.",
+    "zh": "供电与封闭散热",
+    "en": "Power & sealed cooling",
     "sources": [
-      "assets/site-data.js.modules.0.text"
+      "assets/site-data.js.teardownGroups.2.label"
     ]
   },
   {
-    "zh": "推理模组",
-    "en": "Inference module",
+    "zh": "应用计算机",
+    "en": "Application computer",
     "sources": [
-      "assets/site-data.js.modules.1.name"
+      "assets/site-data.js.teardownCallouts.0.name",
+      "index.html:295",
+      "assets/i18n-ui.json"
     ]
   },
   {
-    "zh": "自研推理引擎配合高速内部互联，将全部算力与显存聚焦于模型推理及 KV Cache，为更大参数规模、更长上下文与更高并发留足余量。",
-    "en": "Our inference engine and high-speed internal interconnect dedicate all compute and VRAM to model inference and KV Cache. That leaves real headroom for larger models, longer contexts, and higher concurrency.",
+    "zh": "独立 Intel x86 平台承载 Agent、工具调用与业务数据库，不抢占推理算力。",
+    "en": "Dedicated Intel x86 computer for agents, tool calls, and databases—never competing with inference.",
     "sources": [
-      "assets/site-data.js.modules.1.text"
+      "assets/site-data.js.teardownCallouts.0.summary",
+      "index.html:295"
     ]
   },
   {
-    "zh": "加密模组",
-    "en": "Encryption module",
+    "zh": "推理计算机",
+    "en": "Inference computer",
     "sources": [
-      "assets/site-data.js.modules.2.name"
+      "assets/site-data.js.teardownCallouts.1.name",
+      "index.html:296",
+      "assets/i18n-ui.json"
     ]
   },
   {
-    "zh": "后训练模型、RAG 知识库、业务数据与应用代码，都是你的核心资产。独立安全模组在硬件层隔离私钥，严防导出与非法复制，为每一份数字资产划出设备级安全边界。",
-    "en": "Your post-trained models, RAG knowledge bases, business data, and application code are core assets. An independent security module isolates private keys in hardware, guarding against export and duplication to draw a device-level security boundary around every asset.",
+    "zh": "独立 CUDA 算力与 32–128 GB 显存专心承载大模型与长上下文推理。",
+    "en": "Dedicated CUDA compute with 32–128 GB VRAM focused purely on large models and long contexts.",
     "sources": [
-      "assets/site-data.js.modules.2.text"
+      "assets/site-data.js.teardownCallouts.1.summary",
+      "index.html:296"
     ]
   },
   {
-    "zh": "网络模组",
-    "en": "Network module",
+    "zh": "硬件加密模组",
+    "en": "Hardware encryption module",
     "sources": [
-      "assets/site-data.js.modules.3.name"
+      "assets/site-data.js.teardownCallouts.2.name",
+      "index.html:297"
     ]
   },
   {
-    "zh": "内部交换 / 路由 / 统一 API",
-    "en": "Internal switching / routing / unified API",
+    "zh": "独立 TPM 2.0 安全芯片在硬件层隔离私钥，支撑卡机绑定与资产防复制。",
+    "en": "Dedicated TPM 2.0 security chip isolating private keys in hardware for card binding and asset protection.",
     "sources": [
-      "assets/site-data.js.modules.3.spec"
+      "assets/site-data.js.teardownCallouts.2.summary",
+      "index.html:297"
     ]
   },
   {
-    "zh": "调用本地 AI，照样享受云服务般顺手的接口体验。板载交换、路由与统一 API 串联全机模组，无论是横向扩展还是日常维护，都无需大动干戈。",
-    "en": "Call local AI with the same clean API experience you expect from the cloud. Onboard switching, routing, and unified APIs link every module so scaling out and routine maintenance stay simple.",
+    "zh": "板载网络模组",
+    "en": "Onboard network module",
     "sources": [
-      "assets/site-data.js.modules.3.text"
+      "assets/site-data.js.teardownCallouts.3.name",
+      "index.html:298"
+    ]
+  },
+  {
+    "zh": "板载交换芯片、内部高速路由与 ESP32 + W5500 带外链路统一串联整机。",
+    "en": "Onboard switch, internal routing, and ESP32 + W5500 out-of-band link uniting the whole system.",
+    "sources": [
+      "assets/site-data.js.teardownCallouts.3.summary",
+      "index.html:298"
     ]
   },
   {
     "zh": "电源与热管理",
-    "en": "Power and thermal management",
+    "en": "Power and thermal system",
     "sources": [
-      "assets/site-data.js.modules.4.name"
+      "assets/site-data.js.teardownCallouts.4.name",
+      "index.html:299"
     ]
   },
   {
-    "zh": "USB-C PD 3.1 / 最高 140W / Z 型独立风道",
-    "en": "USB-C PD 3.1 / up to 140W / independent Z-shaped air duct",
+    "zh": "全封闭 Z 型风道、0.13 mm 超薄扇叶与精密供电时序，护航 7×24 静默满载。",
+    "en": "Sealed Z-shaped air duct, 0.13 mm blades, and sequenced power delivery built for silent 24/7 loads.",
     "sources": [
-      "assets/site-data.js.modules.4.spec"
+      "assets/site-data.js.teardownCallouts.4.summary",
+      "index.html:299"
     ]
   },
   {
-    "zh": "统一供电、精准上电时序与 Z 型独立风道协同工作，扛得住频繁启停、持续高负载与粉尘侵扰。少停机、少维护，工作自然少被打扰。",
-    "en": "Unified power delivery, precise startup sequencing, and an independent Z-shaped air duct hold up under frequent power cycles, sustained heavy loads, and dust. Less downtime, less maintenance, fewer interruptions.",
+    "zh": "单模型入口 · 前端处理节点",
+    "en": "Single-model entry · Front-end pipeline node",
     "sources": [
-      "assets/site-data.js.modules.4.text"
+      "assets/site-data.js.specs.tiers.0.tagline",
+      "index.html:508"
+    ]
+  },
+  {
+    "zh": "275 TOPS INT8 稠密",
+    "en": "275 TOPS INT8 dense",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.compute",
+      "assets/site-data.js.specs.tiers.1.compute"
+    ]
+  },
+  {
+    "zh": "Inkling 2 Mini、Qwen3.8-27B 等 24B–27B 级主力模型",
+    "en": "24B–27B workhorse models such as Inkling 2 Mini and Qwen3.8-27B",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.inferenceWorkloads.0"
+    ]
+  },
+  {
+    "zh": "或 ASR + TTS + OCR 搭配轻量模型，作为数据链前端实时处理节点",
+    "en": "Or ASR + TTS + OCR with a compact model for real-time front-end data processing",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.inferenceWorkloads.1"
+    ]
+  },
+  {
+    "zh": "Intel x86 · 4 核 4 线程",
+    "en": "Intel x86 · 4 cores, 4 threads",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.appCpu"
+    ]
+  },
+  {
+    "zh": "16 GB 内存",
+    "en": "16 GB memory",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.appRam"
+    ]
+  },
+  {
+    "zh": "轻量 Agent 服务、数据采集清洗管线、轻量 Web 界面与接口转发。",
+    "en": "Lightweight agent services, data ingestion pipelines, lean web interfaces, and API gateways.",
+    "sources": [
+      "assets/site-data.js.specs.tiers.0.appWorkloads"
+    ]
+  },
+  {
+    "zh": "多模型办公套组 · 桌面主力",
+    "en": "Multi-model office suite · Desktop workhorse",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.tagline",
+      "index.html:515"
+    ]
+  },
+  {
+    "zh": "Inkling 2 Mini / Qwen3.8-27B + OCR / ASR / TTS + Embedding / Reranker 完整办公套组",
+    "en": "Inkling 2 Mini or Qwen3.8-27B paired with OCR, ASR, TTS, Embedding, and Reranker as a full office suite",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.inferenceWorkloads.0"
+    ]
+  },
+  {
+    "zh": "或 Nemotron 3.5 Bolt (74B)、Qwen3.8-Flash-Next 等中大型主力模型",
+    "en": "Or larger single models such as Nemotron 3.5 Bolt (74B) and Qwen3.8-Flash-Next",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.inferenceWorkloads.1"
+    ]
+  },
+  {
+    "zh": "Intel x86 · 8 核 8 线程",
+    "en": "Intel x86 · 8 cores, 8 threads",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.appCpu",
+      "assets/site-data.js.specs.tiers.2.appCpu",
+      "assets/site-data.js.specs.tiers.3.appCpu"
+    ]
+  },
+  {
+    "zh": "16–32 GB 内存",
+    "en": "16–32 GB memory",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.appRam",
+      "assets/site-data.js.specs.tiers.2.appRam",
+      "assets/site-data.js.specs.tiers.3.appRam"
+    ]
+  },
+  {
+    "zh": "本地 RAG 向量知识库、多工具调用 Agent、业务数据库与代码执行环境。",
+    "en": "Local RAG vector stores, multi-tool agents, business databases, and code execution sandboxes.",
+    "sources": [
+      "assets/site-data.js.specs.tiers.1.appWorkloads"
+    ]
+  },
+  {
+    "zh": "原生 FP4 加速 · 高并发主力",
+    "en": "Native FP4 acceleration · High-concurrency workhorse",
+    "sources": [
+      "assets/site-data.js.specs.tiers.2.tagline",
+      "index.html:522"
+    ]
+  },
+  {
+    "zh": "1200 TFLOPS FP4 稀疏",
+    "en": "1200 TFLOPS FP4 sparse",
+    "sources": [
+      "assets/site-data.js.specs.tiers.2.compute"
+    ]
+  },
+  {
+    "zh": "承载同等 64 GB 完整办公套组，或 Nemotron 3.5 Bolt (74B) 等中大型模型",
+    "en": "Runs the same full 64 GB office suite or 70B-class models such as Nemotron 3.5 Bolt (74B)",
+    "sources": [
+      "assets/site-data.js.specs.tiers.2.inferenceWorkloads.0"
+    ]
+  },
+  {
+    "zh": "原生 FP4 算力大幅压低首字延迟，面向多路并发与高频 Agent 推理循环",
+    "en": "Native FP4 throughput slashes latency for multi-user concurrency and rapid agent loops",
+    "sources": [
+      "assets/site-data.js.specs.tiers.2.inferenceWorkloads.1"
+    ]
+  },
+  {
+    "zh": "多用户并发业务后台、高频自动化规则引擎与复杂多步 Agent 工作流。",
+    "en": "Multi-user business backends, high-frequency automation engines, and complex multi-step agent workflows.",
+    "sources": [
+      "assets/site-data.js.specs.tiers.2.appWorkloads"
+    ]
+  },
+  {
+    "zh": "大型模型与多模态全能旗舰",
+    "en": "Large-model & multimodal flagship",
+    "sources": [
+      "assets/site-data.js.specs.tiers.3.tagline",
+      "index.html:529"
+    ]
+  },
+  {
+    "zh": "2070 TFLOPS FP4 稀疏",
+    "en": "2070 TFLOPS FP4 sparse",
+    "sources": [
+      "assets/site-data.js.specs.tiers.3.compute"
+    ]
+  },
+  {
+    "zh": "DeepSeek-V4-Flash (284B)、Qwen3.8-Flash-Next 等 120B–284B 级旗舰模型（最高 64 路并发）",
+    "en": "120B–284B flagship models such as DeepSeek-V4-Flash (284B) and Qwen3.8-Flash-Next (up to 64 peak sessions)",
+    "sources": [
+      "assets/site-data.js.specs.tiers.3.inferenceWorkloads.0"
+    ]
+  },
+  {
+    "zh": "或同时搭载语言、语音、检索与图像 / 视频生成全套多模态模型",
+    "en": "Or simultaneous language, voice, retrieval, and image/video generation pipelines",
+    "sources": [
+      "assets/site-data.js.specs.tiers.3.inferenceWorkloads.1"
+    ]
+  },
+  {
+    "zh": "企业级多 Agent 编排、大规模知识库检索与高并发多终端业务网关。",
+    "en": "Enterprise multi-agent orchestration, large-scale knowledge retrieval, and high-concurrency multi-device gateways.",
+    "sources": [
+      "assets/site-data.js.specs.tiers.3.appWorkloads"
+    ]
+  },
+  {
+    "zh": "物理独立双计算机",
+    "en": "Two physically independent computers",
+    "sources": [
+      "assets/site-data.js.specs.standards.0.title"
+    ]
+  },
+  {
+    "zh": "Intel x86 应用计算机与 CUDA 推理计算机物理隔离，工具调用与数据库读写绝不抢占推理算力。",
+    "en": "An Intel x86 application computer and a CUDA inference computer stay physically separate—so tool calls and databases never steal compute from inference.",
+    "sources": [
+      "assets/site-data.js.specs.standards.0.text"
+    ]
+  },
+  {
+    "zh": "CFexpress 物理换卡与卡机绑定",
+    "en": "Removable CFexpress cards, bound to hardware",
+    "sources": [
+      "assets/site-data.js.specs.standards.1.title"
+    ]
+  },
+  {
+    "zh": "模型与私有数据封存于存储卡，首次激活自动与本机安全芯片绑定，拔卡即离场、他机不可读。",
+    "en": "Models and private data live on removable cards that bind to your machine’s security chip on first activation—pull the card to go offline, unreadable anywhere else.",
+    "sources": [
+      "assets/site-data.js.specs.standards.1.text"
+    ]
+  },
+  {
+    "zh": "独立带外管理与 TianshanOS",
+    "en": "Out-of-band management & TianshanOS",
+    "sources": [
+      "assets/site-data.js.specs.standards.2.title"
+    ]
+  },
+  {
+    "zh": "ESP32 + W5500 独立硬件带外链路，预装 TianshanOS，异常可观测、OTA 自动回滚。",
+    "en": "Dedicated ESP32 + W5500 hardware out-of-band link running TianshanOS, with live observability and automatic OTA rollback.",
+    "sources": [
+      "assets/site-data.js.specs.standards.2.text"
+    ]
+  },
+  {
+    "zh": "EricLake 封闭防尘 + TTI",
+    "en": "EricLake dust-sealed cooling & TTI",
+    "sources": [
+      "assets/site-data.js.specs.standards.3.title"
+    ]
+  },
+  {
+    "zh": "0.13 mm 超薄叶片与全封闭 Z 型风道隔绝粉尘，神经网络提前 90 秒预测温升，无机房 7×24 运行。",
+    "en": "0.13 mm blades and a sealed Z-shaped duct keep dust out while neural thermal control anticipates heat 90 seconds ahead for 24/7 operation without a server room.",
+    "sources": [
+      "assets/site-data.js.specs.standards.3.text"
+    ]
+  },
+  {
+    "zh": "硬件级资产安全边界",
+    "en": "Hardware-level asset boundary",
+    "sources": [
+      "assets/site-data.js.specs.standards.4.title"
+    ]
+  },
+  {
+    "zh": "独立 TPM 2.0 硬件隔离私钥，配合加密配置包，严防模型、知识库与业务代码非法导出。",
+    "en": "Dedicated TPM 2.0 hardware isolates private keys alongside encrypted config packs, protecting models, knowledge bases, and business code from unauthorized export.",
+    "sources": [
+      "assets/site-data.js.specs.standards.4.text"
+    ]
+  },
+  {
+    "zh": "桌面级极简接入",
+    "en": "Effortless desktop deployment",
+    "sources": [
+      "assets/site-data.js.specs.standards.5.title"
+    ]
+  },
+  {
+    "zh": "6063 铝合金一体机身，一根 USB-C 供电、一根网线入网，手边多终端随时直连本地算力。",
+    "en": "Machined 6063 aluminum chassis: one USB-C power cable, one network cable, and every device on your desk connects straight to local compute.",
+    "sources": [
+      "assets/site-data.js.specs.standards.5.text"
     ]
   },
   {
     "zh": "沿用熟悉生态，省去重复适配",
     "en": "Familiar ecosystem, zero rework",
     "sources": [
-      "assets/site-data.js.engine.0.title"
+      "assets/site-data.js.engine.0.title",
+      "index.html:371"
     ]
   },
   {
     "zh": "定制 vLLM 延续 Hugging Face 生态，以自研内核提速推理；C++ 及 Rust 专用引擎则紧贴模型架构与硬件特性，重构权重加载、算子与运行时。两条路线均支持 RMQ 模型，并兼容 OpenAI 及 Anthropic Messages 等主流接口，省去繁琐的迁移与适配。",
     "en": "Custom vLLM preserves the Hugging Face ecosystem and accelerates inference with our own kernels, while our dedicated C++ and Rust engines tailor weight loading, operators, and runtime directly to model architectures and hardware. Both paths support RMQ models and expose OpenAI- and Anthropic Messages-compatible APIs, avoiding tedious migration work.",
     "sources": [
-      "assets/site-data.js.engine.0.text"
+      "assets/site-data.js.engine.0.text",
+      "index.html:372"
     ]
   },
   {
@@ -679,83 +1003,6 @@
     ]
   },
   {
-    "zh": "为模型推理与 AI 应用原生设计",
-    "en": "PURPOSE-BUILT FOR MODEL INFERENCE AND AI APPLICATIONS",
-    "sources": [
-      "assets/site-data.js.ui.chapter0"
-    ]
-  },
-  {
-    "zh": "推理引擎",
-    "en": "INFERENCE ENGINE",
-    "sources": [
-      "assets/site-data.js.ui.chapter1"
-    ]
-  },
-  {
-    "zh": "整机协同",
-    "en": "SYSTEM ORCHESTRATION",
-    "sources": [
-      "assets/site-data.js.ui.chapter2"
-    ]
-  },
-  {
-    "zh": "硬件架构",
-    "en": "HARDWARE ARCHITECTURE",
-    "sources": [
-      "assets/site-data.js.ui.chapter3"
-    ]
-  },
-  {
-    "zh": "深入内部",
-    "en": "INSIDE RM-01",
-    "sources": [
-      "assets/site-data.js.ui.chapter4"
-    ]
-  },
-  {
-    "zh": "持续运行",
-    "en": "CONTINUOUS OPERATION",
-    "sources": [
-      "assets/site-data.js.ui.chapter5"
-    ]
-  },
-  {
-    "zh": "材料与光",
-    "en": "MATERIAL & LIGHT",
-    "sources": [
-      "assets/site-data.js.ui.chapter6"
-    ]
-  },
-  {
-    "zh": "触感与表面",
-    "en": "TOUCH & SURFACE",
-    "sources": [
-      "assets/site-data.js.ui.chapter7"
-    ]
-  },
-  {
-    "zh": "连接与访问",
-    "en": "CONNECTION",
-    "sources": [
-      "assets/site-data.js.ui.chapter8"
-    ]
-  },
-  {
-    "zh": "方案交付",
-    "en": "AI DELIVERY",
-    "sources": [
-      "assets/site-data.js.ui.chapter9"
-    ]
-  },
-  {
-    "zh": "制造精度",
-    "en": "PRECISION",
-    "sources": [
-      "assets/site-data.js.ui.chapter10"
-    ]
-  },
-  {
     "zh": "菜单",
     "en": "Menu",
     "sources": [
@@ -767,34 +1014,34 @@
     "en": "Close",
     "sources": [
       "assets/site-data.js.ui.closeMenu",
-      "index.html:107",
-      "index.html:449",
-      "models/index.html:232",
-      "models/index.html:265",
-      "gallery/index.html:92",
-      "gallery/index.html:182",
-      "downloads/index.html:95",
-      "downloads/index.html:547",
-      "downloads/index.html:585",
-      "about/index.html:87",
-      "about/index.html:239",
-      "guides/index.html:92",
-      "guides/index.html:275",
-      "guides/index.html:308",
-      "guides/admin.html:90",
-      "guides/admin.html:1894",
-      "guides/root.html:90",
-      "guides/root.html:2572",
-      "guides/network.html:90",
-      "guides/network.html:1134",
-      "guides/security.html:90",
-      "guides/security.html:1678",
-      "guides/api.html:91",
-      "guides/api.html:24612",
-      "guides/warranty.html:87",
-      "guides/warranty.html:472",
-      "guides/care.html:87",
-      "guides/care.html:483",
+      "index.html:117",
+      "index.html:568",
+      "models/index.html:239",
+      "models/index.html:272",
+      "gallery/index.html:99",
+      "gallery/index.html:189",
+      "downloads/index.html:102",
+      "downloads/index.html:554",
+      "downloads/index.html:592",
+      "about/index.html:94",
+      "about/index.html:246",
+      "guides/index.html:99",
+      "guides/index.html:282",
+      "guides/index.html:315",
+      "guides/admin.html:97",
+      "guides/admin.html:1901",
+      "guides/root.html:97",
+      "guides/root.html:2579",
+      "guides/network.html:97",
+      "guides/network.html:1141",
+      "guides/security.html:97",
+      "guides/security.html:1685",
+      "guides/api.html:98",
+      "guides/api.html:24619",
+      "guides/warranty.html:94",
+      "guides/warranty.html:479",
+      "guides/care.html:94",
+      "guides/care.html:490",
       "cases/index.html:83",
       "cases/index.html:150",
       "cases/index.html:183",
@@ -811,17 +1058,17 @@
     ]
   },
   {
-    "zh": "RM-01 为模型推理与 Agent 应用开辟各自独立的计算空间。让智能留在业务现场，持续运转，直接交付结果。",
-    "en": "RM-01 gives model inference and agent applications their own dedicated spaces. Intelligence that stays on site, runs around the clock, and delivers.",
+    "zh": "RM-01 将独立的推理计算机与应用计算机融于一体，让智能扎根业务现场，持续运转、交付结果。",
+    "en": "RM-01 unites a dedicated inference computer and a dedicated application computer inside one chassis—so intelligence takes root on site, working continuously and delivering real results.",
     "sources": [
       "assets/site-data.js.ui.heroLead"
     ]
   },
   {
-    "zh": "继续探索",
-    "en": "Keep exploring",
+    "zh": "探索型号规格",
+    "en": "Explore models & specs",
     "sources": [
-      "assets/site-data.js.ui.explore"
+      "assets/site-data.js.ui.exploreSpecs"
     ]
   },
   {
@@ -829,6 +1076,98 @@
     "en": "Continue",
     "sources": [
       "assets/site-data.js.ui.scroll"
+    ]
+  },
+  {
+    "zh": "四档配置，同一套整机标准",
+    "en": "Four tiers. One uncompromising standard.",
+    "sources": [
+      "assets/site-data.js.ui.specsTitle"
+    ]
+  },
+  {
+    "zh": "RM-01 · 型号与规格",
+    "en": "RM-01 · MODELS & SPECS",
+    "sources": [
+      "assets/site-data.js.ui.specsKicker"
+    ]
+  },
+  {
+    "zh": "关闭规格窗口",
+    "en": "Close specifications",
+    "sources": [
+      "assets/site-data.js.ui.specsClose",
+      "index.html:499"
+    ]
+  },
+  {
+    "zh": "独立推理计算机",
+    "en": "Dedicated inference computer",
+    "sources": [
+      "assets/site-data.js.ui.specsInferenceLabel"
+    ]
+  },
+  {
+    "zh": "推理侧典型模型与场景",
+    "en": "Typical models & workloads",
+    "sources": [
+      "assets/site-data.js.ui.specsInferenceTasksLabel"
+    ]
+  },
+  {
+    "zh": "独立应用计算机",
+    "en": "Dedicated application computer",
+    "sources": [
+      "assets/site-data.js.ui.specsAppLabel"
+    ]
+  },
+  {
+    "zh": "应用侧适合承载",
+    "en": "Built to run",
+    "sources": [
+      "assets/site-data.js.ui.specsAppTasksLabel"
+    ]
+  },
+  {
+    "zh": "全系两台独立计算机均标配高速 NVMe 存储（容量按需选配），统一采用 USB-C PD 3.1 单线供电。",
+    "en": "Both independent computers come standard with high-speed NVMe storage (configurable capacity) and single-cable USB-C PD 3.1 power.",
+    "sources": [
+      "assets/site-data.js.ui.specsFootnote"
+    ]
+  },
+  {
+    "zh": "全系标配 · 整机架构标准",
+    "en": "STANDARD ACROSS EVERY RM-01",
+    "sources": [
+      "assets/site-data.js.ui.specsStandardsTitle"
+    ]
+  },
+  {
+    "zh": "换一张卡，切换一套 AI",
+    "en": "Change the card, change the AI.",
+    "sources": [
+      "assets/site-data.js.ui.cartridgeTitle"
+    ]
+  },
+  {
+    "zh": "你的模型、业务应用与私有数据，全部封存于这张可更换的存储卡中。插入 RM-01，它即刻运转；拔出它，你的隐私便离开机器，牢牢握在你自己手里。",
+    "en": "Your models, applications, and private data all live on one removable card. Slide it into RM-01 and it comes to life. Pull it out, and your privacy leaves the machine—right in the palm of your hand.",
+    "sources": [
+      "assets/site-data.js.ui.cartridgeLead"
+    ]
+  },
+  {
+    "zh": "连接电源\n接入世界",
+    "en": "Connect to power.\nConnect to the world.",
+    "sources": [
+      "assets/site-data.js.ui.agentTitle"
+    ]
+  },
+  {
+    "zh": "一根线供电，一根线入网。无需改造供电或搭建机房，智能眼镜、电脑、路由器、手机与平板，都是通往本地 AI 的入口。手边熟悉的设备，随时接通身旁的专属算力。",
+    "en": "One cable for power. One cable for the network. No power rewiring or server room required—smart glasses, laptops, routers, phones, and tablets all become gateways to dedicated local compute right beside you.",
+    "sources": [
+      "assets/site-data.js.ui.agentLead"
     ]
   },
   {
@@ -846,8 +1185,8 @@
     ]
   },
   {
-    "zh": "精密的硬件，需要统一的指挥。TianshanOS 统筹 RM-01 内部各模组与系统行为，令推理、应用与存储默契协作。无需改造供电、布线或搭建机房，RM-01 就能直接走进你的业务现场。",
-    "en": "Precision hardware calls for unified command. TianshanOS coordinates every module and system behavior inside RM-01, keeping inference, applications, and storage working in concert. Bring RM-01 straight to your business site, with no dedicated power, rewiring, or server room required.",
+    "zh": "微缩超算需要一套真正好用的操作系统。TianshanOS 统一统筹机身内部的推理计算机、应用计算机与存储资源，把原本复杂的底层运维化繁为简，开箱即可投入现场运行。",
+    "en": "A miniature supercomputer deserves a refined operating system. TianshanOS coordinates RM-01’s inference computer, application computer, and storage as one—turning complex operations into an effortless out-of-the-box experience.",
     "sources": [
       "assets/site-data.js.ui.productLead"
     ]
@@ -867,52 +1206,31 @@
     ]
   },
   {
-    "zh": "连接电源\n接入世界",
-    "en": "Connect to power.\nConnect to the world.",
+    "zh": "绒光玻璃之下，藏着一面可编程点阵屏",
+    "en": "Beneath the velvet-touch glass lies a programmable dot-matrix display",
     "sources": [
-      "assets/site-data.js.ui.agentTitle"
+      "assets/site-data.js.ui.ledIntro"
     ]
   },
   {
-    "zh": "一根线供电，一根线入网。智能眼镜、电脑、路由器、手机与平板，都是通往本地 AI 的入口。手边熟悉的设备，随时接通身旁的专属算力。",
-    "en": "One cable for power. One cable for the network. Smart glasses, laptops, routers, phones, and tablets all become gateways to local AI. The devices already on your desk connect directly to dedicated compute right beside you.",
+    "zh": "一面点阵，\n让算力有表情",
+    "en": "A dot-matrix face\nfor your compute",
     "sources": [
-      "assets/site-data.js.ui.agentLead"
+      "assets/site-data.js.ui.ledTitle"
     ]
   },
   {
-    "zh": "Ubuntu 系统",
-    "en": "Ubuntu system",
+    "zh": "藏于绒光肤感玻璃之下的可编程点阵 LED 屏，既是运行状态的静默指示，也是属于你桌面的个性画布。无需额外屏幕，工作负载、系统脉动或自定义像素动画，抬眼即见。",
+    "en": "Hidden beneath the velvet-touch glass, RM-01’s programmable LED matrix is both a quiet status indicator and a personal canvas for your desk—showing live activity, system pulse, or custom pixel art at a glance.",
     "sources": [
-      "assets/site-data.js.ui.agentPointOne"
+      "assets/site-data.js.ui.ledLead"
     ]
   },
   {
-    "zh": "Agent 执行",
-    "en": "Agent execution",
+    "zh": "打开灯板像素工具",
+    "en": "Open pixel display tool",
     "sources": [
-      "assets/site-data.js.ui.agentPointTwo"
-    ]
-  },
-  {
-    "zh": "多终端访问",
-    "en": "Multi-device access",
-    "sources": [
-      "assets/site-data.js.ui.agentPointThree"
-    ]
-  },
-  {
-    "zh": "各司其职，整机交付",
-    "en": "Dedicated roles. One complete system.",
-    "sources": [
-      "assets/site-data.js.ui.hardwareTitle"
-    ]
-  },
-  {
-    "zh": "应用独享运行空间，推理独占核心算力。RM-01 将模型、应用与运行环境融于一台机身，让模组间的紧密协作，直接转化为业务生产力。",
-    "en": "Applications get their own runtime space; inference gets dedicated compute. RM-01 brings models, applications, and runtime into a single chassis, turning tight module collaboration directly into business productivity.",
-    "sources": [
-      "assets/site-data.js.ui.hardwareLead"
+      "assets/site-data.js.ui.ledToolAction"
     ]
   },
   {
@@ -923,36 +1241,129 @@
     ]
   },
   {
-    "zh": "机身虽小，推理、应用、互联与散热各有布局。结构逐层展开，模组间的连接脉络清晰可见。",
-    "en": "Inside a compact chassis, inference, applications, interconnect, and cooling each hold their place. As the structure opens layer by layer, the pathways between modules come into clear view.",
+    "zh": "方寸机身之内，独立的推理计算机、应用计算机与加密、网络、散热模组各安其位。随结构层层舒展，整套本地 AI 系统的精密构型一目了然。",
+    "en": "Inside the compact chassis, the inference computer, application computer, security, network, and cooling assemblies each hold their own place. As the structure unfolds, the architecture of a complete local AI system comes into view.",
     "sources": [
       "assets/site-data.js.ui.filmLead"
     ]
   },
   {
-    "zh": "让每一份算力，承载更多任务",
-    "en": "Compute built to carry more",
+    "zh": "EricLake\n封闭式热管理系统",
+    "en": "EricLake\nclosed thermal system",
+    "sources": [
+      "assets/site-data.js.ui.thermalTitle"
+    ]
+  },
+  {
+    "zh": "EricLake 集特制超薄叶片、定制电机与 Z 型独立风道于一身，迅速导出高并发负载下的积热。风道历经多轮流体仿真调校，全封闭结构把灰尘挡在核心器件之外。既扛得住满载冲刺，也经得起日复一日的静默运转。",
+    "en": "EricLake pairs ultra-thin custom blades, a bespoke motor, and an independent Z-shaped air duct to exhaust heat under high-concurrency loads. Refined through rounds of CFD simulation, its closed structure seals dust away from core components. Built for full-load sprints and quiet, day-after-day operation alike.",
+    "sources": [
+      "assets/site-data.js.ui.thermalLead"
+    ]
+  },
+  {
+    "zh": "超高速射出成型叶片，撑起全天候稳定散热",
+    "en": "Ultra-high-speed injection-molded blades built for sustained, round-the-clock cooling.",
+    "sources": [
+      "assets/site-data.js.ui.thermalDetailCaption"
+    ]
+  },
+  {
+    "zh": "热将起，\n风先知",
+    "en": "Ahead of\nthe heat",
+    "sources": [
+      "assets/site-data.js.ui.ttiTitle"
+    ]
+  },
+  {
+    "zh": "推理不止，散热不停。TTI 经由 TTO 实时观测热状态，以神经网络预测未来 90 秒的功率变化，提前推演 15、45、90 秒后的温度走势。它不只盯着眼前的温度，更记得热量是怎样一步步积蓄起来的。热未起，风量已先就位；热渐稳，转速自然回落，少了骤起骤落的躁动。",
+    "en": "Inference never pauses, and neither does cooling. Through TTO, TTI observes the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment and remembers how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back without abrupt swings.",
+    "sources": [
+      "assets/site-data.js.ui.ttiText1"
+    ]
+  },
+  {
+    "zh": "模型基于真实设备的运行数据训练。面对无法预知的突发负载，基础温控曲线、配置上限与独立保护机制始终托底。",
+    "en": "Trained on real operating data from live devices. For sudden, unpredictable workloads, the base thermal curve, configured limits, and independent protection policies always hold the line underneath.",
+    "sources": [
+      "assets/site-data.js.ui.ttiText2"
+    ]
+  },
+  {
+    "zh": "现在",
+    "en": "Now",
+    "sources": [
+      "assets/site-data.js.ui.ttiNow"
+    ]
+  },
+  {
+    "zh": "提前",
+    "en": "Lead",
+    "sources": [
+      "assets/site-data.js.ui.ttiLead"
+    ]
+  },
+  {
+    "zh": "温度",
+    "en": "Temp",
+    "sources": [
+      "assets/site-data.js.ui.ttiTemp"
+    ]
+  },
+  {
+    "zh": "风量",
+    "en": "Airflow",
+    "sources": [
+      "assets/site-data.js.ui.ttiAirflow"
+    ]
+  },
+  {
+    "zh": "神经网络",
+    "en": "Neural network",
+    "sources": [
+      "assets/site-data.js.ui.ttiNetwork"
+    ]
+  },
+  {
+    "zh": "观测",
+    "en": "Observe",
+    "sources": [
+      "assets/site-data.js.ui.ttiObserve"
+    ]
+  },
+  {
+    "zh": "预测",
+    "en": "Predict",
+    "sources": [
+      "assets/site-data.js.ui.ttiPredict"
+    ]
+  },
+  {
+    "zh": "调节",
+    "en": "Regulate",
+    "sources": [
+      "assets/site-data.js.ui.ttiRegulate"
+    ]
+  },
+  {
+    "zh": "散热",
+    "en": "Cool",
+    "sources": [
+      "assets/site-data.js.ui.ttiCool"
+    ]
+  },
+  {
+    "zh": "自研推理引擎，\n让每份算力承载更多",
+    "en": "Our inference engine,\nbuilt to carry more",
     "sources": [
       "assets/site-data.js.ui.engineTitle"
     ]
   },
   {
-    "zh": "自研推理引擎深挖算力与显存效率，压低运行开销，把真实可用的空间留给更大模型、更长上下文与更高并发。",
-    "en": "Our inference engine pushes compute and GPU memory efficiency further while cutting runtime overhead, leaving real headroom for larger models, longer contexts, and higher concurrency.",
+    "zh": "稳固的硬件与散热撑住了全天候满载，自研推理引擎则针对本机特性深度压榨算力与显存效率——为更大模型、更长上下文与更高并发，腾出真正可用的空间。",
+    "en": "Solid hardware and cooling sustain full-load runtime; our custom inference engine squeezes every drop of compute and VRAM efficiency out of RM-01—opening real headroom for larger models, longer contexts, and higher concurrency.",
     "sources": [
       "assets/site-data.js.ui.engineLead"
-    ]
-  },
-  {
-    "zh": "示意图",
-    "en": "Illustrative",
-    "sources": [
-      "assets/site-data.js.ui.egTag",
-      "models/index.html:105",
-      "models/index.html:117"
-    ],
-    "zhVariants": [
-      "示意"
     ]
   },
   {
@@ -1119,41 +1530,6 @@
     ]
   },
   {
-    "zh": "EricLake\n封闭式热管理系统",
-    "en": "EricLake\nclosed thermal system",
-    "sources": [
-      "assets/site-data.js.ui.thermalTitle"
-    ]
-  },
-  {
-    "zh": "EricLake 集特制超薄叶片、定制电机与 Z 型独立风道于一身，迅速导出高并发负载下的积热。风道历经多轮流体仿真调校，全封闭结构把灰尘挡在核心器件之外。既扛得住满载冲刺，也经得起日复一日的静默运转。",
-    "en": "EricLake pairs ultra-thin custom blades, a bespoke motor, and an independent Z-shaped air duct to exhaust heat under high-concurrency loads. Refined through rounds of CFD simulation, its closed structure seals dust away from core components. Built for full-load sprints and quiet, day-after-day operation alike.",
-    "sources": [
-      "assets/site-data.js.ui.thermalLead"
-    ]
-  },
-  {
-    "zh": "0.13 mm",
-    "en": "0.13 mm",
-    "sources": [
-      "assets/site-data.js.ui.thermalPointBlade"
-    ]
-  },
-  {
-    "zh": "Z 型风道",
-    "en": "Z-shaped duct",
-    "sources": [
-      "assets/site-data.js.ui.thermalPointDuct"
-    ]
-  },
-  {
-    "zh": "CFD 优化",
-    "en": "CFD optimized",
-    "sources": [
-      "assets/site-data.js.ui.thermalPointCfd"
-    ]
-  },
-  {
     "zh": "蓝宝石亮起，\n智能开始工作",
     "en": "When sapphire lights up,\nintelligence gets to work",
     "sources": [
@@ -1165,62 +1541,6 @@
     "en": "Exterior bonding sets synthetic sapphire flush into the silver-white chassis, keeping every faceted edge crisp. As hard as corundum, shaping and mirror polishing take 56 hours. When it lights up, you feel the weight of that craft.",
     "sources": [
       "assets/site-data.js.ui.sapphireLead"
-    ]
-  },
-  {
-    "zh": "56 小时雕琢",
-    "en": "56 hours of finishing",
-    "sources": [
-      "assets/site-data.js.ui.sapphireFactOne"
-    ]
-  },
-  {
-    "zh": "外覆合工艺",
-    "en": "Exterior bonding process",
-    "sources": [
-      "assets/site-data.js.ui.sapphireFactTwo"
-    ]
-  },
-  {
-    "zh": "蓝宝石 × 铝合金",
-    "en": "Sapphire × aluminum",
-    "sources": [
-      "assets/site-data.js.ui.sapphireLabel"
-    ]
-  },
-  {
-    "zh": "换一张卡，\n切换一套 AI",
-    "en": "Change the card,\nchange the AI",
-    "sources": [
-      "assets/site-data.js.ui.cartridgeTitle"
-    ]
-  },
-  {
-    "zh": "模型与业务应用直接封存在可更换存储卡里。插入 RM-01，一套专属本地 AI 方案即刻就绪。同一台机身，换一张卡，就能切换全新的工作场景。",
-    "en": "Models and business applications live directly inside replaceable storage cards. Insert one into RM-01 and a dedicated local AI solution is ready immediately. One chassis; swap a card to step into an entirely new workflow.",
-    "sources": [
-      "assets/site-data.js.ui.cartridgeLead"
-    ]
-  },
-  {
-    "zh": "插卡即用",
-    "en": "Plug in and use",
-    "sources": [
-      "assets/site-data.js.ui.cartridgeFactOne"
-    ]
-  },
-  {
-    "zh": "模型应用",
-    "en": "Models + applications",
-    "sources": [
-      "assets/site-data.js.ui.cartridgeFactTwo"
-    ]
-  },
-  {
-    "zh": "绒光肤感玻璃",
-    "en": "VELVET-TOUCH GLASS",
-    "sources": [
-      "assets/site-data.js.ui.glassTouchMaterial"
     ]
   },
   {
@@ -1252,101 +1572,10 @@
     ]
   },
   {
-    "zh": "超高速射出成型叶片，撑起全天候稳定散热",
-    "en": "Ultra-high-speed injection-molded blades built for sustained, round-the-clock cooling.",
+    "zh": "目",
+    "en": "mesh",
     "sources": [
-      "assets/site-data.js.ui.thermalDetailCaption"
-    ]
-  },
-  {
-    "zh": "智能热控",
-    "en": "SMART THERMAL CONTROL",
-    "sources": [
-      "assets/site-data.js.ui.ttiChapter"
-    ]
-  },
-  {
-    "zh": "热将起，\n风先知",
-    "en": "Ahead of\nthe heat",
-    "sources": [
-      "assets/site-data.js.ui.ttiTitle"
-    ]
-  },
-  {
-    "zh": "推理不止，散热不停。TTI 经由 TTO 实时观测热状态，以神经网络预测未来 90 秒的功率变化，提前推演 15、45、90 秒后的温度走势。它不只盯着眼前的温度，更记得热量是怎样一步步积蓄起来的。热未起，风量已先就位；热渐稳，转速自然回落，少了骤起骤落的躁动。",
-    "en": "Inference never pauses, and neither does cooling. Through TTO, TTI observes the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment and remembers how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back without abrupt swings.",
-    "sources": [
-      "assets/site-data.js.ui.ttiText1"
-    ]
-  },
-  {
-    "zh": "模型基于真实设备的运行数据训练。面对无法预知的突发负载，基础温控曲线、配置上限与独立保护机制始终托底。",
-    "en": "Trained on real operating data from live devices. For sudden, unpredictable workloads, the base thermal curve, configured limits, and independent protection policies always hold the line underneath.",
-    "sources": [
-      "assets/site-data.js.ui.ttiText2"
-    ]
-  },
-  {
-    "zh": "现在",
-    "en": "Now",
-    "sources": [
-      "assets/site-data.js.ui.ttiNow"
-    ]
-  },
-  {
-    "zh": "提前",
-    "en": "Lead",
-    "sources": [
-      "assets/site-data.js.ui.ttiLead"
-    ]
-  },
-  {
-    "zh": "温度",
-    "en": "Temp",
-    "sources": [
-      "assets/site-data.js.ui.ttiTemp"
-    ]
-  },
-  {
-    "zh": "风量",
-    "en": "Airflow",
-    "sources": [
-      "assets/site-data.js.ui.ttiAirflow"
-    ]
-  },
-  {
-    "zh": "神经网络",
-    "en": "Neural network",
-    "sources": [
-      "assets/site-data.js.ui.ttiNetwork"
-    ]
-  },
-  {
-    "zh": "观测",
-    "en": "Observe",
-    "sources": [
-      "assets/site-data.js.ui.ttiObserve"
-    ]
-  },
-  {
-    "zh": "预测",
-    "en": "Predict",
-    "sources": [
-      "assets/site-data.js.ui.ttiPredict"
-    ]
-  },
-  {
-    "zh": "调节",
-    "en": "Regulate",
-    "sources": [
-      "assets/site-data.js.ui.ttiRegulate"
-    ]
-  },
-  {
-    "zh": "散热",
-    "en": "Cool",
-    "sources": [
-      "assets/site-data.js.ui.ttiCool"
+      "assets/site-data.js.ui.craftMeshUnit"
     ]
   },
   {
@@ -1367,16 +1596,12 @@
     "zh": "精细喷砂",
     "en": "Fine sandblasted finish",
     "sources": [
-      "assets/site-data.js.ui.craftStoryFinish",
-      "assets/site-data.js.ui.craftFinish"
-    ],
-    "zhVariants": [
-      "精细喷砂表面工艺"
+      "assets/site-data.js.ui.craftStoryFinish"
     ]
   },
   {
     "zh": "260 目精细喷砂赋予金属丝绒般的微米肌理，眼见细腻，触之清雅。",
-    "en": "260-mesh fine sandblasting gives the metal a fine, velvet-like micro-texture, refined to the eye and crisp to the touch.",
+    "en": "260-mesh fine sandblasting lends the metal a velvet-fine micro-texture—refined to the eye, crisp to the touch.",
     "sources": [
       "assets/site-data.js.ui.craftStoryFinishText"
     ]
@@ -1407,55 +1632,6 @@
     "en": "Assembly tolerances stay within 0.03 mm. That obsession with precision lives in every seam and edge, rewarding the closest inspection.",
     "sources": [
       "assets/site-data.js.ui.craftStoryToleranceText"
-    ]
-  },
-  {
-    "zh": "从 6063 铝合金选材到 260 目精细喷砂，RM-01 对材料、肌理与公差层层把关。落到你掌心的，是细腻匀净的触感、严丝合缝的收口，以及初次上手便能读懂的整机分寸。",
-    "en": "From 6063 aluminum alloy to a fine 260-mesh sandblasted finish, RM-01 governs every detail of material, texture, and tolerance. What lands in your hands is a silky, even finish, razor-tight seams, and build quality you can sense on first touch.",
-    "sources": [
-      "assets/site-data.js.ui.craftLead"
-    ]
-  },
-  {
-    "zh": "高品质铝合金机身",
-    "en": "High-quality aluminum chassis",
-    "sources": [
-      "assets/site-data.js.ui.craftMaterial"
-    ]
-  },
-  {
-    "zh": "目",
-    "en": "mesh",
-    "sources": [
-      "assets/site-data.js.ui.craftMeshUnit"
-    ]
-  },
-  {
-    "zh": "匀净细腻的喷砂肌理，令光线在金属表面流淌出克制的层次。",
-    "en": "An even, finely blasted texture lets light flow across the metal with restrained depth.",
-    "sources": [
-      "assets/site-data.js.ui.craftCaptionSurface"
-    ]
-  },
-  {
-    "zh": "严密接缝与利落收口，将图纸上的精度完整落于真实机身。",
-    "en": "Tight seams and crisp edges carry engineering precision straight into physical assembly.",
-    "sources": [
-      "assets/site-data.js.ui.craftCaptionFit"
-    ]
-  },
-  {
-    "zh": "自结构边缘至散热开槽，每一处倒角与表面皆遵循同一加工标准。",
-    "en": "From structural edges to cooling vents, every chamfer and surface follows one exacting standard.",
-    "sources": [
-      "assets/site-data.js.ui.craftCaptionEdge"
-    ]
-  },
-  {
-    "zh": "卡槽开口、机身棱线与表面肌理，一以贯之的高精度呈现。",
-    "en": "Card slot opening, chassis lines, and surface finish, unified by the same machining precision.",
-    "sources": [
-      "assets/site-data.js.ui.craftCaptionSlot"
     ]
   },
   {
@@ -2478,7 +2654,7 @@
     "en": "Daily administration",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.label",
-      "guides/admin.html:113"
+      "guides/admin.html:120"
     ]
   },
   {
@@ -2486,7 +2662,7 @@
     "en": "TianshanOS Admin User Guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.title",
-      "guides/admin.html:114"
+      "guides/admin.html:121"
     ]
   },
   {
@@ -2494,7 +2670,7 @@
     "en": "For users managing TianshanOS with the admin account, covering system status, devices, networking, files, and OTA updates.",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.description",
-      "guides/admin.html:115"
+      "guides/admin.html:122"
     ]
   },
   {
@@ -2502,8 +2678,8 @@
     "en": "9 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.chapterCount",
-      "guides/index.html:155",
-      "guides/admin.html:117"
+      "guides/index.html:162",
+      "guides/admin.html:124"
     ]
   },
   {
@@ -2511,7 +2687,7 @@
     "en": "Continue to the root guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.next",
-      "guides/admin.html:1847"
+      "guides/admin.html:1854"
     ]
   },
   {
@@ -2519,7 +2695,7 @@
     "en": "System operations",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.label",
-      "guides/root.html:113"
+      "guides/root.html:120"
     ]
   },
   {
@@ -2527,7 +2703,7 @@
     "en": "TianshanOS root Operations Guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.title",
-      "guides/root.html:114"
+      "guides/root.html:121"
     ]
   },
   {
@@ -2535,7 +2711,7 @@
     "en": "For operators managing TianshanOS with the root account, including shared daily tasks, terminal, commands, and automation.",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.description",
-      "guides/root.html:115"
+      "guides/root.html:122"
     ]
   },
   {
@@ -2543,7 +2719,7 @@
     "en": "13 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.chapterCount",
-      "guides/root.html:117"
+      "guides/root.html:124"
     ]
   },
   {
@@ -2551,7 +2727,7 @@
     "en": "Continue to the Security guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.root.next",
-      "guides/root.html:2525"
+      "guides/root.html:2532"
     ]
   },
   {
@@ -2559,8 +2735,8 @@
     "en": "Security guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.crumb",
-      "guides/index.html:174",
-      "guides/security.html:109"
+      "guides/index.html:181",
+      "guides/security.html:116"
     ]
   },
   {
@@ -2568,7 +2744,7 @@
     "en": "Security operations",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.label",
-      "guides/security.html:113"
+      "guides/security.html:120"
     ]
   },
   {
@@ -2576,7 +2752,7 @@
     "en": "TianshanOS Security Page Guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.title",
-      "guides/security.html:114"
+      "guides/security.html:121"
     ]
   },
   {
@@ -2584,7 +2760,7 @@
     "en": "For individual users, security administrators, and device operators. Learn what the Security page can and cannot do, and how to verify every critical action.",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.description",
-      "guides/security.html:115"
+      "guides/security.html:122"
     ]
   },
   {
@@ -2592,7 +2768,7 @@
     "en": "8 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.chapterCount",
-      "guides/security.html:117"
+      "guides/security.html:124"
     ]
   },
   {
@@ -2601,8 +2777,8 @@
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.next",
       "scripts/build-guides.mjs.guideConfig.network.next",
-      "guides/network.html:1087",
-      "guides/security.html:1631"
+      "guides/network.html:1094",
+      "guides/security.html:1638"
     ]
   },
   {
@@ -2610,8 +2786,8 @@
     "en": "Network configuration",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.crumb",
-      "guides/index.html:192",
-      "guides/network.html:109"
+      "guides/index.html:199",
+      "guides/network.html:116"
     ]
   },
   {
@@ -2619,7 +2795,7 @@
     "en": "Network connectivity",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.label",
-      "guides/network.html:113"
+      "guides/network.html:120"
     ]
   },
   {
@@ -2627,7 +2803,7 @@
     "en": "RM-01 Network Configuration Guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.title",
-      "guides/network.html:114"
+      "guides/network.html:121"
     ]
   },
   {
@@ -2635,7 +2811,7 @@
     "en": "Explains the C1 and C3 network paths, device access, AI-assisted internet sharing, and how to connect the complete RM-01 system to an upstream network.",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.description",
-      "guides/network.html:115"
+      "guides/network.html:122"
     ]
   },
   {
@@ -2643,7 +2819,7 @@
     "en": "7 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.chapterCount",
-      "guides/network.html:117"
+      "guides/network.html:124"
     ]
   },
   {
@@ -2736,7 +2912,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:597"
+      "downloads/index.html:604"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -2957,7 +3133,7 @@
     "en": "Please sign in first to download dealer resources.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.message",
-      "downloads/index.html:598"
+      "downloads/index.html:605"
     ]
   },
   {
@@ -2965,7 +3141,7 @@
     "en": "Head to the Application Cases page and sign in with your RMinte account.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:604"
+      "downloads/index.html:611"
     ]
   },
   {
@@ -3092,24 +3268,26 @@
     "zh": "RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte",
     "en": "RM-01 Portable AI Supercomputer | Local LLM Inference & AI Agents | RMinte",
     "sources": [
-      "index.html:75",
-      "index.html:78"
+      "index.html:78",
+      "index.html:82",
+      "index.html:90"
     ]
   },
   {
-    "zh": "RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。",
-    "en": "RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device.",
+    "zh": "RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。",
+    "en": "RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.",
     "sources": [
-      "index.html:76",
-      "index.html:79"
+      "index.html:79",
+      "index.html:83",
+      "index.html:91"
     ]
   },
   {
     "zh": "跳至主要内容",
     "en": "Skip to main content",
     "sources": [
-      "index.html:87",
-      "about/index.html:59",
+      "index.html:97",
+      "about/index.html:66",
       "cases/index.html:55"
     ]
   },
@@ -3117,19 +3295,19 @@
     "zh": "主导航",
     "en": "Main navigation",
     "sources": [
-      "index.html:89",
-      "models/index.html:34",
-      "gallery/index.html:66",
-      "downloads/index.html:69",
-      "about/index.html:61",
-      "guides/index.html:66",
-      "guides/admin.html:64",
-      "guides/root.html:64",
-      "guides/network.html:64",
-      "guides/security.html:64",
-      "guides/api.html:65",
-      "guides/warranty.html:61",
-      "guides/care.html:61",
+      "index.html:99",
+      "models/index.html:41",
+      "gallery/index.html:73",
+      "downloads/index.html:76",
+      "about/index.html:68",
+      "guides/index.html:73",
+      "guides/admin.html:71",
+      "guides/root.html:71",
+      "guides/network.html:71",
+      "guides/security.html:71",
+      "guides/api.html:72",
+      "guides/warranty.html:68",
+      "guides/care.html:68",
       "cases/index.html:56",
       "scripts/build-guides.mjs:448",
       "assets/i18n-ui.json"
@@ -3139,19 +3317,19 @@
     "zh": "页面导航",
     "en": "Page navigation",
     "sources": [
-      "index.html:93",
-      "models/index.html:36",
-      "gallery/index.html:70",
-      "downloads/index.html:73",
-      "about/index.html:65",
-      "guides/index.html:70",
-      "guides/admin.html:68",
-      "guides/root.html:68",
-      "guides/network.html:68",
-      "guides/security.html:68",
-      "guides/api.html:69",
-      "guides/warranty.html:65",
-      "guides/care.html:65",
+      "index.html:103",
+      "models/index.html:43",
+      "gallery/index.html:77",
+      "downloads/index.html:80",
+      "about/index.html:72",
+      "guides/index.html:77",
+      "guides/admin.html:75",
+      "guides/root.html:75",
+      "guides/network.html:75",
+      "guides/security.html:75",
+      "guides/api.html:76",
+      "guides/warranty.html:72",
+      "guides/care.html:72",
       "cases/index.html:60",
       "scripts/build-guides.mjs:452",
       "assets/i18n-ui.json"
@@ -3161,19 +3339,19 @@
     "zh": "打开菜单",
     "en": "Open menu",
     "sources": [
-      "index.html:96",
-      "models/index.html:47",
-      "gallery/index.html:81",
-      "downloads/index.html:84",
-      "about/index.html:76",
-      "guides/index.html:81",
-      "guides/admin.html:79",
-      "guides/root.html:79",
-      "guides/network.html:79",
-      "guides/security.html:79",
-      "guides/api.html:80",
-      "guides/warranty.html:76",
-      "guides/care.html:76",
+      "index.html:106",
+      "models/index.html:54",
+      "gallery/index.html:88",
+      "downloads/index.html:91",
+      "about/index.html:83",
+      "guides/index.html:88",
+      "guides/admin.html:86",
+      "guides/root.html:86",
+      "guides/network.html:86",
+      "guides/security.html:86",
+      "guides/api.html:87",
+      "guides/warranty.html:83",
+      "guides/care.html:83",
       "cases/index.html:72",
       "scripts/build-guides.mjs:463",
       "assets/i18n-ui.json"
@@ -3183,19 +3361,19 @@
     "zh": "移动导航",
     "en": "Mobile navigation",
     "sources": [
-      "index.html:109",
-      "models/index.html:265",
-      "gallery/index.html:94",
-      "downloads/index.html:97",
-      "about/index.html:89",
-      "guides/index.html:94",
-      "guides/admin.html:92",
-      "guides/root.html:92",
-      "guides/network.html:92",
-      "guides/security.html:92",
-      "guides/api.html:93",
-      "guides/warranty.html:89",
-      "guides/care.html:89",
+      "index.html:119",
+      "models/index.html:272",
+      "gallery/index.html:101",
+      "downloads/index.html:104",
+      "about/index.html:96",
+      "guides/index.html:101",
+      "guides/admin.html:99",
+      "guides/root.html:99",
+      "guides/network.html:99",
+      "guides/security.html:99",
+      "guides/api.html:100",
+      "guides/warranty.html:96",
+      "guides/care.html:96",
       "cases/index.html:85",
       "scripts/build-guides.mjs:476",
       "assets/i18n-ui.json"
@@ -3205,112 +3383,144 @@
     "zh": "RM-01 核心指标",
     "en": "RM-01 key specifications",
     "sources": [
-      "index.html:134"
-    ]
-  },
-  {
-    "zh": "两台计算机分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。",
-    "en": "Both computers connect to the onboard switch through Ethernet controllers and PHYs. ESP32 connects through W5500 and has configuration storage. Each computer has its own storage.",
-    "sources": [
-      "index.html:178"
-    ]
-  },
-  {
-    "zh": "RM-01 硬件结构滚动帧动画",
-    "en": "Scroll-driven animation of the RM-01 hardware structure",
-    "sources": [
-      "index.html:206"
-    ]
-  },
-  {
-    "zh": "RM-01 硬件结构动态分解",
-    "en": "Animated exploded view of the RM-01 hardware structure",
-    "sources": [
-      "index.html:219"
-    ]
-  },
-  {
-    "zh": "TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热",
-    "en": "How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools",
-    "sources": [
-      "index.html:236"
-    ]
-  },
-  {
-    "zh": "EricLake 定制风扇叶片微距特写",
-    "en": "Macro photograph of an EricLake custom fan blade",
-    "sources": [
-      "index.html:260"
-    ]
-  },
-  {
-    "zh": "RM-01 中央绒光肤感玻璃面板特写",
-    "en": "Close-up of the central soft-touch glass panel on RM-01",
-    "sources": [
-      "index.html:283"
+      "index.html:144"
     ]
   },
   {
     "zh": "RM-01 机身侧后方的数据连接与电源输入接口",
     "en": "Data connections and power input on the rear side of RM-01",
     "sources": [
-      "index.html:300"
+      "index.html:202"
+    ]
+  },
+  {
+    "zh": "两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。",
+    "en": "Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.",
+    "sources": [
+      "index.html:223",
+      "assets/i18n-ui.json"
+    ],
+    "zhVariants": [
+      "两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有自己的配置存储；两台计算机各有独立存储。"
+    ]
+  },
+  {
+    "zh": "RM-01 可编程 32×32 点阵 LED 显示示意",
+    "en": "Illustrative preview of RM-01's programmable 32×32 LED dot-matrix display",
+    "sources": [
+      "index.html:260"
+    ]
+  },
+  {
+    "zh": "RM-01 硬件结构滚动帧动画",
+    "en": "Scroll-driven animation of the RM-01 hardware structure",
+    "sources": [
+      "index.html:278"
+    ]
+  },
+  {
+    "zh": "RM-01 硬件结构动态分解",
+    "en": "Animated exploded view of the RM-01 hardware structure",
+    "sources": [
+      "index.html:290"
+    ]
+  },
+  {
+    "zh": "RM-01 内部结构分组",
+    "en": "RM-01 internal architecture groups",
+    "sources": [
+      "index.html:293"
+    ]
+  },
+  {
+    "zh": "RM-01 内部核心模组",
+    "en": "RM-01 internal hardware modules",
+    "sources": [
+      "index.html:294"
+    ]
+  },
+  {
+    "zh": "EricLake 定制风扇叶片微距特写",
+    "en": "Macro photograph of an EricLake custom fan blade",
+    "sources": [
+      "index.html:323"
+    ]
+  },
+  {
+    "zh": "TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热",
+    "en": "How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools",
+    "sources": [
+      "index.html:340"
+    ]
+  },
+  {
+    "zh": "推理软件与 CUDA 计算平台的分层示意",
+    "en": "Layered view of inference software and CUDA compute platform",
+    "sources": [
+      "index.html:355"
+    ]
+  },
+  {
+    "zh": "RM-01 中央绒光肤感玻璃面板特写",
+    "en": "Close-up of the central soft-touch glass panel on RM-01",
+    "sources": [
+      "index.html:395"
     ]
   },
   {
     "zh": "铝合金机身工艺细节",
     "en": "Aluminum chassis craftsmanship detail",
     "sources": [
-      "index.html:350"
+      "index.html:417"
     ]
   },
   {
     "zh": "精细喷砂工艺细节",
     "en": "Fine bead-blasted finish detail",
     "sources": [
-      "index.html:360"
+      "index.html:427"
     ]
   },
   {
     "zh": "玻璃圆角与铝合金机身装配细节",
     "en": "Detail of the rounded glass corners and aluminum chassis assembly",
     "sources": [
-      "index.html:370"
+      "index.html:437"
     ]
   },
   {
     "zh": "精密装配与公差细节",
     "en": "Precision assembly and tolerance detail",
     "sources": [
-      "index.html:382"
+      "index.html:449"
     ]
   },
   {
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:428"
+      "index.html:547"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:431"
+      "index.html:550"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:433"
+      "index.html:552"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:435"
+      "index.html:554"
     ]
   },
   {
@@ -3318,7 +3528,8 @@
     "en": "RMQ3x & RMQ4 Models | Specialized Reasoning & Inference | RMinte",
     "sources": [
       "models/index.html:21",
-      "models/index.html:24"
+      "models/index.html:25",
+      "models/index.html:33"
     ]
   },
   {
@@ -3326,16 +3537,17 @@
     "en": "Explore RMinte’s RMQ3x Dense and RMQ4 MoE specialist models, our dedicated C++ and Rust inference engines, custom vLLM, CUDA operator optimizations, and specialist agent execution.",
     "sources": [
       "models/index.html:22",
-      "models/index.html:25"
+      "models/index.html:26",
+      "models/index.html:34"
     ]
   },
   {
     "zh": "跳至主要内容",
     "en": "Skip to content",
     "sources": [
-      "models/index.html:33",
-      "guides/warranty.html:59",
-      "guides/care.html:59"
+      "models/index.html:40",
+      "guides/warranty.html:66",
+      "guides/care.html:66"
     ],
     "zhVariants": [
       "跳至正文内容"
@@ -3345,49 +3557,49 @@
     "zh": "RMQ 系列模型",
     "en": "RMQ MODELS",
     "sources": [
-      "models/index.html:54"
+      "models/index.html:61"
     ]
   },
   {
     "zh": "专业分析，直抵深处",
     "en": "Specialist analysis, all the way down",
     "sources": [
-      "models/index.html:55"
+      "models/index.html:62"
     ]
   },
   {
     "zh": "本地推理，物尽其用",
     "en": "Local inference, built for the hardware",
     "sources": [
-      "models/index.html:55"
+      "models/index.html:62"
     ]
   },
   {
     "zh": "RMQ3x 与 RMQ4 面向法律、调查、安全治理、前沿科研与社会研究等高专业度场景。它们把领域知识、深度推理与工具调用合为一处，让 Agent 从厘清问题、作出判断到持续执行，直接交付经得起检验的文书、代码与研究成果。",
     "en": "RMQ3x and RMQ4 are specialist models built for law, investigations, security governance, frontier science, and social research. They bring domain knowledge, deep reasoning, and tool execution together, taking agents from framing the problem and forming judgment through sustained execution to deliver verifiable documents, code, and research findings.",
     "sources": [
-      "models/index.html:56"
+      "models/index.html:63"
     ]
   },
   {
     "zh": "探索模型",
     "en": "Explore models",
     "sources": [
-      "models/index.html:58"
+      "models/index.html:65"
     ]
   },
   {
     "zh": "查看评测",
     "en": "Benchmarks",
     "sources": [
-      "models/index.html:59"
+      "models/index.html:66"
     ]
   },
   {
     "zh": "Dense 与 MoE 架构概念示意",
     "en": "Conceptual view of dense and MoE architectures",
     "sources": [
-      "models/index.html:63",
+      "models/index.html:70",
       "assets/i18n-ui.json"
     ]
   },
@@ -3395,93 +3607,101 @@
     "zh": "RMQ3x Dense：展开或收起结构",
     "en": "RMQ3x Dense: expand or collapse the structure",
     "sources": [
-      "models/index.html:64"
+      "models/index.html:71"
     ]
   },
   {
     "zh": "RMQ4 MoE：展开或收起结构",
     "en": "RMQ4 MoE: expand or collapse the structure",
     "sources": [
-      "models/index.html:81"
+      "models/index.html:88"
     ]
   },
   {
     "zh": "模型介绍",
     "en": "Model overview",
     "sources": [
-      "models/index.html:101",
+      "models/index.html:108",
       "assets/i18n-ui.json"
+    ]
+  },
+  {
+    "zh": "示意",
+    "en": "Illustrative",
+    "sources": [
+      "models/index.html:112",
+      "models/index.html:124"
     ]
   },
   {
     "zh": "缜密推理，",
     "en": "Rigorous reasoning,",
     "sources": [
-      "models/index.html:106"
+      "models/index.html:113"
     ]
   },
   {
     "zh": "落于实际行动",
     "en": "grounded in real action",
     "sources": [
-      "models/index.html:106"
+      "models/index.html:113"
     ]
   },
   {
     "zh": "面向高密度专业任务的稠密模型。将方案构思、代码编写、工具调用与结果校验连成一条线，把专业判断直接落到文书、代码与分析报告上。",
     "en": "A dense specialist model built for high-intensity professional work. It connects planning, code generation, tool execution, and verification so every step of judgment lands directly in documents, code, and analytical reports.",
     "sources": [
-      "models/index.html:107"
+      "models/index.html:114"
     ]
   },
   {
     "zh": "厘清专业问题",
     "en": "Clarify domain problems",
     "sources": [
-      "models/index.html:109"
+      "models/index.html:116"
     ]
   },
   {
     "zh": "串联事实、证据与领域知识，推演因果、检验假设，给出有据可依的判断与方案。",
     "en": "Connect facts, evidence, and domain knowledge to trace causality, test hypotheses, and establish well-grounded judgments and plans.",
     "sources": [
-      "models/index.html:109"
+      "models/index.html:116"
     ]
   },
   {
     "zh": "亲手推进执行",
     "en": "Drive hands-on execution",
     "sources": [
-      "models/index.html:110"
+      "models/index.html:117"
     ]
   },
   {
     "zh": "规划检索路径，编写数据查询与验证代码，直接调用专业工具落地执行并复核结果。",
     "en": "Map retrieval strategies, write data queries and verification code, and invoke specialist tools directly to execute tasks and double-check results.",
     "sources": [
-      "models/index.html:110"
+      "models/index.html:117"
     ]
   },
   {
     "zh": "承接连续作业",
     "en": "Sustain continuous workflows",
     "sources": [
-      "models/index.html:111"
+      "models/index.html:118"
     ]
   },
   {
     "zh": "吸纳前序发现与执行反馈，动态修订方案、交叉验证，把专业交付做到底。",
     "en": "Absorb prior findings and execution feedback to revise plans on the fly, run cross-checks, and see professional deliverables through to completion.",
     "sources": [
-      "models/index.html:111"
+      "models/index.html:118"
     ]
   },
   {
     "zh": "模型主页即将公布",
     "en": "Model page coming soon",
     "sources": [
-      "models/index.html:113",
-      "models/index.html:125",
+      "models/index.html:120",
+      "models/index.html:132",
       "assets/i18n-ui.json"
     ]
   },
@@ -3489,119 +3709,119 @@
     "zh": "深入复杂问题，",
     "en": "Explore complex problems,",
     "sources": [
-      "models/index.html:118"
+      "models/index.html:125"
     ]
   },
   {
     "zh": "驾驭长程任务",
     "en": "manage long-horizon tasks",
     "sources": [
-      "models/index.html:118"
+      "models/index.html:125"
     ]
   },
   {
     "zh": "面向跨学科、多阶段、需要反复推敲的复杂课题。统筹全局规划、代码计算、工具协作与多轮迭代，在漫长的任务链里守住目标、约束与阶段结论，带着 Agent 把棘手的调查和研究做透。",
     "en": "Built for cross-disciplinary, multi-stage challenges that demand repeated verification. It coordinates planning, computational code, tool collaboration, and iterative refinement, holding onto goals, constraints, and intermediate conclusions across long chains so agents carry difficult investigations and research to verifiable results.",
     "sources": [
-      "models/index.html:119"
+      "models/index.html:126"
     ]
   },
   {
     "zh": "构筑严密论证",
     "en": "Build rigorous arguments",
     "sources": [
-      "models/index.html:121"
+      "models/index.html:128"
     ]
   },
   {
     "zh": "融汇跨领域知识与多源证据，剖析底层机制，逐一检验竞争性假设，建立经得起质询的论证链条。",
     "en": "Synthesize cross-disciplinary knowledge and multi-source evidence, dissect underlying mechanisms, and test competing hypotheses to build reasoning that holds up under scrutiny.",
     "sources": [
-      "models/index.html:121"
+      "models/index.html:128"
     ]
   },
   {
     "zh": "驾驭长程协同",
     "en": "Orchestrate long-horizon work",
     "sources": [
-      "models/index.html:122"
+      "models/index.html:129"
     ]
   },
   {
     "zh": "统筹路径规划、深度检索、代码计算与结果复核，让每一次阶段性发现自然牵引下一步行动。",
     "en": "Coordinate planning, deep retrieval, code computation, and verification so each milestone finding naturally steers the next move.",
     "sources": [
-      "models/index.html:122"
+      "models/index.html:129"
     ]
   },
   {
     "zh": "驱动持续迭代",
     "en": "Drive continuous iteration",
     "sources": [
-      "models/index.html:123"
+      "models/index.html:130"
     ]
   },
   {
     "zh": "实时吸收新增证据、算力推演与实验反馈，动态修正假设、打磨方案，产出经得起推敲的研究成果。",
     "en": "Incorporate new evidence, computational runs, and experimental feedback in real time. Update hypotheses, refine plans, and produce findings that stand up to review.",
     "sources": [
-      "models/index.html:123"
+      "models/index.html:130"
     ]
   },
   {
     "zh": "模型评测",
     "en": "Model benchmarks",
     "sources": [
-      "models/index.html:133"
+      "models/index.html:140"
     ]
   },
   {
     "zh": "评测结果即将公布，同步公开评测条件与复现方法。",
     "en": "Benchmark results coming soon, published with evaluation conditions and reproduction steps.",
     "sources": [
-      "models/index.html:134"
+      "models/index.html:141"
     ]
   },
   {
     "zh": "驱动专业 Agent，完成复杂任务",
     "en": "Power specialist agents for complex tasks",
     "sources": [
-      "models/index.html:141"
+      "models/index.html:148"
     ]
   },
   {
     "zh": "以 RMQ 构建专业 Agent。连接行业知识、业务系统与专业工具，将专业目标转化为连续行动。",
     "en": "Build specialist agents with RMQ. Connect domain knowledge, business systems, and specialist tools to turn professional goals into sustained action.",
     "sources": [
-      "models/index.html:142"
+      "models/index.html:149"
     ]
   },
   {
     "zh": "推理引擎",
     "en": "INFERENCE ENGINES",
     "sources": [
-      "models/index.html:147"
+      "models/index.html:154"
     ]
   },
   {
     "zh": "专用引擎，为模型而生",
     "en": "Dedicated engines, built for the models",
     "sources": [
-      "models/index.html:148"
+      "models/index.html:155"
     ]
   },
   {
     "zh": "RMQ3x 与 RMQ4 运行在 RMinte 自研的 C++ / Rust 推理引擎与定制 vLLM 之上。我们围绕模型结构与 RM-01 的硬件特性重写算子、执行路径与运行时。好模型，不该被笨重的推理栈拖慢。",
     "en": "RMQ3x and RMQ4 run on RMinte’s dedicated C++ and Rust inference engines alongside our custom vLLM. We rewrote operators, execution paths, and runtimes around each model architecture and RM-01’s hardware. Strong models should never be held back by a heavy inference stack.",
     "sources": [
-      "models/index.html:149"
+      "models/index.html:156"
     ]
   },
   {
     "zh": "自研 C++ / Rust 推理实现示意",
     "en": "Diagram of the dedicated C++ and Rust inference engine",
     "sources": [
-      "models/index.html:152",
+      "models/index.html:159",
       "assets/i18n-ui.json"
     ]
   },
@@ -3609,28 +3829,28 @@
     "zh": "FlashInfer · 融合 MoE",
     "en": "FlashInfer · Fused MoE",
     "sources": [
-      "models/index.html:156"
+      "models/index.html:163"
     ]
   },
   {
     "zh": "Runner 常驻内存",
     "en": "Runner resident memory",
     "sources": [
-      "models/index.html:158"
+      "models/index.html:165"
     ]
   },
   {
     "zh": "不含权重、KV Cache 与上下文",
     "en": "Excludes weights, KV Cache, and context",
     "sources": [
-      "models/index.html:158"
+      "models/index.html:165"
     ]
   },
   {
     "zh": "推理实现",
     "en": "Inference engines",
     "sources": [
-      "models/index.html:160",
+      "models/index.html:167",
       "assets/i18n-ui.json"
     ]
   },
@@ -3638,154 +3858,154 @@
     "zh": "自研 C++ / Rust",
     "en": "Our C++ / Rust engine",
     "sources": [
-      "models/index.html:161"
+      "models/index.html:168"
     ]
   },
   {
     "zh": "vLLM 定制",
     "en": "Custom vLLM",
     "sources": [
-      "models/index.html:162"
+      "models/index.html:169"
     ]
   },
   {
     "zh": "自研 C++ 及 Rust 推理引擎",
     "en": "Our C++ and Rust inference engines",
     "sources": [
-      "models/index.html:167"
+      "models/index.html:174"
     ]
   },
   {
     "zh": "极低运行开销，更高执行效率",
     "en": "Minimal runtime overhead, faster execution",
     "sources": [
-      "models/index.html:168"
+      "models/index.html:175"
     ]
   },
   {
     "zh": "RMinte 自研 C++ 及 Rust 引擎极其轻量，Runner 自身常驻内存仅约 2 MB（不含模型权重、KV Cache 与上下文）。同等模型、精度与量化配置下，无论是输入处理（prefill）还是逐 token 生成（decode），性能均领先于我们深度优化后的 vLLM 实现。",
     "en": "RMinte’s C++ and Rust engines are remarkably lightweight, with the runner itself using only about 2 MB of resident memory (excluding model weights, KV Cache, and context). Under identical model, precision, and quantization settings, they outperform our optimized vLLM implementation in both input processing (prefill) and token-by-token generation (decode).",
     "sources": [
-      "models/index.html:169"
+      "models/index.html:176"
     ]
   },
   {
     "zh": "贴合硬件结构，减少数据搬运",
     "en": "Built for the hardware, less data movement",
     "sources": [
-      "models/index.html:170"
+      "models/index.html:177"
     ]
   },
   {
     "zh": "针对 RM-01 的 GPU、统一内存与多级缓存结构，我们量身打造 CUDA 算子，融合投影与相邻运算，并依矩阵规模动态择优计算路径。从权重加载、量化存储到运行时内存布局，层层压缩冗余分配与中间搬运，把宝贵带宽尽数留给模型计算。",
     "en": "We craft custom CUDA kernels for RM-01’s GPU, unified memory, and cache hierarchy, fusing projections with adjacent operations and selecting compute paths dynamically by matrix size. From weight loading and quantized storage to runtime layouts, every layer trims redundant allocations and intermediate transfers so bandwidth goes straight to model math.",
     "sources": [
-      "models/index.html:171"
+      "models/index.html:178"
     ]
   },
   {
     "zh": "持续 prefill，按需 decode",
     "en": "Continuous prefill, decode on demand",
     "sources": [
-      "models/index.html:172"
+      "models/index.html:179"
     ]
   },
   {
     "zh": "引擎支持持续追加上下文，将输入消化与回答生成解耦调度。前缀缓存与递归状态管理复用前序计算，内存与 SSD 分层存储承接长程记忆。新消息、新文档与任务反馈源源不断进入，模型静默消化，只在需要发声时瞬间启动 decode。",
     "en": "The engine accepts continuous context appends, decoupling input ingestion from response generation. Prefix caching and recurrent-state management reuse prior computation while memory-SSD tiering holds long-term context. New messages, documents, and task feedback stream in quietly, and decode starts the instant output is needed.",
     "sources": [
-      "models/index.html:173"
+      "models/index.html:180"
     ]
   },
   {
     "zh": "这种机制赋予 Agent「边听边想」的能力，无需每次输入都仓促作答。无论是全程静听一场会议，还是增量研读陆续抵达的卷宗，模型都随信息流同步推演，在关键时刻精准介入判断与行动。",
     "en": "This lets agents listen and think continuously without rushing to answer every prompt. Whether sitting silently through a full meeting or digesting incoming case files incrementally, the model reasons along with the stream and steps in precisely when judgment or action is called for.",
     "sources": [
-      "models/index.html:174"
+      "models/index.html:181"
     ]
   },
   {
     "zh": "深度定制 vLLM",
     "en": "vLLM, customized from the kernel up",
     "sources": [
-      "models/index.html:177"
+      "models/index.html:184"
     ]
   },
   {
     "zh": "从算子到工具链，逐层调优",
     "en": "Tuned layer by layer, from kernels to toolchains",
     "sources": [
-      "models/index.html:178"
+      "models/index.html:185"
     ]
   },
   {
     "zh": "围绕模型执行特征与 RM-01 硬件平台，我们完整移植并重写了核心 GPU 算子，解决了 PTX 与编译工具链的兼容问题，集成 FlashInfer 推理内核库与 Transformers 5。",
     "en": "Following model execution patterns and RM-01’s hardware, we ported and rewrote core GPU kernels, resolved PTX and compiler-toolchain compatibility issues, and integrated the FlashInfer kernel library alongside Transformers 5.",
     "sources": [
-      "models/index.html:179"
+      "models/index.html:186"
     ]
   },
   {
     "zh": "在 Fused MoE 内核调优中，我们排除了 Triton 工具链的兼容限制，使内核参数紧贴具体模型与硬件精细寻优；同时对推测解码等关键路径做专项定制，进一步拉高吞吐。",
     "en": "For Fused MoE tuning, we removed Triton toolchain constraints so kernel parameters can be tuned closely to each model configuration and hardware profile. Paired with custom work on speculative decoding and other critical paths, throughput climbs further.",
     "sources": [
-      "models/index.html:180"
+      "models/index.html:187"
     ]
   },
   {
     "zh": "专精 RMQ，也向开源生态敞开",
     "en": "Built for RMQ, open to the wider ecosystem",
     "sources": [
-      "models/index.html:181"
+      "models/index.html:188"
     ]
   },
   {
     "zh": "定制 vLLM 在原生支持 RMQ3x 与 RMQ4 的同时，也让 RM-01 可以顺畅运行各类开源模型。你可以按任务自由选型，在同一台设备上搭建不同的专业应用与 Agent 工作流。",
     "en": "Alongside native support for RMQ3x and RMQ4, our custom vLLM runs other compatible open-source models reliably on RM-01. Pick the right model for each task and build diverse specialist apps and agent workflows on the same device.",
     "sources": [
-      "models/index.html:182"
+      "models/index.html:189"
     ]
   },
   {
     "zh": "从架构到训练，",
     "en": "From architecture to training, ",
     "sources": [
-      "models/index.html:190"
+      "models/index.html:197"
     ]
   },
   {
     "zh": "打磨专业能力",
     "en": "refined for specialist work",
     "sources": [
-      "models/index.html:190"
+      "models/index.html:197"
     ]
   },
   {
     "zh": "从硬件到推理，",
     "en": "From hardware to inference, ",
     "sources": [
-      "models/index.html:190"
+      "models/index.html:197"
     ]
   },
   {
     "zh": "兑现每一分算力",
     "en": "delivering every bit of compute",
     "sources": [
-      "models/index.html:190"
+      "models/index.html:197"
     ]
   },
   {
     "zh": "RMQ3x 与 RMQ4 结合递归记忆、注意力检索与定向后训练，建立起扎实的专业分析与工具执行能力。自研推理引擎则紧贴模型结构与硬件，重写计算路径、访存方式与并发调度，让长文档研读、多轮推演和全天候 Agent 真正跑得起来。",
     "en": "RMQ3x and RMQ4 combine recurrent memory, attention-based retrieval, and targeted post-training to build dependable analysis and tool execution. Our inference engines rewrite compute paths, memory access, and concurrency scheduling around architecture and hardware so long-document analysis, multi-turn reasoning, and always-on agents run reliably.",
     "sources": [
-      "models/index.html:191"
+      "models/index.html:198"
     ]
   },
   {
     "zh": "导航菜单",
     "en": "Navigation menu",
     "sources": [
-      "models/index.html:265",
+      "models/index.html:272",
       "assets/i18n-ui.json"
     ]
   },
@@ -3794,7 +4014,8 @@
     "en": "RM-01 Gallery | Product Photography & Industrial Design | RMinte",
     "sources": [
       "gallery/index.html:52",
-      "gallery/index.html:55"
+      "gallery/index.html:56",
+      "gallery/index.html:64"
     ]
   },
   {
@@ -3802,31 +4023,32 @@
     "en": "Explore RM-01 product photography, chassis details, hardware structure and industrial design in the existing HDR-capable gallery.",
     "sources": [
       "gallery/index.html:53",
-      "gallery/index.html:56"
+      "gallery/index.html:57",
+      "gallery/index.html:65"
     ]
   },
   {
     "zh": "跳至图册内容",
     "en": "Skip to gallery",
     "sources": [
-      "gallery/index.html:64"
+      "gallery/index.html:71"
     ]
   },
   {
     "zh": "RMinte 首页",
     "en": "RMinte home",
     "sources": [
-      "gallery/index.html:67",
-      "downloads/index.html:70",
-      "about/index.html:62",
-      "guides/index.html:67",
-      "guides/admin.html:65",
-      "guides/root.html:65",
-      "guides/network.html:65",
-      "guides/security.html:65",
-      "guides/api.html:66",
-      "guides/warranty.html:62",
-      "guides/care.html:62",
+      "gallery/index.html:74",
+      "downloads/index.html:77",
+      "about/index.html:69",
+      "guides/index.html:74",
+      "guides/admin.html:72",
+      "guides/root.html:72",
+      "guides/network.html:72",
+      "guides/security.html:72",
+      "guides/api.html:73",
+      "guides/warranty.html:69",
+      "guides/care.html:69",
       "cases/index.html:57",
       "scripts/build-guides.mjs:449"
     ]
@@ -3835,42 +4057,42 @@
     "zh": "产品图册",
     "en": "Product gallery",
     "sources": [
-      "gallery/index.html:109"
+      "gallery/index.html:116"
     ]
   },
   {
     "zh": "11 帧实拍影像，近观 RM-01 的廓形比例、内部结构与工艺细节。",
     "en": "11 photographs offering an up-close look at RM-01’s proportions, internal structure, and craftsmanship.",
     "sources": [
-      "gallery/index.html:110"
+      "gallery/index.html:117"
     ]
   },
   {
     "zh": "支持 HDR 高动态范围浏览，在兼容屏幕上可尽览更细腻的高光与暗部层次。",
     "en": "HDR viewing supported—experience finer highlight and shadow nuance on compatible displays.",
     "sources": [
-      "gallery/index.html:114"
+      "gallery/index.html:121"
     ]
   },
   {
     "zh": "图册浏览状态",
     "en": "Gallery status",
     "sources": [
-      "gallery/index.html:133"
+      "gallery/index.html:140"
     ]
   },
   {
     "zh": "照片切换",
     "en": "Photo navigation",
     "sources": [
-      "gallery/index.html:139"
+      "gallery/index.html:146"
     ]
   },
   {
     "zh": "上一张照片",
     "en": "Previous photo",
     "sources": [
-      "gallery/index.html:140",
+      "gallery/index.html:147",
       "assets/i18n-ui.json"
     ]
   },
@@ -3878,7 +4100,7 @@
     "zh": "下一张照片",
     "en": "Next photo",
     "sources": [
-      "gallery/index.html:141",
+      "gallery/index.html:148",
       "assets/i18n-ui.json"
     ]
   },
@@ -3887,7 +4109,8 @@
     "en": "RM-01 Downloads | TianshanOS Firmware, Guides & Software | RMinte",
     "sources": [
       "downloads/index.html:55",
-      "downloads/index.html:58"
+      "downloads/index.html:59",
+      "downloads/index.html:67"
     ]
   },
   {
@@ -3895,29 +4118,30 @@
     "en": "Download available RM-01 product documents, TianshanOS firmware, user guides, product materials and related software tools.",
     "sources": [
       "downloads/index.html:56",
-      "downloads/index.html:59"
+      "downloads/index.html:60",
+      "downloads/index.html:68"
     ]
   },
   {
     "zh": "跳至下载内容",
     "en": "Skip to downloads",
     "sources": [
-      "downloads/index.html:67"
+      "downloads/index.html:74"
     ]
   },
   {
     "zh": "下载中心",
     "en": "Download center",
     "sources": [
-      "downloads/index.html:111",
-      "downloads/index.html:583"
+      "downloads/index.html:118",
+      "downloads/index.html:590"
     ]
   },
   {
     "zh": "一站获取 RM-01 产品文档、宣介资料、TianshanOS 固件与配套软件，或直接打开在线工具。",
     "en": "Your hub for RM-01 product documentation, brochures, TianshanOS firmware, companion software, and browser-based tools.",
     "sources": [
-      "downloads/index.html:112",
+      "downloads/index.html:119",
       "assets/i18n-ui.json"
     ]
   },
@@ -3925,507 +4149,507 @@
     "zh": "下载资源分类",
     "en": "Download categories",
     "sources": [
-      "downloads/index.html:116"
+      "downloads/index.html:123"
     ]
   },
   {
     "zh": "产品文档",
     "en": "Product documents",
     "sources": [
-      "downloads/index.html:119",
-      "downloads/index.html:141"
+      "downloads/index.html:126",
+      "downloads/index.html:148"
     ]
   },
   {
     "zh": "产品资料",
     "en": "Product materials",
     "sources": [
-      "downloads/index.html:123",
-      "downloads/index.html:220"
+      "downloads/index.html:130",
+      "downloads/index.html:227"
     ]
   },
   {
     "zh": "固件与软件",
     "en": "Firmware & software",
     "sources": [
-      "downloads/index.html:127",
-      "downloads/index.html:352"
+      "downloads/index.html:134",
+      "downloads/index.html:359"
     ]
   },
   {
     "zh": "在线工具",
     "en": "Online tools",
     "sources": [
-      "downloads/index.html:131",
-      "downloads/index.html:466"
+      "downloads/index.html:138",
+      "downloads/index.html:473"
     ]
   },
   {
     "zh": "经销商资料",
     "en": "Dealer resources",
     "sources": [
-      "downloads/index.html:133",
-      "downloads/index.html:496"
+      "downloads/index.html:140",
+      "downloads/index.html:503"
     ]
   },
   {
     "zh": "RM-01 硬件安全说明（中文）",
     "en": "RM-01 Hardware Security (Chinese)",
     "sources": [
-      "downloads/index.html:148"
+      "downloads/index.html:155"
     ]
   },
   {
     "zh": "硬件安全与配套管理能力 · 中文 · 11 页 · PDF · 350 KB · 2026-09-11",
     "en": "Hardware security and supporting management functions · Chinese · 11 pages · PDF · 350 KB · 2026-09-11",
     "sources": [
-      "downloads/index.html:149"
+      "downloads/index.html:156"
     ]
   },
   {
     "zh": "下载",
     "en": "Download",
     "sources": [
-      "downloads/index.html:152",
-      "downloads/index.html:163",
-      "downloads/index.html:174",
-      "downloads/index.html:185",
-      "downloads/index.html:196",
-      "downloads/index.html:207",
-      "downloads/index.html:211",
-      "downloads/index.html:212",
-      "downloads/index.html:231",
-      "downloads/index.html:242",
-      "downloads/index.html:253",
-      "downloads/index.html:264",
-      "downloads/index.html:275",
-      "downloads/index.html:286",
-      "downloads/index.html:297",
-      "downloads/index.html:308",
-      "downloads/index.html:319",
-      "downloads/index.html:330",
-      "downloads/index.html:341",
-      "downloads/index.html:374",
-      "downloads/index.html:385",
-      "downloads/index.html:396",
-      "downloads/index.html:418",
-      "downloads/index.html:429",
-      "downloads/index.html:440",
-      "downloads/index.html:451"
+      "downloads/index.html:159",
+      "downloads/index.html:170",
+      "downloads/index.html:181",
+      "downloads/index.html:192",
+      "downloads/index.html:203",
+      "downloads/index.html:214",
+      "downloads/index.html:218",
+      "downloads/index.html:219",
+      "downloads/index.html:238",
+      "downloads/index.html:249",
+      "downloads/index.html:260",
+      "downloads/index.html:271",
+      "downloads/index.html:282",
+      "downloads/index.html:293",
+      "downloads/index.html:304",
+      "downloads/index.html:315",
+      "downloads/index.html:326",
+      "downloads/index.html:337",
+      "downloads/index.html:348",
+      "downloads/index.html:381",
+      "downloads/index.html:392",
+      "downloads/index.html:403",
+      "downloads/index.html:425",
+      "downloads/index.html:436",
+      "downloads/index.html:447",
+      "downloads/index.html:458"
     ]
   },
   {
     "zh": "RM-01 硬件安全说明（英文）",
     "en": "RM-01 Hardware Security (English)",
     "sources": [
-      "downloads/index.html:159"
+      "downloads/index.html:166"
     ]
   },
   {
     "zh": "硬件安全与配套管理能力 · 英文 · 13 页 · PDF · 93 KB · 2026-09-11",
     "en": "Hardware security and supporting management functions · English · 13 pages · PDF · 93 KB · 2026-09-11",
     "sources": [
-      "downloads/index.html:160"
+      "downloads/index.html:167"
     ]
   },
   {
     "zh": "TianshanOS admin 日常使用指南（中英双语）",
     "en": "TianshanOS admin User Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:170"
+      "downloads/index.html:177"
     ]
   },
   {
     "zh": "admin 用户日常操作指南 · 中英双语 · 31 页 · PDF · 624 KB · 2026-12-01",
     "en": "Daily operations guide for admin users · Chinese and English · 31 pages · PDF · 624 KB · 2026-12-01",
     "sources": [
-      "downloads/index.html:171"
+      "downloads/index.html:178"
     ]
   },
   {
     "zh": "TianshanOS root 运维指南（中英双语）",
     "en": "TianshanOS root Operations Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:181"
+      "downloads/index.html:188"
     ]
   },
   {
     "zh": "root 用户运维操作指南 · 中英双语 · 67 页 · PDF · 816 KB · 2026-12-01",
     "en": "Operations guide for root users · Chinese and English · 67 pages · PDF · 816 KB · 2026-12-01",
     "sources": [
-      "downloads/index.html:182"
+      "downloads/index.html:189"
     ]
   },
   {
     "zh": "TianshanOS 安全页面完整操作指南（中文）",
     "en": "TianshanOS Complete Security Page Guide (Chinese)",
     "sources": [
-      "downloads/index.html:192"
+      "downloads/index.html:199"
     ]
   },
   {
     "zh": "安全页面操作、验证与恢复指南 · 中文 · 16 页 · PDF · 520 KB · 2026-11-03",
     "en": "Security Page operations, verification, and recovery · Chinese · 16 pages · PDF · 520 KB · 2026-11-03",
     "sources": [
-      "downloads/index.html:193"
+      "downloads/index.html:200"
     ]
   },
   {
     "zh": "TianshanOS 安全页面完整操作指南（英文）",
     "en": "TianshanOS Complete Security Page Guide (English)",
     "sources": [
-      "downloads/index.html:203"
+      "downloads/index.html:210"
     ]
   },
   {
     "zh": "安全页面操作、验证与恢复指南 · 英文 · 19 页 · PDF · 242 KB · 2026-11-03",
     "en": "Security Page operations, verification, and recovery · English · 19 pages · PDF · 242 KB · 2026-11-03",
     "sources": [
-      "downloads/index.html:204"
+      "downloads/index.html:211"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册（中文）",
     "en": "TianshanOS API User Guide (Chinese)",
     "sources": [
-      "downloads/index.html:211"
+      "downloads/index.html:218"
     ]
   },
   {
     "zh": "API 接入、任务示例与完整接口参考 · 中文 · 321 页 · PDF · 1772 KB · 2026-11-07",
     "en": "API integration, task examples, and complete reference · Chinese · 321 pages · PDF · 1772 KB · 2026-11-07",
     "sources": [
-      "downloads/index.html:211"
+      "downloads/index.html:218"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册（英文）",
     "en": "TianshanOS API User Guide (English)",
     "sources": [
-      "downloads/index.html:212"
+      "downloads/index.html:219"
     ]
   },
   {
     "zh": "API 接入、任务示例与完整接口参考 · 英文 · 311 页 · PDF · 1242 KB · 2026-11-07",
     "en": "API integration, task examples, and complete reference · English · 311 pages · PDF · 1242 KB · 2026-11-07",
     "sources": [
-      "downloads/index.html:212"
+      "downloads/index.html:219"
     ]
   },
   {
     "zh": "泛灵人工智能-中文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Chinese",
     "sources": [
-      "downloads/index.html:227"
+      "downloads/index.html:234"
     ]
   },
   {
     "zh": "2026 产品介绍 · 中文 · 24 页 · PDF · 23.3 MB",
     "en": "2026 product introduction · Chinese · 24 pages · PDF · 23.3 MB",
     "sources": [
-      "downloads/index.html:228"
+      "downloads/index.html:235"
     ]
   },
   {
     "zh": "泛灵人工智能-英文介绍-2026",
     "en": "RMinte AI Introduction 2026 — English",
     "sources": [
-      "downloads/index.html:238"
+      "downloads/index.html:245"
     ]
   },
   {
     "zh": "2026 产品介绍 · 英文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · English · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:239"
+      "downloads/index.html:246"
     ]
   },
   {
     "zh": "泛灵人工智能-日文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Japanese",
     "sources": [
-      "downloads/index.html:249"
+      "downloads/index.html:256"
     ]
   },
   {
     "zh": "2026 产品介绍 · 日文 · 24 页 · PDF · 23.3 MB",
     "en": "2026 product introduction · Japanese · 24 pages · PDF · 23.3 MB",
     "sources": [
-      "downloads/index.html:250"
+      "downloads/index.html:257"
     ]
   },
   {
     "zh": "泛灵人工智能-韩文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Korean",
     "sources": [
-      "downloads/index.html:260"
+      "downloads/index.html:267"
     ]
   },
   {
     "zh": "2026 产品介绍 · 韩文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · Korean · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:261"
+      "downloads/index.html:268"
     ]
   },
   {
     "zh": "泛灵人工智能-西班牙文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Spanish",
     "sources": [
-      "downloads/index.html:271"
+      "downloads/index.html:278"
     ]
   },
   {
     "zh": "2026 产品介绍 · 西班牙文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · Spanish · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:272"
+      "downloads/index.html:279"
     ]
   },
   {
     "zh": "RMinte Logo 与字标",
     "en": "RMinte logo & wordmark",
     "sources": [
-      "downloads/index.html:282"
+      "downloads/index.html:289"
     ]
   },
   {
     "zh": "经销商印刷用 · Illustrator 可编辑文件 · 75 KB",
     "en": "For dealer printing · Editable Illustrator file · 75 KB",
     "sources": [
-      "downloads/index.html:283"
+      "downloads/index.html:290"
     ]
   },
   {
     "zh": "RM-01 产品结构爆炸图",
     "en": "RM-01 product exploded view",
     "sources": [
-      "downloads/index.html:293"
+      "downloads/index.html:300"
     ]
   },
   {
     "zh": "新一代生产级 AI 交付基座 · 4724 × 4606 · JPG · 21.7 MB",
     "en": "Next-generation production AI delivery platform · 4724 × 4606 · JPG · 21.7 MB",
     "sources": [
-      "downloads/index.html:294"
+      "downloads/index.html:301"
     ]
   },
   {
     "zh": "RM-01 场景示例片",
     "en": "RM-01 scenario demo film",
     "sources": [
-      "downloads/index.html:304"
+      "downloads/index.html:311"
     ]
   },
   {
     "zh": "产品宣传视频 · QuickTime MOV · 40.8 MB",
     "en": "Product campaign film · QuickTime MOV · 40.8 MB",
     "sources": [
-      "downloads/index.html:305"
+      "downloads/index.html:312"
     ]
   },
   {
     "zh": "RM-01 宣传片",
     "en": "RM-01 promotional film",
     "sources": [
-      "downloads/index.html:315"
+      "downloads/index.html:322"
     ]
   },
   {
     "zh": "视频平台高清版本 · QuickTime MOV · 48.9 MB",
     "en": "HD edition for video platforms · QuickTime MOV · 48.9 MB",
     "sources": [
-      "downloads/index.html:316"
+      "downloads/index.html:323"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 A",
     "en": "RM-01 teardown film · Version A",
     "sources": [
-      "downloads/index.html:326"
+      "downloads/index.html:333"
     ]
   },
   {
     "zh": "产品主题视频 · MP4 · 260.3 MB",
     "en": "Product feature film · MP4 · 260.3 MB",
     "sources": [
-      "downloads/index.html:327"
+      "downloads/index.html:334"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 B",
     "en": "RM-01 teardown film · Version B",
     "sources": [
-      "downloads/index.html:337"
+      "downloads/index.html:344"
     ]
   },
   {
     "zh": "云栖大会现场宣传视频 · MP4 · 63.3 MB",
     "en": "Yunqi Conference campaign film · MP4 · 63.3 MB",
     "sources": [
-      "downloads/index.html:338"
+      "downloads/index.html:345"
     ]
   },
   {
     "zh": "TianshanOS 固件与软件",
     "en": "TianshanOS firmware and software",
     "sources": [
-      "downloads/index.html:359"
+      "downloads/index.html:366"
     ]
   },
   {
     "zh": "刷写固件须同时准备 TianShanOS.bin 与 www.bin 两个镜像文件。",
     "en": "Both TianShanOS.bin and www.bin image files are required when flashing firmware.",
     "sources": [
-      "downloads/index.html:360"
+      "downloads/index.html:367"
     ]
   },
   {
     "zh": "查看发布说明",
     "en": "Release notes",
     "sources": [
-      "downloads/index.html:363",
-      "downloads/index.html:407"
+      "downloads/index.html:370",
+      "downloads/index.html:414"
     ]
   },
   {
     "zh": "TianshanOS 主固件镜像 · 刷机必需",
     "en": "TianshanOS main firmware image · Required for flashing",
     "sources": [
-      "downloads/index.html:371"
+      "downloads/index.html:378"
     ]
   },
   {
     "zh": "TianshanOS WebUI 文件系统镜像 · 刷机必需",
     "en": "TianshanOS WebUI filesystem image · Required for flashing",
     "sources": [
-      "downloads/index.html:382"
+      "downloads/index.html:389"
     ]
   },
   {
     "zh": "RM-01 联网工具 · v1.1.5 · 请按你的操作系统与使用习惯选择对应版本。",
     "en": "RM-01 network connectivity tool · v1.1.5 · Choose the build that matches your operating system and workflow.",
     "sources": [
-      "downloads/index.html:404"
+      "downloads/index.html:411"
     ]
   },
   {
     "zh": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
     "en": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
     "sources": [
-      "downloads/index.html:415"
+      "downloads/index.html:422"
     ]
   },
   {
     "zh": "macOS 应用包 · ZIP 压缩包 · v1.1.5 · 3.9 MB",
     "en": "macOS app bundle · ZIP archive · v1.1.5 · 3.9 MB",
     "sources": [
-      "downloads/index.html:426"
+      "downloads/index.html:433"
     ]
   },
   {
     "zh": "macOS Apple 芯片命令行工具 · arm64 · v1.1.5 · 7.3 MB",
     "en": "macOS command-line tool for Apple silicon · arm64 · v1.1.5 · 7.3 MB",
     "sources": [
-      "downloads/index.html:437"
+      "downloads/index.html:444"
     ]
   },
   {
     "zh": "Windows 压缩包 · ZIP · v1.1.5 · 69.7 MB",
     "en": "Windows package · ZIP archive · v1.1.5 · 69.7 MB",
     "sources": [
-      "downloads/index.html:448"
+      "downloads/index.html:455"
     ]
   },
   {
     "zh": "发布原则",
     "en": "RELEASE POLICY",
     "sources": [
-      "downloads/index.html:457"
+      "downloads/index.html:464"
     ]
   },
   {
     "zh": "所有固件与软件均在通过数字签名、适配验证及完整性校验后方可发布，请对照发布说明选择与设备匹配的版本。",
     "en": "Every firmware and software release opens for download only after digital signing, compatibility validation, and integrity verification. Check the release notes to choose the version that matches your device.",
     "sources": [
-      "downloads/index.html:458"
+      "downloads/index.html:465"
     ]
   },
   {
     "zh": "RM-01 灯板图形转换工具",
     "en": "RM-01 LED matrix graphics converter",
     "sources": [
-      "downloads/index.html:473"
+      "downloads/index.html:480"
     ]
   },
   {
     "zh": "Emoji2Pixel · 一键将 Emoji 或图片转化为适配 RM-01 灯板的像素画面与动效。",
     "en": "Emoji2Pixel · Turn emojis or images into pixel graphics and animations tailored for the RM-01 LED matrix in one click.",
     "sources": [
-      "downloads/index.html:474"
+      "downloads/index.html:481"
     ]
   },
   {
     "zh": "打开工具",
     "en": "Open tool",
     "sources": [
-      "downloads/index.html:477"
+      "downloads/index.html:484"
     ]
   },
   {
     "zh": "TianshanOS OTA 更新服务",
     "en": "TianshanOS OTA update service",
     "sources": [
-      "downloads/index.html:484"
+      "downloads/index.html:491"
     ]
   },
   {
     "zh": "为 RM-01 本机 OTA 页面提供 TianshanOS 正式固件与 WebUI 更新包。",
     "en": "Delivers official TianshanOS firmware and WebUI update packages directly to the OTA page on your RM-01.",
     "sources": [
-      "downloads/index.html:485"
+      "downloads/index.html:492"
     ]
   },
   {
     "zh": "打开服务",
     "en": "Open service",
     "sources": [
-      "downloads/index.html:488"
+      "downloads/index.html:495"
     ]
   },
   {
     "zh": "需在案例页登录后下载",
     "en": "Sign in on the cases page to download",
     "sources": [
-      "downloads/index.html:502"
+      "downloads/index.html:509"
     ]
   },
   {
     "zh": "面向经销商的产品与技术资料。",
     "en": "Product and technical materials for dealers.",
     "sources": [
-      "downloads/index.html:505"
+      "downloads/index.html:512"
     ]
   },
   {
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:600"
+      "downloads/index.html:607"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:606"
+      "downloads/index.html:613"
     ]
   },
   {
     "zh": "前往案例登录",
     "en": "Go to sign in",
     "sources": [
-      "downloads/index.html:608"
+      "downloads/index.html:615"
     ]
   },
   {
@@ -4433,7 +4657,8 @@
     "en": "About RMinte | Engineering Stance & Coordinates",
     "sources": [
       "about/index.html:47",
-      "about/index.html:50"
+      "about/index.html:51",
+      "about/index.html:59"
     ]
   },
   {
@@ -4441,148 +4666,149 @@
     "en": "RMinte stands for Realm of Mind Intelligence. We are strictly a local AI hardware and inference infrastructure builder committed to accuracy, physical security boundaries, and open ecosystems.",
     "sources": [
       "about/index.html:48",
-      "about/index.html:51"
+      "about/index.html:52",
+      "about/index.html:60"
     ]
   },
   {
     "zh": "原点",
     "en": "ORIGIN",
     "sources": [
-      "about/index.html:107"
+      "about/index.html:114"
     ]
   },
   {
     "zh": "RMinte 源自 Realm of Mind Intelligence——取自 1990 年钱学森先生对“灵境”的命名，意指一片非实体的智能之境。但一切向虚而生的智能，终究需要一块足够诚实、完全属于你的物理底座来承载。我们并不鼓吹用本地替代一切：该上云的留在云端，该在本地的留在本地。把大模型放回桌面，理由只有两条：数据不出门；你不必去信任任何第三方。",
     "en": "RMinte stands for Realm of Mind Intelligence—inspired by Lingjing (灵境), a term coined by Qian Xuesen in 1990 for a realm of intangible intelligence. Yet even the most abstract intelligence needs an honest, physical ground to stand on. We do not claim local AI should replace the cloud: what belongs in the cloud stays in the cloud; what belongs on-premise stays on-premise. There are only two reasons to bring large models back to your desk: your data never leaves the room, and you never have to trust a third party.",
     "sources": [
-      "about/index.html:113"
+      "about/index.html:120"
     ]
   },
   {
     "zh": "互联网的公开语料正在枯竭，真正稀缺且不可复制的资产，是团队和个体在真实工作流中沉淀下来的上下文。RMinte 对自己的边界划得很清楚：我们是纯粹的硬件与基础设施制造者，绝不触达、更不收割用户数据。",
     "en": "As public internet corpora run dry, the only irreplaceable asset left is the context generated inside real human workflows. We draw a hard line around our role: we are strictly a hardware and infrastructure builder—we never touch, and never harvest, user data.",
     "sources": [
-      "about/index.html:114"
+      "about/index.html:121"
     ]
   },
   {
     "zh": "RM-01 主板布线图",
     "en": "RM-01 motherboard PCB layout",
     "sources": [
-      "about/index.html:119",
-      "about/index.html:122"
+      "about/index.html:126",
+      "about/index.html:129"
     ]
   },
   {
     "zh": "边界",
     "en": "BOUNDARIES",
     "sources": [
-      "about/index.html:133"
+      "about/index.html:140"
     ]
   },
   {
     "zh": "三个拒绝",
     "en": "Three Things We Refuse",
     "sources": [
-      "about/index.html:135"
+      "about/index.html:142"
     ]
   },
   {
     "zh": "拒绝用精度换速度",
     "en": "We refuse to trade logic for speed.",
     "sources": [
-      "about/index.html:142"
+      "about/index.html:149"
     ]
   },
   {
     "zh": "行业里习惯用极端低比特量化换取账面上的推理速度。但在我们看来，吐字速度是给演示看的，逻辑质量才是给真实工作看的。模型一旦因为过度压缩而丧失判断力，跑得再快也毫无意义。我们宁可在底层算子、推理引擎与固件上死磕到底，也不拿可用精度做交易。",
     "en": "It is easy to inflate benchmark numbers with aggressive low-bit quantization. We don't play that game. Token throughput is for demos; reasoning quality is for real work. When compression breaks intelligence, speed means nothing. We engineer from the bottom up—custom kernels, inference engines, and firmware—without compromising usable accuracy.",
     "sources": [
-      "about/index.html:143"
+      "about/index.html:150"
     ]
   },
   {
     "zh": "拒绝模糊的安全边界",
     "en": "We refuse blurred boundaries.",
     "sources": [
-      "about/index.html:150"
+      "about/index.html:157"
     ]
   },
   {
     "zh": "真正的安全感不该只停留在软件协议里。在 RM-01 上，默认彻底离线——由你的设备走进 RM-01 的内网，而非机器主动向外连接。每一次联网、每一次数据流转与业务切换，都应该由物理边界清晰界定，看得见、摸得着。",
     "en": "Trust should never rest on software promises alone. RM-01 is air-gapped by default—your devices enter RM-01's local network, never the other way around. Every connection, every workload boundary, and every deployment handoff should be physically deliberate and tangible.",
     "sources": [
-      "about/index.html:151"
+      "about/index.html:158"
     ]
   },
   {
     "zh": "拒绝硬件喧宾夺主",
     "en": "We refuse to steal the stage.",
     "sources": [
-      "about/index.html:158"
+      "about/index.html:165"
     ]
   },
   {
     "zh": "很多软件团队懂大模型，但并不一定懂底层模型推理，这本就是两件不同的事。RMinte 负责把硬件稳定性与推理效率压榨到极限，然后退后一步。真正进入工作的基础设施，应该像一本书一样安静地立在桌上。我们把 RMinte 的名字极小地刻在侧面，把正面、生态与交付主权，留给软件开发者和真正属于你的业务。硬件是底座，不是我们表达自己的地方。",
     "en": "Knowing how to build with LLMs is not the same as mastering model inference. RMinte handles the hardware and the inference stack so software teams can focus on solving real customer problems. Good infrastructure should sit on a desk as quietly as a book. We keep our name small on the side, leaving the front—and the commercial autonomy—to developers and the work that actually matters. Hardware is the foundation, not a place for us to express ourselves.",
     "sources": [
-      "about/index.html:159"
+      "about/index.html:166"
     ]
   },
   {
     "zh": "铭牌",
     "en": "NAMEPLATE",
     "sources": [
-      "about/index.html:171"
+      "about/index.html:178"
     ]
   },
   {
     "zh": "坐标",
     "en": "Coordinates",
     "sources": [
-      "about/index.html:173"
+      "about/index.html:180"
     ]
   },
   {
     "zh": "制造基因",
     "en": "Craft & Pedigree",
     "sources": [
-      "about/index.html:180"
+      "about/index.html:187"
     ]
   },
   {
     "zh": "核心团队横跨精密机械、电影摄影机研发、精密铝材加工与自然语言处理。",
     "en": "Built by engineers and designers across mechanical engineering, cinema camera R&D, precision aluminum machining, and natural language processing.",
     "sources": [
-      "about/index.html:182"
+      "about/index.html:189"
     ]
   },
   {
     "zh": "开源与上游",
     "en": "Open & Upstream",
     "sources": [
-      "about/index.html:188"
+      "about/index.html:195"
     ]
   },
   {
     "zh": "核心成员包括 NVIDIA 中国开发者最有价值专家（NVP）与 vLLM Local AI SIG 创始成员；NVIDIA Inception 成员；TianshanOS、控制层、数据层及性能探针全面开源。",
     "en": "Core team includes an NVIDIA NVP (Most Valuable Professional) and a founding member of the vLLM Local AI SIG. NVIDIA Inception member. TianshanOS, control layers, data layers, and performance probes fully open-sourced.",
     "sources": [
-      "about/index.html:190"
+      "about/index.html:197"
     ]
   },
   {
     "zh": "全球交付",
     "en": "Global Footprint",
     "sources": [
-      "about/index.html:196"
+      "about/index.html:203"
     ]
   },
   {
     "zh": "先后亮相杭州云栖大会 NVIDIA 展台与 CES 2026（Easy On-premise AI Delivery）；目前约半数客户分布于北美、欧洲及海外市场。",
     "en": "Featured at the NVIDIA booth at Apsara Conference and CES 2026 (Easy On-premise AI Delivery). Roughly half of our deployments serve customers across North America, Europe, and international markets.",
     "sources": [
-      "about/index.html:198"
+      "about/index.html:205"
     ]
   },
   {
@@ -4590,7 +4816,8 @@
     "en": "RM-01 Support | Guides, Warranty & RM Care | RMinte",
     "sources": [
       "guides/index.html:52",
-      "guides/index.html:55"
+      "guides/index.html:56",
+      "guides/index.html:64"
     ]
   },
   {
@@ -4598,40 +4825,41 @@
     "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, plus commercial hardware warranty, repair services, and RM Care availability.",
     "sources": [
       "guides/index.html:53",
-      "guides/index.html:56"
+      "guides/index.html:57",
+      "guides/index.html:65"
     ]
   },
   {
     "zh": "跳至支持内容",
     "en": "Skip to support content",
     "sources": [
-      "guides/index.html:64"
+      "guides/index.html:71"
     ]
   },
   {
     "zh": "按你的需要，直达对应支持",
     "en": "Start from what you need",
     "sources": [
-      "guides/index.html:108"
+      "guides/index.html:115"
     ]
   },
   {
     "zh": "日常管理、系统运维、安全配置与硬件服务各有专册。选定入口，从手头的任务直接出发。",
     "en": "Dedicated resources for daily management, system operations, security configuration, and hardware service. Pick your entry point and jump straight in.",
     "sources": [
-      "guides/index.html:109"
+      "guides/index.html:116"
     ]
   },
   {
     "zh": "搜索指南",
     "en": "Search guides",
     "sources": [
-      "guides/index.html:116",
-      "guides/admin.html:127",
-      "guides/root.html:127",
-      "guides/network.html:127",
-      "guides/security.html:127",
-      "guides/api.html:128",
+      "guides/index.html:123",
+      "guides/admin.html:134",
+      "guides/root.html:134",
+      "guides/network.html:134",
+      "guides/security.html:134",
+      "guides/api.html:135",
       "scripts/build-guides.mjs:429"
     ]
   },
@@ -4639,12 +4867,12 @@
     "zh": "输入功能，例如：OTA、SSH 密钥、风扇",
     "en": "Search a feature, for example: OTA, SSH key, fan",
     "sources": [
-      "guides/index.html:117",
-      "guides/admin.html:128",
-      "guides/root.html:128",
-      "guides/network.html:128",
-      "guides/security.html:128",
-      "guides/api.html:129",
+      "guides/index.html:124",
+      "guides/admin.html:135",
+      "guides/root.html:135",
+      "guides/network.html:135",
+      "guides/security.html:135",
+      "guides/api.html:136",
       "scripts/build-guides.mjs:430"
     ]
   },
@@ -4652,12 +4880,12 @@
     "zh": "搜索",
     "en": "Search",
     "sources": [
-      "guides/index.html:120",
-      "guides/admin.html:131",
-      "guides/root.html:131",
-      "guides/network.html:131",
-      "guides/security.html:131",
-      "guides/api.html:132",
+      "guides/index.html:127",
+      "guides/admin.html:138",
+      "guides/root.html:138",
+      "guides/network.html:138",
+      "guides/security.html:138",
+      "guides/api.html:139",
       "scripts/build-guides.mjs:433"
     ]
   },
@@ -4665,12 +4893,12 @@
     "zh": "试试：OTA 更新、远程主机、HTTPS 证书、自动化规则",
     "en": "Try: OTA update, remote host, HTTPS certificate, automation rule",
     "sources": [
-      "guides/index.html:122",
-      "guides/admin.html:133",
-      "guides/root.html:133",
-      "guides/network.html:133",
-      "guides/security.html:133",
-      "guides/api.html:134",
+      "guides/index.html:129",
+      "guides/admin.html:140",
+      "guides/root.html:140",
+      "guides/network.html:140",
+      "guides/security.html:140",
+      "guides/api.html:141",
       "scripts/build-guides.mjs:435"
     ]
   },
@@ -4678,12 +4906,12 @@
     "zh": "清除",
     "en": "Clear",
     "sources": [
-      "guides/index.html:126",
-      "guides/admin.html:137",
-      "guides/root.html:137",
-      "guides/network.html:137",
-      "guides/security.html:137",
-      "guides/api.html:138",
+      "guides/index.html:133",
+      "guides/admin.html:144",
+      "guides/root.html:144",
+      "guides/network.html:144",
+      "guides/security.html:144",
+      "guides/api.html:145",
       "scripts/build-guides.mjs:439"
     ]
   },
@@ -4691,29 +4919,29 @@
     "zh": "让你的 Agent 帮你用好",
     "en": "Get more from",
     "sources": [
-      "guides/index.html:135"
+      "guides/index.html:142"
     ]
   },
   {
     "zh": "",
     "en": " with your agent",
     "sources": [
-      "guides/index.html:135"
+      "guides/index.html:142"
     ]
   },
   {
     "zh": "从了解产品、申请样机，到系统配置与故障排查，让你的 Agent 直接调用官方资料，随时为你效劳。",
     "en": "From exploring RM-01 and requesting a demo unit to system configuration and troubleshooting, let your agent draw directly on official documentation whenever you need a hand.",
     "sources": [
-      "guides/index.html:136"
+      "guides/index.html:143"
     ]
   },
   {
     "zh": "角色指南",
     "en": "Role guides",
     "sources": [
-      "guides/index.html:144",
-      "guides/index.html:148"
+      "guides/index.html:151",
+      "guides/index.html:155"
     ],
     "zhVariants": [
       "角色指南列表"
@@ -4723,19 +4951,19 @@
     "zh": "面向设备管理员。覆盖系统状态、设备面板、风扇、LED、网络、文件与 OTA 更新。",
     "en": "For device administrators. Covers system status, device panels, fans, LEDs, networking, files, and OTA updates.",
     "sources": [
-      "guides/index.html:153"
+      "guides/index.html:160"
     ]
   },
   {
     "zh": "六种语言",
     "en": "Six languages",
     "sources": [
-      "guides/index.html:155",
-      "guides/admin.html:118",
-      "guides/root.html:118",
-      "guides/network.html:118",
-      "guides/security.html:118",
-      "guides/api.html:119",
+      "guides/index.html:162",
+      "guides/admin.html:125",
+      "guides/root.html:125",
+      "guides/network.html:125",
+      "guides/security.html:125",
+      "guides/api.html:126",
       "scripts/build-guides.mjs:566"
     ]
   },
@@ -4743,36 +4971,36 @@
     "zh": "面向系统运维人员。在日常能力之外，增加终端、远程指令与自动化管理。",
     "en": "For system operators. Adds terminal, remote command, and automation management to the shared daily capabilities.",
     "sources": [
-      "guides/index.html:164"
+      "guides/index.html:171"
     ]
   },
   {
     "zh": "13 个章节 · 高权限操作",
     "en": "13 chapters · Privileged operations",
     "sources": [
-      "guides/index.html:166"
+      "guides/index.html:173"
     ]
   },
   {
     "zh": "面向个人用户与安全管理员。覆盖账号安全、SSH 密钥、主机指纹、HTTPS、mTLS 与 Config Pack。",
     "en": "For individual users and security administrators. Covers account security, SSH keys, host fingerprints, HTTPS, mTLS, and Config Pack.",
     "sources": [
-      "guides/index.html:175"
+      "guides/index.html:182"
     ]
   },
   {
     "zh": "8 个章节 · 安全操作",
     "en": "8 chapters · Security operations",
     "sources": [
-      "guides/index.html:177"
+      "guides/index.html:184"
     ]
   },
   {
     "zh": "专题指南",
     "en": "Topic guides",
     "sources": [
-      "guides/index.html:184",
-      "guides/index.html:188"
+      "guides/index.html:191",
+      "guides/index.html:195"
     ],
     "zhVariants": [
       "专题指南列表"
@@ -4782,47 +5010,47 @@
     "zh": "说明 C1 与 C3 两条网络路径，以及用户设备联网、AI 辅助网络共享和整机接入上层网络的方法。",
     "en": "Covers the C1 and C3 network paths, device connectivity, AI-assisted internet sharing, and upstream access for the complete system.",
     "sources": [
-      "guides/index.html:193"
+      "guides/index.html:200"
     ]
   },
   {
     "zh": "7 个章节 · 网络操作",
     "en": "7 chapters · Network operations",
     "sources": [
-      "guides/index.html:195"
+      "guides/index.html:202"
     ]
   },
   {
     "zh": "API 接入",
     "en": "API integration",
     "sources": [
-      "guides/index.html:201",
-      "guides/api.html:110",
-      "guides/api.html:114"
+      "guides/index.html:208",
+      "guides/api.html:117",
+      "guides/api.html:121"
     ]
   },
   {
     "zh": "通过脚本或自有业务系统读取设备状态、下发控制指令并订阅实时事件，配套提供快速接入、任务示例与完整接口参考。",
     "en": "Read device status, send control commands, and subscribe to real-time events from your scripts or business systems—backed by a quickstart, task examples, and full API reference.",
     "sources": [
-      "guides/index.html:202"
+      "guides/index.html:209"
     ]
   },
   {
     "zh": "快速接入 · 任务示例 · 接口参考",
     "en": "Quickstart · Task examples · API reference",
     "sources": [
-      "guides/index.html:203"
+      "guides/index.html:210"
     ]
   },
   {
     "zh": "硬件服务与支持",
     "en": "Hardware service & support",
     "sources": [
-      "guides/index.html:208",
-      "guides/index.html:211",
-      "guides/warranty.html:106",
-      "guides/care.html:106"
+      "guides/index.html:215",
+      "guides/index.html:218",
+      "guides/warranty.html:113",
+      "guides/care.html:113"
     ],
     "zhVariants": [
       "硬件服务与支持列表"
@@ -4832,71 +5060,71 @@
     "zh": "保修与维修服务",
     "en": "Warranty & repair",
     "sources": [
-      "guides/index.html:217",
-      "guides/warranty.html:108"
+      "guides/index.html:224",
+      "guides/warranty.html:115"
     ]
   },
   {
     "zh": "查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。",
     "en": "Review the 1-year limited commercial hardware warranty, authorized-dealer and cross-border RMA process, data handling commitments, and regional repair support.",
     "sources": [
-      "guides/index.html:218"
+      "guides/index.html:225"
     ]
   },
   {
     "zh": "Care 服务计划",
     "en": "Care service plans",
     "sources": [
-      "guides/index.html:229"
+      "guides/index.html:236"
     ]
   },
   {
     "zh": "将主机非人为硬件保修延长至 2 年，涵盖散热风扇异响或衰减免费更换、境内双向顺丰包邮，并可选 RM Care+ 获得 2 次意外损坏优惠维修。",
     "en": "Explore Mainland China 2-year RM Care plans and international commercial extended hardware maintenance options through authorized regional dealers.",
     "sources": [
-      "guides/index.html:230"
+      "guides/index.html:237"
     ]
   },
   {
     "zh": "root 权限涉及设备底层、远程主机与自动化规则的变更，请按实际职责审慎选用对应指南。",
     "en": "root privileges modify low-level device settings, remote hosts, and automation rules—choose the guide that matches your actual responsibilities.",
     "sources": [
-      "guides/index.html:237"
+      "guides/index.html:244"
     ]
   },
   {
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:309"
+      "guides/index.html:316"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:310"
+      "guides/index.html:317"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:311"
+      "guides/index.html:318"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:363"
+      "guides/index.html:370"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:365"
+      "guides/index.html:372"
     ]
   },
   {
@@ -4904,7 +5132,8 @@
     "en": "TianshanOS admin Guide | Daily RM-01 Device Management | RMinte",
     "sources": [
       "guides/admin.html:12",
-      "guides/admin.html:15"
+      "guides/admin.html:16",
+      "guides/admin.html:24"
     ]
   },
   {
@@ -4912,18 +5141,19 @@
     "en": "Find TianshanOS admin instructions for device status, control panels, fans, LEDs, network settings, files and OTA updates.",
     "sources": [
       "guides/admin.html:13",
-      "guides/admin.html:16"
+      "guides/admin.html:17",
+      "guides/admin.html:25"
     ]
   },
   {
     "zh": "跳至指南正文",
     "en": "Skip to guide content",
     "sources": [
-      "guides/admin.html:62",
-      "guides/root.html:62",
-      "guides/network.html:62",
-      "guides/security.html:62",
-      "guides/api.html:63",
+      "guides/admin.html:69",
+      "guides/root.html:69",
+      "guides/network.html:69",
+      "guides/security.html:69",
+      "guides/api.html:70",
       "scripts/build-guides.mjs:549"
     ]
   },
@@ -4931,14 +5161,14 @@
     "zh": "返回支持",
     "en": "Back to Support",
     "sources": [
-      "guides/admin.html:107",
-      "guides/root.html:107",
-      "guides/network.html:107",
-      "guides/security.html:107",
-      "guides/api.html:108",
-      "guides/api.html:24565",
-      "guides/warranty.html:104",
-      "guides/care.html:104",
+      "guides/admin.html:114",
+      "guides/root.html:114",
+      "guides/network.html:114",
+      "guides/security.html:114",
+      "guides/api.html:115",
+      "guides/api.html:24572",
+      "guides/warranty.html:111",
+      "guides/care.html:111",
       "scripts/build-guides.mjs:555"
     ]
   },
@@ -4946,11 +5176,11 @@
     "zh": "展开本页目录",
     "en": "Open page contents",
     "sources": [
-      "guides/admin.html:144",
-      "guides/root.html:144",
-      "guides/network.html:144",
-      "guides/security.html:144",
-      "guides/api.html:145",
+      "guides/admin.html:151",
+      "guides/root.html:151",
+      "guides/network.html:151",
+      "guides/security.html:151",
+      "guides/api.html:152",
       "scripts/build-guides.mjs:573"
     ]
   },
@@ -4958,20 +5188,20 @@
     "zh": "本页目录",
     "en": "On this page",
     "sources": [
-      "guides/admin.html:424",
-      "guides/admin.html:425",
-      "guides/root.html:250",
-      "guides/root.html:251",
-      "guides/network.html:304",
-      "guides/network.html:305",
-      "guides/security.html:412",
-      "guides/security.html:413",
-      "guides/api.html:167",
-      "guides/api.html:168",
-      "guides/warranty.html:173",
-      "guides/warranty.html:174",
-      "guides/care.html:296",
-      "guides/care.html:297",
+      "guides/admin.html:431",
+      "guides/admin.html:432",
+      "guides/root.html:257",
+      "guides/root.html:258",
+      "guides/network.html:311",
+      "guides/network.html:312",
+      "guides/security.html:419",
+      "guides/security.html:420",
+      "guides/api.html:174",
+      "guides/api.html:175",
+      "guides/warranty.html:180",
+      "guides/warranty.html:181",
+      "guides/care.html:303",
+      "guides/care.html:304",
       "scripts/build-guides.mjs:580",
       "scripts/build-guides.mjs:581"
     ]
@@ -4980,11 +5210,11 @@
     "zh": "下一步",
     "en": "Next",
     "sources": [
-      "guides/admin.html:1846",
-      "guides/root.html:2524",
-      "guides/network.html:1086",
-      "guides/security.html:1630",
-      "guides/api.html:24564",
+      "guides/admin.html:1853",
+      "guides/root.html:2531",
+      "guides/network.html:1093",
+      "guides/security.html:1637",
+      "guides/api.html:24571",
       "scripts/build-guides.mjs:590"
     ]
   },
@@ -4992,11 +5222,11 @@
     "zh": "阅读提示",
     "en": "Reading note",
     "sources": [
-      "guides/admin.html:1853",
-      "guides/root.html:2531",
-      "guides/network.html:1093",
-      "guides/security.html:1637",
-      "guides/api.html:24571",
+      "guides/admin.html:1860",
+      "guides/root.html:2538",
+      "guides/network.html:1100",
+      "guides/security.html:1644",
+      "guides/api.html:24578",
       "scripts/build-guides.mjs:597"
     ]
   },
@@ -5004,11 +5234,11 @@
     "zh": "界面展示可能随设备型号、硬件配置与实时状态略有差异，请以设备实际显示为准。",
     "en": "What you see on screen may vary slightly by device model, hardware configuration, and live status—refer to your device’s actual interface.",
     "sources": [
-      "guides/admin.html:1854",
-      "guides/root.html:2532",
-      "guides/network.html:1094",
-      "guides/security.html:1638",
-      "guides/api.html:24572",
+      "guides/admin.html:1861",
+      "guides/root.html:2539",
+      "guides/network.html:1101",
+      "guides/security.html:1645",
+      "guides/api.html:24579",
       "scripts/build-guides.mjs:598"
     ]
   },
@@ -5017,7 +5247,8 @@
     "en": "TianshanOS root Guide | Terminal, Remote Commands & Automation | RMinte",
     "sources": [
       "guides/root.html:12",
-      "guides/root.html:15"
+      "guides/root.html:16",
+      "guides/root.html:24"
     ]
   },
   {
@@ -5025,7 +5256,8 @@
     "en": "Read the TianshanOS root operations guide covering terminal access, remote commands, automation and privileged device management.",
     "sources": [
       "guides/root.html:13",
-      "guides/root.html:16"
+      "guides/root.html:17",
+      "guides/root.html:25"
     ]
   },
   {
@@ -5033,7 +5265,8 @@
     "en": "RM-01 Network Guide | C1, C3 & Connectivity Setup | RMinte",
     "sources": [
       "guides/network.html:12",
-      "guides/network.html:15"
+      "guides/network.html:16",
+      "guides/network.html:24"
     ]
   },
   {
@@ -5041,7 +5274,8 @@
     "en": "Learn RM-01 network configuration, C1 and C3 network paths, device connectivity, AI-assisted internet sharing and upstream network access.",
     "sources": [
       "guides/network.html:13",
-      "guides/network.html:16"
+      "guides/network.html:17",
+      "guides/network.html:25"
     ]
   },
   {
@@ -5049,7 +5283,8 @@
     "en": "TianshanOS Security Guide | SSH Keys, HTTPS & mTLS | RMinte",
     "sources": [
       "guides/security.html:12",
-      "guides/security.html:15"
+      "guides/security.html:16",
+      "guides/security.html:24"
     ]
   },
   {
@@ -5057,7 +5292,8 @@
     "en": "Explore TianshanOS security instructions for account access, SSH keys, host fingerprints, HTTPS, mTLS and Config Pack workflows.",
     "sources": [
       "guides/security.html:13",
-      "guides/security.html:16"
+      "guides/security.html:17",
+      "guides/security.html:25"
     ]
   },
   {
@@ -5065,7 +5301,8 @@
     "en": "TianshanOS API User Guide | RMinte",
     "sources": [
       "guides/api.html:12",
-      "guides/api.html:15"
+      "guides/api.html:16",
+      "guides/api.html:24"
     ]
   },
   {
@@ -5073,22 +5310,23 @@
     "en": "TianshanOS 0.6.4 API guide: quickstart, task examples, and complete API reference.",
     "sources": [
       "guides/api.html:13",
-      "guides/api.html:16",
-      "guides/api.html:116"
+      "guides/api.html:17",
+      "guides/api.html:25",
+      "guides/api.html:123"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册",
     "en": "TianshanOS API User Guide",
     "sources": [
-      "guides/api.html:115"
+      "guides/api.html:122"
     ]
   },
   {
     "zh": "TianshanOS 0.6.4",
     "en": "TianshanOS 0.6.4",
     "sources": [
-      "guides/api.html:118"
+      "guides/api.html:125"
     ]
   },
   {
@@ -5096,7 +5334,8 @@
     "en": "RM-01 Warranty & Repair | Support | RMinte",
     "sources": [
       "guides/warranty.html:47",
-      "guides/warranty.html:50"
+      "guides/warranty.html:51",
+      "guides/warranty.html:59"
     ]
   },
   {
@@ -5104,278 +5343,279 @@
     "en": "Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support.",
     "sources": [
       "guides/warranty.html:48",
-      "guides/warranty.html:51"
+      "guides/warranty.html:52",
+      "guides/warranty.html:60"
     ]
   },
   {
     "zh": "当前位置",
     "en": "Breadcrumb",
     "sources": [
-      "guides/warranty.html:103",
-      "guides/care.html:103"
+      "guides/warranty.html:110",
+      "guides/care.html:110"
     ]
   },
   {
     "zh": "中国大陆地区适用 · 版本 v1.0 · 2026-12-01 生效",
     "en": "International · Commercial Hardware · v1.0 · Effective 2026-12-01",
     "sources": [
-      "guides/warranty.html:110"
+      "guides/warranty.html:117"
     ]
   },
   {
     "zh": "RM-01 保修与维修服务",
     "en": "RM-01 One-Year Limited Commercial Hardware Warranty",
     "sources": [
-      "guides/warranty.html:111"
+      "guides/warranty.html:118"
     ]
   },
   {
     "zh": "本页面公示 RM-01（T234 / T4000 / T5000）在中国大陆地区的标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务标准。所列全部价格均为人民币含税价格。",
     "en": "Standard 1-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, and essential handling guidelines for RM-01 (T234 / T4000 / T5000) deployed outside Mainland China.",
     "sources": [
-      "guides/warranty.html:112"
+      "guides/warranty.html:119"
     ]
   },
   {
     "zh": "展开本页目录",
     "en": "Table of contents",
     "sources": [
-      "guides/warranty.html:136",
-      "guides/care.html:264"
+      "guides/warranty.html:143",
+      "guides/care.html:271"
     ]
   },
   {
     "zh": "产品定位与法律适用",
     "en": "Product Positioning & Legal Scope",
     "sources": [
-      "guides/warranty.html:137"
+      "guides/warranty.html:144"
     ]
   },
   {
     "zh": "移动目录",
     "en": "Mobile table of contents",
     "sources": [
-      "guides/warranty.html:139",
-      "guides/care.html:267"
+      "guides/warranty.html:146",
+      "guides/care.html:274"
     ]
   },
   {
     "zh": "",
     "en": "1. Product Positioning & Legal Scope",
     "sources": [
-      "guides/warranty.html:140",
-      "guides/warranty.html:176",
-      "guides/warranty.html:396"
+      "guides/warranty.html:147",
+      "guides/warranty.html:183",
+      "guides/warranty.html:403"
     ]
   },
   {
     "zh": "",
     "en": "2. 1-Year Limited Commercial Warranty",
     "sources": [
-      "guides/warranty.html:141",
-      "guides/warranty.html:177"
+      "guides/warranty.html:148",
+      "guides/warranty.html:184"
     ]
   },
   {
     "zh": "",
     "en": "3. Regional Dealers & Cross-Border RMA",
     "sources": [
-      "guides/warranty.html:142",
-      "guides/warranty.html:178",
-      "guides/warranty.html:409"
+      "guides/warranty.html:149",
+      "guides/warranty.html:185",
+      "guides/warranty.html:416"
     ]
   },
   {
     "zh": "",
     "en": "4. Data Authorization & Confidentiality",
     "sources": [
-      "guides/warranty.html:143",
-      "guides/warranty.html:179",
-      "guides/warranty.html:417"
+      "guides/warranty.html:150",
+      "guides/warranty.html:186",
+      "guides/warranty.html:424"
     ]
   },
   {
     "zh": "",
     "en": "5. Out-of-Warranty & Software Recovery",
     "sources": [
-      "guides/warranty.html:144",
-      "guides/warranty.html:180"
+      "guides/warranty.html:151",
+      "guides/warranty.html:187"
     ]
   },
   {
     "zh": "官方售后支持",
     "en": "Official RMA Support",
     "sources": [
-      "guides/warranty.html:183"
+      "guides/warranty.html:190"
     ]
   },
   {
     "zh": "",
     "en": "Include serial number and dealer proof of purchase.",
     "sources": [
-      "guides/warranty.html:188"
+      "guides/warranty.html:195"
     ]
   },
   {
     "zh": "",
     "en": "This translation is provided for reference only. In the event of any discrepancy, the English version governs for international deployments and the Chinese version governs for Mainland China.",
     "sources": [
-      "guides/warranty.html:389",
-      "guides/care.html:421"
+      "guides/warranty.html:396",
+      "guides/care.html:428"
     ]
   },
   {
     "zh": "",
     "en": "Important Notice",
     "sources": [
-      "guides/warranty.html:392"
+      "guides/warranty.html:399"
     ]
   },
   {
     "zh": "",
     "en": "The three ports beneath the top magnetic cover (USB, Micro SD, and CFexpress Type B) must only be connected or disconnected when the unit is completely powered off and unplugged from power (sleep or standby is not powered off). Before shipping for service, power off the unit, remove storage cards, and back up all data and model weights. If troubleshooting a pre-installed inference engine on a storage card is required, obtain written confirmation from support@rminte.com before including the card.",
     "sources": [
-      "guides/warranty.html:393"
+      "guides/warranty.html:400"
     ]
   },
   {
     "zh": "",
     "en": "RM-01 is a portable AI compute server engineered for commercial deployment, professional computing, and R&D environments. Applicable regional compliance (such as FCC, ISED, or CE) varies by certified SKU and destination market; refer to your unit documentation.",
     "sources": [
-      "guides/warranty.html:397"
+      "guides/warranty.html:404"
     ]
   },
   {
     "zh": "",
     "en": "The warrantor is RMinte (Chengdu) Artificial Intelligence Technology Co., Ltd., Chengdu, Sichuan, China (\"RMinte\"). This commercial warranty is additional to any non-excludable rights and remedies under the law applicable to the transaction, including statutory remedies against the responsible seller or manufacturer and any required extension, suspension, or restart of a warranty or liability period.",
     "sources": [
-      "guides/warranty.html:398"
+      "guides/warranty.html:405"
     ]
   },
   {
     "zh": "",
     "en": "In this document, \"written\" includes email, official electronic service tickets, and other retainable electronic records. Shipment of a unit or issuance of an RMA does not by itself authorize any fee, transfer of part ownership, or data-erasing operation.",
     "sources": [
-      "guides/warranty.html:399"
+      "guides/warranty.html:406"
     ]
   },
   {
     "zh": "",
     "en": "2. 1-Year Limited Commercial Hardware Warranty",
     "sources": [
-      "guides/warranty.html:401"
+      "guides/warranty.html:408"
     ]
   },
   {
     "zh": "",
     "en": "Warranty Period & Start Date: 1 year from the date stated on the first valid end-user purchase document issued by an authorized RMinte seller (subject to any mandatory or expressly agreed delivery or installation date). Upstream wholesale transfers between importers and distributors do not start the end-user warranty.",
     "sources": [
-      "guides/warranty.html:403"
+      "guides/warranty.html:410"
     ]
   },
   {
     "zh": "",
     "en": "Coverage & Remedy: For a covered hardware defect in materials, workmanship, or assembly arising under normal commercial use during the warranty period, RMinte will repair or replace the affected hardware without charge for covered parts or labor, subject to any remedies required by applicable law. Coverage includes the AI inference module (T234 / T4000 / T5000), x86 application module (N305-16G), ESP32-S3 management module, motherboard, internal LED matrix board, thermal assemblies, enclosure/glass/sapphire/magnetic cover manufacturing defects, and inbox original power adapter and original storage card (manufacturing defects only).",
     "sources": [
-      "guides/warranty.html:404"
+      "guides/warranty.html:411"
     ]
   },
   {
     "zh": "",
     "en": "Exclusions (Causal Basis): Exclusions apply only where evidence establishes that the excluded factor caused the fault, including normal wear of consumables (cooling fan bearings, RTC battery depletion, thermal interface aging); purely cosmetic wear; loss of the magnetic cover or damage caused by accidental impact or misuse (manufacturing defects remain covered); drops, impact, liquid ingress or immersion, corrosion, extreme environments, or force majeure; damage caused by hot-plugging the top 3 ports while powered, improper power supplies, or physical port force; unauthorized disassembly or modification; and user software misconfiguration or third-party peripherals.",
     "sources": [
-      "guides/warranty.html:405"
+      "guides/warranty.html:412"
     ]
   },
   {
     "zh": "",
     "en": "Identification Verification: Warranty eligibility may be declined on identification grounds only where the unit or its entitlement cannot reasonably be verified through its serial number, internal identifiers, or valid sales records.",
     "sources": [
-      "guides/warranty.html:406"
+      "guides/warranty.html:413"
     ]
   },
   {
     "zh": "",
     "en": "Authorized Channel Fulfillment: RM-01 is distributed internationally through authorized regional dealers. Commercial returns, exchanges, and local purchase terms are governed by your agreement with your authorized seller, without limiting mandatory rights under applicable law.",
     "sources": [
-      "guides/warranty.html:411"
+      "guides/warranty.html:418"
     ]
   },
   {
     "zh": "",
     "en": "RMA Instructions Required Before Shipping: Contact your authorized regional dealer or email support@rminte.com with your SN, proof of purchase, and fault description. Do not ship any unit or component internationally until written RMA instructions confirm the authorized destination, applicable customs procedure, responsible import/export parties, and allocation of charges.",
     "sources": [
-      "guides/warranty.html:412"
+      "guides/warranty.html:419"
     ]
   },
   {
     "zh": "",
     "en": "Shipping, Customs & Duties: International RMA arrangements do not replace statutory remedies, and customers will not be charged costs that applicable law requires the responsible seller or RMinte to bear. Otherwise, cross-border shipping, customs clearance, brokerage, taxes, and duties follow the applicable regional dealer agreement and written RMA confirmation.",
     "sources": [
-      "guides/warranty.html:413"
+      "guides/warranty.html:420"
     ]
   },
   {
     "zh": "",
     "en": "Parts, Exchange & Post-Repair Warranty: Repaired or replaced parts and workmanship carry the remainder of the original warranty or 90 days from return delivery, whichever is longer (subject to any longer period required by applicable law). Proprietary core assemblies such as the motherboard are serviced on an exchange basis: defective parts must be surrendered via the authorized route specified in the RMA instructions, and where cross-border return is not lawful, RMinte will arrange an authorized local return or disposal method without reducing warranty rights.",
     "sources": [
-      "guides/warranty.html:414"
+      "guides/warranty.html:421"
     ]
   },
   {
     "zh": "",
     "en": "Hardware service does not include user data backup, data recovery, or business continuity. Repair may result in the loss of user-generated data; please back up all important data and model weights before submitting your unit for service.",
     "sources": [
-      "guides/warranty.html:418"
+      "guides/warranty.html:425"
     ]
   },
   {
     "zh": "",
     "en": "RMinte will access or process user data and model weights only to the extent necessary for the specifically authorized service or required by law, and will not otherwise copy, retain, or disclose them. Any storage wipe, format, or OS/firmware reflash requires prior explicit written approval, and where service involves regulated personal data transfers, required safeguards will be established beforehand.",
     "sources": [
-      "guides/warranty.html:419"
+      "guides/warranty.html:426"
     ]
   },
   {
     "zh": "",
     "en": "5. Out-of-Warranty Repair & Software Recovery",
     "sources": [
-      "guides/warranty.html:421"
+      "guides/warranty.html:428"
     ]
   },
   {
     "zh": "",
     "en": "Prior Written Approval for Chargeable Work: Any chargeable diagnosis, disassembly, out-of-warranty repair, or additional work requires prior written approval of the regional quotation and charging conditions. No diagnostic or repair charge applies to work covered by this warranty or mandatory law.",
     "sources": [
-      "guides/warranty.html:423"
+      "guides/warranty.html:430"
     ]
   },
   {
     "zh": "",
     "en": "Regional Pricing Scope: Published RMB repair price schedules apply exclusively to Mainland China. Bringing a unit purchased outside Mainland China into Mainland China does not by itself convert its warranty terms or establish eligibility for Mainland China RM Care plans or RMB repair pricing; Mainland China service may be arranged after RMinte confirms model eligibility, lawful entry, and applicable written service terms.",
     "sources": [
-      "guides/warranty.html:424"
+      "guides/warranty.html:431"
     ]
   },
   {
     "zh": "",
     "en": "Software & Engine Restoration: Official software restoration required to complete a covered repair, or already included in an approved hardware exchange, is included in that service. Standalone restoration of TianshanOS, x86 Linux Server, or the official inference runtime due to user misconfiguration is quoted regionally; restoration of user model weights, third-party licenses, and custom configurations is not included unless separately agreed.",
     "sources": [
-      "guides/warranty.html:425"
+      "guides/warranty.html:432"
     ]
   },
   {
     "zh": "进一步了解",
     "en": "Extended Maintenance",
     "sources": [
-      "guides/warranty.html:429"
+      "guides/warranty.html:436"
     ]
   },
   {
     "zh": "了解 RM Care 服务计划",
     "en": "Explore RM Care Regional Availability",
     "sources": [
-      "guides/warranty.html:430"
+      "guides/warranty.html:437"
     ]
   },
   {
@@ -5383,7 +5623,8 @@
     "en": "RM Care Service Plans | Support | RMinte",
     "sources": [
       "guides/care.html:47",
-      "guides/care.html:50"
+      "guides/care.html:51",
+      "guides/care.html:59"
     ]
   },
   {
@@ -5391,158 +5632,159 @@
     "en": "Explore Mainland China RM Care and RM Care+ 2-year hardware maintenance plans and international commercial extended maintenance options through authorized regional dealers.",
     "sources": [
       "guides/care.html:48",
-      "guides/care.html:51"
+      "guides/care.html:52",
+      "guides/care.html:60"
     ]
   },
   {
     "zh": "RM Care 服务计划",
     "en": "RM Care service plans",
     "sources": [
-      "guides/care.html:108"
+      "guides/care.html:115"
     ]
   },
   {
     "zh": "中国大陆地区适用 · 版本 v1.0 · 2 年期官方硬件维护服务计划",
     "en": "Regional Availability · Mainland China & International B2B",
     "sources": [
-      "guides/care.html:110"
+      "guides/care.html:117"
     ]
   },
   {
     "zh": "Care 服务计划",
     "en": "Care Service Plans",
     "sources": [
-      "guides/care.html:111"
+      "guides/care.html:118"
     ]
   },
   {
     "zh": "在标准 1 年商业保修基础上，提供两档 2 年期官方硬件维护服务计划（非保险合同）。覆盖长期固定部署与频繁移动携机场景，仅适用于 RM-01 主机本体（不含电源适配器、存储卡、外置线缆及外设）。所列全部价格均为人民币含税价格。",
     "en": "The published Mainland China RM Care and RM Care+ plans run for a total of 24 months from the standard warranty start date (including the first year) and are exclusively available in Mainland China. International commercial maintenance enquiries are scoped separately by region.",
     "sources": [
-      "guides/care.html:112"
+      "guides/care.html:119"
     ]
   },
   {
     "zh": "地域适用",
     "en": "Regional Availability",
     "sources": [
-      "guides/care.html:265"
+      "guides/care.html:272"
     ]
   },
   {
     "zh": "",
     "en": "1. Regional Availability",
     "sources": [
-      "guides/care.html:268",
-      "guides/care.html:299",
-      "guides/care.html:428"
+      "guides/care.html:275",
+      "guides/care.html:306",
+      "guides/care.html:435"
     ]
   },
   {
     "zh": "",
     "en": "2. International Commercial Maintenance",
     "sources": [
-      "guides/care.html:269",
-      "guides/care.html:300"
+      "guides/care.html:276",
+      "guides/care.html:307"
     ]
   },
   {
     "zh": "",
     "en": "3. Mainland China Plan Summary",
     "sources": [
-      "guides/care.html:270",
-      "guides/care.html:301"
+      "guides/care.html:277",
+      "guides/care.html:308"
     ]
   },
   {
     "zh": "企业维护咨询",
     "en": "Commercial Enquiries",
     "sources": [
-      "guides/care.html:304"
+      "guides/care.html:311"
     ]
   },
   {
     "zh": "",
     "en": "Or contact your authorized regional dealer.",
     "sources": [
-      "guides/care.html:309"
+      "guides/care.html:316"
     ]
   },
   {
     "zh": "",
     "en": "Regional Scope",
     "sources": [
-      "guides/care.html:424"
+      "guides/care.html:431"
     ]
   },
   {
     "zh": "",
     "en": "The published Mainland China RM Care and RM Care+ plans are not available for purchase or activation outside Mainland China, whether directly or through dealers.",
     "sources": [
-      "guides/care.html:425"
+      "guides/care.html:432"
     ]
   },
   {
     "zh": "",
     "en": "RM Care and RM Care+ are published RMB hardware maintenance service plans offered and fulfilled exclusively within Mainland China for eligible RM-01 units sold through authorized Mainland China channels.",
     "sources": [
-      "guides/care.html:429"
+      "guides/care.html:436"
     ]
   },
   {
     "zh": "",
     "en": "Units purchased outside Mainland China (including North America, Europe, and other Asia-Pacific markets) are covered by the RM-01 One-Year Limited Commercial Hardware Warranty and applicable regional dealer terms. Bringing an internationally purchased unit into Mainland China does not establish eligibility for Mainland China RM Care plans.",
     "sources": [
-      "guides/care.html:430"
+      "guides/care.html:437"
     ]
   },
   {
     "zh": "",
     "en": "2. International Commercial Maintenance Enquiries",
     "sources": [
-      "guides/care.html:432"
+      "guides/care.html:439"
     ]
   },
   {
     "zh": "",
     "en": "International enquiries concern separately scoped business maintenance services, which may be offered only under jurisdiction-specific written agreements identifying the responsible provider and after any applicable regulatory requirements or exemptions have been confirmed.",
     "sources": [
-      "guides/care.html:433"
+      "guides/care.html:440"
     ]
   },
   {
     "zh": "",
     "en": "Enterprise and commercial organizations deploying RM-01 outside Mainland China who require multi-year hardware maintenance, priority RMA coordination, or regional spare-unit arrangements should contact their authorized regional dealer or email support@rminte.com.",
     "sources": [
-      "guides/care.html:434"
+      "guides/care.html:441"
     ]
   },
   {
     "zh": "",
     "en": "3. Mainland China Plan Overview (Reference)",
     "sources": [
-      "guides/care.html:436"
+      "guides/care.html:443"
     ]
   },
   {
     "zh": "",
     "en": "For reference, the Mainland China RM Care plans run for a total of 24 months from the standard warranty start date (including the first year of standard warranty), cover the RM-01 main unit only, and are structured as non-insurance hardware maintenance service contracts. Switch the page language to Chinese (中文) to review the complete Mainland China terms and RMB pricing.",
     "sources": [
-      "guides/care.html:437"
+      "guides/care.html:444"
     ]
   },
   {
     "zh": "关联条款",
     "en": "Related Policy",
     "sources": [
-      "guides/care.html:440"
+      "guides/care.html:447"
     ]
   },
   {
     "zh": "查看 RM-01 保修与维修服务",
     "en": "Review RM-01 One-Year Limited Commercial Hardware Warranty",
     "sources": [
-      "guides/care.html:441"
+      "guides/care.html:448"
     ]
   },
   {
@@ -5597,13 +5839,6 @@
   {
     "zh": "推理软件与 CUDA 计算平台的分层示意",
     "en": "Software layers above the CUDA compute platform",
-    "sources": [
-      "assets/i18n-ui.json"
-    ]
-  },
-  {
-    "zh": "两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有自己的配置存储；两台计算机各有独立存储。",
-    "en": "Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.",
     "sources": [
       "assets/i18n-ui.json"
     ]
@@ -5730,20 +5965,6 @@
   {
     "zh": "vLLM 定制推理实现示意",
     "en": "Custom vLLM inference diagram",
-    "sources": [
-      "assets/i18n-ui.json"
-    ]
-  },
-  {
-    "zh": "推理计算机",
-    "en": "Inference computer",
-    "sources": [
-      "assets/i18n-ui.json"
-    ]
-  },
-  {
-    "zh": "应用计算机",
-    "en": "Application computer",
     "sources": [
       "assets/i18n-ui.json"
     ]

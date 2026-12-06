@@ -452,7 +452,7 @@ function siteNavigationTemplate() {
     <nav class="nav-island" data-bevel aria-label="页面导航" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation">
       <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-      <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+      <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
       <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
       <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
@@ -476,7 +476,7 @@ function siteNavigationTemplate() {
       <nav class="mobile-links" aria-label="移动导航" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation">
         <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-        <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+        <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
         <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
         <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
@@ -489,7 +489,7 @@ function siteNavigationTemplate() {
 function pageTemplate(config, rendered) {
   const guideAssetVersion = 'support-20261201';
   const catalogVersion = 'about-20261130';
-  const scFontVersion = '?v=support-20261201';
+  const scFontVersion = '?v=narrative-20261206';
   const pageData = JSON.stringify({
     title: config.title,
     copy: { zh: '已复制', en: 'Copied' },
@@ -512,13 +512,13 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=media-opt-1">
+  <link rel="stylesheet" href="../assets/styles.css?v=narrative-20261206">
   <link rel="stylesheet" href="../assets/guides.css?v=${guideAssetVersion}">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'narrative-20261206' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -541,7 +541,7 @@ function pageTemplate(config, rendered) {
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
-  <script src="../assets/site-data.js?v=support-20261201" defer></script>
+  <script src="../assets/site-data.js?v=narrative-20261206" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>

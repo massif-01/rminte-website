@@ -275,7 +275,7 @@ body.teardown-active .ghost-button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(1000px, 100svh);
+  min-height: clamp(640px, 78svh, 820px);
   display: flex;
   align-items: center;
   background: var(--bg);
@@ -337,65 +337,80 @@ body.teardown-active .ghost-button {
 
 @media (max-width: 760px) {
   .agent-terminal-section {
-    display: block;
-    min-height: 0;
-    padding-bottom: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 80svh;
+    padding: 0;
+    overflow: hidden;
   }
-}
 
-@media (max-width: 760px) {
-  .agent-terminal-grid {
-    padding-bottom: calc(56.25vw + 40px);
+  .agent-terminal-media {
+    position: absolute;
+    inset: 0;
   }
-}
 
-@media (max-width: 760px) {
   .agent-terminal-image {
-    left: 0;
-    right: auto;
-    top: auto;
-    bottom: 0;
-    width: 116%;
-    height: 56.25vw;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
-    object-position: 70% center;
+    object-fit: cover;
+    object-position: 68% 36%;
   }
-}
 
-@media (max-width: 760px) {
   .agent-terminal-media::after {
-    background: none;
+    background: linear-gradient(180deg,
+      #000 0%,
+      rgba(0, 0, 0, 0.16) 18%,
+      rgba(0, 0, 0, 0.14) 44%,
+      rgba(0, 0, 0, 0.84) 68%,
+      #000 100%);
+  }
+
+  .agent-terminal-grid {
+    position: relative;
+    z-index: 2;
+    padding: 44svh 0 64px;
   }
 }
 
-/* The film sticks while the page scrolls through --teardown-run. The stage is as tall as its content (padding included, like the other
-   chapters) and sticks where that content is centered in the window, so the black above and below it matches the other chapters.
-   main.js sets --teardown-h to the stage's height. */
+/* Full-width transparent-Alpha exploded stage.
+   Defaults to clean static exploded view + 5-item legend (no-JS, <=900px, short screens <640px, reduced motion).
+   When JS adds .is-scroll-teardown, promotes to pinned 4-beat scroll choreography (0 unfold -> 1-2 -> 3-4 -> 5). */
 .teardown-section {
-  --teardown-run: 160dvh;
-  --teardown-pad: 32px;
+  --teardown-run: 0px;
+  --teardown-pad: 24px;
   position: relative;
+  padding: clamp(56px, 7vw, 88px) 0;
 }
 
 .teardown-section::after {
   content: "";
-  display: block;
-  height: var(--teardown-run);
+  display: none;
 }
 
 .teardown-stage {
-  position: sticky;
-  top: max(0px, calc((100dvh - var(--teardown-h, 100dvh)) / 2));
-  overflow: hidden;
+  position: relative;
+  top: 0;
+  overflow: visible;
   display: grid;
   align-items: center;
 }
 
 .teardown-layout {
-  display: grid;
-  align-items: center;
-  padding-top: 98px;
-  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.teardown-copy {
+  text-align: left;
+  max-width: 820px;
 }
 
 .teardown-copy h2 {
@@ -404,18 +419,24 @@ body.teardown-active .ghost-button {
 }
 
 .teardown-copy p:not(.eyebrow) {
-  max-width: 470px;
-  margin: 24px 0 0;
+  max-width: 780px;
+  margin: 14px 0 0;
   color: var(--muted);
-  line-height: 1.9;
+  line-height: 1.7;
+}
+
+.teardown-film {
+  width: 100%;
 }
 
 .teardown-film-core {
   position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
   aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--n-0);
-  contain: layout paint;
+  overflow: visible;
+  background: transparent;
 }
 
 .teardown-canvas, .teardown-fallback {
@@ -450,6 +471,296 @@ body.teardown-active .ghost-button {
 .teardown-canvas.is-ready + .teardown-fallback,
 .teardown-canvas.is-ready + picture .teardown-fallback {
   opacity: 0;
+}
+
+.teardown-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.teardown-callout-svg,
+.teardown-callout-label,
+.teardown-steps {
+  display: none;
+}
+
+.teardown-mobile-pin {
+  display: inline-grid;
+  place-items: center;
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(168, 184, 240, 0.72);
+  background: rgba(5, 7, 11, 0.86);
+  color: var(--sapphire-300);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.teardown-mobile-legend {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 820px;
+  margin: 24px auto 0;
+  padding: 20px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--line-2);
+}
+
+.teardown-mobile-legend li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.teardown-legend-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 184, 240, 0.5);
+  background: rgba(168, 184, 240, 0.1);
+  color: var(--sapphire-300);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.teardown-mobile-legend strong {
+  display: block;
+  color: var(--text-1);
+  font-size: 15px;
+  font-weight: 550;
+  margin-bottom: 4px;
+}
+
+.teardown-mobile-legend p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Interactive pinned 4-beat mode (desktop >900px wide & >=640px tall, motion allowed) */
+.teardown-section.is-scroll-teardown {
+  --teardown-run: 260dvh;
+  padding: 0;
+}
+
+.teardown-section.is-scroll-teardown::after {
+  display: block;
+  height: var(--teardown-run);
+}
+
+.teardown-section.is-scroll-teardown .teardown-stage {
+  position: sticky;
+  top: max(0px, calc((100dvh - var(--teardown-h, 100dvh)) / 2));
+}
+
+.teardown-section.is-scroll-teardown .teardown-layout {
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  padding-top: clamp(86px, 9.6dvh, 98px);
+  padding-bottom: 18px;
+}
+
+.teardown-section.is-scroll-teardown .teardown-copy {
+  text-align: center;
+}
+
+.teardown-section.is-scroll-teardown .teardown-copy p:not(.eyebrow) {
+  margin: 10px auto 0;
+}
+
+.teardown-section.is-scroll-teardown .teardown-film-core {
+  max-width: min(1040px, calc((100dvh - 330px) * 16 / 9));
+}
+
+.teardown-section.is-scroll-teardown .teardown-callout-svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.callout-svg-group {
+  opacity: 0;
+  transition: opacity 440ms var(--ease-settle);
+}
+
+.teardown-callout-svg .callout-line {
+  fill: none;
+  stroke: rgba(240, 242, 245, 0.38);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.teardown-callout-svg .callout-halo {
+  fill: rgba(168, 184, 240, 0.2);
+  stroke: rgba(168, 184, 240, 0.58);
+  stroke-width: 1;
+}
+
+.teardown-callout-svg .callout-dot {
+  fill: var(--sapphire-300);
+}
+
+.teardown-section.is-scroll-teardown .teardown-callout-label {
+  display: block;
+  position: absolute;
+  width: clamp(220px, 21vw, 268px);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 440ms var(--ease-settle), transform 440ms var(--ease-settle);
+}
+
+.teardown-callouts[data-active-group="1"] :is(.callout-svg-group, .teardown-callout-label)[data-group="1"],
+.teardown-callouts[data-active-group="2"] :is(.callout-svg-group, .teardown-callout-label)[data-group="2"],
+.teardown-callouts[data-active-group="3"] :is(.callout-svg-group, .teardown-callout-label)[data-group="3"] {
+  opacity: 1;
+  transform: none;
+}
+
+.teardown-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.teardown-callout-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 184, 240, 0.55);
+  background: rgba(168, 184, 240, 0.14);
+  color: var(--sapphire-300);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.teardown-callout-head strong {
+  color: var(--text-1);
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.teardown-callout-label p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  line-height: 1.6;
+}
+
+.teardown-section.is-scroll-teardown .teardown-steps {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 40px);
+  max-width: 760px;
+  margin: 14px auto 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms var(--ease-settle);
+}
+
+.teardown-section.is-scroll-teardown .teardown-steps.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.teardown-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 6px;
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-3);
+  font: 450 13px/1.4 var(--font-ui);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-settle), border-color var(--dur-hover) var(--ease-settle);
+}
+
+.teardown-step:hover {
+  color: var(--text-2);
+}
+
+.teardown-step.is-active {
+  color: var(--text-1);
+  border-top-color: var(--sapphire-300);
+}
+
+.teardown-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: inherit;
+}
+
+.teardown-step.is-active .teardown-step-num {
+  color: var(--sapphire-300);
+}
+
+.teardown-section.is-scroll-teardown .teardown-mobile-pin {
+  display: none;
+}
+
+.teardown-section.is-scroll-teardown .teardown-mobile-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-top: 0;
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+  .teardown-section.is-scroll-teardown .teardown-layout {
+    padding-top: 74px;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+
+  .teardown-section.is-scroll-teardown .teardown-copy p:not(.eyebrow) {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .teardown-section.is-scroll-teardown .teardown-film-core {
+    max-width: min(980px, calc((100dvh - 260px) * 16 / 9));
+  }
+
+  .teardown-section.is-scroll-teardown .teardown-steps {
+    margin-top: 10px;
+  }
 }
 
 .thermal-section {
@@ -598,68 +909,117 @@ body.teardown-active .ghost-button {
   text-wrap: pretty;
 }
 
+/* Signature Feature: Cartridge (Centered Cinema Stage + 3 Privacy & Hardware-Binding Pillars) */
 .cartridge-section {
   position: relative;
-  min-height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-  padding: 116px 0 96px;
+  padding: clamp(72px, 7vw, 108px) 0 clamp(64px, 6.5vw, 96px);
   background: var(--bg);
 }
 
-.cartridge-bg-video, .cartridge-shade {
-  position: absolute;
-  inset: 0;
-}
-
-.cartridge-bg-video {
-  left: auto;
-  right: 0;
-  width: 80%;
-  height: 45vw;
-  max-height: 100%;
-  margin-block: auto;
-  object-fit: contain;
-  object-position: right center;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.cartridge-shade {
-  z-index: 1;
-  background: linear-gradient(90deg, #000 0%, #000 29%, rgba(0, 0, 0, 0.9) 38%, rgba(0, 0, 0, 0.22) 57%, transparent 70%),
-      linear-gradient(180deg, #000 0%, transparent 14%, transparent 86%, #000 100%);
-}
-
-.cartridge-stage {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(320px, 0.92fr) minmax(280px, 0.72fr);
-  gap: clamp(44px, 8vw, 132px);
+.cartridge-wrap {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.cartridge-copy {
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.44);
+.cartridge-head {
+  text-align: center;
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 52px);
 }
 
-.cartridge-copy h2 {
-  white-space: pre-line;
-  max-width: 700px;
-  margin: 0;
+.cartridge-head h2 {
+  margin: 0 0 18px;
+  color: var(--text-1);
   text-wrap: balance;
 }
 
-.cartridge-copy > p:not(.eyebrow) {
-  max-width: 600px;
-  margin: 28px 0 0;
-  color: var(--text-media);
-  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
-  line-height: 1.86;
+.cartridge-head p {
+  margin: 0 auto;
+  max-width: 580px;
+  color: var(--text-2);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.8;
   text-wrap: pretty;
+}
+
+.cartridge-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+}
+
+.cartridge-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.cartridge-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
+  width: 100%;
+  max-width: 1120px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line-2);
+}
+
+.cartridge-pillar h3 {
+  margin: 0 0 10px;
+  color: var(--text-1);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.cartridge-pillar p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 820px) {
+  .cartridge-section {
+    padding: 72px 0 64px;
+  }
+
+  .cartridge-head {
+    text-align: left;
+    align-self: stretch;
+  }
+
+  .cartridge-head p {
+    margin: 0;
+  }
+
+  .cartridge-frame {
+    border-radius: 12px;
+  }
+
+  .cartridge-pillars {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
 }
 
 .glass-touch-section {
@@ -690,8 +1050,8 @@ body.teardown-active .ghost-button {
   transform: translateX(23vw) scale(1.3);
   /* Fades in from the left and out at the top and bottom of the chapter. The image is scaled 1.3 and taller than the chapter, so the vertical
      stops sit where the chapter's edges fall inside it (about 14% from each end). */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(180deg, transparent 14%, #000 28%, #000 72%, transparent 86%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(180deg, transparent 14%, #000 28%, #000 72%, transparent 86%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(180deg, transparent 17%, #000 31%, #000 69%, transparent 83%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(180deg, transparent 17%, #000 31%, #000 69%, transparent 83%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -915,7 +1275,7 @@ body.teardown-active .ghost-button {
 }
 
 @media (max-width: 1120px) {
-  .hero-grid, .split-copy, .teardown-layout, .cartridge-stage {
+  .hero-grid, .split-copy {
     grid-template-columns: 1fr;
   }
 }
@@ -939,7 +1299,7 @@ body.teardown-active .ghost-button {
 }
 
 @media (max-width: 820px) {
-  .thermal-section, .cartridge-section, .glass-touch-section {
+  .thermal-section, .glass-touch-section {
     min-height: 100dvh;
     align-items: flex-end;
     padding: 112px 0 64px;
@@ -996,7 +1356,7 @@ body.teardown-active .ghost-button {
 }
 
 @media (max-width: 820px) {
-  .thermal-stage, .cartridge-stage {
+  .thermal-stage {
     gap: 34px;
   }
 }
@@ -1005,42 +1365,6 @@ body.teardown-active .ghost-button {
   .thermal-shade {
     background: linear-gradient(180deg, rgba(3, 7, 8, 0.3) 0%, rgba(3, 7, 8, 0.42) 40%, rgba(3, 7, 8, 0.84) 100%),
           linear-gradient(90deg, rgba(3, 7, 8, 0.54) 0%, rgba(3, 7, 8, 0.12) 100%);
-  }
-}
-
-@media (max-width: 820px) {
-  .cartridge-section {
-    min-height: auto;
-    padding: calc(56.25vw + 136px) 0 64px;
-  }
-}
-
-@media (max-width: 820px) {
-  .cartridge-bg-video {
-    top: 90px;
-    bottom: auto;
-    width: 100%;
-    height: 56.25vw;
-    margin: 0;
-  }
-}
-
-@media (max-width: 820px) {
-  .cartridge-shade {
-    background: none;
-  }
-}
-
-@media (max-width: 820px) {
-  .teardown-section {
-    --teardown-run: 130dvh;
-    --teardown-pad: 56px;
-  }
-}
-
-@media (max-width: 820px) {
-  .teardown-layout {
-    padding-top: 90px;
   }
 }
 
@@ -1067,13 +1391,13 @@ body.teardown-active .ghost-button {
 }
 
 @media (max-width: 760px) {
-  .thermal-stage, .cartridge-stage, .agent-terminal-grid {
+  .thermal-stage, .agent-terminal-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .thermal-stage, .cartridge-stage {
+  .thermal-stage {
     align-content: end;
   }
 }
@@ -1455,23 +1779,8 @@ main .craft-story-heading {
   margin-bottom: var(--content-space);
 }
 
-/* The film's own black margin is kept small: the chapters above and below already bring their padding, and the two together should give the
-   same gap between content blocks as elsewhere on the page (about 146px at 1440px wide). */
-main .teardown-layout {
-  padding-block: var(--teardown-pad);
-}
-
 @media (min-width: 761px) {
-  main > .thermal-section, main > .sapphire-section, main > .glass-touch-section, main > .agent-terminal-section {
-    min-height: clamp(680px, calc(45vw + var(--section-space) * 2), 1080px);
-    padding-block: var(--section-space);
-  }
-}
-
-/* The cartridge chapter stacks its video above the copy up to 820px, so the desktop spacing starts at 821px
-   (from 761px it used to pull the copy up over the video, 1.4:1 behind the heading at 768px). */
-@media (min-width: 821px) {
-  main > .cartridge-section {
+  main > .thermal-section, main > .sapphire-section, main > .glass-touch-section {
     min-height: clamp(680px, calc(45vw + var(--section-space) * 2), 1080px);
     padding-block: var(--section-space);
   }
@@ -1651,29 +1960,8 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   font-weight: 550;
 }
 
-.hardware-section {
-  background: var(--bg);
-}
-
 .teardown-section {
   background: var(--n-0);
-}
-
-.teardown-layout {
-  grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr);
-  gap: 36px;
-}
-
-.teardown-copy h2 {
-  max-width: 420px;
-}
-
-.teardown-copy p:not(.eyebrow):not(.chapter-label) {
-  font-size: var(--fs-compact);
-  line-height: 1.95;
-  color: var(--muted);
-  max-width: 350px;
-  margin-top: 24px;
 }
 
 .teardown-film {
@@ -1735,29 +2023,6 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   line-height: 1.95;
   color: var(--text-2);
   max-width: 430px;
-  margin-top: 26px;
-}
-
-.agent-terminal-copy h2 {
-  max-width: 470px;
-}
-
-.agent-terminal-copy>p:not(.chapter-label) {
-  font-size: var(--fs-compact);
-  line-height: 1.95;
-  max-width: 400px;
-  color: var(--muted);
-}
-
-.cartridge-copy {
-  max-width: 530px;
-}
-
-.cartridge-copy>p:not(.eyebrow):not(.chapter-label) {
-  font-size: var(--fs-compact);
-  line-height: 1.95;
-  max-width: 360px;
-  color: var(--text-2);
   margin-top: 26px;
 }
 
@@ -1846,12 +2111,6 @@ a:focus-visible,button:focus-visible {
 }
 
 @media(max-width:1120px) {
-  .teardown-layout {
-    grid-template-columns: .8fr 1.2fr;
-  }
-}
-
-@media(max-width:1120px) {
   .craft-story-panel {
     gap: 48px;
   }
@@ -1885,38 +2144,7 @@ a:focus-visible,button:focus-visible {
 }
 
 @media(max-width:820px) {
-  .teardown-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-}
-
-@media(max-width:820px) {
-  .teardown-copy {
-    max-width: 580px;
-  }
-}
-
-@media(max-width:820px) {
-  .teardown-copy h2 {
-    max-width: 580px;
-  }
-}
-
-@media(max-width:820px) {
-  .teardown-copy p:not(.eyebrow):not(.chapter-label) {
-    max-width: 470px;
-  }
-}
-
-@media(max-width:820px) {
-  .teardown-film {
-    width: 100%;
-  }
-}
-
-@media(max-width:820px) {
-  .thermal-copy>p:not(.eyebrow):not(.chapter-label),.sapphire-copy>p:not(.eyebrow):not(.chapter-label),.glass-touch-copy>p:not(.chapter-label),.agent-terminal-copy>p:not(.chapter-label),.cartridge-copy>p:not(.eyebrow):not(.chapter-label) {
+  .thermal-copy>p:not(.eyebrow):not(.chapter-label),.sapphire-copy>p:not(.eyebrow):not(.chapter-label),.glass-touch-copy>p:not(.chapter-label) {
     font-size: var(--fs-small);
     line-height: 1.95;
   }
@@ -1978,24 +2206,6 @@ a:focus-visible,button:focus-visible {
 @media(max-width:520px) {
   .card-core h3,.card-core h4 {
     font-size: var(--fs-lead-l);
-  }
-}
-
-@media(max-width:520px) {
-  .teardown-layout {
-    gap: 24px;
-  }
-}
-
-@media(max-width:520px) {
-  .teardown-copy h2 {
-    max-width: 9em;
-  }
-}
-
-@media(max-width:520px) {
-  .teardown-copy p:not(.eyebrow):not(.chapter-label) {
-    font-size: var(--fs-small);
   }
 }
 
@@ -2119,9 +2329,7 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .home-body .engine-art.is-still .engine-glass{display:none}
 /* The canvas is opaque, so it hides the page's static grain (D4) behind it. The same tile is drawn over it, otherwise its black box shows against the grain around it. */
 .home-body .engine-art::after{content:"";position:absolute;inset:0;background-image:url("images/grain.png");pointer-events:none}
-.home-body .engine-tag,.home-body .engine-label{z-index:1}
-.home-body .engine-tag{position:absolute;left:0;top:0;font:400 var(--fs-label)/1 var(--font-mono);letter-spacing:.12em;color:var(--text-3)}
-.home-body .engine-label{position:absolute;left:0;top:0;width:max-content;max-width:var(--engine-label-width,100%);opacity:0;transition:opacity 500ms ease;pointer-events:none;display:flex;align-items:center;gap:10px;will-change:transform}
+.home-body .engine-label{z-index:1;position:absolute;left:0;top:0;width:max-content;max-width:var(--engine-label-width,100%);opacity:0;transition:opacity 500ms ease;pointer-events:none;display:flex;align-items:center;gap:10px;will-change:transform}
 .home-body .engine-label::before{content:"";width:28px;height:1px;background:var(--line-3);flex:none;opacity:var(--lab,0)}
 /* --lab (set by engine-glass.js) follows the scroll-linked opening of the plates; the label's own opacity still changes with the open topic */
 .home-body .engine-label>div{min-width:0;overflow-wrap:anywhere;opacity:var(--lab,0)}
@@ -2457,193 +2665,6 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
   line-height: 1.5;
 }
 
-.hardware-section .split-copy {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px;
-  align-items: end;
-}
-
-.hardware-section .section-heading h2 {
-  max-width: none;
-}
-
-.hardware-section .long-copy {
-  max-width: 520px;
-  color: var(--text-2);
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.8;
-}
-
-main .module-bento {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 64px 20px;
-  margin-top: 64px;
-}
-
-.module-card {
-  display: flex;
-  grid-column: span 2;
-}
-
-.module-card.is-feature {
-  grid-column: span 3;
-}
-
-.module-card .card-core {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  border-radius: 16px;
-  background: var(--n-2);
-  box-shadow: inset 0 0 0 1px var(--line-1);
-  container-type: inline-size;
-}
-
-.module-card.is-feature .card-core {
-  --bi: 20px;
-  gap: 20px;
-  min-height: 400px;
-  padding: 36px;
-}
-
-.module-card .card-core h3 {
-  margin: 0;
-  color: var(--text-1);
-  font-size: var(--fs-lead-l);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -.01em;
-}
-
-.module-card.is-feature .card-core h3 {
-  font-size: 28px;
-  line-height: 1.25;
-  letter-spacing: -.02em;
-}
-
-.module-card .card-core p {
-  margin: 0;
-  color: var(--text-3);
-  font-size: var(--fs-caption);
-  line-height: 1.7;
-}
-
-.module-card.is-feature .card-core p {
-  max-width: 520px;
-  color: var(--text-2);
-  font-size: var(--fs-compact);
-  line-height: 1.8;
-}
-
-.module-card .module-spec {
-  display: block;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-1);
-  color: var(--text-2);
-  font-family: "Geist Mono", var(--font-ui);
-  font-size: var(--fs-note);
-  line-height: 1.7;
-}
-
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: auto 0 0;
-  padding: 0;
-  border-top: 1px solid var(--line-1);
-  list-style: none;
-}
-
-.spec-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: 22px 0 0;
-}
-
-.spec-cell:nth-child(2n) {
-  padding-left: 24px;
-  border-left: 1px solid var(--line-1);
-}
-
-.spec-cell:nth-child(n+3) {
-  margin-top: 22px;
-  border-top: 1px solid var(--line-1);
-}
-
-.spec-value {
-  color: var(--text-1);
-  font-family: "Geist Mono", var(--font-ui);
-  font-size: clamp(24px, 5.6cqw, 30px);
-  font-weight: 400;
-  font-synthesis: none;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.03em;
-  line-height: 1;
-}
-
-.spec-value i {
-  margin-left: 5px;
-  color: var(--sapphire-300);
-  font-size: var(--fs-note);
-  font-style: normal;
-  letter-spacing: 0;
-}
-
-/* The space the text already has between a number and its unit stays in the markup, set small so it reads as a 5px gap. */
-.spec-value .gap {
-  font-size: 8px;
-}
-
-.spec-value .gap + i {
-  margin-left: 0;
-}
-
-.spec-note {
-  color: var(--text-3);
-  font-size: var(--fs-note);
-  line-height: 1.4;
-}
-
-@container (max-width: 400px) {
-  .spec-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .spec-cell:nth-child(2n) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .spec-cell:nth-child(n+2) {
-    margin-top: 22px;
-    border-top: 1px solid var(--line-1);
-  }
-}
-
-@media (max-width: 1120px) {
-  main .module-bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .module-card,
-  .module-card.is-feature {
-    grid-column: span 1;
-  }
-
-  .module-card.is-feature,
-  .module-card:last-child {
-    grid-column: 1 / -1;
-  }
-}
-
 @media (max-width: 820px) {
   .hero-section {
     --hero-gap: 20px;
@@ -2677,37 +2698,6 @@ main .module-bento {
   .hero-metrics-row .metric > span {
     font-size: var(--fs-note);
   }
-
-  .hardware-section .split-copy {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  main .module-bento {
-    gap: 14px;
-    margin-top: 40px;
-  }
-}
-
-@media (max-width: 700px) {
-  main .module-bento {
-    grid-template-columns: 1fr;
-  }
-
-  .module-card,
-  .module-card.is-feature,
-  .module-card:last-child {
-    grid-column: auto;
-  }
-
-  .module-card.is-feature .card-core {
-    min-height: 0;
-    padding: 28px 24px;
-  }
-
-  .module-card .card-core {
-    padding: 24px;
-  }
 }
 
 @media (max-width: 520px) {
@@ -2715,10 +2705,11 @@ main .module-bento {
     --hero-gap: 14px;
     padding-bottom: 36px;
   }
+}
 
-  .home-body main p.chapter-label.hero-eyebrow {
-    font-size: var(--fs-label);
-    letter-spacing: .14em;
+@media (max-width: 480px) {
+  .hero-metrics-row .metric strong {
+    font-size: clamp(20px, 6.2vw, 28px);
   }
 }
 
@@ -2821,16 +2812,6 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   transform: none;
 }
 
-/* The module cards come in one after another with the same curve (the delay per card is set in main.js) */
-.module-card.reveal {
-  transform: translateY(32px);
-  transition: opacity var(--dur-enter) var(--ease-reveal), transform var(--dur-enter) var(--ease-reveal);
-}
-
-.module-card.reveal.visible {
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   /* Reduced motion keeps only a 120ms fade: nothing moves, the figures are simply lit, the cards simply show */
   .cta-button:hover, .cta-button:active, .cta-button:hover:active {
@@ -2861,8 +2842,7 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
     animation: none;
   }
 
-  .section-heading.reveal > *,
-  .module-card.reveal {
+  .section-heading.reveal > * {
     opacity: 1;
     transform: none;
   }
@@ -2878,7 +2858,7 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
 /* Static film grain, home page (DESIGN.md section 7, D4): one tiled image at about 3.5%, no blend mode, on the black ground only.
    Photos and videos sit above it and are never covered. The models page applies the same tile in models.css. */
 .home-body,
-.home-body main > :is(.hardware-section, .teardown-section, .tti-section, .glass-touch-section, .agent-terminal-section, .cartridge-section, .craft-section),
+.home-body main > :is(.led-section, .teardown-section, .tti-section, .glass-touch-section, .agent-terminal-section, .cartridge-section, .craft-section),
 .home-body .footer {
   background-image: url("images/grain.png");
 }
@@ -2981,16 +2961,6 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   display: block;
 }
 
-.tti-tag {
-  position: absolute;
-  left: 0;
-  top: -22px;
-  font: 400 var(--fs-label) / 1 var(--font-mono);
-  letter-spacing: 0.12em;
-  color: var(--text-3);
-  pointer-events: none;
-}
-
 @media (max-width: 1000px) {
   .tti-inner {
     grid-template-columns: 1fr;
@@ -3002,39 +2972,489 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   }
 }
 
-/* Home: the black between neighbouring chapters is brought to one rhythm (about 160px at 1440px wide, measured on screen as the run of empty black
-   rows across each boundary). Some chapters carry black of their own inside their pictures (the engine figure's lower edge, the black frame of the
-   teardown film) and the full-height photo chapters keep a padding-sized black above and below their photograph, so those paddings are trimmed or the
-   photo chapters overlap by the difference. The photographs themselves are not resized or moved inside their chapters. */
-@media (min-width: 1200px) {
-  .home-body main > .engine-visual-section { padding-bottom: calc(var(--section-space) - 95px); }
-  .home-body main > .hardware-section { padding-top: calc(var(--section-space) - 30px); padding-bottom: calc(var(--section-space) - 90px); }
+/* Home narrative spacing & visual rhythm */
+.home-body main > .led-section.is-scroll-led + .teardown-section.is-scroll-teardown {
+  margin-top: -190px;
 }
 
-@media (min-width: 761px) and (max-width: 1199px) {
-  .home-body main > .engine-visual-section { padding-bottom: calc(var(--section-space) - 26px); }
-  .home-body main > .hardware-section { padding-bottom: calc(var(--section-space) - 37px); }
+.home-body main > .engine-visual-section {
+  padding-bottom: clamp(108px, 10vw, 148px);
+}
+
+.home-body main > .sapphire-section,
+.home-body main > .glass-touch-section {
+  min-height: clamp(720px, 90svh, 830px);
+}
+
+.home-body main > .glass-touch-section {
+  overflow: hidden;
+  contain: layout paint;
 }
 
 @media (min-width: 761px) {
-  .home-body main > .cartridge-section, .home-body main > .craft-section { margin-top: -74px; }
+  .home-body main > .craft-section { margin-top: -74px; }
 }
 
-/* the EricLake video now fades in over its top edge, so on wide screens the chapter above gives some of that back */
-@media (min-width: 1200px) {
-  .home-body main > .tti-section { padding-bottom: calc(var(--section-space) - 40px); }
+/* ============================================================
+   PROGRAMMABLE 32x32 LED MATRIX CHAPTER
+   Defaults to clean natural document flow (no-JS, reduced motion, landscape phones & short viewports).
+   When JS adds .is-scroll-led, promotes to pinned zoom-in intro -> live 32x32 matrix stage.
+   ============================================================ */
+.led-section {
+  position: relative;
+  height: auto;
+  padding: clamp(56px, 7vw, 108px) 0;
+  background-color: var(--n-0);
 }
 
-@media (max-width: 1199px) {
-  .home-body main > .hardware-section {
-    --hardware-top-padding: calc(var(--section-space) - 25px);
-    padding-top: var(--hardware-top-padding);
-    scroll-margin-top: max(0px, calc(84px + var(--safe-top, 0px) - var(--hardware-top-padding)));
+.led-sticky {
+  position: relative;
+  top: 0;
+  height: auto;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.led-intro-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 56px;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.led-intro-head {
+  text-align: center;
+  padding: 0 24px;
+  z-index: 2;
+  will-change: opacity, transform;
+}
+
+.led-intro-title {
+  margin: 0;
+  color: var(--text-1);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.led-chassis-stage {
+  position: relative;
+  width: min(320px, 56vw, calc((100svh - 190px) * 0.66));
+  aspect-ratio: 1062 / 1609;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+  transform-origin: 41.38% 38.19%;
+}
+
+.led-front-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.led-stage-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  will-change: opacity, transform;
+}
+
+.led-section.is-scroll-led {
+  height: 185svh;
+  padding: 0;
+}
+
+.led-section.is-scroll-led .led-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.led-section.is-scroll-led .led-intro-layer {
+  display: flex;
+}
+
+.led-section.is-scroll-led .led-stage-layer {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.led-section.is-scroll-led .led-stage-layer.is-interactive {
+  pointer-events: auto;
+}
+
+.led-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: center;
+}
+
+.led-copy h2 {
+  margin: 0 0 20px;
+  color: var(--text-1);
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.led-copy p {
+  margin: 0;
+  max-width: 480px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.led-actions {
+  margin-top: 28px;
+}
+
+.ghost-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--text-1);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color var(--dur-hover) var(--ease-settle), background var(--dur-hover) var(--ease-settle);
+}
+
+.ghost-cta:hover {
+  border-color: var(--line-3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ghost-cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.led-board-frame {
+  position: relative;
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 16px;
+  background: #050608;
+  border: 1px solid var(--line-2);
+}
+
+.led-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: #000;
+}
+
+@media (max-width: 900px) {
+  .led-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, min(300px, 40vw));
+    gap: clamp(20px, 3vw, 36px);
+  }
+
+  .led-copy p {
+    font-size: 15px;
   }
 }
 
-@media (max-width: 760px) {
-  .home-body main > .hardware-section { --hardware-top-padding: calc(var(--section-space) - 62px); }
+@media (max-width: 640px) {
+  .led-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .led-board-wrap {
+    max-width: min(300px, 100%);
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   NATIVE DIALOG: RM-01 MODELS & SPECS (CORE / PLUS / PRO / PRIME)
+   ============================================================ */
+.specs-dialog {
+  padding: 0;
+  margin: auto;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  max-width: min(1220px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  width: 100%;
+  overflow: visible;
+}
+
+.specs-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.76);
+}
+
+.specs-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  border-radius: 16px;
+  background: var(--n-2);
+  border: 1px solid var(--line-3);
+  overflow: hidden;
+}
+
+.specs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.specs-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--sapphire-300);
+}
+
+.specs-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-1);
+}
+
+.specs-body {
+  overflow-y: auto;
+  padding: 22px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.specs-body:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.specs-tiers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tier-col {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--n-3);
+  border: 1px solid var(--line-1);
+}
+
+.tier-col.is-highlight {
+  border-color: rgba(168, 184, 240, 0.34);
+  background: linear-gradient(180deg, rgba(168, 184, 240, 0.06) 0%, var(--n-3) 44%);
+}
+
+.tier-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.tier-name {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.tier-tagline {
+  margin: 0;
+  min-height: 3em;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.tier-block {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-block-app {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-1);
+}
+
+.tier-block-label {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--sapphire-300);
+}
+
+.tier-vram {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--text-1);
+}
+
+.tier-vram small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--sapphire-300);
+  letter-spacing: 0.06em;
+}
+
+.tier-compute {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.tier-sub-label {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.tier-workloads {
+  margin: 0 0 16px;
+  padding: 0 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.tier-app-spec {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-1);
+}
+
+.tier-app-ram {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.tier-app-workloads {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.specs-footnote {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.specs-standards-block {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+
+.specs-standards-title {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--sapphire-300);
+}
+
+.specs-standards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.specs-standard-item h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.specs-standard-item p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+@media (max-width: 1040px) {
+  .specs-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .specs-standards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .specs-dialog {
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .specs-head {
+    padding: 18px 18px 14px;
+  }
+
+  .specs-body {
+    padding: 16px 18px 22px;
+  }
+
+  .specs-tiers,
+  .specs-standards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 540px) {
+  .specs-head {
+    padding: 12px 18px 10px;
+  }
+
+  .specs-body {
+    padding: 14px 18px 18px;
+  }
 }
 
 /* The photograph of the moving air (EricLake) and the gem photograph used to end in a hard line at the top and the bottom of their chapters; they now
@@ -3061,6 +3481,6 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
 /* No focus ring on links and buttons while the last input was a pointer (assets/input-mode.js sets data-input="pointer"; any key clears it).
    Safari does not focus a clicked button, so a dialog that moves focus to its close button by script otherwise gets a ring round the round
    close button that stays until the next click elsewhere. Text fields keep theirs. */
-html[data-input="pointer"] :is(a, button, summary, [role="button"]):focus-visible {
+html[data-input="pointer"] :is(a, button, summary, [role="button"], .specs-body):focus-visible {
   outline: none;
 }

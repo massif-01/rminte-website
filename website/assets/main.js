@@ -1,6 +1,5 @@
 (function () {
   const data = window.RM_SOFT;
-  const imageBase = 'assets/images/';
   let lang = RM_I18N.initial();
   let revealObserver;
   let activeNavCleanup;
@@ -12,9 +11,9 @@
     if (typeof value === 'string') return value;
     return RM_I18N.text(value, lang);
   };
-  const ui = (key) => RM_I18N.text({zh: data.ui.zh[key], en: data.ui.en[key]}, lang);
-  const asset = (file) => imageBase + file;
+  const ui = (key) => RM_I18N.text({ zh: data.ui.zh[key], en: data.ui.en[key] }, lang);
   const markedTermPattern = /(?:RM-01|TianshanOS|EricLake|RMinte(?:\s+AI\b)?)/g;
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
   function writeMarkedText(el, text) {
     const value = text == null ? '' : String(text);
@@ -35,16 +34,6 @@
       return match;
     });
     if (cursor < value.length) el.append(document.createTextNode(value.slice(cursor)));
-  }
-
-  function cardShell(content, className = '') {
-    const outer = document.createElement('article');
-    outer.className = `bezel ${className}`.trim();
-    const inner = document.createElement('div');
-    inner.className = 'card-core';
-    inner.append(...content);
-    outer.append(inner);
-    return outer;
   }
 
   function textEl(tag, text, className) {
@@ -125,17 +114,17 @@
 
   function readingPosition() {
     const sections = $$('main > section');
-    const section = sections.filter(item => item.getBoundingClientRect().top <= 132).at(-1) || sections[0];
+    const section = sections.filter((item) => item.getBoundingClientRect().top <= 132).at(-1) || sections[0];
     const rect = section.getBoundingClientRect();
-    const pinned = (section.id === 'teardown' || section.classList.contains('is-scroll-story')) && rect.top <= 0 && rect.bottom >= innerHeight;
-    return {section, pinned, progress: pinned ? -rect.top / (rect.height - innerHeight) : (132 - rect.top) / rect.height};
+    const pinned = (section.classList.contains('is-scroll-teardown') || section.classList.contains('is-scroll-led') || section.classList.contains('is-scroll-story')) && rect.top <= 0 && rect.bottom >= innerHeight;
+    return { section, pinned, progress: pinned ? -rect.top / (rect.height - innerHeight) : (132 - rect.top) / rect.height };
   }
 
-  function restoreReadingPosition({section, pinned, progress}) {
+  function restoreReadingPosition({ section, pinned, progress }) {
     const restore = () => {
       const rect = section.getBoundingClientRect();
       const offset = pinned ? progress * (rect.height - innerHeight) : progress * rect.height - 132;
-      window.scrollTo({top: rect.top + scrollY + offset, behavior: 'instant'});
+      window.scrollTo({ top: rect.top + scrollY + offset, behavior: 'instant' });
     };
     restore();
     document.fonts.ready.then(() => requestAnimationFrame(restore));
@@ -196,11 +185,8 @@
       const item = document.createElement('div');
       item.className = 'metric';
       item.style.setProperty('--i', index);
-      // A single number such as 140W gets a separate unit. Ranges and multipliers stay whole.
-      // Every character gets its own span (.ch) and a running index, so the row can light up left to right.
       let [, number, unit] = /^(\d+)([A-Za-z]+)$/.exec(metric.value) || [];
       let label = t(metric.label);
-      // A Chinese measure word that opens the caption ("路峰值并发") belongs to the figure before it: "64路" is the value, "峰值并发" the caption.
       const counter = !unit && /^\d+$/.test(metric.value) ? /^[路个条台次]/.exec(label)?.[0] : undefined;
       if (counter) { number = metric.value; unit = counter; label = label.slice(1); }
       const value = document.createElement('strong');
@@ -221,82 +207,274 @@
       item.append(value, textEl('span', label));
       return item;
     }));
-    // After the first draw (a language switch), the figures stay lit instead of sweeping again.
     root.classList.toggle('is-settled', Boolean(root.dataset.drawn));
     root.dataset.drawn = '1';
   }
 
-  // One spec cell: each number stays large and the unit right after it is set small, in the order the text gives them.
-  // "512GB–2TB NVMe" becomes 512 GB–2 TB with "NVMe" as a note beneath; text with no number (x86) stays whole.
-  function specCell(text) {
-    const cell = document.createElement('li');
-    cell.className = 'spec-cell';
-    const value = document.createElement('span');
-    value.className = 'spec-value';
-    const notes = [];
-    let seenNumber = false;
-    let unitDue = false;
-    let cursor = 0;
-    for (const match of text.matchAll(/\d+(?:[.,]\d+)?|\p{L}[\p{L}\d]*[,、・]?/gu)) {
-      const [token] = match;
-      const gap = text.slice(cursor, match.index);
-      cursor = match.index + token.length;
-      if (/^\d/.test(token)) {
-        value.append(gap, token);
-        seenNumber = unitDue = true;
-      } else if (unitDue) {
-        if (gap) value.append(textEl('span', gap, 'gap'));
-        value.append(textEl('i', token));
-        unitDue = false;
-      } else if (seenNumber) {
-        notes.push(token);
-      } else {
-        value.append(gap, token);
-      }
-    }
-    const rest = text.slice(cursor).trim(); // anything left after the last token (stray punctuation) is kept, never dropped
-    if (rest) {
-      if (seenNumber) notes.push(rest);
-      else value.append(rest);
-    }
-    cell.append(value);
-    if (notes.length) cell.append(textEl('span', notes.join(' '), 'spec-note'));
-    return cell;
-  }
-
-  function specGrid(spec) {
-    const grid = document.createElement('ul');
-    grid.className = 'spec-grid';
-    grid.append(...spec.split(/\s+[\/·]\s+/).map(specCell));
-    return grid;
-  }
-
-  function renderModules() {
-    const root = $('#moduleBento');
-    if (!root) return;
-    const featured = 2; // the first two modules are the large cards
-    root.replaceChildren(...data.modules.map((module, index) => {
-      const isFeature = index < featured;
-      const spec = t(module.spec);
-      const card = cardShell([
-        textEl('h3', t(module.name)),
-        textEl('p', t(module.text)),
-        isFeature ? specGrid(spec) : textEl('span', spec, 'module-spec')
-      ], `module-card${isFeature ? ' is-feature' : ''} reveal`);
-      card.firstElementChild.dataset.bevel = '';
-      card.dataset.revealDelay = String(index * 70);
+  function renderCartridgePillars() {
+    const root = $('#cartridgePillars');
+    if (!root || !data.cartridgePillars) return;
+    root.replaceChildren(...data.cartridgePillars.map((pillar) => {
+      const card = document.createElement('article');
+      card.className = 'cartridge-pillar';
+      card.append(textEl('h3', t(pillar.title)), textEl('p', t(pillar.text)));
       return card;
     }));
   }
 
+  function renderSpecsModal() {
+    const tiersRoot = $('#specsTiers');
+    const standardsRoot = $('#specsStandards');
+    if (!tiersRoot || !standardsRoot || !data.specs) return;
+
+    const infLabel = ui('specsInferenceLabel');
+    const infTasksLabel = ui('specsInferenceTasksLabel');
+    const appLabel = ui('specsAppLabel');
+    const appTasksLabel = ui('specsAppTasksLabel');
+
+    tiersRoot.replaceChildren(...data.specs.tiers.map((tier) => {
+      const col = document.createElement('article');
+      col.className = `tier-col${tier.highlight ? ' is-highlight' : ''}`;
+
+      const top = document.createElement('div');
+      top.className = 'tier-top';
+      top.append(textEl('h3', tier.name, 'tier-name'), textEl('p', t(tier.tagline), 'tier-tagline'));
+
+      const infBlock = document.createElement('div');
+      infBlock.className = 'tier-block';
+      const vram = document.createElement('p');
+      vram.className = 'tier-vram';
+      vram.innerHTML = `${escapeHtml(tier.vram)} <small>GB VRAM</small>`;
+      const infList = document.createElement('ul');
+      infList.className = 'tier-workloads';
+      tier.inferenceWorkloads.forEach((line) => {
+        infList.append(textEl('li', t(line)));
+      });
+      infBlock.append(
+        textEl('p', infLabel, 'tier-block-label'),
+        vram,
+        textEl('p', t(tier.compute), 'tier-compute'),
+        textEl('p', infTasksLabel, 'tier-sub-label'),
+        infList
+      );
+
+      const appBlock = document.createElement('div');
+      appBlock.className = 'tier-block tier-block-app';
+      appBlock.append(
+        textEl('p', appLabel, 'tier-block-label'),
+        textEl('p', t(tier.appCpu), 'tier-app-spec'),
+        textEl('p', t(tier.appRam), 'tier-app-ram'),
+        textEl('p', appTasksLabel, 'tier-sub-label'),
+        textEl('p', t(tier.appWorkloads), 'tier-app-workloads')
+      );
+
+      col.append(top, infBlock, appBlock);
+      return col;
+    }));
+
+    standardsRoot.replaceChildren(...data.specs.standards.map((std) => {
+      const item = document.createElement('article');
+      item.className = 'specs-standard-item';
+      item.append(textEl('h4', t(std.title)), textEl('p', t(std.text)));
+      return item;
+    }));
+  }
+
+  function setupSpecsModal() {
+    const dialog = $('#specsModal');
+    if (!dialog) return;
+    let lastTrigger = null;
+    let backdropPressed = false;
+
+    const isBackdrop = (event) => {
+      if (event.target !== dialog) return false;
+      const panel = $('.specs-panel', dialog);
+      if (!panel) return true;
+      const box = panel.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    };
+
+    const open = (trigger) => {
+      lastTrigger = trigger || document.activeElement;
+      backdropPressed = false;
+      if (!dialog.open) {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        dialog.showModal();
+        const body = $('.specs-body', dialog);
+        if (body) body.scrollTop = 0;
+        if (scrollbarWidth > 0) document.documentElement.style.paddingRight = `${scrollbarWidth}px`;
+        document.documentElement.style.overflow = 'hidden';
+      }
+    };
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.paddingRight = '';
+      lastTrigger?.focus?.({ preventScroll: true });
+    });
+
+    dialog.addEventListener('pointerdown', (event) => {
+      backdropPressed = isBackdrop(event);
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (backdropPressed && isBackdrop(event)) close();
+      backdropPressed = false;
+    });
+
+    $$('[data-specs-open]').forEach((btn) => btn.addEventListener('click', () => open(btn)));
+    $$('[data-specs-close]').forEach((btn) => btn.addEventListener('click', close));
+  }
+
+  // Spacious 3-stage orthogonal leader lines in 1000 x 562.5 (16:9) SVG space.
+  // Group 1 (1+2), Group 2 (3+4), Group 3 (5 dual-branch) appear progressively so at most 1-2 callouts share the frame.
+  const TEARDOWN_PATHS = {
+    '1': ['M 515 432 L 515 380'],
+    '2': ['M 215 148 L 215 190 L 515 190 L 515 284'],
+    '3': ['M 315 162 L 315 190 L 588 190 L 588 211'],
+    '4': ['M 680 408 L 680 358 L 578 318'],
+    '5': [
+      'M 140 176 L 140 208 L 305 208 L 305 315',
+      'M 305 208 L 412 208 L 412 385 L 455 385'
+    ]
+  };
+  const TEARDOWN_GROUP_PROGRESS = { 1: 0.45, 2: 0.67, 3: 0.90 };
+
+  function scrollToTeardownGroup(groupId) {
+    const section = $('#teardown');
+    const targetProgress = TEARDOWN_GROUP_PROGRESS[groupId];
+    if (!section || targetProgress == null) return;
+    const scrollRange = section.offsetHeight - window.innerHeight;
+    if (scrollRange <= 0) return;
+    const top = section.getBoundingClientRect().top + window.scrollY + scrollRange * targetProgress;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function renderTeardownCallouts() {
+    const root = $('#teardownCallouts');
+    const stepsRoot = $('#teardownSteps');
+    const legend = $('#teardownLegend');
+    if (!root || !data.teardownCallouts) return;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'teardown-callout-svg');
+    svg.setAttribute('viewBox', '0 0 1000 562.5');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const groupSvgMap = new Map();
+    [1, 2, 3].forEach((gid) => {
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'callout-svg-group');
+      g.setAttribute('data-group', String(gid));
+      svg.appendChild(g);
+      groupSvgMap.set(gid, g);
+    });
+
+    const frag = document.createDocumentFragment();
+    const mobileDots = document.createDocumentFragment();
+
+    data.teardownCallouts.forEach((item) => {
+      const svgGroup = groupSvgMap.get(item.group) || svg;
+      const paths = TEARDOWN_PATHS[item.num] || [];
+      paths.forEach((d) => {
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'callout-line');
+        svgGroup.appendChild(path);
+      });
+
+      item.anchors.forEach(([ax, ay]) => {
+        const cx = (ax * 10).toFixed(1);
+        const cy = (ay * 5.625).toFixed(1);
+
+        const halo = document.createElementNS(svgNS, 'circle');
+        halo.setAttribute('cx', cx);
+        halo.setAttribute('cy', cy);
+        halo.setAttribute('r', '7.5');
+        halo.setAttribute('class', 'callout-halo');
+        svgGroup.appendChild(halo);
+
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', cx);
+        dot.setAttribute('cy', cy);
+        dot.setAttribute('r', '3.2');
+        dot.setAttribute('class', 'callout-dot');
+        svgGroup.appendChild(dot);
+
+        const pin = document.createElement('span');
+        pin.className = 'teardown-mobile-pin';
+        pin.style.left = `${ax}%`;
+        pin.style.top = `${ay}%`;
+        pin.textContent = item.num;
+        mobileDots.appendChild(pin);
+      });
+
+      const box = document.createElement('div');
+      box.className = `teardown-callout-label callout-n-${item.num}`;
+      box.dataset.group = String(item.group);
+      box.style.left = `${item.label[0]}%`;
+      box.style.top = `${item.label[1]}%`;
+
+      const head = document.createElement('div');
+      head.className = 'teardown-callout-head';
+      const badge = document.createElement('span');
+      badge.className = 'teardown-callout-num';
+      badge.textContent = item.num;
+      head.append(badge, textEl('strong', t(item.name)));
+      box.append(head, textEl('p', t(item.summary)));
+      frag.appendChild(box);
+    });
+
+    root.replaceChildren(svg, frag, mobileDots);
+
+    if (stepsRoot && data.teardownGroups) {
+      const currentGroup = root.dataset.activeGroup || '0';
+      const stepsVisible = stepsRoot.classList.contains('is-visible') && currentGroup !== '0';
+      stepsRoot.replaceChildren(...data.teardownGroups.map((group) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `teardown-step${String(group.id) === currentGroup ? ' is-active' : ''}`;
+        btn.dataset.stepGroup = String(group.id);
+        btn.setAttribute('aria-pressed', String(String(group.id) === currentGroup));
+        const num = document.createElement('span');
+        num.className = 'teardown-step-num';
+        num.textContent = group.range;
+        btn.append(num, textEl('span', t(group.label), 'teardown-step-label'));
+        btn.addEventListener('click', () => scrollToTeardownGroup(group.id));
+        return btn;
+      }));
+      stepsRoot.classList.toggle('is-visible', stepsVisible);
+      stepsRoot.inert = !stepsVisible;
+      if (stepsVisible) stepsRoot.removeAttribute('aria-hidden');
+      else stepsRoot.setAttribute('aria-hidden', 'true');
+    }
+
+    if (legend) {
+      legend.replaceChildren(...data.teardownCallouts.map((item) => {
+        const li = document.createElement('li');
+        const num = document.createElement('span');
+        num.className = 'teardown-legend-num';
+        num.textContent = item.num;
+        const body = document.createElement('div');
+        body.append(textEl('strong', t(item.name)), textEl('p', t(item.summary)));
+        li.append(num, body);
+        return li;
+      }));
+    }
+  }
+
   let expandedEngine = 0;
   let activeSystem = 0;
-  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
   function updateEngine() {
-    // The glass figure (assets/engine-glass.js) follows the open topic; a collapsed list shows the first scene.
     const scene = Math.max(0, expandedEngine);
-    window.RMEngineGlass.setScene(scene, [0, 1, 2].map(index => ui(`egAria${index}`)));
+    window.RMEngineGlass.setScene(scene, [0, 1, 2].map((index) => ui(`egAria${index}`)));
     document.querySelectorAll('[data-engine-toggle]').forEach((button, index) => {
       button.setAttribute('aria-expanded', String(index === expandedEngine));
       document.getElementById(`engineDetail${index}`).hidden = index !== expandedEngine;
@@ -315,26 +493,26 @@
     });
   }
 
-  function renderNetwork(lang) {
-    window.RMArchitecture.render(lang);
+  function renderNetwork(currentLang) {
+    window.RMArchitecture.render(currentLang);
   }
 
   function renderExperience() {
-    document.getElementById('networkGraph').setAttribute('aria-label', RM_I18N.text({zh: '两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有自己的配置存储；两台计算机各有独立存储。', en: 'Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.'}, lang));
+    document.getElementById('networkGraph').setAttribute('aria-label', RM_I18N.text({ zh: '两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有自己的配置存储；两台计算机各有独立存储。', en: 'Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.' }, lang));
     document.getElementById('engineReading').innerHTML = data.engine.map((item, index) => `<article class="engine-topic">
       <h3><button class="engine-topic-toggle" type="button" id="engineToggle${index}" data-engine-toggle="${index}" aria-expanded="${index === expandedEngine}" aria-controls="engineDetail${index}">${escapeHtml(t(item.title))}<svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></h3>
       <div class="engine-detail" id="engineDetail${index}" role="region" aria-labelledby="engineToggle${index}" ${index === expandedEngine ? '' : 'hidden'}><p>${escapeHtml(t(item.text))}</p></div>
     </article>`).join('');
-    document.querySelectorAll('[data-engine-toggle]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-engine-toggle]').forEach((button) => button.addEventListener('click', () => {
       const index = Number(button.dataset.engineToggle);
       expandedEngine = expandedEngine === index ? -1 : index;
       updateEngine();
     }));
-    document.getElementById('systemReading').innerHTML = `<div class="system-tabs" role="tablist" aria-label="${escapeHtml(RM_I18N.text({zh: 'TianshanOS 功能', en: 'TianshanOS capabilities'}, lang))}">${data.pillars.map((item, index) => `<button type="button" role="tab" id="systemTab${index}" data-system-tab="${index}" aria-controls="systemPanel${index}" aria-selected="${index === activeSystem}" tabindex="${index === activeSystem ? 0 : -1}">${escapeHtml(t(item.title))}</button>`).join('')}</div><div class="system-panels">${data.pillars.map((item, index) => `<div role="tabpanel" tabindex="0" class="system-panel" id="systemPanel${index}" aria-labelledby="systemTab${index}" ${index === activeSystem ? '' : 'hidden'}><p>${escapeHtml(t(item.text))}</p></div>`).join('')}</div>`;
+    document.getElementById('systemReading').innerHTML = `<div class="system-tabs" role="tablist" aria-label="${escapeHtml(RM_I18N.text({ zh: 'TianshanOS 功能', en: 'TianshanOS capabilities' }, lang))}">${data.pillars.map((item, index) => `<button type="button" role="tab" id="systemTab${index}" data-system-tab="${index}" aria-controls="systemPanel${index}" aria-selected="${index === activeSystem}" tabindex="${index === activeSystem ? 0 : -1}">${escapeHtml(t(item.title))}</button>`).join('')}</div><div class="system-panels">${data.pillars.map((item, index) => `<div role="tabpanel" tabindex="0" class="system-panel" id="systemPanel${index}" aria-labelledby="systemTab${index}" ${index === activeSystem ? '' : 'hidden'}><p>${escapeHtml(t(item.text))}</p></div>`).join('')}</div>`;
     const tabs = Array.from(document.querySelectorAll('[data-system-tab]'));
     tabs.forEach((button, index) => {
-      button.addEventListener('click', () => {activeSystem = index; updateSystem();});
-      button.addEventListener('keydown', event => {
+      button.addEventListener('click', () => { activeSystem = index; updateSystem(); });
+      button.addEventListener('keydown', (event) => {
         let next;
         if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
         if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
@@ -350,6 +528,294 @@
     updateEngine();
     renderNetwork(lang);
     updateSystem();
+  }
+
+  function setupLedMatrix() {
+    const section = $('#led-matrix');
+    const introLayer = $('.led-intro-layer', section);
+    const introHead = $('.led-intro-head', section);
+    const chassisStage = $('#ledChassisStage');
+    const frontCanvas = $('#ledFrontCanvas');
+    const stageLayer = $('#ledStageLayer');
+    const stageCanvas = $('#ledStageCanvas');
+    if (!section || !stageCanvas || !frontCanvas) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const N = 32;
+    const modes = ['logo', 'pulse', 'face', 'wave'];
+    const cycleDuration = 3.8;
+
+    const logoGrid = new Float32Array(N * N);
+    const RMINTE_PATH = 'M600.2470 291.1110 C571.3830 307.8450 476.7520 362.5150 476.7520 362.5150 L476.7520 362.5150 C467.6320 366.7890 465.1600 367.2590 455.9610 362.8350 L455.9610 362.8350 C400.1720 336.0050 347.1980 277.4420 280.6460 313.9390 L280.6460 313.9390 C224.7150 344.6100 231.9340 401.9990 231.7640 456.7370 L231.7640 456.7370 C231.7100 474.1270 231.4810 520.0960 231.5430 537.0590 L231.5430 537.0590 C231.6050 553.7760 233.0690 555.9260 243.6210 564.0170 L243.6210 564.0170 C261.2290 575.1100 282.3990 587.3330 304.8490 601.7740 L304.8490 601.7740 C312.9570 606.9900 314.9810 613.4030 307.4310 620.4550 L307.4310 620.4550 C278.7570 637.6970 267.5530 643.6730 241.5000 659.1780 L241.5000 659.1780 C233.8980 663.7010 232.4670 665.4560 241.0660 670.6540 L241.0660 670.6540 C259.5330 681.8170 271.4890 688.3030 291.4970 700.1190 L291.4970 700.1190 C300.9640 705.7100 309.5870 710.5900 321.7980 717.6590 L321.7980 717.6590 C326.7870 720.5470 331.4400 716.7920 331.4400 716.7920 L331.4400 716.7920 C384.3220 686.1290 400.5970 676.4470 441.9230 652.4430 L441.9230 652.4430 C451.7720 646.7200 462.1790 638.0110 473.8690 643.8170 L473.8690 643.8170 C551.2620 686.7000 594.8380 734.7200 660.6560 685.5440 L660.6560 685.5440 C680.6460 670.6080 695.6870 645.2710 698.3490 620.9940 L698.3490 620.9940 L698.3490 456.2200 C696.8280 443.0250 673.3150 435.7960 659.3850 427.6460 L659.3850 427.6460 C650.8030 422.6240 624.1750 408.2880 619.7710 401.1660 L619.7710 401.1660 C615.1390 393.6780 621.6840 388.5450 627.1560 384.5480 L627.1560 384.5480 C646.2370 370.6080 671.6030 360.4950 691.6010 347.4490 L691.6010 347.4490 C693.3790 346.0050 696.4300 343.6150 693.1240 340.7810 L693.1240 340.7810 L611.6680 291.9970 C611.6680 291.9970 608.1750 290.0740 604.4320 290.0740 L604.4320 290.0740 C603.0140 290.0740 601.5600 290.3500 600.2470 291.1110 M327.2810 593.1170 C326.2190 532.5570 327.7800 470.7180 326.6050 409.7120 L326.6050 409.7120 C326.6050 406.3890 326.8020 403.8540 328.8750 402.5800 L328.8750 402.5800 C331.1770 401.1650 336.0890 403.9430 338.1850 404.9280 L338.1850 404.9280 C361.5100 418.8650 385.8920 432.3340 408.5830 445.6580 L408.5830 445.6580 C417.7390 451.0340 416.6300 452.4110 417.6830 458.5910 L417.6830 458.5910 C417.8810 504.5910 417.8920 520.9580 417.6840 547.7330 L417.6840 547.7330 C417.6270 555.0410 412.1820 559.6640 406.4550 563.3270 L406.4550 563.3270 C391.3260 573.0040 371.8230 584.3210 348.7040 596.5850 L348.7040 596.5850 C344.9160 598.5950 339.5960 600.7770 335.1980 600.7760 L335.1980 600.7760 C331.0830 600.7760 327.7730 598.8660 327.2810 593.1170 M591.9920 602.3340 C553.8740 581.0390 552.2860 579.6770 518.1710 559.8270 L518.1710 559.8270 C514.6300 557.1710 512.9480 556.5510 512.9850 551.4260 L512.9850 551.4260 C512.8850 523.7870 512.0420 495.5470 512.4650 461.4550 L512.4650 461.4550 C512.5540 454.3630 512.3480 450.5700 520.8130 445.8530 L520.8130 445.8530 C551.6330 427.8730 554.7670 424.5990 578.9150 411.9890 L578.9150 411.9890 C592.0430 405.1340 603.3470 400.6360 603.5430 420.2610 L603.5430 420.2610 C604.1130 477.7220 604.5850 512.6650 603.5470 599.4800 L603.5470 599.4800 C603.4340 600.9800 603.3920 603.3830 602.3190 604.4710 L602.3190 604.4710 C601.5830 605.2160 600.6820 605.5080 599.7040 605.5080 L599.7040 605.5080 C597.0930 605.5080 593.9430 603.4240 591.9920 602.3340';
+    (() => {
+      const c = document.createElement('canvas');
+      c.width = N;
+      c.height = N;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.fillStyle = '#000';
+      g.fillRect(0, 0, N, N);
+      const scale = 26.0 / 466.8;
+      g.save();
+      g.translate(N / 2 - 464.9 * scale, N / 2 - 505.3 * scale);
+      g.scale(scale, scale);
+      g.fillStyle = '#fff';
+      g.fill(new Path2D(RMINTE_PATH), 'evenodd');
+      g.restore();
+      const px = g.getImageData(0, 0, N, N).data;
+      for (let i = 0; i < N * N; i += 1) logoGrid[i] = px[i * 4] / 255;
+    })();
+
+    function sampleMode(x, y, time, mode) {
+      const cx = (N - 1) / 2;
+      const cy = (N - 1) / 2;
+      if (mode === 'logo') {
+        const base = logoGrid[y * N + x];
+        if (base < 0.14) return 0.02;
+        const shimmer = 0.84 + 0.16 * Math.sin((x + y) * 0.22 - time * 2.2);
+        return Math.min(1, base * shimmer);
+      }
+      if (mode === 'pulse') {
+        const d = Math.hypot(x - cx, y - cy);
+        const ring = Math.sin(d * 0.55 - time * 3.0) * 0.5 + 0.5;
+        const core = Math.exp(-d * 0.125);
+        return Math.min(1, ring * 0.62 * core + core * 0.38);
+      }
+      if (mode === 'face') {
+        const blink = (time % 3.6) > 3.42;
+        const lx = 10.5;
+        const rx = 21.5;
+        const ey = 12;
+        const dL = Math.hypot(x - lx, y - ey);
+        const dR = Math.hypot(x - rx, y - ey);
+        if (blink) {
+          if (Math.abs(y - ey) <= 0.7 && ((x >= 8 && x <= 13) || (x >= 19 && x <= 24))) return 0.92;
+        } else if (dL <= 2.4 || dR <= 2.4) {
+          return 0.94;
+        }
+        const mx = x - cx;
+        const my = y - 18.5;
+        const md = Math.hypot(mx, my);
+        if (my > 0.5 && Math.abs(md - 6.2) < 1.05 && Math.abs(mx) < 6.4) return 0.88;
+        return 0.02;
+      }
+      const v = Math.sin(x * 0.28 - time * 2.6 + Math.sin(y * 0.2) * 1.35) * 0.5 + 0.5;
+      return Math.pow(v, 2.3);
+    }
+
+    function drawMatrix(ctx, ox, oy, size, time, alphaScale, drawBg, forceMode) {
+      if (drawBg) {
+        ctx.fillStyle = '#020305';
+        ctx.fillRect(ox, oy, size, size);
+      }
+      const pad = size * 0.065;
+      const step = (size - pad * 2) / (N - 1);
+      const radius = step * 0.34;
+
+      let mA = forceMode;
+      let mB = forceMode;
+      let mix = 0;
+      if (!forceMode) {
+        const totalIdx = time / cycleDuration;
+        const idxA = Math.floor(totalIdx) % modes.length;
+        const idxB = (idxA + 1) % modes.length;
+        const local = totalIdx - Math.floor(totalIdx);
+        const fadeStart = 0.84;
+        mix = local > fadeStart ? (local - fadeStart) / (1 - fadeStart) : 0;
+        mix = mix * mix * (3 - 2 * mix);
+        mA = modes[idxA];
+        mB = modes[idxB];
+      }
+
+      for (let y = 0; y < N; y += 1) {
+        for (let x = 0; x < N; x += 1) {
+          const bA = sampleMode(x, y, time, mA);
+          const b = mix > 0 ? bA * (1 - mix) + sampleMode(x, y, time, mB) * mix : bA;
+          const px = ox + pad + x * step;
+          const py = oy + pad + y * step;
+          if (drawBg) {
+            ctx.fillStyle = 'rgba(255,255,255,0.04)';
+            ctx.beginPath();
+            ctx.arc(px, py, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (b > 0.06) {
+            const isSapphire = (mA === 'pulse' && mix < 0.5) && Math.hypot(x - 15.5, y - 15.5) > 6.5;
+            const a = (b * 0.96 * alphaScale).toFixed(3);
+            ctx.fillStyle = isSapphire ? `rgba(168, 184, 240, ${a})` : `rgba(242, 244, 246, ${a})`;
+            ctx.beginPath();
+            ctx.arc(px, py, radius * (0.74 + b * 0.3), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    let cleanChassis = null;
+    let frontImgStarted = false;
+    const glassBox = {
+      x: 0.0,
+      y: (1017 - 843) / 1609,
+      w: (1355 - 476) / 1062,
+      h: (1898 - 1017) / 1609
+    };
+    let currentUnderGlow = 0.35;
+
+    const isScrollLed = () => !motion.matches && window.innerHeight >= (window.innerWidth <= 900 ? 700 : 620);
+
+    const loadFrontChassis = () => {
+      if (frontImgStarted || !isScrollLed()) return;
+      frontImgStarted = true;
+      const frontImg = new Image();
+      frontImg.decoding = 'async';
+      frontImg.onload = () => {
+        // Keep full cropped native resolution (1062 x 1609) so hairline seams stay crisp.
+        cleanChassis = frontImg;
+        frontCanvas.width = frontImg.naturalWidth;
+        frontCanvas.height = frontImg.naturalHeight;
+        chassisStage.style.aspectRatio = `${frontImg.naturalWidth} / ${frontImg.naturalHeight}`;
+
+        const gcx = glassBox.x + glassBox.w / 2;
+        const gcy = glassBox.y + glassBox.h / 2;
+        chassisStage.style.transformOrigin = `${(gcx * 100).toFixed(2)}% ${(gcy * 100).toFixed(2)}%`;
+      };
+      frontImg.src = 'assets/images/led-front-chassis.webp';
+    };
+
+    const syncStageInteractivity = (interactive) => {
+      stageLayer.classList.toggle('is-interactive', interactive);
+      stageLayer.inert = !interactive;
+      if (interactive) stageLayer.removeAttribute('aria-hidden');
+      else stageLayer.setAttribute('aria-hidden', 'true');
+    };
+
+    const clearInlineScrollStyles = () => {
+      chassisStage.style.transform = '';
+      introHead.style.opacity = '';
+      introHead.style.transform = '';
+      introLayer.style.opacity = '';
+      stageLayer.style.opacity = '';
+      stageLayer.style.transform = '';
+    };
+
+    const updateScroll = () => {
+      const scrollMode = isScrollLed();
+      section.classList.toggle('is-scroll-led', scrollMode);
+      if (!scrollMode) {
+        clearInlineScrollStyles();
+        syncStageInteractivity(true);
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      const range = Math.max(1, section.offsetHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, -rect.top / range));
+
+      const zoomP = Math.min(1, p / 0.50);
+      const easedZoom = 1 - Math.pow(1 - zoomP, 2.2);
+      chassisStage.style.transform = `scale(${(1 + easedZoom * 2.1).toFixed(3)})`;
+
+      const headAlpha = 1 - Math.min(1, p / 0.07);
+      introHead.style.opacity = headAlpha.toFixed(3);
+      introHead.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
+
+      currentUnderGlow = Math.min(0.95, 0.28 + (p / 0.42) * 0.67);
+
+      const introAlpha = 1 - Math.min(1, Math.max(0, (p - 0.34) / 0.20));
+      introLayer.style.opacity = introAlpha.toFixed(3);
+
+      const stageAlpha = Math.min(1, Math.max(0, (p - 0.42) / 0.20));
+      stageLayer.style.opacity = stageAlpha.toFixed(3);
+      stageLayer.style.transform = `translateY(${((1 - stageAlpha) * 16).toFixed(1)}px)`;
+      syncStageInteractivity(stageAlpha > 0.55);
+    };
+
+    const fctx = frontCanvas.getContext('2d');
+    const sctx = stageCanvas.getContext('2d');
+    const glowBuf = document.createElement('canvas');
+    glowBuf.width = 192;
+    glowBuf.height = 192;
+    const gctx = glowBuf.getContext('2d');
+
+    let rafId = 0;
+    let isVisible = false;
+
+    const renderFrameOnce = (now) => {
+      const time = motion.matches ? 0.5 : now * 0.001;
+      drawMatrix(sctx, 0, 0, stageCanvas.width, time, 1, true, motion.matches ? 'logo' : null);
+      if (cleanChassis && fctx && isScrollLed()) {
+        fctx.clearRect(0, 0, frontCanvas.width, frontCanvas.height);
+        fctx.drawImage(cleanChassis, 0, 0);
+        gctx.clearRect(0, 0, glowBuf.width, glowBuf.height);
+        drawMatrix(gctx, 0, 0, glowBuf.width, time, currentUnderGlow, false, 'logo');
+        const gx = frontCanvas.width * glassBox.x;
+        const gy = frontCanvas.height * glassBox.y;
+        const gw = frontCanvas.width * glassBox.w;
+        const gh = frontCanvas.height * glassBox.h;
+        const gSize = Math.min(gw, gh) * 0.72;
+        fctx.save();
+        fctx.globalCompositeOperation = 'screen';
+        fctx.filter = 'blur(1.4px)';
+        fctx.drawImage(glowBuf, gx + (gw - gSize) / 2, gy + (gh - gSize) / 2, gSize, gSize);
+        fctx.restore();
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const tick = (now) => {
+      rafId = 0;
+      if (!isVisible || motion.matches) return;
+      renderFrameOnce(now);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const syncLoop = () => {
+      if (motion.matches) {
+        stopLoop();
+        renderFrameOnce(0);
+        return;
+      }
+      if (isVisible && !rafId) {
+        loadFrontChassis();
+        rafId = window.requestAnimationFrame(tick);
+      } else if (!isVisible) {
+        stopLoop();
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const lazyObs = new IntersectionObserver((entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        loadFrontChassis();
+        if (frontImgStarted) lazyObs.disconnect();
+      }, { rootMargin: '150% 0px' });
+      lazyObs.observe(section);
+
+      const playObs = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        syncLoop();
+      }, { rootMargin: '160px 0px' });
+      playObs.observe(section);
+    } else {
+      isVisible = true;
+      loadFrontChassis();
+      syncLoop();
+    }
+
+    const onViewportChange = () => {
+      updateScroll();
+      syncLoop();
+    };
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', onViewportChange);
+    motion.addEventListener('change', onViewportChange);
+    updateScroll();
+    renderFrameOnce(0);
   }
 
   function setupReveal() {
@@ -384,7 +850,6 @@
     };
 
     const updateActive = () => {
-      // Fade only the homepage logo over the first 240px of scrolling.
       const opacity = motion.matches ? 1 : Math.max(0, Math.min(1, 1 - window.scrollY / 240));
       brand.style.opacity = opacity;
       brand.inert = opacity === 0;
@@ -437,45 +902,77 @@
   function setupTeardownSequence() {
     const section = $('.teardown-section');
     const canvas = $('.teardown-canvas');
+    const calloutsRoot = $('#teardownCallouts');
+    const stepsRoot = $('#teardownSteps');
     if (!section || !canvas) return;
 
-    const context = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
+    const context = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
     if (!context) return;
 
-    // The stage is as tall as its content; styles.css centers it in the window while it sticks (see ".teardown-stage")
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stage = $('.teardown-stage', section);
     new ResizeObserver(() => section.style.setProperty('--teardown-h', `${stage.offsetHeight}px`)).observe(stage);
 
     const frameCount = Number(canvas.dataset.frameCount) || 0;
     const framePad = Number(canvas.dataset.framePad) || 3;
     const framePrefix = canvas.dataset.framePrefix || '';
-    const defaultExt = canvas.dataset.frameExt || '.jpg';
-    let frameExt = defaultExt;
-    let extReady = canvas.dataset.frameWebp !== '1';
+    const frameExt = canvas.dataset.frameExt || '.webp';
     const frames = new Array(frameCount);
     const frameBlobs = new Array(frameCount);
-    const pendingFetches = new Map();
+    const pendingBlobs = new Map();
     const queued = new Set();
     const failed = new Set();
     const decodeQueue = [];
-    const maxConcurrentDecodes = 3;
-    // Every decoded frame is a full bitmap (about 4 MB); keeping all 120 of them used ~550 MB and got the page killed on iPhone.
-    // Only the frames around the one on screen are held, and none once the section is well behind the viewer.
-    const keepFrames = 16;
+    const maxConcurrentDecodes = 4;
+    const keepFrames = 18;
     let held = 0;
     let pastSection = false;
+    let prefetchStarted = false;
+    let warmupCleanup = null;
+    let currentStaticMode = null;
     let activeDecodes = 0;
     let targetFrame = 0;
     let displayedFrame = 0;
     let renderedFrame = -1;
     let animationRunning = false;
+    let animationFrameId = 0;
     let updatePending = false;
     let teardownActive = false;
-    let prefetchStarted = false;
+    const fallbackImg = $('.teardown-fallback', section);
+    const isStaticExploded = () => motion.matches || window.innerWidth <= 900 || window.innerHeight < 640;
+
+    const stopAnimation = () => {
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+      animationRunning = false;
+    };
 
     const frameSrc = (index) => {
       const number = String(index + 1).padStart(framePad, '0');
       return `${framePrefix}${number}${frameExt}`;
+    };
+
+    const fetchFrameBlob = (index) => {
+      if (frameBlobs[index]) return Promise.resolve(frameBlobs[index]);
+      if (pendingBlobs.has(index)) return pendingBlobs.get(index);
+      const promise = fetch(frameSrc(index), { cache: 'force-cache' })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.blob();
+        })
+        .then((blob) => {
+          frameBlobs[index] = blob;
+          pendingBlobs.delete(index);
+          return blob;
+        })
+        .catch((error) => {
+          pendingBlobs.delete(index);
+          throw error;
+        });
+      pendingBlobs.set(index, promise);
+      return promise;
     };
 
     const resizeCanvas = () => {
@@ -509,10 +1006,9 @@
       const drawHeight = sourceHeight * fitScale;
       const x = (width - drawWidth) / 2;
       const y = (height - drawHeight) / 2;
-      context.fillStyle = '#030404';
-      context.fillRect(0, 0, width, height);
+      context.clearRect(0, 0, width, height);
       context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = 'medium';
+      context.imageSmoothingQuality = 'high';
       context.drawImage(image, x, y, drawWidth, drawHeight);
       canvas.classList.add('is-ready');
     };
@@ -530,6 +1026,7 @@
     const renderFrame = (index) => {
       const image = frames[index];
       if (!image) {
+        if (isStaticExploded()) return;
         const nearest = nearestLoadedFrame(index);
         if (nearest >= 0 && nearest !== renderedFrame) renderFrame(nearest);
         return;
@@ -547,7 +1044,9 @@
       image.src = frameSrc(index);
     });
 
-    const isKept = (index) => !pastSection && Math.abs(index - Math.round(targetFrame)) <= keepFrames;
+    const isKept = (index) => isStaticExploded()
+      ? index === frameCount - 1
+      : (!pastSection && Math.abs(index - Math.round(targetFrame)) <= keepFrames);
 
     const trimFrames = () => {
       for (let index = 0; index < frameCount; index += 1) {
@@ -564,25 +1063,6 @@
         decodeQueue.splice(at, 1);
       }
       canvas.dataset.decodedFrames = String(held);
-    };
-
-    const fetchFrameBlob = (index) => {
-      if (frameBlobs[index]) return Promise.resolve(frameBlobs[index]);
-      if (pendingFetches.has(index)) return pendingFetches.get(index);
-      const task = fetch(frameSrc(index), { cache: 'force-cache' })
-        .then((response) => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return response.blob();
-        })
-        .then((blob) => {
-          frameBlobs[index] = blob;
-          return blob;
-        })
-        .finally(() => {
-          pendingFetches.delete(index);
-        });
-      pendingFetches.set(index, task);
-      return task;
     };
 
     const decodeFrame = async (index) => {
@@ -603,6 +1083,14 @@
         frames[index] = image;
         held += 1;
         canvas.dataset.decodedFrames = String(held);
+        if (isStaticExploded()) {
+          if (index === frameCount - 1) {
+            stopAnimation();
+            displayedFrame = index;
+            renderFrame(index);
+          }
+          return;
+        }
         if (index === Math.round(targetFrame) || renderedFrame < 0) requestUpdate();
       } catch (error) {
         failed.add(index);
@@ -629,60 +1117,162 @@
     };
 
     const loadAround = (index) => {
-      if (!extReady) return;
-      for (let offset = -6; offset <= 13; offset += 1) queueFrame(index + offset, true);
+      for (let offset = -8; offset <= 10; offset += 1) queueFrame(index + offset, true);
     };
 
-    // Warm compressed frame blobs (~4.4 MB total in WebP) after the hero video begins playing,
-    // without decoding or retaining ImageBitmaps in RAM (keeps iOS Safari memory safe while guaranteeing 0ms re-fetch).
+    const cancelWarmupSchedule = () => {
+      if (!warmupCleanup) return;
+      warmupCleanup();
+      warmupCleanup = null;
+    };
+
+    // Warm compressed Alpha WebP blobs (~2.6 MB total) once hero video starts playing
     const startCacheWarmup = () => {
-      if (prefetchStarted || !extReady || window.location.protocol === 'file:' || !('fetch' in window)) return;
+      cancelWarmupSchedule();
+      if (prefetchStarted || isStaticExploded() || window.location.protocol === 'file:' || !('fetch' in window)) return;
       if (navigator.connection?.saveData) return;
       prefetchStarted = true;
-      let cursor = 14;
-      const concurrency = 2;
+      let cursor = 0;
       const pumpPrefetch = async () => {
-        while (cursor < frameCount) {
+        while (cursor < frameCount && !isStaticExploded()) {
           const index = cursor++;
           if (frameBlobs[index] || failed.has(index)) continue;
-          try {
-            await fetchFrameBlob(index);
-          } catch {}
+          try { await fetchFrameBlob(index); } catch {}
         }
+        if (cursor < frameCount) prefetchStarted = false;
       };
-      for (let w = 0; w < concurrency; w += 1) pumpPrefetch();
+      pumpPrefetch();
+      pumpPrefetch();
     };
 
     const scheduleCacheWarmup = () => {
+      if (prefetchStarted || warmupCleanup || isStaticExploded()) return;
+      const runWarmup = () => {
+        warmupCleanup = null;
+        if (!isStaticExploded()) startCacheWarmup();
+      };
       const heroVideo = $('.hero-video');
       if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-        window.setTimeout(startCacheWarmup, 400);
+        const timer = window.setTimeout(runWarmup, 400);
+        warmupCleanup = () => window.clearTimeout(timer);
         return;
       }
-      const fallbackTimer = window.setTimeout(startCacheWarmup, 1500);
-      heroVideo.addEventListener('playing', () => {
+      const fallbackTimer = window.setTimeout(runWarmup, 1500);
+      heroVideo.addEventListener('playing', runWarmup, { once: true });
+      warmupCleanup = () => {
         window.clearTimeout(fallbackTimer);
-        startCacheWarmup();
-      }, { once: true });
+        heroVideo.removeEventListener('playing', runWarmup);
+      };
+    };
+
+    const setActiveGroup = (group, forceSync = false) => {
+      if (!calloutsRoot) return;
+      const value = String(group);
+      const changed = calloutsRoot.dataset.activeGroup !== value;
+      if (!changed && !forceSync) return;
+      calloutsRoot.dataset.activeGroup = value;
+      if (stepsRoot) {
+        const stepsVisible = !isStaticExploded() && group > 0;
+        stepsRoot.classList.toggle('is-visible', stepsVisible);
+        stepsRoot.inert = !stepsVisible;
+        if (stepsVisible) stepsRoot.removeAttribute('aria-hidden');
+        else stepsRoot.setAttribute('aria-hidden', 'true');
+        stepsRoot.querySelectorAll('[data-step-group]').forEach((btn) => {
+          const active = btn.dataset.stepGroup === value;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+    };
+
+    const syncMode = (staticMode) => {
+      if (staticMode === currentStaticMode) return false;
+      currentStaticMode = staticMode;
+      section.classList.toggle('is-scroll-teardown', !staticMode);
+
+      if (staticMode) {
+        cancelWarmupSchedule();
+        stopAnimation();
+        const lastIndex = frameCount - 1;
+        targetFrame = lastIndex;
+        displayedFrame = lastIndex;
+        pastSection = false;
+        setTeardownActive(false);
+        canvas.dataset.progress = '1.000';
+        setActiveGroup(0, true);
+        if (fallbackImg && !canvas.classList.contains('is-ready')) {
+          const lastUrl = frameSrc(lastIndex);
+          if (fallbackImg.getAttribute('src') !== lastUrl) fallbackImg.setAttribute('src', lastUrl);
+        }
+        trimFrames();
+        if (frames[lastIndex]) {
+          if (renderedFrame !== lastIndex) renderFrame(lastIndex);
+        } else {
+          queueFrame(lastIndex, true);
+        }
+        return true;
+      }
+
+      setActiveGroup(0, true);
+      scheduleCacheWarmup();
+      return true;
     };
 
     const updateTargetFrame = () => {
+      const staticMode = isStaticExploded();
+      const modeChanged = syncMode(staticMode);
+
+      if (staticMode) {
+        const lastIndex = frameCount - 1;
+        if (!modeChanged && frames[lastIndex]) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+          const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+          if (renderedFrame !== lastIndex || canvas.width !== width || canvas.height !== height) {
+            renderFrame(lastIndex);
+          }
+        }
+        updatePending = false;
+        return;
+      }
+
       const scrollRange = section.offsetHeight - window.innerHeight;
       const rect = section.getBoundingClientRect();
       const progress = scrollRange > 0
         ? Math.min(1, Math.max(0, -rect.top / scrollRange))
         : 0;
+      const approachingSection = rect.top < window.innerHeight * 2 && rect.bottom > -window.innerHeight * 1.5;
       setTeardownActive(rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1);
       pastSection = rect.bottom < -window.innerHeight * 1.5;
-      targetFrame = progress * (frameCount - 1);
+
+      // Beat 0 (0..0.34): smooth hardware explosion; Beats 1..3 (0.34..1.0): progressive 3-group callout reveal
+      const unfoldProgress = Math.min(1, progress / 0.34);
+      targetFrame = unfoldProgress * (frameCount - 1);
+      if (modeChanged) displayedFrame = targetFrame;
       if (progress) canvas.dataset.progress = progress.toFixed(3);
+
+      if (progress < 0.34) setActiveGroup(0);
+      else if (progress < 0.56) setActiveGroup(1);
+      else if (progress < 0.78) setActiveGroup(2);
+      else setActiveGroup(3);
+
       trimFrames();
-      if (!pastSection) loadAround(Math.round(targetFrame));
+      if (approachingSection) {
+        loadAround(Math.round(targetFrame));
+        if (!prefetchStarted) startCacheWarmup();
+      } else if (!pastSection && (renderedFrame < 0 || modeChanged)) {
+        queueFrame(Math.round(targetFrame), true);
+      }
       startAnimation();
       updatePending = false;
     };
 
     const animate = () => {
+      animationFrameId = 0;
+      if (isStaticExploded()) {
+        animationRunning = false;
+        return;
+      }
       const distance = targetFrame - displayedFrame;
       if (Math.abs(distance) < 0.035) {
         displayedFrame = targetFrame;
@@ -692,13 +1282,13 @@
       }
       displayedFrame += distance * 0.24;
       renderFrame(Math.round(displayedFrame));
-      window.requestAnimationFrame(animate);
+      animationFrameId = window.requestAnimationFrame(animate);
     };
 
     const startAnimation = () => {
-      if (animationRunning) return;
+      if (animationRunning || isStaticExploded()) return;
       animationRunning = true;
-      window.requestAnimationFrame(animate);
+      animationFrameId = window.requestAnimationFrame(animate);
     };
 
     const requestUpdate = () => {
@@ -707,31 +1297,12 @@
       requestAnimationFrame(updateTargetFrame);
     };
 
-    const bootSequence = () => {
-      extReady = true;
-      queueFrame(0, true);
-      loadAround(0);
-      requestUpdate();
-      scheduleCacheWarmup();
-    };
-
-    if (extReady) {
-      bootSequence();
-    } else {
-      const probe = new Image();
-      probe.onload = () => {
-        if (probe.width > 0 && probe.height > 0) frameExt = '.webp';
-        bootSequence();
-      };
-      probe.onerror = () => bootSequence();
-      probe.src = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';
-    }
-
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
+    motion.addEventListener('change', requestUpdate);
+    updateTargetFrame();
   }
 
-  // While the full-screen menu is open nothing behind it may be reached from the keyboard (the overlay covers the page and the menu button)
   function setPageInert(inert) {
     ['.skip-link', '.site-shell', 'main', 'body > .footer'].forEach((selector) => { const part = $(selector); if (part) part.inert = inert; });
   }
@@ -747,7 +1318,7 @@
     overlay.setAttribute('aria-hidden', 'false');
     button.classList.add('active');
     button.setAttribute('aria-expanded', 'true');
-    button.setAttribute('aria-label', RM_I18N.text({zh:'关闭菜单',en:'Close menu'},lang));
+    button.setAttribute('aria-label', RM_I18N.text({ zh: '关闭菜单', en: 'Close menu' }, lang));
   }
 
   function closeMenu() {
@@ -762,7 +1333,7 @@
     overlay.setAttribute('aria-hidden', 'true');
     button.classList.remove('active');
     button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', RM_I18N.text({zh:'打开菜单',en:'Open menu'},lang));
+    button.setAttribute('aria-label', RM_I18N.text({ zh: '打开菜单', en: 'Open menu' }, lang));
   }
 
   function setupControls() {
@@ -822,7 +1393,18 @@
       if (playback) playback.catch(() => {});
     };
 
+    const heroVideo = $('.hero-video');
+    const pendingActivations = new WeakMap();
+
+    const clearPending = (video) => {
+      const cleanup = pendingActivations.get(video);
+      if (!cleanup) return;
+      cleanup();
+      pendingActivations.delete(video);
+    };
+
     const activate = (video) => {
+      clearPending(video);
       if (video.dataset.lazyLoaded === '1') return;
       video.dataset.lazyLoaded = '1';
       video.muted = true;
@@ -834,21 +1416,34 @@
       else video.addEventListener('canplay', () => tryPlay(video), { once: true });
     };
 
+    const scheduleActivate = (video) => {
+      if (video.dataset.lazyLoaded === '1' || pendingActivations.has(video)) return;
+      if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        activate(video);
+        return;
+      }
+      const run = () => activate(video);
+      const timer = window.setTimeout(run, 1500);
+      heroVideo.addEventListener('playing', run, { once: true });
+      pendingActivations.set(video, () => {
+        window.clearTimeout(timer);
+        heroVideo.removeEventListener('playing', run);
+      });
+    };
+
     if (!('IntersectionObserver' in window)) {
-      videos.forEach(activate);
+      videos.forEach(scheduleActivate);
       return;
     }
 
-    // Start buffering 1.5 viewports ahead so playback is ready before the section enters view.
     const loadObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        activate(entry.target);
+        scheduleActivate(entry.target);
         loadObserver.unobserve(entry.target);
       });
     }, { rootMargin: '150% 0px' });
 
-    // Retry play once actually in the visible viewport (handles iOS Safari deferring offscreen autoplay).
     const playObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -871,92 +1466,14 @@
     });
   }
 
-  function setupOneShotMedia() {
-    const videos = $$('video[data-once-media]');
-    if (!videos.length) return;
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    videos.forEach((video) => {
-      const section = video.closest('.cartridge-section');
-      const core = video.closest('.cartridge-video-core, .teardown-film-core');
-      const returnFirstFrame = video.hasAttribute('data-return-first-frame');
-      let playedThisVisit = false;
-      let replayTimer;
-
-      const showResult = () => {
-        if (returnFirstFrame) {
-          video.pause();
-          video.currentTime = 0;
-          return;
-        }
-        core?.classList.add('is-complete');
-        section?.classList.add('is-complete');
-      };
-
-      const playOnce = (afterTransition = false) => {
-        clearTimeout(replayTimer);
-        video.pause();
-        video.currentTime = 0;
-        core?.classList.remove('is-complete');
-        section?.classList.remove('is-complete');
-
-        const start = () => {
-          const playback = video.play();
-          if (playback) playback.catch(showResult);
-        };
-
-        if (afterTransition) replayTimer = window.setTimeout(start, 460);
-        else start();
-      };
-
-      const prepare = () => {
-        section?.classList.add('motion-ready');
-        if (reduceMotion) {
-          showResult();
-          return;
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            // Rearm only after leaving the viewport, not while crossing the play threshold.
-            if (!entry.isIntersecting) {
-              video.pause();
-              playedThisVisit = false;
-              return;
-            }
-            if (entry.intersectionRatio >= 0.45 && !playedThisVisit) {
-              playedThisVisit = true;
-              playOnce();
-            }
-          });
-        }, { threshold: [0, 0.45] });
-
-        observer.observe(video);
-      };
-
-      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) prepare();
-      else video.addEventListener('loadedmetadata', prepare, { once: true });
-
-      video.addEventListener('ended', showResult);
-      video.addEventListener('error', showResult);
-      core?.addEventListener('click', () => playOnce());
-      core?.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        playOnce();
-      });
-    });
-  }
-
   function setupThermalScroll() {
     const stage = $('.thermal-stage');
     const detail = $('.thermal-detail', stage);
+    if (!stage || !detail) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
     const update = () => {
       frame = undefined;
-      // Measure the layout position, unaffected by the detail's animated transform.
       const center = stage.getBoundingClientRect().top + detail.offsetTop + detail.offsetHeight / 2;
       const progress = motion.matches ? 1 : Math.max(0, Math.min(1,
         (window.innerHeight * 0.85 - center) / (window.innerHeight * 0.35)));
@@ -974,18 +1491,17 @@
   function setupSapphireScroll() {
     const section = $('#sapphire');
     const image = $('.sapphire-light-image', section);
+    if (!section || !image) return;
     let frame;
     const update = () => {
       frame = undefined;
-      if (!image.naturalWidth) return;
+      const nw = image.naturalWidth || Number(image.getAttribute('width')) || 2000;
+      const nh = image.naturalHeight || Number(image.getAttribute('height')) || 1333;
       const rect = image.getBoundingClientRect();
-      const scale = Math.max(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+      const scale = Math.max(rect.width / nw, rect.height / nh);
       const positionY = parseFloat(getComputedStyle(image).objectPosition.split(' ')[1]) / 100;
-      // Center of the gemstone in the original 2000 x 1333 photo, not the section center.
-      const centerY = rect.top + (rect.height - image.naturalHeight * scale) * positionY + 574 * scale;
+      const centerY = rect.top + (rect.height - nh * scale) * positionY + 574 * scale;
       const position = centerY / window.innerHeight;
-      // Rises while the gemstone comes up from the bottom of the window (95% to 60%), holds as it crosses the middle (60% to 34%), and falls as it
-      // leaves at the top (34% to 4%).
       const smooth = (from, to, x) => { const k = Math.max(0, Math.min(1, (x - from) / (to - from))); return k * k * (3 - 2 * k); };
       const glow = Math.min(smooth(0.95, 0.6, position), smooth(0.04, 0.34, position));
       image.style.setProperty('--sapphire-glow', glow.toFixed(3));
@@ -997,8 +1513,6 @@
     schedule();
   }
 
-  // The pool of light on the glass face slides down as the chapter scrolls past the window and fades in and out at both ends (styles.css,
-  // ".glass-touch-light"). Reduced motion: no pool.
   function setupGlassTouchLight() {
     const section = $('#glass-touch');
     if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1007,7 +1521,6 @@
     const update = () => {
       frame = undefined;
       const rect = section.getBoundingClientRect();
-      // 0 when the chapter's top edge is at the bottom of the window, 1 when its bottom edge is at the top
       const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
       section.style.setProperty('--gy', `${(8 + progress * 84).toFixed(1)}%`);
       section.style.setProperty('--gl', (smooth(0.04, 0.26, progress) * (1 - smooth(0.74, 0.96, progress))).toFixed(3));
@@ -1023,6 +1536,7 @@
     const stage = $('.craft-story-stage', section);
     const hint = $('.craft-scroll-hint', section);
     const panels = $$('.craft-story-panel', section);
+    if (!section || !stage || !panels.length) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
     const update = () => {
@@ -1031,9 +1545,9 @@
       section.classList.toggle('is-scroll-story', enabled);
       const rect = section.getBoundingClientRect();
       const distance = rect.height - window.innerHeight;
-      const fraction = enabled ? Math.max(0, Math.min(1, -rect.top / distance)) : 0;
+      const fraction = enabled && distance > 0 ? Math.max(0, Math.min(1, -rect.top / distance)) : 0;
       const index = Math.min(panels.length - 1, Math.floor(fraction * panels.length));
-      hint.classList.toggle('is-finished', index === panels.length - 1);
+      hint?.classList.toggle('is-finished', index === panels.length - 1);
       stage.style.setProperty('--craft-sticky-top', `${window.innerHeight - stage.offsetHeight}px`);
       panels.forEach((panel, i) => {
         panel.classList.toggle('is-active', i === index);
@@ -1050,28 +1564,23 @@
     update();
   }
 
-  // Hero entrance order: eyebrow, title lines, lead, then the button and the figures together,
-  // so the whole sequence stays under 1.2s (the 70ms steps live in the stylesheet).
   function orderHeroEntrance() {
     const items = $$('.hero-section [data-enter]');
     items.forEach((el, index) => el.style.setProperty('--e', Math.min(index, items.length - 2)));
   }
 
-  // The figures light up left to right when the row comes into view, and again each time it comes back.
-  // Reduced motion needs no script: the stylesheet shows them lit.
   function setupFigures() {
     const row = $('#heroMetrics');
     if (!row || row.dataset.watched || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     row.dataset.watched = '1';
     let played = false, finished = 0, total = 0;
-    // When the last character has been scanned the row goes back to ordinary text, exactly as it was drawn before the sweep existed.
     row.addEventListener('animationend', (event) => {
       if (event.animationName === 'figure-scan' && ++finished >= total) row.classList.add('is-done');
     });
     const lightUp = () => {
       row.classList.remove('is-settled', 'is-lit', 'is-done');
-      row.style.setProperty('--ch-base', played ? '100ms' : ''); // first time: wait for the row's own entrance
-      void row.offsetWidth; // restart the CSS animation
+      row.style.setProperty('--ch-base', played ? '100ms' : '');
+      void row.offsetWidth;
       finished = 0;
       total = row.querySelectorAll('.ch').length;
       row.classList.add('is-lit');
@@ -1085,7 +1594,9 @@
     setUiText();
     renderNav();
     renderMetrics();
-    renderModules();
+    renderCartridgePillars();
+    renderTeardownCallouts();
+    renderSpecsModal();
     renderExperience();
     orderHeroEntrance();
     setupFigures();
@@ -1096,6 +1607,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     renderAll();
     setupControls();
+    setupSpecsModal();
+    setupLedMatrix();
     setupThermalScroll();
     setupSapphireScroll();
     setupGlassTouchLight();
@@ -1103,7 +1616,6 @@
     setupTeardownSequence();
     setupLoopingMedia();
     setupLazyVideos();
-    setupOneShotMedia();
     restoreInitialLocation();
   });
 })();

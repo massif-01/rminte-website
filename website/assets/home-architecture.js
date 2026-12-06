@@ -115,8 +115,8 @@ window.RMArchitecture = (() => {
     document.querySelectorAll('#networkGraph [aria-pressed=true]').forEach(button=>button.setAttribute('aria-pressed','false'));
   }
   const topics = [
+    {parts:['mcu','cuda','x86','ethernet','switch','nic-cuda','nic-x86'],routes:['management-network','cuda-network','x86-network']},
     {parts:['mcu','cuda','x86'],routes:[]},
-    {parts:['ethernet','switch','nic-cuda','nic-x86'],routes:['management-network','cuda-network','x86-network']},
     {parts:['mcu','config'],routes:['management-config']},
     {parts:['mcu','ethernet','switch'],routes:['management-spi','management-network']}
   ];
@@ -176,8 +176,8 @@ window.RMArchitecture = (() => {
     const t=Math.max(0,(now-focusAt)/1000);
     scenes.forEach(scene => {
       if(!scene.el.offsetParent) return;
-      if(focus>0) scene.packets.forEach(packet=>{ packet.style.opacity=0; });
-      if(focus===1) {
+      if(focus!==1) scene.packets.forEach(packet=>{ packet.style.opacity=0; });
+      if(focus===0) {
         [['management-network',false],['cuda-network',true],['x86-network',true]].forEach(([route,reverse],r) => {
           for(let j=0;j<2;j++) place(scene,r*2+j,route,(t*.3+j*.5+r*.2)%1,reverse,6);
         });

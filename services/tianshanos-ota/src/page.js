@@ -4,7 +4,7 @@ import { localeCodes, translations } from './translations.js';
 
 const site = 'https://rminte.com';
 const navigation = [
-  ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#engine'],
+  ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#cartridge'],
   ['cases', '/cases/'], ['guides', '/guides/'], ['downloads', '/downloads/'], ['about', '/about/']
 ];
 

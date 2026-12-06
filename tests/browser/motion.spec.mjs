@@ -7,13 +7,13 @@ test.use({video:'on'});
 if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
   test.describe(`home motion ${language} ${width}px`,()=>{
     test.use({viewport:{width,height:900},reducedMotion:'no-preference',hasTouch:width===390});
-    test('the hardware deep link clears the fixed header',async({page})=>{
+    test('the product deep link clears the fixed header',async({page})=>{
       await setup(page,language);
-      await page.goto(afterURL+(language==='en'?'/en':'/')+'?lang='+language+'#hardware',{waitUntil:'domcontentloaded'});
+      await page.goto(afterURL+(language==='en'?'/en':'/')+'?lang='+language+'#cartridge',{waitUntil:'domcontentloaded'});
       await page.evaluate(()=>document.fonts.ready);
-      await expect.poll(()=>page.locator('#hardware .chapter-label').evaluate(label=>{
-        const belowHeader=label.getBoundingClientRect().top-document.querySelector('.site-shell').getBoundingClientRect().bottom;
-        return belowHeader>=6&&belowHeader<=60;
+      await expect.poll(()=>page.locator('#cartridge h2').evaluate(heading=>{
+        const belowHeader=heading.getBoundingClientRect().top-document.querySelector('.site-shell').getBoundingClientRect().bottom;
+        return belowHeader>=6&&belowHeader<=120;
       })).toBe(true);
     });
     test('video, decomposition, light and all craft steps follow actual scrolling',async({page},testInfo)=>{
@@ -23,19 +23,31 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       // Observe a full second of actual playback before starting the scroll sequence.
       const initial=await video.evaluate(v=>v.currentTime);await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(initial+1);
       const section=page.locator('#teardown'),canvas=page.locator('.teardown-canvas');
+      const totalFrames=Number(await canvas.getAttribute('data-frame-count'))||32;
       const frames=[],images=[];
-      for(const fraction of [0,.5,1,0]) {
-        await section.evaluate((el,f)=>scrollTo({top:scrollY+el.getBoundingClientRect().top+(el.offsetHeight-innerHeight)*f,behavior:'instant'}),fraction);
-        let observedFrame;
-        const readFrame=async()=>observedFrame=Number(await canvas.getAttribute('data-current-frame'));
-        if(fraction===.5)await expect.poll(async()=>Math.abs(await readFrame()-60.5),{timeout:20000}).toBeLessThan(1);
-        else await expect.poll(readFrame,{timeout:20000}).toBe(fraction===0?1:120);
-        frames.push(observedFrame);
-        const image=await page.screenshot();images.push(createHash('sha256').update(image).digest('hex'));
-        await testInfo.attach('teardown '+fraction,{body:image,contentType:'image/png'});
+      if(width>900) {
+        const callouts=page.locator('#teardownCallouts');
+        for(const [fraction,expectedGroup] of [[0,'0'],[.17,'0'],[.45,'1'],[.67,'2'],[.90,'3'],[0,'0']]) {
+          await section.evaluate((el,f)=>scrollTo({top:scrollY+el.getBoundingClientRect().top+(el.offsetHeight-innerHeight)*f,behavior:'instant'}),fraction);
+          let observedFrame;
+          const readFrame=async()=>observedFrame=Number(await canvas.getAttribute('data-current-frame'));
+          if(fraction===0)await expect.poll(readFrame,{timeout:20000}).toBe(1);
+          else if(fraction===.17)await expect.poll(async()=>await readFrame(),{timeout:20000}).toBeGreaterThan(10);
+          else await expect.poll(readFrame,{timeout:20000}).toBe(totalFrames);
+          await expect(callouts).toHaveAttribute('data-active-group',expectedGroup);
+          frames.push(observedFrame);
+          const image=await page.screenshot();images.push(createHash('sha256').update(image).digest('hex'));
+          await testInfo.attach('teardown '+fraction,{body:image,contentType:'image/png'});
+        }
+        expect(frames[0]).toBeLessThan(frames[1]);expect(frames[1]).toBeLessThan(frames[2]);expect(frames[5]).toBe(frames[0]);
+        expect(images[0]).not.toBe(images[1]);expect(images[2]).not.toBe(images[3]);expect(images[3]).not.toBe(images[4]);
+      } else {
+        await section.scrollIntoViewIfNeeded();
+        await expect.poll(async()=>Number(await canvas.getAttribute('data-current-frame')),{timeout:20000}).toBe(totalFrames);
+        await expect(page.locator('#teardownLegend li')).toHaveCount(5);
+        await expect(page.locator('#teardownLegend')).toBeVisible();
+        frames.push(totalFrames);
       }
-      expect(frames[0]).toBeLessThan(frames[1]);expect(frames[1]).toBeLessThan(frames[2]);expect(frames[3]).toBe(frames[0]);
-      expect(images[0]).not.toBe(images[1]);expect(images[1]).not.toBe(images[2]);
       const light=page.locator('.sapphire-light-image');await light.scrollIntoViewIfNeeded();await light.evaluate(e=>e.decode());
       const values=[];
       for(const viewportFraction of [.95,.5,.03,.5]) {
@@ -60,6 +72,11 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       await expect(page.locator('.footer-contact')).toBeVisible();
       await page.emulateMedia({reducedMotion:'reduce'});
       await expect(page.locator('#craft')).not.toHaveClass(/is-scroll-story/);
+      await expect(page.locator('#led-matrix')).not.toHaveClass(/is-scroll-led/);
+      await expect(page.locator('#ledStageLayer')).not.toHaveAttribute('inert');
+      await expect(page.locator('#teardown')).not.toHaveClass(/is-scroll-teardown/);
+      await expect(page.locator('#teardownSteps')).toHaveAttribute('inert');
+      await expect.poll(async()=>Number(await canvas.getAttribute('data-current-frame')),{timeout:10000}).toBe(totalFrames);
       for(const panel of await page.locator('.craft-story-panel').all())await expect(panel).not.toHaveAttribute('aria-hidden','true');
       for(const text of await page.locator('.craft-story-text').all())await expect(text).toHaveCSS('visibility','visible');
       expect(audit.problems).toEqual([]);
