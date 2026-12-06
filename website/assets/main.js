@@ -926,6 +926,8 @@
     let held = 0;
     let pastSection = false;
     let prefetchStarted = false;
+    let warmupCleanup = null;
+    let currentStaticMode = null;
     let activeDecodes = 0;
     let targetFrame = 0;
     let displayedFrame = 0;
@@ -1116,35 +1118,49 @@
       for (let offset = -8; offset <= 10; offset += 1) queueFrame(index + offset, true);
     };
 
-    // Warm compressed Alpha WebP blobs (~2.5 MB total) once hero video starts playing
+    const cancelWarmupSchedule = () => {
+      if (!warmupCleanup) return;
+      warmupCleanup();
+      warmupCleanup = null;
+    };
+
+    // Warm compressed Alpha WebP blobs (~2.6 MB total) once hero video starts playing
     const startCacheWarmup = () => {
-      if (prefetchStarted || window.location.protocol === 'file:' || !('fetch' in window)) return;
+      cancelWarmupSchedule();
+      if (prefetchStarted || isStaticExploded() || window.location.protocol === 'file:' || !('fetch' in window)) return;
       if (navigator.connection?.saveData) return;
       prefetchStarted = true;
       let cursor = 0;
       const pumpPrefetch = async () => {
-        while (cursor < frameCount) {
+        while (cursor < frameCount && !isStaticExploded()) {
           const index = cursor++;
           if (frameBlobs[index] || failed.has(index)) continue;
           try { await fetchFrameBlob(index); } catch {}
         }
+        if (cursor < frameCount) prefetchStarted = false;
       };
       pumpPrefetch();
       pumpPrefetch();
     };
 
     const scheduleCacheWarmup = () => {
-      if (isStaticExploded()) return;
+      if (prefetchStarted || warmupCleanup || isStaticExploded()) return;
+      const runWarmup = () => {
+        warmupCleanup = null;
+        if (!isStaticExploded()) startCacheWarmup();
+      };
       const heroVideo = $('.hero-video');
       if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-        window.setTimeout(() => { if (!isStaticExploded()) startCacheWarmup(); }, 400);
+        const timer = window.setTimeout(runWarmup, 400);
+        warmupCleanup = () => window.clearTimeout(timer);
         return;
       }
-      const fallbackTimer = window.setTimeout(() => { if (!isStaticExploded()) startCacheWarmup(); }, 1500);
-      heroVideo.addEventListener('playing', () => {
+      const fallbackTimer = window.setTimeout(runWarmup, 1500);
+      heroVideo.addEventListener('playing', runWarmup, { once: true });
+      warmupCleanup = () => {
         window.clearTimeout(fallbackTimer);
-        if (!isStaticExploded()) startCacheWarmup();
-      }, { once: true });
+        heroVideo.removeEventListener('playing', runWarmup);
+      };
     };
 
     const setActiveGroup = (group, forceSync = false) => {
@@ -1167,11 +1183,13 @@
       }
     };
 
-    const updateTargetFrame = () => {
-      const staticMode = isStaticExploded();
+    const syncMode = (staticMode) => {
+      if (staticMode === currentStaticMode) return false;
+      currentStaticMode = staticMode;
       section.classList.toggle('is-scroll-teardown', !staticMode);
 
       if (staticMode) {
+        cancelWarmupSchedule();
         stopAnimation();
         const lastIndex = frameCount - 1;
         targetFrame = lastIndex;
@@ -1190,22 +1208,45 @@
         } else {
           queueFrame(lastIndex, true);
         }
+        return true;
+      }
+
+      setActiveGroup(0, true);
+      scheduleCacheWarmup();
+      return true;
+    };
+
+    const updateTargetFrame = () => {
+      const staticMode = isStaticExploded();
+      const modeChanged = syncMode(staticMode);
+
+      if (staticMode) {
+        const lastIndex = frameCount - 1;
+        if (!modeChanged && frames[lastIndex]) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+          const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+          if (renderedFrame !== lastIndex || canvas.width !== width || canvas.height !== height) {
+            renderFrame(lastIndex);
+          }
+        }
         updatePending = false;
         return;
       }
 
-      startCacheWarmup();
       const scrollRange = section.offsetHeight - window.innerHeight;
       const rect = section.getBoundingClientRect();
       const progress = scrollRange > 0
         ? Math.min(1, Math.max(0, -rect.top / scrollRange))
         : 0;
+      const approachingSection = rect.top < window.innerHeight * 2 && rect.bottom > -window.innerHeight * 1.5;
       setTeardownActive(rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1);
       pastSection = rect.bottom < -window.innerHeight * 1.5;
 
       // Beat 0 (0..0.34): smooth hardware explosion; Beats 1..3 (0.34..1.0): progressive 3-group callout reveal
       const unfoldProgress = Math.min(1, progress / 0.34);
       targetFrame = unfoldProgress * (frameCount - 1);
+      if (modeChanged) displayedFrame = targetFrame;
       if (progress) canvas.dataset.progress = progress.toFixed(3);
 
       if (progress < 0.34) setActiveGroup(0);
@@ -1214,7 +1255,12 @@
       else setActiveGroup(3);
 
       trimFrames();
-      if (!pastSection) loadAround(Math.round(targetFrame));
+      if (approachingSection) {
+        loadAround(Math.round(targetFrame));
+        if (!prefetchStarted) startCacheWarmup();
+      } else if (!pastSection && (renderedFrame < 0 || modeChanged)) {
+        queueFrame(Math.round(targetFrame), true);
+      }
       startAnimation();
       updatePending = false;
     };
@@ -1249,22 +1295,10 @@
       requestAnimationFrame(updateTargetFrame);
     };
 
-    if (isStaticExploded()) {
-      const lastIndex = frameCount - 1;
-      targetFrame = lastIndex;
-      displayedFrame = lastIndex;
-      queueFrame(lastIndex, true);
-    } else {
-      queueFrame(0, true);
-      loadAround(0);
-    }
-    setActiveGroup(0, true);
-    scheduleCacheWarmup();
-
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
     motion.addEventListener('change', requestUpdate);
-    requestUpdate();
+    updateTargetFrame();
   }
 
   function setPageInert(inert) {
