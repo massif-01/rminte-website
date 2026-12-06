@@ -218,7 +218,7 @@
     "sources": [
       "assets/site-data.js.nav.0.1",
       "models/index.html:44",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:78",
       "gallery/index.html:102",
       "downloads/index.html:81",
@@ -253,7 +253,7 @@
     "sources": [
       "assets/site-data.js.nav.1.1",
       "models/index.html:45",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:79",
       "gallery/index.html:103",
       "downloads/index.html:82",
@@ -288,7 +288,7 @@
     "sources": [
       "assets/site-data.js.nav.2.1",
       "models/index.html:46",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:80",
       "gallery/index.html:104",
       "downloads/index.html:83",
@@ -323,7 +323,7 @@
     "sources": [
       "assets/site-data.js.nav.3.1",
       "models/index.html:47",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:81",
       "gallery/index.html:105",
       "downloads/index.html:84",
@@ -348,7 +348,7 @@
       "guides/care.html:100",
       "cases/index.html:65",
       "cases/index.html:90",
-      "cases/index.html:183",
+      "cases/index.html:187",
       "scripts/build-guides.mjs:456",
       "scripts/build-guides.mjs:480"
     ],
@@ -362,7 +362,7 @@
     "sources": [
       "assets/site-data.js.nav.4.1",
       "models/index.html:48",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:82",
       "gallery/index.html:106",
       "downloads/index.html:85",
@@ -397,7 +397,7 @@
     "sources": [
       "assets/site-data.js.nav.5.1",
       "models/index.html:49",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:83",
       "gallery/index.html:107",
       "downloads/index.html:86",
@@ -432,7 +432,7 @@
     "sources": [
       "assets/site-data.js.nav.6.1",
       "models/index.html:50",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:84",
       "gallery/index.html:108",
       "downloads/index.html:87",
@@ -709,7 +709,7 @@
     "en": "Single-model entry · Front-end pipeline node",
     "sources": [
       "assets/site-data.js.specs.tiers.0.tagline",
-      "index.html:508"
+      "index.html:505"
     ]
   },
   {
@@ -760,7 +760,7 @@
     "en": "Multi-model office suite · Desktop workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.1.tagline",
-      "index.html:515"
+      "index.html:512"
     ]
   },
   {
@@ -807,7 +807,7 @@
     "en": "Native FP4 acceleration · High-concurrency workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.2.tagline",
-      "index.html:522"
+      "index.html:519"
     ]
   },
   {
@@ -843,7 +843,7 @@
     "en": "Large-model & multimodal flagship",
     "sources": [
       "assets/site-data.js.specs.tiers.3.tagline",
-      "index.html:529"
+      "index.html:526"
     ]
   },
   {
@@ -1015,19 +1015,19 @@
     "sources": [
       "assets/site-data.js.ui.closeMenu",
       "index.html:117",
-      "index.html:568",
+      "index.html:565",
       "models/index.html:239",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:99",
       "gallery/index.html:189",
       "downloads/index.html:102",
       "downloads/index.html:554",
-      "downloads/index.html:592",
+      "downloads/index.html:596",
       "about/index.html:94",
       "about/index.html:246",
       "guides/index.html:99",
       "guides/index.html:282",
-      "guides/index.html:315",
+      "guides/index.html:319",
       "guides/admin.html:97",
       "guides/admin.html:1901",
       "guides/root.html:97",
@@ -1044,8 +1044,8 @@
       "guides/care.html:490",
       "cases/index.html:83",
       "cases/index.html:150",
-      "cases/index.html:183",
-      "cases/index.html:185",
+      "cases/index.html:187",
+      "cases/index.html:189",
       "scripts/build-guides.mjs:474",
       "assets/i18n-ui.json"
     ]
@@ -1079,13 +1079,6 @@
     ]
   },
   {
-    "zh": "四档配置，同一套整机标准",
-    "en": "Four tiers. One uncompromising standard.",
-    "sources": [
-      "assets/site-data.js.ui.specsTitle"
-    ]
-  },
-  {
     "zh": "RM-01 · 型号与规格",
     "en": "RM-01 · MODELS & SPECS",
     "sources": [
@@ -1097,7 +1090,7 @@
     "en": "Close specifications",
     "sources": [
       "assets/site-data.js.ui.specsClose",
-      "index.html:499"
+      "index.html:496"
     ]
   },
   {
@@ -2919,7 +2912,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:604"
+      "downloads/index.html:608"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -3140,7 +3133,7 @@
     "en": "Please sign in first to download dealer resources.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.message",
-      "downloads/index.html:605"
+      "downloads/index.html:609"
     ]
   },
   {
@@ -3148,7 +3141,7 @@
     "en": "Head to the Application Cases page and sign in with your RMinte account.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:611"
+      "downloads/index.html:615"
     ]
   },
   {
@@ -3369,7 +3362,7 @@
     "en": "Mobile navigation",
     "sources": [
       "index.html:119",
-      "models/index.html:272",
+      "models/index.html:276",
       "gallery/index.html:101",
       "downloads/index.html:104",
       "about/index.html:96",
@@ -3506,28 +3499,28 @@
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:547"
+      "index.html:544"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:550"
+      "index.html:547"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:552"
+      "index.html:549"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:554"
+      "index.html:551"
     ]
   },
   {
@@ -4012,7 +4005,7 @@
     "zh": "导航菜单",
     "en": "Navigation menu",
     "sources": [
-      "models/index.html:272",
+      "models/index.html:276",
       "assets/i18n-ui.json"
     ]
   },
@@ -4141,7 +4134,7 @@
     "en": "Download center",
     "sources": [
       "downloads/index.html:118",
-      "downloads/index.html:590"
+      "downloads/index.html:594"
     ]
   },
   {
@@ -4642,21 +4635,21 @@
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:607"
+      "downloads/index.html:611"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:613"
+      "downloads/index.html:617"
     ]
   },
   {
     "zh": "前往案例登录",
     "en": "Go to sign in",
     "sources": [
-      "downloads/index.html:615"
+      "downloads/index.html:619"
     ]
   },
   {
@@ -5103,35 +5096,35 @@
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:316"
+      "guides/index.html:320"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:317"
+      "guides/index.html:321"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:318"
+      "guides/index.html:322"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:370"
+      "guides/index.html:374"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:372"
+      "guides/index.html:376"
     ]
   },
   {
