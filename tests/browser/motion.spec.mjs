@@ -42,11 +42,27 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
         expect(frames[0]).toBeLessThan(frames[1]);expect(frames[1]).toBeLessThan(frames[2]);expect(frames[5]).toBe(frames[0]);
         expect(images[0]).not.toBe(images[1]);expect(images[2]).not.toBe(images[3]);expect(images[3]).not.toBe(images[4]);
       } else {
-        await section.scrollIntoViewIfNeeded();
-        await expect.poll(async()=>Number(await canvas.getAttribute('data-current-frame')),{timeout:20000}).toBe(totalFrames);
+        const core=page.locator('.teardown-film-core'),callouts=page.locator('#teardownCallouts');
+        await expect(section).toHaveClass(/is-compact-unfold/);
+        for(const [topRatio,expectStage] of [[.86,'closed'],[.52,'mid'],[.20,'open']]) {
+          await core.evaluate((el,r)=>scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*r,behavior:'instant'}),topRatio);
+          let observedFrame;
+          const readFrame=async()=>observedFrame=Number(await canvas.getAttribute('data-current-frame'));
+          if(expectStage==='closed') {
+            await expect.poll(readFrame,{timeout:20000}).toBe(1);
+            await expect(callouts).not.toHaveClass(/is-pins-visible/);
+          } else if(expectStage==='mid') {
+            await expect.poll(async()=>{const f=await readFrame();return f>8&&f<totalFrames;},{timeout:20000}).toBe(true);
+            await expect(callouts).not.toHaveClass(/is-pins-visible/);
+          } else {
+            await expect.poll(readFrame,{timeout:20000}).toBe(totalFrames);
+            await expect(callouts).toHaveClass(/is-pins-visible/);
+          }
+          frames.push(observedFrame);
+        }
+        expect(frames[0]).toBeLessThan(frames[1]);expect(frames[1]).toBeLessThan(frames[2]);
         await expect(page.locator('#teardownLegend li')).toHaveCount(5);
         await expect(page.locator('#teardownLegend')).toBeVisible();
-        frames.push(totalFrames);
       }
       const light=page.locator('.sapphire-light-image');await light.scrollIntoViewIfNeeded();await light.evaluate(e=>e.decode());
       const values=[];
@@ -75,6 +91,7 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       await expect(page.locator('#led-matrix')).not.toHaveClass(/is-scroll-led/);
       await expect(page.locator('#ledStageLayer')).not.toHaveAttribute('inert');
       await expect(page.locator('#teardown')).not.toHaveClass(/is-scroll-teardown/);
+      await expect(page.locator('#teardown')).not.toHaveClass(/is-compact-unfold/);
       await expect(page.locator('#teardownSteps')).toHaveAttribute('inert');
       await expect.poll(async()=>Number(await canvas.getAttribute('data-current-frame')),{timeout:10000}).toBe(totalFrames);
       for(const panel of await page.locator('.craft-story-panel').all())await expect(panel).not.toHaveAttribute('aria-hidden','true');

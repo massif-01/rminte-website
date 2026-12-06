@@ -929,7 +929,7 @@
     let pastSection = false;
     let prefetchStarted = false;
     let warmupCleanup = null;
-    let currentStaticMode = null;
+    let currentMode = null;
     let activeDecodes = 0;
     let targetFrame = 0;
     let displayedFrame = 0;
@@ -938,8 +938,13 @@
     let animationFrameId = 0;
     let updatePending = false;
     let teardownActive = false;
+    const filmCore = $('.teardown-film-core', section) || canvas;
     const fallbackImg = $('.teardown-fallback', section);
-    const isStaticExploded = () => motion.matches || window.innerWidth <= 900 || window.innerHeight < 640;
+    const getMode = () => {
+      if (motion.matches) return 'reduced';
+      return window.innerWidth > 900 && window.innerHeight >= 640 ? 'pinned' : 'compact';
+    };
+    const isReduced = () => getMode() === 'reduced';
 
     const stopAnimation = () => {
       if (animationFrameId) {
@@ -1026,7 +1031,7 @@
     const renderFrame = (index) => {
       const image = frames[index];
       if (!image) {
-        if (isStaticExploded()) return;
+        if (isReduced()) return;
         const nearest = nearestLoadedFrame(index);
         if (nearest >= 0 && nearest !== renderedFrame) renderFrame(nearest);
         return;
@@ -1034,6 +1039,9 @@
       drawFrame(image);
       renderedFrame = index;
       canvas.dataset.currentFrame = String(index + 1);
+      if (currentMode === 'compact' && calloutsRoot) {
+        calloutsRoot.classList.toggle('is-pins-visible', index >= frameCount - 2 && targetFrame >= (frameCount - 1) * 0.92);
+      }
     };
 
     const decodeWithImageElement = (index) => new Promise((resolve, reject) => {
@@ -1044,7 +1052,7 @@
       image.src = frameSrc(index);
     });
 
-    const isKept = (index) => isStaticExploded()
+    const isKept = (index) => isReduced()
       ? index === frameCount - 1
       : (!pastSection && Math.abs(index - Math.round(targetFrame)) <= keepFrames);
 
@@ -1083,7 +1091,7 @@
         frames[index] = image;
         held += 1;
         canvas.dataset.decodedFrames = String(held);
-        if (isStaticExploded()) {
+        if (isReduced()) {
           if (index === frameCount - 1) {
             stopAnimation();
             displayedFrame = index;
@@ -1129,12 +1137,12 @@
     // Warm compressed Alpha WebP blobs (~2.6 MB total) once hero video starts playing
     const startCacheWarmup = () => {
       cancelWarmupSchedule();
-      if (prefetchStarted || isStaticExploded() || window.location.protocol === 'file:' || !('fetch' in window)) return;
+      if (prefetchStarted || isReduced() || window.location.protocol === 'file:' || !('fetch' in window)) return;
       if (navigator.connection?.saveData) return;
       prefetchStarted = true;
       let cursor = 0;
       const pumpPrefetch = async () => {
-        while (cursor < frameCount && !isStaticExploded()) {
+        while (cursor < frameCount && !isReduced()) {
           const index = cursor++;
           if (frameBlobs[index] || failed.has(index)) continue;
           try { await fetchFrameBlob(index); } catch {}
@@ -1146,10 +1154,10 @@
     };
 
     const scheduleCacheWarmup = () => {
-      if (prefetchStarted || warmupCleanup || isStaticExploded()) return;
+      if (prefetchStarted || warmupCleanup || isReduced()) return;
       const runWarmup = () => {
         warmupCleanup = null;
-        if (!isStaticExploded()) startCacheWarmup();
+        if (!isReduced()) startCacheWarmup();
       };
       const heroVideo = $('.hero-video');
       if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
@@ -1172,7 +1180,7 @@
       if (!changed && !forceSync) return;
       calloutsRoot.dataset.activeGroup = value;
       if (stepsRoot) {
-        const stepsVisible = !isStaticExploded() && group > 0;
+        const stepsVisible = getMode() === 'pinned' && group > 0;
         stepsRoot.classList.toggle('is-visible', stepsVisible);
         stepsRoot.inert = !stepsVisible;
         if (stepsVisible) stepsRoot.removeAttribute('aria-hidden');
@@ -1185,12 +1193,14 @@
       }
     };
 
-    const syncMode = (staticMode) => {
-      if (staticMode === currentStaticMode) return false;
-      currentStaticMode = staticMode;
-      section.classList.toggle('is-scroll-teardown', !staticMode);
+    const syncMode = (mode) => {
+      if (mode === currentMode) return false;
+      currentMode = mode;
+      section.classList.toggle('is-scroll-teardown', mode === 'pinned');
+      section.classList.toggle('is-compact-unfold', mode === 'compact');
+      if (mode !== 'compact') calloutsRoot?.classList.remove('is-pins-visible');
 
-      if (staticMode) {
+      if (mode === 'reduced') {
         cancelWarmupSchedule();
         stopAnimation();
         const lastIndex = frameCount - 1;
@@ -1219,10 +1229,10 @@
     };
 
     const updateTargetFrame = () => {
-      const staticMode = isStaticExploded();
-      const modeChanged = syncMode(staticMode);
+      const mode = getMode();
+      const modeChanged = syncMode(mode);
 
-      if (staticMode) {
+      if (mode === 'reduced') {
         const lastIndex = frameCount - 1;
         if (!modeChanged && frames[lastIndex]) {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1236,25 +1246,40 @@
         return;
       }
 
-      const scrollRange = section.offsetHeight - window.innerHeight;
       const rect = section.getBoundingClientRect();
-      const progress = scrollRange > 0
-        ? Math.min(1, Math.max(0, -rect.top / scrollRange))
-        : 0;
       const approachingSection = rect.top < window.innerHeight * 2 && rect.bottom > -window.innerHeight * 1.5;
-      setTeardownActive(rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1);
       pastSection = rect.bottom < -window.innerHeight * 1.5;
+      let progress = 0;
 
-      // Beat 0 (0..0.34): smooth hardware explosion; Beats 1..3 (0.34..1.0): progressive 3-group callout reveal
-      const unfoldProgress = Math.min(1, progress / 0.34);
-      targetFrame = unfoldProgress * (frameCount - 1);
+      if (mode === 'pinned') {
+        const scrollRange = section.offsetHeight - window.innerHeight;
+        progress = scrollRange > 0
+          ? Math.min(1, Math.max(0, -rect.top / scrollRange))
+          : 0;
+        setTeardownActive(rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1);
+
+        // Beat 0 (0..0.34): smooth hardware explosion; Beats 1..3 (0.34..1.0): progressive 3-group callout reveal
+        const unfoldProgress = Math.min(1, progress / 0.34);
+        targetFrame = unfoldProgress * (frameCount - 1);
+
+        if (progress < 0.34) setActiveGroup(0);
+        else if (progress < 0.56) setActiveGroup(1);
+        else if (progress < 0.78) setActiveGroup(2);
+        else setActiveGroup(3);
+      } else {
+        setTeardownActive(false);
+        const coreRect = filmCore.getBoundingClientRect();
+        const startTop = window.innerHeight * 0.82;
+        const endTop = window.innerHeight * 0.24;
+        const span = Math.max(1, startTop - endTop);
+        progress = Math.min(1, Math.max(0, (startTop - coreRect.top) / span));
+        targetFrame = progress * (frameCount - 1);
+        if (progress < 0.92) calloutsRoot?.classList.remove('is-pins-visible');
+        setActiveGroup(0);
+      }
+
       if (modeChanged) displayedFrame = targetFrame;
-      if (progress) canvas.dataset.progress = progress.toFixed(3);
-
-      if (progress < 0.34) setActiveGroup(0);
-      else if (progress < 0.56) setActiveGroup(1);
-      else if (progress < 0.78) setActiveGroup(2);
-      else setActiveGroup(3);
+      canvas.dataset.progress = progress.toFixed(3);
 
       trimFrames();
       if (approachingSection) {
@@ -1269,7 +1294,7 @@
 
     const animate = () => {
       animationFrameId = 0;
-      if (isStaticExploded()) {
+      if (isReduced()) {
         animationRunning = false;
         return;
       }
@@ -1286,7 +1311,7 @@
     };
 
     const startAnimation = () => {
-      if (animationRunning || isStaticExploded()) return;
+      if (animationRunning || isReduced()) return;
       animationRunning = true;
       animationFrameId = window.requestAnimationFrame(animate);
     };
