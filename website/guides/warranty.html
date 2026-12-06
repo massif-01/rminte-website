@@ -14,11 +14,11 @@
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=media-opt-1">
+  <link rel="stylesheet" href="../assets/styles.css?v=narrative-20261206">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261201">
   <script>
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'narrative-20261206' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -26,7 +26,7 @@
         if (l) c.fonts(l);
         return l;
       };
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=support-20261201', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=narrative-20261206', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -38,7 +38,7 @@
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
-  <script src="../assets/site-data.js?v=support-20261201" defer></script>
+  <script src="../assets/site-data.js?v=narrative-20261206" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
   <script src="../assets/support-motion.js?v=support-1" defer></script>
@@ -47,11 +47,18 @@
   <title data-zh="RM-01 保修与维修服务 | 支持 | RMinte" data-en="RM-01 Warranty &amp; Repair | Support | RMinte">RM-01 保修与维修服务 | 支持 | RMinte</title>
   <meta name="description" content="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-i18n-attr="content" data-zh="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-en="Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support.">
   <link rel="canonical" href="https://rminte.com/guides/warranty">
+  <meta property="og:site_name" content="RMinte">
   <meta property="og:title" content="RM-01 保修与维修服务 | 支持 | RMinte" data-i18n-attr="content" data-zh="RM-01 保修与维修服务 | 支持 | RMinte" data-en="RM-01 Warranty &amp; Repair | Support | RMinte">
   <meta property="og:description" content="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-i18n-attr="content" data-zh="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-en="Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rminte.com/guides/warranty">
   <meta property="og:image" content="https://rminte.com/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RM-01 保修与维修服务 | 支持 | RMinte" data-i18n-attr="content" data-zh="RM-01 保修与维修服务 | 支持 | RMinte" data-en="RM-01 Warranty &amp; Repair | Support | RMinte">
+  <meta name="twitter:description" content="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-i18n-attr="content" data-zh="查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。" data-en="Review RM-01 one-year limited commercial hardware warranty, authorized-dealer and cross-border RMA procedures, data handling commitments, and regional repair support.">
+  <meta name="twitter:image" content="https://rminte.com/assets/images/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/guides/warranty#webpage","url":"https://rminte.com/guides/warranty","isPartOf":{"@id":"https://rminte.com/#website"}}]}</script>
   <!-- /SEO -->
 </head>
@@ -65,7 +72,7 @@
     <nav class="nav-island" data-bevel aria-label="页面导航" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation">
       <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-      <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+      <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
       <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
       <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
@@ -89,7 +96,7 @@
       <nav class="mobile-links" aria-label="移动导航" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation">
         <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-        <a href="../index.html#engine" data-guide-text data-zh="产品" data-en="Product">产品</a>
+        <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
         <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
         <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>

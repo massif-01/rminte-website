@@ -14,11 +14,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png?v=20261009"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg?v=20261009">
   <link rel="preload" href="assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="assets/images/hero-bg-poster.jpg" as="image" fetchpriority="high">
   <meta name="theme-color" content="#000000">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261201' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'narrative-20261206' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -29,7 +31,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=support-20261201', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=narrative-20261206', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -45,9 +47,11 @@
     (function () {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (window.location.hash === '#product') {
-        history.replaceState(null, '', window.location.pathname + window.location.search + '#engine');
+        history.replaceState(null, '', window.location.pathname + window.location.search + '#cartridge');
+      } else if (window.location.hash === '#hardware') {
+        history.replaceState(null, '', window.location.pathname + window.location.search + '#teardown');
       }
-      const sectionLinks = new Set(['#hero', '#engine', '#tianshanos', '#hardware', '#teardown', '#thermal', '#sapphire', '#glass-touch', '#craft']);
+      const sectionLinks = new Set(['#hero', '#cartridge', '#agent-terminal', '#tianshanos', '#led-matrix', '#teardown', '#thermal', '#tti', '#engine', '#sapphire', '#glass-touch', '#craft']);
       if (window.location.hash && !sectionLinks.has(window.location.hash)) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
@@ -55,14 +59,13 @@
   </script>
   <script src="assets/motion.js?v=stage2-2" defer=""></script>
   <script src="assets/input-mode.js?v=input-2" defer=""></script>
-  <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=media-opt-1">
+  <link rel="stylesheet" href="assets/styles.css?v=narrative-20261206">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=support-20261201" defer=""></script>
-  <script src="assets/home-architecture.js?v=motion-d9-1" defer=""></script>
+  <script src="assets/site-data.js?v=narrative-20261206" defer=""></script>
+  <script src="assets/home-architecture.js?v=narrative-20261206" defer=""></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer=""></script>
-  <script src="assets/main.js?v=media-opt-1" defer=""></script>
+  <script src="assets/main.js?v=narrative-20261206" defer=""></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
   <script src="assets/footer.js?v=copy-20261125" defer=""></script>
   <script src="assets/nav-glide.js?v=glide-1" defer=""></script>
@@ -72,14 +75,21 @@
 
   <!-- SEO: generated by scripts/seo.mjs; edit scripts/seo-metadata.json -->
   <title data-zh="RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte" data-en="RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte">RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte</title>
-  <meta name="description" content="RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device." data-i18n-attr="content" data-zh="RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。" data-en="RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device.">
+  <meta name="description" content="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS." data-i18n-attr="content" data-zh="RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。" data-en="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.">
   <link rel="canonical" href="https://rminte.com/en">
+  <meta property="og:site_name" content="RMinte">
   <meta property="og:title" content="RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte" data-i18n-attr="content" data-zh="RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte" data-en="RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte">
-  <meta property="og:description" content="RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device." data-i18n-attr="content" data-zh="RM-01 是一款为本地大模型推理与 AI Agent 部署打造的便携 AI 超算，将独立推理算力、应用运行环境与整机系统管理融于一体。" data-en="RM-01 is a portable AI supercomputer built for local LLM inference and AI agent deployment, uniting dedicated inference compute, an application runtime, and system-wide orchestration in one device.">
+  <meta property="og:description" content="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS." data-i18n-attr="content" data-zh="RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。" data-en="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rminte.com/en">
   <meta property="og:image" content="https://rminte.com/assets/images/og-cover.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/en#webpage","url":"https://rminte.com/en","isPartOf":{"@id":"https://rminte.com/#website"}},{"@type":"Organization","@id":"https://rminte.com/#organization","name":"RMinte","legalName":"泛灵（成都）人工智能科技有限公司","url":"https://rminte.com/","logo":"https://rminte.com/assets/images/favicon.png"},{"@type":"WebSite","@id":"https://rminte.com/#website","name":"RMinte","url":"https://rminte.com/","publisher":{"@id":"https://rminte.com/#organization"}},{"@type":"Product","@id":"https://rminte.com/#rm-01","name":"RM-01","url":"https://rminte.com/en","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"},"manufacturer":{"@id":"https://rminte.com/#organization"}}]}</script>
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte" data-i18n-attr="content" data-zh="RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte" data-en="RM-01 Portable AI Supercomputer | Local LLM Inference &amp; AI Agents | RMinte">
+  <meta name="twitter:description" content="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS." data-i18n-attr="content" data-zh="RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。" data-en="RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.">
+  <meta name="twitter:image" content="https://rminte.com/assets/images/og-cover.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://rminte.com/en#webpage","url":"https://rminte.com/en","isPartOf":{"@id":"https://rminte.com/#website"}},{"@type":"Organization","@id":"https://rminte.com/#organization","name":"RMinte","legalName":"泛灵（成都）人工智能科技有限公司","url":"https://rminte.com/","logo":"https://rminte.com/assets/images/favicon.png"},{"@type":"WebSite","@id":"https://rminte.com/#website","name":"RMinte","url":"https://rminte.com/","publisher":{"@id":"https://rminte.com/#organization"}},{"@type":"ProductGroup","@id":"https://rminte.com/#rm-01","name":"RM-01","description":"RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.","url":"https://rminte.com/en","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"},"manufacturer":{"@id":"https://rminte.com/#organization"},"productGroupID":"RM-01","variesBy":["https://schema.org/memoryRequirements"],"hasVariant":[{"@type":"Product","name":"RM-01 Core","model":"RM-01 Core","description":"32 GB VRAM · 275 TOPS INT8 · Intel x86 4C/4T application computer","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"}},{"@type":"Product","name":"RM-01 Plus","model":"RM-01 Plus","description":"64 GB VRAM · 275 TOPS INT8 · Intel x86 8C/8T application computer","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"}},{"@type":"Product","name":"RM-01 Pro","model":"RM-01 Pro","description":"64 GB VRAM · 1200 TFLOPS FP4 · Intel x86 8C/8T application computer","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"}},{"@type":"Product","name":"RM-01 Prime","model":"RM-01 Prime","description":"128 GB VRAM · 2070 TFLOPS FP4 · Intel x86 8C/8T application computer","image":"https://rminte.com/assets/images/og-cover.jpg","brand":{"@type":"Brand","name":"RMinte"}}]}]}</script>
   <!-- /SEO -->
 </head>
 <body class="home-body">
@@ -89,7 +99,7 @@
     <a class="brand-mark" href="#hero" aria-label="RMinte">
       <img src="assets/images/logo-white.svg" alt="RMinte">
     </a>
-    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
     <div class="nav-actions">
       <button class="language-toggle" type="button" data-lang-toggle="">EN</button>
       <button class="menu-button" type="button" aria-label="Open menu" aria-controls="mobileOverlay" aria-expanded="false" data-menu-toggle="" data-i18n-aria-label-zh="打开菜单" data-i18n-aria-label-en="Open menu">
@@ -105,11 +115,12 @@
         <img class="mobile-menu-logo" src="assets/images/logo-white.svg" alt="RMinte">
         <button class="menu-close" type="button" aria-label="Close" data-menu-close="" data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       </div>
-      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#engine">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
     </div>
   </div>
 
   <main id="main">
+    <!-- 0. HERO -->
     <section class="hero-section" id="hero" aria-labelledby="heroTitle">
       <video class="hero-video" autoplay="" muted="" loop="" playsinline="" preload="metadata" poster="assets/images/hero-bg-poster.jpg" aria-hidden="true">
         <source src="assets/images/hero-bg.av1.mp4?v=20261130" type="video/mp4; codecs=&quot;av01.0.08M.10&quot;">
@@ -119,117 +130,159 @@
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="section-inner hero-grid">
         <div class="hero-copy">
-          <p class="chapter-label hero-eyebrow" data-enter="rise"><svg class="prism" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 3h20L12 21z"></path></svg><span data-ui="chapter0">PURPOSE-BUILT FOR MODEL INFERENCE AND AI APPLICATIONS</span></p>
           <h1 id="heroTitle" data-hero-title=""><span class="hero-title-line" data-enter="line"><span class="line-in">RM-01</span></span><span class="hero-title-line" data-enter="line"><span class="line-in">AI working for you, locally</span></span></h1>
-          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 gives model inference and agent applications their own dedicated spaces. Intelligence that stays on site, runs around the clock, and delivers.</p>
+          <p class="hero-lead" data-ui="heroLead" data-enter="rise">RM-01 unites a dedicated inference computer and a dedicated application computer inside one chassis—so intelligence takes root on site, working continuously and delivering real results.</p>
           <div class="hero-actions" data-enter="rise">
-            <a class="cta-button" href="#teardown" data-bevel="">
-              <span data-ui="explore">Keep exploring</span>
+            <button class="cta-button" type="button" data-bevel="" aria-haspopup="dialog" aria-controls="specsModal" data-specs-open="">
+              <span data-ui="exploreSpecs">Explore models &amp; specs</span>
               <svg class="cta-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
-            </a>
+            </button>
           </div>
         </div>
       </div>
-      <div class="section-inner hero-metrics-row" id="heroMetrics" data-enter="rise" role="group" aria-label="RM-01 key specifications" data-i18n-aria-label-zh="RM-01 核心指标" data-i18n-aria-label-en="RM-01 key specifications"></div>
-      <a class="scroll-cue" href="#engine">
+      <div class="section-inner hero-metrics-row" id="heroMetrics" data-enter="rise" role="group" aria-label="RM-01 key specifications" data-i18n-aria-label-zh="RM-01 核心指标" data-i18n-aria-label-en="RM-01 key specifications">
+        <div class="metric"><strong>140<span class="unit">W</span></strong><span data-zh="整机功耗" data-en="total power">total power</span></div>
+        <div class="metric"><strong>64<span class="unit" data-zh="路" data-en=""></span></strong><span data-zh="峰值并发" data-en="peak sessions">peak sessions</span></div>
+        <div class="metric"><strong>7x24</strong><span data-zh="工业级运行" data-en="industrial runtime">industrial runtime</span></div>
+        <div class="metric"><strong>27-284B</strong><span data-zh="模型参数规模" data-en="model scale">model scale</span></div>
+      </div>
+      <a class="scroll-cue" href="#cartridge">
         <span data-ui="scroll">Continue</span>
         <span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="M12 5v14m-5-5 5 5 5-5"></path></svg></span>
       </a>
     </section>
 
-    <section class="section engine-visual-section" id="engine" aria-labelledby="engineTitle">
-      <div class="section-inner">
-        <div class="section-heading visual-heading">
-          <p class="chapter-label" data-ui="chapter1">INFERENCE ENGINE</p>
-          <h2 id="engineTitle" data-ui="engineTitle" data-title-size="large">Compute built to carry more</h2>
-          <p data-ui="engineLead">Our inference engine pushes compute and GPU memory efficiency further while cutting runtime overhead, leaving real headroom for larger models, longer contexts, and higher concurrency.</p>
+    <!-- 1. SIGNATURE FEATURE: CARTRIDGE -->
+    <section class="cartridge-section" id="cartridge" aria-labelledby="cartridgeTitle">
+      <div class="section-inner cartridge-wrap">
+        <div class="cartridge-head reveal">
+          <h2 id="cartridgeTitle" data-ui="cartridgeTitle">Change the card, change the AI.</h2>
+          <p data-ui="cartridgeLead">Your models, applications, and private data all live on one removable card. Slide it into RM-01 and it comes to life. Pull it out, and your privacy leaves the machine—right in the palm of your hand.</p>
         </div>
-        <div class="engine-experience">
-          <figure class="engine-art" id="engineArt" data-scene="0" aria-label="推理软件与 CUDA 计算平台的分层示意">
-            <canvas class="engine-glass" id="engineGlass" aria-hidden="true"></canvas>
-            <img class="engine-still" data-src="assets/images/engine-glass-still.webp" alt="" width="1520" height="1406" aria-hidden="true">
-            <span class="engine-tag" data-ui="egTag">Illustrative</span>
-            <div class="engine-label l0" data-plate="3"><div><b data-ui="egL0P3T">Models and API</b><span data-ui="egL0P3S">Hugging Face · OpenAI &amp; Anthropic compatible</span></div></div>
-            <div class="engine-label l1" data-plate="3"><div><b data-ui="egL1P3T">Concurrent requests</b><span data-ui="egL1P3S">Continuous batching</span></div></div>
-            <div class="engine-label l2" data-plate="3"><div><b data-ui="egL2P3T">Model</b><span data-ui="egL2P3S">Merged projections · Kernel fusion</span></div></div>
-            <div class="engine-label l0" data-plate="2"><div><b data-ui="egL0P2T">RMinte inference layer</b><span data-ui="egL0P2S">Custom vLLM · C++ / Rust engine</span></div></div>
-            <div class="engine-label l1" data-plate="2"><div><b data-ui="egL1P2T">Paged KV Cache</b><span data-ui="egL1P2S">Prefix reuse · Recurrent state</span></div></div>
-            <div class="engine-label l2" data-plate="2"><div><b data-ui="egL2P2T">Fused kernel</b><span data-ui="egL2P2S">Less data movement</span></div></div>
-            <div class="engine-label l0" data-plate="1"><div><b data-ui="egL0P1T">NVIDIA CUDA</b><span data-ui="egL0P1S">Compute platform</span></div></div>
-            <div class="engine-label l1" data-plate="1"><div><b data-ui="egL1P1T">VRAM / Memory</b><span data-ui="egL1P1S">Context capacity</span></div></div>
-            <div class="engine-label l2" data-plate="1"><div><b data-ui="egL2P1T">GPU compute</b><span data-ui="egL2P1S">Bandwidth and cache</span></div></div>
-            <div class="engine-label l1" data-plate="0"><div><b data-ui="egL1P0T">SSD</b><span data-ui="egL1P0S">Tiered context extension</span></div></div>
-          </figure>
-          <div class="engine-reading" id="engineReading"></div>
+        <figure class="cartridge-frame reveal" data-reveal-delay="80">
+          <video class="cartridge-video" muted="" playsinline="" preload="none" data-lazy-video="" poster="assets/images/cartridge-tvc-v2-poster.jpg?v=20261130" loop="" aria-hidden="true">
+            <source src="assets/images/cartridge-tvc-v2.av1.mp4?v=20261130" type="video/mp4; codecs=&quot;av01.0.08M.10&quot;">
+            <source src="assets/images/cartridge-tvc-v2.hevc.mp4?v=20261130" type="video/mp4; codecs=&quot;hvc1.2.4.L120.90&quot;">
+            <source src="assets/images/cartridge-tvc-v2.mp4?v=20261130" type="video/mp4">
+          </video>
+        </figure>
+        <div class="cartridge-pillars reveal" data-reveal-delay="120" id="cartridgePillars">
+          <article class="cartridge-pillar">
+            <h3 data-zh="拔卡即离场，机身不留痕" data-en="Unplug it. Nothing stays behind.">Unplug it. Nothing stays behind.</h3>
+            <p data-zh="从单纯的模型权重，到完整的 Agent 应用、知识库与私有数据，装什么由你决定。需要绝对私密时，将它们全部留在卡内——拔卡离场，机身不留痕。" data-en="From model weights alone to complete agents, knowledge bases, and private data—you decide what lives on the card. Keep everything on it when privacy matters most: pull the card, and nothing stays behind.">From model weights alone to complete agents, knowledge bases, and private data—you decide what lives on the card. Keep everything on it when privacy matters most: pull the card, and nothing stays behind.</p>
+          </article>
+          <article class="cartridge-pillar">
+            <h3 data-zh="卡机硬件绑定，他机不可读" data-en="Bound to your machine. Unreadable anywhere else.">Bound to your machine. Unreadable anywhere else.</h3>
+            <p data-zh="首次插入本机激活后，存储卡即与机身内的独立安全芯片自动完成加密绑定。即便存储卡意外遗失或被他人取走，插入另一台 RM-01 或任何电脑都无法解密读取。" data-en="The moment a card is activated in your RM-01, it cryptographically binds to the dedicated security chip inside. Even if lost or taken, it cannot be decrypted on another RM-01—or any other computer.">The moment a card is activated in your RM-01, it cryptographically binds to the dedicated security chip inside. Even if lost or taken, it cannot be decrypted on another RM-01—or any other computer.</p>
+          </article>
+          <article class="cartridge-pillar">
+            <h3 data-zh="一机多场景，也支持自行封装" data-en="One machine, many worlds—yours to build.">One machine, many worlds—yours to build.</h3>
+            <p data-zh="不同项目、不同成员各自持卡，同一台 RM-01 秒级切换，零环境冲突与数据串扰。既可直接启用交付的方案卡，也可自行封装专属卡。" data-en="Give every project or team member their own isolated card and switch in seconds, with zero environment conflicts. Use turnkey solution cards, or package and bind your own.">Give every project or team member their own isolated card and switch in seconds, with zero environment conflicts. Use turnkey solution cards, or package and bind your own.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 2.1 CORE HIGHLIGHT: AGENT TERMINAL -->
+    <section class="section agent-terminal-section" id="agent-terminal" aria-labelledby="agentTerminalTitle">
+      <figure class="agent-terminal-media">
+        <picture>
+          <source srcset="assets/images/ports-rec709-gamma24-sdr.avif" type="image/avif">
+          <source srcset="assets/images/ports-rec709-gamma24-sdr.webp" type="image/webp">
+          <img class="agent-terminal-image" src="assets/images/ports-rec709-gamma24-sdr.jpg" alt="Data connections and power input on the rear side of RM-01" width="3000" height="2000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 机身侧后方的数据连接与电源输入接口" data-i18n-alt-en="Data connections and power input on the rear side of RM-01">
+        </picture>
+      </figure>
+      <div class="section-inner agent-terminal-grid">
+        <div class="agent-terminal-copy reveal">
+          <h2 id="agentTerminalTitle" data-ui="agentTitle">Connect to power.
+Connect to the world.</h2>
+          <p data-ui="agentLead">One cable for power. One cable for the network. No power rewiring or server room required—smart glasses, laptops, routers, phones, and tablets all become gateways to dedicated local compute right beside you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.2 CORE HIGHLIGHT: TIANSHANOS -->
     <section class="section system-visual-section" id="tianshanos" aria-labelledby="productTitle">
       <div class="section-inner system-experience">
         <div class="section-heading visual-heading system-heading">
-          <p class="chapter-label" data-ui="chapter2">SYSTEM ORCHESTRATION</p>
           <h2 id="productTitle" data-ui="productTitle" data-title-size="large">TianshanOS, orchestrating the system as one</h2>
-          <p data-ui="productLead">Precision hardware calls for unified command. TianshanOS coordinates every module and system behavior inside RM-01, keeping inference, applications, and storage working in concert. Bring RM-01 straight to your business site, with no dedicated power, rewiring, or server room required.</p>
+          <p data-ui="productLead">A miniature supercomputer deserves a refined operating system. TianshanOS coordinates RM-01’s inference computer, application computer, and storage as one—turning complex operations into an effortless out-of-the-box experience.</p>
           <button class="cta-button system-demo-action" type="button" data-bevel="" aria-haspopup="dialog" aria-controls="tsDemoModal" data-demo-open=""><span data-ui="systemDemoAction">View interface demo</span><svg class="cta-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button>
         </div>
         <div class="system-visual">
-          <figure class="network-graph" id="networkGraph" aria-label="Both computers connect to the onboard switch through Ethernet controllers and PHYs. ESP32 connects through W5500 and has configuration storage. Each computer has its own storage." data-i18n-aria-label-zh="两台计算机分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。" data-i18n-aria-label-en="Both computers connect to the onboard switch through Ethernet controllers and PHYs. ESP32 connects through W5500 and has configuration storage. Each computer has its own storage."></figure>
+          <figure class="network-graph" id="networkGraph" aria-label="Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage." data-i18n-aria-label-zh="两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。" data-i18n-aria-label-en="Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage."></figure>
           <p class="system-spotlight"><a class="system-spotlight-link" href="https://maker.wiznet.io/Aimee0/resellers/rm-mb-v1/" target="_blank" rel="noopener noreferrer"><span class="system-spotlight-text" data-ui="systemSpotlight">Featured by WIZnet Makers — Read how RM-01 builds out-of-band management with W5500</span><svg class="system-spotlight-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></p>
         </div>
-        <div class="system-reading" id="systemReading"></div>
-      </div>
-    </section>
-
-    <section class="section hardware-section" id="hardware" aria-labelledby="hardwareTitle">
-      <div class="section-inner split-copy">
-        <div class="section-heading reveal">
-          <p class="chapter-label" data-ui="chapter3">HARDWARE ARCHITECTURE</p>
-          <h2 id="hardwareTitle" data-ui="hardwareTitle" data-title-size="large">Dedicated roles. One complete system.</h2>
-        </div>
-        <p class="long-copy reveal" data-ui="hardwareLead">Applications get their own runtime space; inference gets dedicated compute. RM-01 brings models, applications, and runtime into a single chassis, turning tight module collaboration directly into business productivity.</p>
-      </div>
-      <div class="section-inner module-bento" id="moduleBento"></div>
-    </section>
-
-    <section class="teardown-section" id="teardown" aria-labelledby="filmTitle">
-      <div class="teardown-stage">
-        <div class="teardown-layout section-inner">
-          <div class="teardown-copy reveal">
-            <p class="chapter-label" data-ui="chapter4">INSIDE RM-01</p>
-            <h2 id="filmTitle" data-ui="filmTitle" data-title-size="large">See the system unfold</h2>
-            <p data-ui="filmLead">Inside a compact chassis, inference, applications, interconnect, and cooling each hold their place. As the structure opens layer by layer, the pathways between modules come into clear view.</p>
+        <div class="system-reading" id="systemReading">
+          <div class="system-panels">
+            <div class="system-panel"><p data-zh="同步调度独立推理计算机与应用计算机，两套系统协同如一，无需改动现场供电、布线或搭建机房即可直接投入运行。" data-en="Orchestrates the dedicated inference computer and application computer as one unified system—ready to run on site with no rewiring, power upgrades, or server room.">Orchestrates the dedicated inference computer and application computer as one unified system—ready to run on site with no rewiring, power upgrades, or server room.</p></div>
           </div>
-          <div class="teardown-film reveal" data-reveal-delay="120" data-teardown-sequence="">
-            <div class="teardown-film-core">
-              <canvas class="teardown-canvas" width="1440" height="810" role="img" aria-label="Scroll-driven animation of the RM-01 hardware structure" data-frame-prefix="assets/teardown-frames-v2/frame-" data-frame-count="120" data-frame-pad="3" data-frame-ext=".jpg" data-frame-webp="1" data-i18n-aria-label-zh="RM-01 硬件结构滚动帧动画" data-i18n-aria-label-en="Scroll-driven animation of the RM-01 hardware structure"></canvas>
-              <picture>
-                <source srcset="assets/teardown-frames-v2/frame-001.webp" type="image/webp">
-                <img class="teardown-fallback" src="assets/teardown-frames-v2/frame-001.jpg" alt="Animated exploded view of the RM-01 hardware structure" data-i18n-alt-zh="RM-01 硬件结构动态分解" data-i18n-alt-en="Animated exploded view of the RM-01 hardware structure">
-              </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3 CORE HIGHLIGHT: PROGRAMMABLE 32x32 LED MATRIX -->
+    <section class="led-section" id="led-matrix" aria-labelledby="ledTitle">
+      <div class="led-sticky">
+        <div class="led-intro-layer">
+          <div class="led-intro-head">
+            <p class="led-intro-title" data-ui="ledIntro">Beneath the velvet-touch glass lies a programmable dot-matrix display</p>
+          </div>
+          <div class="led-chassis-stage" id="ledChassisStage">
+            <canvas class="led-front-canvas" id="ledFrontCanvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="led-stage-layer" id="ledStageLayer">
+          <div class="section-inner led-grid">
+            <div class="led-copy">
+              <h2 id="ledTitle" data-ui="ledTitle">A dot-matrix face
+for your compute</h2>
+              <p data-ui="ledLead">Hidden beneath the velvet-touch glass, RM-01’s programmable LED matrix is both a quiet status indicator and a personal canvas for your desk—showing live activity, system pulse, or custom pixel art at a glance.</p>
+              <div class="led-actions">
+                <a class="ghost-cta" href="tools/emoji2pixel/index.html">
+                  <span data-ui="ledToolAction">Open pixel display tool</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+            <div class="led-board-wrap">
+              <div class="led-board-frame">
+                <canvas class="led-canvas" id="ledStageCanvas" width="512" height="512" role="img" aria-label="Illustrative preview of RM-01's programmable 32×32 LED dot-matrix display" data-i18n-aria-label-zh="RM-01 可编程 32×32 点阵 LED 显示示意" data-i18n-aria-label-en="Illustrative preview of RM-01's programmable 32×32 LED dot-matrix display"></canvas>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="tti-section" id="tti" aria-labelledby="ttiTitle">
-      <div class="tti-inner">
-        <div class="tti-copy reveal">
-          <p class="chapter-label" data-ui="ttiChapter">SMART THERMAL CONTROL</p>
-          <p class="tti-name"><span class="rm-mark">TTI</span><small>TIANSHAN THERMAL INTELLIGENCE</small></p>
-          <h2 id="ttiTitle" data-ui="ttiTitle" data-title-size="large">Ahead of
-the heat</h2>
-          <p class="tti-text" data-ui="ttiText1">Inference never pauses, and neither does cooling. Through TTO, TTI observes the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment and remembers how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back without abrupt swings.</p>
-          <p class="tti-text" data-ui="ttiText2">Trained on real operating data from live devices. For sudden, unpredictable workloads, the base thermal curve, configured limits, and independent protection policies always hold the line underneath.</p>
+    <!-- 3. FEATURE BREAKDOWN: TRANSPARENT ALPHA EXPLODED VIEW + 3-STAGE PROGRESSIVE CALLOUTS -->
+    <section class="teardown-section" id="teardown" aria-labelledby="filmTitle">
+      <div class="teardown-stage">
+        <div class="teardown-layout section-inner">
+          <div class="teardown-copy reveal">
+            <h2 id="filmTitle" data-ui="filmTitle" data-title-size="large">See the system unfold</h2>
+            <p data-ui="filmLead">Inside the compact chassis, the inference computer, application computer, security, network, and cooling assemblies each hold their own place. As the structure unfolds, the architecture of a complete local AI system comes into view.</p>
+          </div>
+          <div class="teardown-film" data-teardown-sequence="">
+            <div class="teardown-film-core">
+              <canvas class="teardown-canvas" width="1600" height="900" role="img" aria-label="Scroll-driven animation of the RM-01 hardware structure" data-frame-prefix="assets/teardown-frames-v3/frame-" data-frame-count="32" data-frame-pad="3" data-frame-ext=".webp" data-i18n-aria-label-zh="RM-01 硬件结构滚动帧动画" data-i18n-aria-label-en="Scroll-driven animation of the RM-01 hardware structure"></canvas>
+              <img class="teardown-fallback" src="assets/teardown-frames-v3/frame-001.webp" alt="Animated exploded view of the RM-01 hardware structure" data-i18n-alt-zh="RM-01 硬件结构动态分解" data-i18n-alt-en="Animated exploded view of the RM-01 hardware structure">
+              <div class="teardown-callouts" id="teardownCallouts" data-active-group="0" aria-hidden="true"></div>
+            </div>
+            <div class="teardown-steps" id="teardownSteps" role="group" aria-label="RM-01 internal architecture groups" data-i18n-aria-label-zh="RM-01 内部结构分组" data-i18n-aria-label-en="RM-01 internal architecture groups"></div>
+            <ol class="teardown-mobile-legend" id="teardownLegend" aria-label="RM-01 internal hardware modules" data-i18n-aria-label-zh="RM-01 内部核心模组" data-i18n-aria-label-en="RM-01 internal hardware modules">
+              <li><span class="teardown-legend-num">1</span><div><strong data-zh="应用计算机" data-en="Application computer">Application computer</strong><p data-zh="独立 Intel x86 平台承载 Agent、工具调用与业务数据库，不抢占推理算力。" data-en="Dedicated Intel x86 computer for agents, tool calls, and databases—never competing with inference.">Dedicated Intel x86 computer for agents, tool calls, and databases—never competing with inference.</p></div></li>
+              <li><span class="teardown-legend-num">2</span><div><strong data-zh="推理计算机" data-en="Inference computer">Inference computer</strong><p data-zh="独立 CUDA 算力与 32–128 GB 显存专心承载大模型与长上下文推理。" data-en="Dedicated CUDA compute with 32–128 GB VRAM focused purely on large models and long contexts.">Dedicated CUDA compute with 32–128 GB VRAM focused purely on large models and long contexts.</p></div></li>
+              <li><span class="teardown-legend-num">3</span><div><strong data-zh="硬件加密模组" data-en="Hardware encryption module">Hardware encryption module</strong><p data-zh="独立 TPM 2.0 安全芯片在硬件层隔离私钥，支撑卡机绑定与资产防复制。" data-en="Dedicated TPM 2.0 security chip isolating private keys in hardware for card binding and asset protection.">Dedicated TPM 2.0 security chip isolating private keys in hardware for card binding and asset protection.</p></div></li>
+              <li><span class="teardown-legend-num">4</span><div><strong data-zh="板载网络模组" data-en="Onboard network module">Onboard network module</strong><p data-zh="板载交换芯片、内部高速路由与 ESP32 + W5500 带外链路统一串联整机。" data-en="Onboard switch, internal routing, and ESP32 + W5500 out-of-band link uniting the whole system.">Onboard switch, internal routing, and ESP32 + W5500 out-of-band link uniting the whole system.</p></div></li>
+              <li><span class="teardown-legend-num">5</span><div><strong data-zh="电源与热管理" data-en="Power and thermal system">Power and thermal system</strong><p data-zh="全封闭 Z 型风道、0.13 mm 超薄扇叶与精密供电时序，护航 7×24 静默满载。" data-en="Sealed Z-shaped air duct, 0.13 mm blades, and sequenced power delivery built for silent 24/7 loads.">Sealed Z-shaped air duct, 0.13 mm blades, and sequenced power delivery built for silent 24/7 loads.</p></div></li>
+            </ol>
+          </div>
         </div>
-        <figure class="tti-figure" role="img" aria-label="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools" data-i18n-aria-label-zh="TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热" data-i18n-aria-label-en="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools">
-          <canvas class="tti-stage" aria-hidden="true"></canvas>
-          <span class="tti-tag" aria-hidden="true" data-ui="egTag">Illustrative</span>
-        </figure>
       </div>
     </section>
 
+    <!-- 4.1 ENGINEERING DEEP DIVE: ERICLAKE THERMAL (HARD -> SOFT) -->
     <section class="thermal-section" id="thermal" aria-labelledby="thermalTitle">
       <video class="thermal-bg-video" muted="" loop="" playsinline="" preload="none" data-lazy-video="" poster="assets/images/thermal-airflow-poster.jpg" aria-hidden="true">
         <source src="assets/images/thermal-airflow-loop-hd.av1.mp4?v=20261130" type="video/mp4; codecs=&quot;av01.0.08M.10&quot;">
@@ -239,7 +292,6 @@ the heat</h2>
       <div class="thermal-shade" aria-hidden="true"></div>
       <div class="section-inner thermal-stage">
         <div class="thermal-copy reveal">
-          <p class="chapter-label" data-ui="chapter5">CONTINUOUS OPERATION</p>
           <h2 id="thermalTitle" data-ui="thermalTitle">EricLake
 closed thermal system</h2>
           <p data-ui="thermalLead">EricLake pairs ultra-thin custom blades, a bespoke motor, and an independent Z-shaped air duct to exhaust heat under high-concurrency loads. Refined through rounds of CFD simulation, its closed structure seals dust away from core components. Built for full-load sprints and quiet, day-after-day operation alike.</p>
@@ -256,13 +308,62 @@ closed thermal system</h2>
       </div>
     </section>
 
+    <!-- 4.2 ENGINEERING DEEP DIVE: TTI SMART THERMAL -->
+    <section class="tti-section" id="tti" aria-labelledby="ttiTitle">
+      <div class="tti-inner">
+        <div class="tti-copy reveal">
+          <p class="tti-name"><span class="rm-mark">TTI</span><small>TIANSHAN THERMAL INTELLIGENCE</small></p>
+          <h2 id="ttiTitle" data-ui="ttiTitle" data-title-size="large">Ahead of
+the heat</h2>
+          <p class="tti-text" data-ui="ttiText1">Inference never pauses, and neither does cooling. Through TTO, TTI observes the thermal state in real time, while a neural network forecasts power shifts over the next 90 seconds and projects temperatures at 15, 45, and 90 seconds. It looks beyond the temperature of the moment and remembers how heat has been building. Before temperatures climb, airflow is already in place; as heat settles, fan speed eases back without abrupt swings.</p>
+          <p class="tti-text" data-ui="ttiText2">Trained on real operating data from live devices. For sudden, unpredictable workloads, the base thermal curve, configured limits, and independent protection policies always hold the line underneath.</p>
+        </div>
+        <figure class="tti-figure" role="img" aria-label="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools" data-i18n-aria-label-zh="TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热" data-i18n-aria-label-en="How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools">
+          <canvas class="tti-stage" aria-hidden="true"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4.3 ENGINEERING DEEP DIVE: INFERENCE ENGINE -->
+    <section class="section engine-visual-section" id="engine" aria-labelledby="engineTitle">
+      <div class="section-inner">
+        <div class="section-heading visual-heading">
+          <h2 id="engineTitle" data-ui="engineTitle" data-title-size="large">Our inference engine,
+built to carry more</h2>
+          <p data-ui="engineLead">Solid hardware and cooling sustain full-load runtime; our custom inference engine squeezes every drop of compute and VRAM efficiency out of RM-01—opening real headroom for larger models, longer contexts, and higher concurrency.</p>
+        </div>
+        <div class="engine-experience">
+          <figure class="engine-art" id="engineArt" data-scene="0" aria-label="Layered view of inference software and CUDA compute platform" data-i18n-aria-label-zh="推理软件与 CUDA 计算平台的分层示意" data-i18n-aria-label-en="Layered view of inference software and CUDA compute platform">
+            <canvas class="engine-glass" id="engineGlass" aria-hidden="true"></canvas>
+            <img class="engine-still" data-src="assets/images/engine-glass-still.webp" alt="" width="1520" height="1406" aria-hidden="true">
+            <div class="engine-label l0" data-plate="3"><div><b data-ui="egL0P3T">Models and API</b><span data-ui="egL0P3S">Hugging Face · OpenAI &amp; Anthropic compatible</span></div></div>
+            <div class="engine-label l1" data-plate="3"><div><b data-ui="egL1P3T">Concurrent requests</b><span data-ui="egL1P3S">Continuous batching</span></div></div>
+            <div class="engine-label l2" data-plate="3"><div><b data-ui="egL2P3T">Model</b><span data-ui="egL2P3S">Merged projections · Kernel fusion</span></div></div>
+            <div class="engine-label l0" data-plate="2"><div><b data-ui="egL0P2T">RMinte inference layer</b><span data-ui="egL0P2S">Custom vLLM · C++ / Rust engine</span></div></div>
+            <div class="engine-label l1" data-plate="2"><div><b data-ui="egL1P2T">Paged KV Cache</b><span data-ui="egL1P2S">Prefix reuse · Recurrent state</span></div></div>
+            <div class="engine-label l2" data-plate="2"><div><b data-ui="egL2P2T">Fused kernel</b><span data-ui="egL2P2S">Less data movement</span></div></div>
+            <div class="engine-label l0" data-plate="1"><div><b data-ui="egL0P1T">NVIDIA CUDA</b><span data-ui="egL0P1S">Compute platform</span></div></div>
+            <div class="engine-label l1" data-plate="1"><div><b data-ui="egL1P1T">VRAM / Memory</b><span data-ui="egL1P1S">Context capacity</span></div></div>
+            <div class="engine-label l2" data-plate="1"><div><b data-ui="egL2P1T">GPU compute</b><span data-ui="egL2P1S">Bandwidth and cache</span></div></div>
+            <div class="engine-label l1" data-plate="0"><div><b data-ui="egL1P0T">SSD</b><span data-ui="egL1P0S">Tiered context extension</span></div></div>
+          </figure>
+          <div class="engine-reading" id="engineReading">
+            <article class="engine-topic">
+              <h3 data-zh="沿用熟悉生态，省去重复适配" data-en="Familiar ecosystem, zero rework">Familiar ecosystem, zero rework</h3>
+              <div class="engine-detail"><p data-zh="定制 vLLM 延续 Hugging Face 生态，以自研内核提速推理；C++ 及 Rust 专用引擎则紧贴模型架构与硬件特性，重构权重加载、算子与运行时。两条路线均支持 RMQ 模型，并兼容 OpenAI 及 Anthropic Messages 等主流接口，省去繁琐的迁移与适配。" data-en="Custom vLLM preserves the Hugging Face ecosystem and accelerates inference with our own kernels, while our dedicated C++ and Rust engines tailor weight loading, operators, and runtime directly to model architectures and hardware. Both paths support RMQ models and expose OpenAI- and Anthropic Messages-compatible APIs, avoiding tedious migration work.">Custom vLLM preserves the Hugging Face ecosystem and accelerates inference with our own kernels, while our dedicated C++ and Rust engines tailor weight loading, operators, and runtime directly to model architectures and hardware. Both paths support RMQ models and expose OpenAI- and Anthropic Messages-compatible APIs, avoiding tedious migration work.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.1 GRAND FINALE: SAPPHIRE -->
     <section class="sapphire-section" id="sapphire" aria-labelledby="sapphireTitle">
-      <img class="sapphire-bg-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
-      <img class="sapphire-light-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="sapphire-bg-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" decoding="async" aria-hidden="true">
+      <img class="sapphire-light-image" src="assets/images/home-DSC00120-hdr.jpg" alt="" width="2000" height="1333" decoding="async" aria-hidden="true">
       <div class="sapphire-shade" aria-hidden="true"></div>
       <div class="section-inner sapphire-stage">
         <div class="sapphire-copy reveal">
-          <p class="chapter-label" data-ui="chapter6">MATERIAL &amp; LIGHT</p>
           <h2 id="sapphireTitle" data-ui="sapphireTitle">When sapphire lights up,
 intelligence gets to work</h2>
           <p data-ui="sapphireLead">Exterior bonding sets synthetic sapphire flush into the silver-white chassis, keeping every faceted edge crisp. As hard as corundum, shaping and mirror polishing take 56 hours. When it lights up, you feel the weight of that craft.</p>
@@ -270,59 +371,24 @@ intelligence gets to work</h2>
       </div>
     </section>
 
+    <!-- 5.2 GRAND FINALE: VELVET-TOUCH GLASS -->
     <section class="glass-touch-section" id="glass-touch" aria-labelledby="glassTouchTitle">
       <img class="glass-touch-image" src="assets/images/home-DSC00043-hdr.jpg" alt="Close-up of the central soft-touch glass panel on RM-01" width="2000" height="3000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 中央绒光肤感玻璃面板特写" data-i18n-alt-en="Close-up of the central soft-touch glass panel on RM-01">
       <div class="glass-touch-light" aria-hidden="true"></div>
       <div class="glass-touch-shade" aria-hidden="true"></div>
       <div class="section-inner glass-touch-stage">
         <div class="glass-touch-copy reveal">
-          <p class="chapter-label" data-ui="chapter7">TOUCH &amp; SURFACE</p>
           <h2 id="glassTouchTitle" data-ui="glassTouchTitle" data-title-size="large">Velvet-touch glass, warm to the fingertips</h2>
           <p data-ui="glassTouchLead">A full face of velvet-touch glass softens harsh light into a quiet, even diffusion, fine and calm under your fingertips. From first glance to first touch, RM-01 keeps the same standard.</p>
         </div>
       </div>
     </section>
 
-    <section class="section agent-terminal-section" id="agent-terminal" aria-labelledby="agentTerminalTitle">
-      <figure class="agent-terminal-media">
-        <picture>
-          <source srcset="assets/images/ports-rec709-gamma24-sdr.avif" type="image/avif">
-          <source srcset="assets/images/ports-rec709-gamma24-sdr.webp" type="image/webp">
-          <img class="agent-terminal-image" src="assets/images/ports-rec709-gamma24-sdr.jpg" alt="Data connections and power input on the rear side of RM-01" width="3000" height="2000" loading="lazy" decoding="async" data-i18n-alt-zh="RM-01 机身侧后方的数据连接与电源输入接口" data-i18n-alt-en="Data connections and power input on the rear side of RM-01">
-        </picture>
-      </figure>
-      <div class="section-inner agent-terminal-grid">
-        <div class="agent-terminal-copy reveal">
-          <p class="chapter-label" data-ui="chapter8">CONNECTION</p>
-          <h2 id="agentTerminalTitle" data-ui="agentTitle">Connect to power.
-Connect to the world.</h2>
-          <p data-ui="agentLead">One cable for power. One cable for the network. Smart glasses, laptops, routers, phones, and tablets all become gateways to local AI. The devices already on your desk connect directly to dedicated compute right beside you.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cartridge-section" id="cartridge" aria-labelledby="cartridgeTitle">
-      <video class="cartridge-bg-video" muted="" playsinline="" preload="none" data-lazy-video="" poster="assets/images/cartridge-tvc-v2-poster.jpg?v=20261130" loop="" aria-hidden="true">
-        <source src="assets/images/cartridge-tvc-v2.av1.mp4?v=20261130" type="video/mp4; codecs=&quot;av01.0.08M.10&quot;">
-        <source src="assets/images/cartridge-tvc-v2.hevc.mp4?v=20261130" type="video/mp4; codecs=&quot;hvc1.2.4.L120.90&quot;">
-        <source src="assets/images/cartridge-tvc-v2.mp4?v=20261130" type="video/mp4">
-      </video>
-      <div class="cartridge-shade" aria-hidden="true"></div>
-      <div class="section-inner cartridge-stage">
-        <div class="cartridge-copy reveal">
-          <p class="chapter-label" data-ui="chapter9">AI DELIVERY</p>
-          <h2 id="cartridgeTitle" data-ui="cartridgeTitle">Change the card,
-change the AI</h2>
-          <p data-ui="cartridgeLead">Models and business applications live directly inside replaceable storage cards. Insert one into RM-01 and a dedicated local AI solution is ready immediately. One chassis; swap a card to step into an entirely new workflow.</p>
-        </div>
-      </div>
-    </section>
-
+    <!-- 5.3 GRAND FINALE: CRAFT + INTEGRATED FOOTER -->
     <section class="craft-section craft-story" id="craft" aria-labelledby="craftTitle">
       <div class="craft-story-stage">
         <div class="section-inner">
           <header class="craft-story-heading">
-            <p class="chapter-label" data-ui="chapter10">PRECISION</p>
             <h2 id="craftTitle" data-ui="craftTitle">Materials, finish, and fit.
 A standard for every detail.</h2>
           </header>
@@ -344,7 +410,7 @@ A standard for every detail.</h2>
               <div class="craft-story-text">
                 <p class="craft-story-value">260 <small data-ui="craftMeshUnit">mesh</small></p>
                 <h3 data-ui="craftStoryFinish">Fine sandblasted finish</h3>
-                <p data-ui="craftStoryFinishText">260-mesh fine sandblasting gives the metal a fine, velvet-like micro-texture, refined to the eye and crisp to the touch.</p>
+                <p data-ui="craftStoryFinishText">260-mesh fine sandblasting lends the metal a velvet-fine micro-texture—refined to the eye, crisp to the touch.</p>
               </div>
             </article>
             <article class="craft-story-panel">
@@ -365,7 +431,7 @@ A standard for every detail.</h2>
                 </picture>
               </figure>
               <div class="craft-story-text">
-                <p class="craft-story-value">＜0.03 <small>mm</small></p>
+                <p class="craft-story-value">&lt;0.03 <small>mm</small></p>
                 <h3 data-ui="craftStoryTolerance">Manufacturing tolerance</h3>
                 <p data-ui="craftStoryToleranceText">Assembly tolerances stay within 0.03 mm. That obsession with precision lives in every seam and edge, rewarding the closest inspection.</p>
               </div>
@@ -402,6 +468,58 @@ A standard for every detail.</h2>
     </section>
 
   </main>
+
+  <!-- NATIVE DIALOG: RM-01 MODELS & SPECS -->
+  <dialog class="specs-dialog" id="specsModal" aria-labelledby="specsTitle">
+    <div class="specs-panel">
+      <div class="specs-head">
+        <div>
+          <p class="specs-kicker" data-ui="specsKicker">RM-01 · MODELS &amp; SPECS</p>
+          <h2 id="specsTitle" data-ui="specsTitle">Four tiers. One uncompromising standard.</h2>
+        </div>
+        <button class="specs-close" type="button" aria-label="Close specifications" data-i18n-aria-label-zh="关闭规格窗口" data-i18n-aria-label-en="Close specifications" data-specs-close="">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="specs-body">
+        <div class="specs-tiers" id="specsTiers">
+          <article class="tier-col">
+            <div class="tier-top">
+              <h3 class="tier-name">Core</h3>
+              <p class="tier-tagline" data-zh="单模型入口 · 前端处理节点" data-en="Single-model entry · Front-end pipeline node">Single-model entry · Front-end pipeline node</p>
+            </div>
+            <p class="tier-vram">32 <small>GB VRAM</small></p>
+          </article>
+          <article class="tier-col">
+            <div class="tier-top">
+              <h3 class="tier-name">Plus</h3>
+              <p class="tier-tagline" data-zh="多模型办公套组 · 桌面主力" data-en="Multi-model office suite · Desktop workhorse">Multi-model office suite · Desktop workhorse</p>
+            </div>
+            <p class="tier-vram">64 <small>GB VRAM</small></p>
+          </article>
+          <article class="tier-col is-highlight">
+            <div class="tier-top">
+              <h3 class="tier-name">Pro</h3>
+              <p class="tier-tagline" data-zh="原生 FP4 加速 · 高并发主力" data-en="Native FP4 acceleration · High-concurrency workhorse">Native FP4 acceleration · High-concurrency workhorse</p>
+            </div>
+            <p class="tier-vram">64 <small>GB VRAM</small></p>
+          </article>
+          <article class="tier-col is-highlight">
+            <div class="tier-top">
+              <h3 class="tier-name">Prime</h3>
+              <p class="tier-tagline" data-zh="大型模型与多模态全能旗舰" data-en="Large-model &amp; multimodal flagship">Large-model &amp; multimodal flagship</p>
+            </div>
+            <p class="tier-vram">128 <small>GB VRAM</small></p>
+          </article>
+        </div>
+        <p class="specs-footnote" data-ui="specsFootnote">Both independent computers come standard with high-speed NVMe storage (configurable capacity) and single-cable USB-C PD 3.1 power.</p>
+        <div class="specs-standards-block">
+          <h3 class="specs-standards-title" data-ui="specsStandardsTitle">STANDARD ACROSS EVERY RM-01</h3>
+          <div class="specs-standards-grid" id="specsStandards"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <div class="demo-modal" id="tsDemoModal" role="dialog" aria-modal="true" aria-labelledby="tsDemoTitle" aria-hidden="true" data-demo-modal="">
     <div class="demo-modal-panel">
