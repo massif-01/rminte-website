@@ -1387,28 +1387,6 @@
     });
   }
 
-  function setupLoopingMedia() {
-    const videos = $$('video[data-loop-media]:not([data-lazy-video])');
-    if (!videos.length) return;
-
-    videos.forEach((video) => {
-      video.muted = true;
-      video.defaultMuted = true;
-
-      const start = () => {
-        const playback = video.play();
-        if (playback) playback.catch(() => {});
-      };
-
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) start();
-      else video.addEventListener('canplay', start, { once: true });
-
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && video.paused) start();
-      });
-    });
-  }
-
   function setupLazyVideos() {
     const videos = $$('video[data-lazy-video]');
     if (!videos.length) return;
@@ -1639,7 +1617,6 @@
     setupGlassTouchLight();
     setupCraftStory();
     setupTeardownSequence();
-    setupLoopingMedia();
     setupLazyVideos();
     restoreInitialLocation();
   });

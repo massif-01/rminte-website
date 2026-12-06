@@ -32,13 +32,13 @@
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=specs-20261207">
+  <link rel="stylesheet" href="../assets/styles.css?v=cleanup-20261207">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261201">
   <script id="guidePageData" type="application/json">{"title":{"zh":"TianshanOS admin 日常使用指南","en":"TianshanOS Admin User Guide","ja":"TianshanOS admin ユーザーガイド","ko":"TianshanOS admin 사용자 가이드","es":"Guía de uso de TianshanOS para admin","fr":"Guide d’utilisation de TianshanOS pour admin"},"copy":{"zh":"已复制","en":"Copied"},"copyDefault":{"zh":"复制","en":"Copy"}}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'specs-20261207' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'cleanup-20261207' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -61,7 +61,7 @@
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
-  <script src="../assets/site-data.js?v=specs-20261207" defer></script>
+  <script src="../assets/site-data.js?v=cleanup-20261207" defer></script>
   <script src="../assets/footer.js?v=contact-20261207" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
