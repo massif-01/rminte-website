@@ -242,5 +242,9 @@
   {
     "zh": "复制未成功，请选中文字后手动复制。",
     "en": "Copy failed. Select the instructions and copy them manually."
+  },
+  {
+    "zh": "Agent 推进任务",
+    "en": "Agent execution"
   }
 ]

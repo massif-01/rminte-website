@@ -1086,14 +1086,6 @@
     ]
   },
   {
-    "zh": "关闭规格窗口",
-    "en": "Close specifications",
-    "sources": [
-      "assets/site-data.js.ui.specsClose",
-      "index.html:496"
-    ]
-  },
-  {
     "zh": "独立推理计算机",
     "en": "Dedicated inference computer",
     "sources": [
@@ -1646,13 +1638,6 @@
     "en": "Contact",
     "sources": [
       "assets/site-data.js.ui.contactButton"
-    ]
-  },
-  {
-    "zh": "CONTACT",
-    "en": "CONTACT",
-    "sources": [
-      "assets/site-data.js.ui.contactKicker"
     ]
   },
   {
@@ -3493,6 +3478,13 @@
     "en": "Precision assembly and tolerance detail",
     "sources": [
       "index.html:449"
+    ]
+  },
+  {
+    "zh": "关闭规格窗口",
+    "en": "Close specifications",
+    "sources": [
+      "index.html:496"
     ]
   },
   {
@@ -6077,6 +6069,13 @@
   {
     "zh": "复制未成功，请选中文字后手动复制。",
     "en": "Copy failed. Select the instructions and copy them manually.",
+    "sources": [
+      "assets/i18n-ui.json"
+    ]
+  },
+  {
+    "zh": "Agent 推进任务",
+    "en": "Agent execution",
     "sources": [
       "assets/i18n-ui.json"
     ]
