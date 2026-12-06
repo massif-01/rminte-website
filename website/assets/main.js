@@ -300,6 +300,8 @@
       if (!dialog.open) {
         const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
         dialog.showModal();
+        const body = $('.specs-body', dialog);
+        if (body) body.scrollTop = 0;
         if (scrollbarWidth > 0) document.documentElement.style.paddingRight = `${scrollbarWidth}px`;
         document.documentElement.style.overflow = 'hidden';
       }
@@ -1391,7 +1393,18 @@
       if (playback) playback.catch(() => {});
     };
 
+    const heroVideo = $('.hero-video');
+    const pendingActivations = new WeakMap();
+
+    const clearPending = (video) => {
+      const cleanup = pendingActivations.get(video);
+      if (!cleanup) return;
+      cleanup();
+      pendingActivations.delete(video);
+    };
+
     const activate = (video) => {
+      clearPending(video);
       if (video.dataset.lazyLoaded === '1') return;
       video.dataset.lazyLoaded = '1';
       video.muted = true;
@@ -1403,15 +1416,30 @@
       else video.addEventListener('canplay', () => tryPlay(video), { once: true });
     };
 
+    const scheduleActivate = (video) => {
+      if (video.dataset.lazyLoaded === '1' || pendingActivations.has(video)) return;
+      if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        activate(video);
+        return;
+      }
+      const run = () => activate(video);
+      const timer = window.setTimeout(run, 1500);
+      heroVideo.addEventListener('playing', run, { once: true });
+      pendingActivations.set(video, () => {
+        window.clearTimeout(timer);
+        heroVideo.removeEventListener('playing', run);
+      });
+    };
+
     if (!('IntersectionObserver' in window)) {
-      videos.forEach(activate);
+      videos.forEach(scheduleActivate);
       return;
     }
 
     const loadObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        activate(entry.target);
+        scheduleActivate(entry.target);
         loadObserver.unobserve(entry.target);
       });
     }, { rootMargin: '150% 0px' });
