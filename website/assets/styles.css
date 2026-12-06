@@ -1251,26 +1251,26 @@ body.teardown-active .ghost-button {
 
 .contact-popover{position:fixed;z-index:var(--overlay-z);opacity:0;pointer-events:none;transform:translateY(18px) scale(.98);width:min(400px,calc(100vw - 32px));right:max(16px,var(--section-x));bottom:24px;transition:opacity var(--dur-panel) var(--ease-settle),transform var(--dur-panel) var(--ease-settle)}
 .contact-card{padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-panel);background:var(--panel);box-shadow:none;backdrop-filter:none}
-.contact-card-core{padding:24px;background:transparent;box-shadow:none;border-radius:inherit}
-.contact-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.contact-card-core{display:flex;flex-direction:column;padding:0;background:transparent;box-shadow:none;border-radius:inherit;max-height:calc(100dvh - 48px);overflow:hidden}
+.contact-top{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 24px 0}
 .contact-top h2{margin:0;color:var(--ink);font-family:var(--font-ui);font-size:28px;line-height:1.3;font-weight:500;letter-spacing:-.025em}
 /* Close buttons (contact panel, case dialogs, menus, demo window) are the cross alone: no fill and no outline of their own. The 44px box is still
    the hit area; a soft round fill appears on hover and press, and the focus ring is the only circle round it. */
-.contact-links{display:grid;margin-top:22px;gap:0}
+.contact-links{display:grid;margin-top:14px;padding:8px 24px 24px;gap:0;overflow-y:auto;overscroll-behavior:contain;min-height:0}
 .contact-links a{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:16px;row-gap:6px;padding:18px 0;border-radius:0;border-top:1px solid var(--line);background:transparent;box-shadow:none;transition:color var(--dur-hover) var(--ease-settle)}
 .contact-links a:last-child{padding-bottom:4px}
 .contact-links a:hover{transform:none;background:transparent}
 .contact-links span{grid-column:1;color:var(--muted);font:400 var(--fs-caption)/1.5 var(--font-ui)}
 .contact-links strong{grid-column:1;justify-self:start;color:var(--ink);font:400 17px/1.5 var(--font-ui);letter-spacing:0;overflow-wrap:anywhere;background:var(--link-line) 0 100% / 0 1px no-repeat;transition:background-size var(--dur-panel) var(--ease-reveal)}
 .contact-links a:hover strong,.contact-links a:focus-visible strong{background-size:100% 1px}
-.contact-load-error{margin-top:16px;padding:12px;border:1px solid var(--line-2);border-radius:4px;color:var(--text-2);font:400 var(--fs-caption)/1.5 var(--font-ui)}
+.contact-load-error{flex:none;margin:0 24px 24px;padding:12px;border:1px solid var(--line-2);border-radius:4px;color:var(--text-2);font:400 var(--fs-caption)/1.5 var(--font-ui)}
 .contact-load-error p{margin:0 0 12px}
 .contact-link-arrow{display:block;grid-column:2;grid-row:1/3;align-self:center;width:20px;height:20px;color:var(--ink-soft);transition:transform var(--dur-hover) var(--ease-settle),color var(--dur-hover) var(--ease-settle)}
 .contact-links a:hover .contact-link-arrow{transform:translate(2px,-2px);color:var(--ink)}
 /* While the panel is open the page behind is dimmed (footer.js adds the layer and makes the page inert) */
 .contact-scrim{position:fixed;inset:0;z-index:calc(var(--overlay-z) - 2);background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity 360ms var(--ease-settle)}
 .contact-scrim.active{opacity:1;pointer-events:auto}
-@media(max-width:520px){.contact-popover{right:16px;bottom:16px}.contact-card-core{padding:20px}.contact-top h2{font-size:var(--fs-h4)}.contact-links strong{font-size:var(--fs-body)}}
+@media(max-width:520px){.contact-popover{right:16px;bottom:16px}.contact-card-core{max-height:calc(100dvh - 32px)}.contact-top{padding:20px 20px 0}.contact-top h2{font-size:var(--fs-h4)}.contact-links{padding:8px 20px 20px}.contact-links strong{font-size:var(--fs-body)}.contact-load-error{margin:0 20px 20px}}
 @media(prefers-reduced-motion:reduce){.contact-popover,.contact-scrim,.contact-links a,.contact-links strong,.contact-link-arrow{transition:none}.contact-links a:hover .contact-link-arrow{transform:none}}
 .contact-popover.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
 
