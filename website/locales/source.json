@@ -1691,6 +1691,13 @@
     ]
   },
   {
+    "zh": "媒体与公关垂询",
+    "en": "Media & press",
+    "sources": [
+      "assets/site-data.js.ui.pressContact"
+    ]
+  },
+  {
     "zh": "产品与技术交流",
     "en": "Product & technical discussions",
     "sources": [

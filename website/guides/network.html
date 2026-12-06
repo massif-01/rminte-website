@@ -32,13 +32,13 @@
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=narrative-20261207">
+  <link rel="stylesheet" href="../assets/styles.css?v=contact-20261207">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261201">
   <script id="guidePageData" type="application/json">{"title":{"zh":"RM-01 网络配置指南","en":"RM-01 Network Configuration Guide","ja":"RM-01 ネットワーク設定ガイド","ko":"RM-01 네트워크 설정 가이드","es":"Guía de configuración de red de RM-01","fr":"Guide de configuration réseau de RM-01"},"copy":{"zh":"已复制","en":"Copied"},"copyDefault":{"zh":"复制","en":"Copy"}}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'narrative-20261206' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'contact-20261207' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -61,7 +61,7 @@
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
   <script src="../assets/guides.js?v=support-20261201" defer></script>
-  <script src="../assets/site-data.js?v=narrative-20261206" defer></script>
+  <script src="../assets/site-data.js?v=contact-20261207" defer></script>
   <script src="../assets/footer.js?v=copy-20261125" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
@@ -1141,17 +1141,21 @@ ping -c 3 google.com    # Vérifier la résolution DNS</code></pre></div>
         <button class="contact-close" type="button" aria-label="关闭" data-contact-close data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="contact-links">
-        <a href="mailto:jiezhu@rminte.com">
+        <a href="mailto:sales@rminte.com">
           <span data-footer-text="salesContact">销售与渠道合作</span>
-          <strong>jiezhu@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-        <a href="mailto:yishi@rminte.com">
-          <span data-footer-text="manufacturingContact">制造与供应链合作</span>
-          <strong>yishi@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          <strong>sales@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
         <a href="mailto:support@rminte.com">
           <span data-footer-text="supportContact">售前与售后服务</span>
           <strong>support@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="mailto:supply@rminte.com">
+          <span data-footer-text="manufacturingContact">制造与供应链合作</span>
+          <strong>supply@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="mailto:press@rminte.com">
+          <span data-footer-text="pressContact">媒体与公关垂询</span>
+          <strong>press@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
         <a href="https://github.com/orgs/RMinte/discussions" target="_blank" rel="noopener noreferrer">
           <span data-footer-text="communityContact">产品与技术交流</span>

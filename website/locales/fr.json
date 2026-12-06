@@ -972,5 +972,6 @@
   "Security & interconnect": "Sécurité et interconnexion",
   "Power & sealed cooling": "Alimentation et refroidissement étanche",
   "RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.": "RM-01 est un superordinateur d’IA de bureau portable réunissant un ordinateur d’inférence dédié et un ordinateur applicatif dédié, avec cartes modèles CFexpress liées au matériel en versions Core, Plus, Pro et Prime animées par TianshanOS.",
-  "Layered view of inference software and CUDA compute platform": "Vue en couches du logiciel d’inférence et de la plateforme de calcul CUDA"
+  "Layered view of inference software and CUDA compute platform": "Vue en couches du logiciel d’inférence et de la plateforme de calcul CUDA",
+  "Media & press": "Presse et relations publiques"
 }
