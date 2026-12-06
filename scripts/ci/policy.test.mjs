@@ -6,7 +6,7 @@ import {join,resolve,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {changedPaths,classify,checkDescription,readDemos,git,context as getContext} from './scope.mjs';
-import {checkHtml,checkCss,syntax,generatedCheck,staticChecks,checkSharedAssetVersions} from './static.mjs';
+import {checkHtml,checkCss,syntax,generatedCheck,staticChecks,checkSharedAssetVersions,checkOfficialKnowledgeAssets} from './static.mjs';
 import {validateEvidence,gateResult} from './report.mjs';
 import {workerPageManifest,workerPages} from './pages.mjs';
 import {observeRoute,routeEvidence,checkNavigation} from './routes.mjs';
@@ -134,6 +134,14 @@ test('actual malformed JavaScript, CSS and missing referenced resources are reje
     writeFileSync(join(root,'services/case-demos/cases/example/public/index.html'),'<main><a href="./">Demo</a></main><script type="module" src="./app.js"></script>');
     writeFileSync(join(root,'services/case-demos/cases/example/public/app.js'),'const value=1;export{value};');
     assert.deepEqual(checkHtml(root,'services/case-demos/cases/example/public/index.html'),[]);
+    mkdirSync(join(root,'docs/official-knowledge/zh'),{recursive:true});
+    mkdirSync(join(root,'website/assets/images'),{recursive:true});
+    writeFileSync(join(root,'website/assets/images/ok.webp'),'ok');
+    writeFileSync(join(root,'docs/official-knowledge/zh/sample.md'),'![ok](https://rminte.com/assets/images/ok.webp?v=1)\n');
+    assert.doesNotThrow(()=>checkOfficialKnowledgeAssets(root));
+    writeFileSync(join(root,'docs/official-knowledge/zh/sample.md'),'![broken](https://rminte.com/assets/images/deleted.jpg)\n');
+    assert.throws(()=>checkOfficialKnowledgeAssets(root),/missing production asset referenced by official knowledge/);
+    assert.throws(()=>staticChecks(root,{files:[],pages:[]}),/missing production asset referenced by official knowledge/);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
 

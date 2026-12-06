@@ -125,8 +125,28 @@ export function checkSharedAssetVersions(root) {
   }
 }
 
+export function checkOfficialKnowledgeAssets(root) {
+  const dir = join(root, 'docs/official-knowledge');
+  if (!existsSync(dir)) return;
+  const websiteRoot = resolve(root, 'website');
+  for (const rel of readdirSync(dir, { recursive: true }).sort()) {
+    if (!rel.endsWith('.md') && !rel.endsWith('.json')) continue;
+    const file = 'docs/official-knowledge/' + rel;
+    const source = readFileSync(join(root, file), 'utf8');
+    for (const match of source.matchAll(/https:\/\/rminte\.com(\/assets\/[^\s)"'<>]+)/g)) {
+      const cleanPath = match[1].replace(/[.,;:]+$/, '');
+      const url = new URL(cleanPath, 'https://rminte.com');
+      const target = resolve(websiteRoot, '.' + decodeURIComponent(url.pathname));
+      if (!target.startsWith(websiteRoot + '/') || !existsSync(target)) {
+        throw new Error(`${file}: missing production asset referenced by official knowledge: ${match[0]}`);
+      }
+    }
+  }
+}
+
 export function staticChecks(root,scope) {
   checkSharedAssetVersions(root);
+  checkOfficialKnowledgeAssets(root);
   const files=new Set(scope.files.filter(file=>existsSync(join(root,file)))),navigation=new Set();
   const sourcePages=scope.pages.filter(page=>page.file&&page.sourceExists?.after!==false);
   for(const page of sourcePages)files.add(page.file);
