@@ -2067,8 +2067,8 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 .footer--standard .footer-icon-link {
-  min-width: 40px;
-  padding: 0 9px;
+  min-width: 44px;
+  padding: 0 10px;
 }
 
 .footer--standard .footer-github svg.github {
@@ -2086,15 +2086,21 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 .footer--standard .footer-contact:hover,
+.footer--standard .footer-contact:focus-visible,
+.footer--standard .footer-contact[aria-expanded="true"],
 .footer--standard .footer-github:hover,
-.footer--standard .footer-x:hover {
+.footer--standard .footer-github:focus-visible,
+.footer--standard .footer-x:hover,
+.footer--standard .footer-x:focus-visible {
   background: transparent;
   box-shadow: none;
   transform: none;
   color: var(--text-1);
 }
 
-.footer--standard .footer-contact:hover .footer-contact-arrow {
+.footer--standard .footer-contact:hover .footer-contact-arrow,
+.footer--standard .footer-contact:focus-visible .footer-contact-arrow,
+.footer--standard .footer-contact[aria-expanded="true"] .footer-contact-arrow {
   opacity: 1;
   transform: translate(1.5px, -1.5px);
 }
@@ -2117,7 +2123,9 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
     transition: none;
   }
 
-  .footer--standard .footer-contact:hover .footer-contact-arrow {
+  .footer--standard .footer-contact:hover .footer-contact-arrow,
+  .footer--standard .footer-contact:focus-visible .footer-contact-arrow,
+  .footer--standard .footer-contact[aria-expanded="true"] .footer-contact-arrow {
     transform: none;
   }
 }

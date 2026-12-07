@@ -85,6 +85,8 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         await expect(membership.locator('img')).toHaveJSProperty('naturalWidth',1221);
         const markSize=await membership.locator('.inception-logo').boundingBox();
         expect(markSize.width).toBe(96);expect(markSize.height).toBe(34);
+        await expect(page.locator('.footer .footer-github')).toHaveAttribute('href','https://github.com/RMinte');
+        await expect(page.locator('.footer .footer-x')).toHaveAttribute('href','https://x.com/rminteai');
         const contact=page.locator('[data-contact-toggle]');
         await contact.scrollIntoViewIfNeeded();await contact.click();await expect(page.locator('[data-contact-popover]')).toHaveAttribute('aria-hidden','false');
         await expect(page.locator('[data-contact-popover] a[href^="mailto:"]').first()).toBeVisible();
