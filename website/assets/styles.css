@@ -2272,7 +2272,6 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .home-body .system-panel p{margin:0;font-size:var(--fs-small);line-height:1.75;color:var(--muted);text-wrap:pretty}
 .home-body .system-visual{grid-area:art;align-self:center;min-width:0;display:flex;flex-direction:column}
 .home-body .network-graph{margin:0 -10px 0 0;min-width:0}
-.home-body .network-graph svg{display:block;width:100%;height:auto;overflow:visible}
 .home-body .system-spotlight{margin:4px 0 0;padding-inline:12px;text-align:center}
 .home-body .system-spotlight-link{display:inline-block;max-width:100%;padding:6px 2px;color:var(--text-3);font:400 var(--fs-note)/1.65 var(--font-ui);letter-spacing:.01em;text-decoration:none;text-wrap:pretty;transition:color var(--dur-hover) var(--ease-settle)}
 .home-body .system-spotlight-text{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color var(--dur-hover) var(--ease-settle)}
@@ -2281,72 +2280,13 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .home-body .system-spotlight-link:hover .system-spotlight-text, .home-body .system-spotlight-link:focus-visible .system-spotlight-text{text-decoration-color:color-mix(in srgb,var(--text-1) 42%,transparent)}
 .home-body .system-spotlight-link:hover .system-spotlight-arrow, .home-body .system-spotlight-link:focus-visible .system-spotlight-arrow{transform:translate(2px,-2px)}
 .home-body .system-spotlight-link:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:2px}
-.home-body .network-scene{position:relative;container-type:inline-size}
-.home-body .network-mobile{display:none}
 
-/* Abstract frosted modules. */
-.home-body .part-frame{--part-unit:calc(100cqw / var(--scene-width));position:absolute;overflow:visible}
-.home-body .system-part{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:calc(var(--part-unit) * 5);isolation:isolate;background:linear-gradient(145deg,#282e33,#101518 76%);cursor:pointer;color:#cdd6dc;font-family:var(--font-ui);text-align:left;appearance:none}
-.home-body .part-interior{position:absolute;inset:calc(var(--part-unit) * 14) calc(var(--part-unit) * 14) calc(var(--part-unit) * 43);display:flex;gap:calc(var(--part-unit) * 6);opacity:.45;transition:opacity 450ms ease}
-.home-body .part-interior i{display:block;flex:1;background:linear-gradient(140deg,#9ba6ae,#414d56);border:calc(var(--part-unit) * 1) solid #b4c0c64d;border-radius:calc(var(--part-unit) * 1)}
-.home-body [data-part=cuda] .part-interior i:first-child{flex:2.1}
-/* Functional silhouettes, not literal chip die diagrams. */
-.home-body .interior-controller{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--part-unit) * 4)}
-.home-body .interior-controller i:first-child{grid-row:1 / 3;background:linear-gradient(140deg,#b9c5ce,#586772)}
-.home-body .interior-controller i:not(:first-child){background:linear-gradient(140deg,#7d909c,#3f4d57)}
-.home-body .interior-ethernet{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:2fr 1fr;gap:calc(var(--part-unit) * 3)}
-.home-body .interior-ethernet i:first-child{grid-column:1 / 4}
-.home-body .interior-switch{display:grid;grid-template-columns:1fr 2.4fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--part-unit) * 5)}
-.home-body .interior-switch i:first-child{grid-column:2;grid-row:1 / 3;background:linear-gradient(140deg,#bdc8d0,#566772)}
-.home-body .interior-switch i:not(:first-child){background:linear-gradient(140deg,#8599a6,#384953)}
-.home-body .interior-phy{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:calc(var(--part-unit) * 3)}
-.home-body .interior-phy i:first-child{background:linear-gradient(140deg,#b1bec8,#526470)}
-.home-body .interior-phy i:nth-child(2){margin-block:calc(var(--part-unit) * 2);background:linear-gradient(140deg,#8297a4,#394b57)}
-.home-body .interior-phy i:nth-child(3){margin-block:calc(var(--part-unit) * 4);background:linear-gradient(140deg,#687e8c,#303f4a)}
-.home-body .part-frost{position:absolute;inset:0;border:calc(var(--part-unit) * 1) solid #87949e69;border-top-color:#c5d0d891;border-left-color:#a8b7c37a;border-radius:inherit;background:linear-gradient(132deg,#b7c4cf45,#62727f1a 44%,#303a433d 80%);backdrop-filter:blur(calc(var(--part-unit) * 2.5));-webkit-backdrop-filter:blur(calc(var(--part-unit) * 2.5));box-shadow:inset 0 calc(var(--part-unit) * 1) 0 #e7f0f51a,0 calc(var(--part-unit) * 2) 0 #0d1012,0 calc(var(--part-unit) * 3) 0 #73808a32;transition:backdrop-filter 450ms ease,-webkit-backdrop-filter 450ms ease,border-color 450ms ease}
-.home-body .part-name{position:absolute;left:calc(var(--part-unit) * 14);bottom:calc(var(--part-unit) * 13);font-size:calc(var(--part-unit) * 16);font-weight:500;line-height:1;letter-spacing:-.025em;color:#cdd6dc;text-shadow:0 calc(var(--part-unit) * 1) 0 #0008;white-space:nowrap}
-.home-body .part-management .part-interior{inset:calc(var(--part-unit) * 12) calc(var(--part-unit) * 12) calc(var(--part-unit) * 35);gap:calc(var(--part-unit) * 5)}
-.home-body .part-management .part-name{left:calc(var(--part-unit) * 12);bottom:calc(var(--part-unit) * 12);font-size:calc(var(--part-unit) * 12)}
-.home-body .part-switch .part-interior{inset:calc(var(--part-unit) * 13) calc(var(--part-unit) * 13) calc(var(--part-unit) * 38)}
-.home-body .part-switch .part-name{left:calc(var(--part-unit) * 13);bottom:calc(var(--part-unit) * 12);font-size:calc(var(--part-unit) * 12)}
-.home-body .part-interface .part-interior{inset:calc(var(--part-unit) * 9) calc(var(--part-unit) * 9) calc(var(--part-unit) * 28);gap:calc(var(--part-unit) * 4)}
-.home-body .part-interface .part-name{left:calc(var(--part-unit) * 9);bottom:calc(var(--part-unit) * 9);font-size:calc(var(--part-unit) * 10)}
-.home-body .part-storage .part-interior, .home-body .part-config .part-interior{inset:calc(var(--part-unit) * 8);gap:calc(var(--part-unit) * 5)}
-.home-body .system-part:focus-visible{outline:calc(var(--part-unit) * 2) solid var(--focus-ring);outline-offset:calc(var(--part-unit) * 5)}
-.home-body .system-part[data-lit=true] .part-frost, .home-body .system-part[aria-pressed=true] .part-frost, .home-body .system-part:focus-visible .part-frost{backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);border-color:#ccd8e0b3}
-.home-body .system-part[data-lit=true] .part-interior, .home-body .system-part[aria-pressed=true] .part-interior, .home-body .system-part:focus-visible .part-interior{opacity:.9}
-@media(hover:hover){
-  .home-body .system-part:hover .part-frost{backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);border-color:#ccd8e0b3}
-  .home-body .system-part:hover .part-interior{opacity:.9}
-}
-.home-body .system-network-wire, .home-body .system-bus-wire{fill:none;stroke-linecap:butt;stroke-linejoin:round;stroke-width:.75}
-.home-body .system-network-wire{stroke:#87959f;opacity:.64;transition:opacity 450ms ease,stroke 450ms ease}
-.home-body .system-bus-wire{stroke:#69757e;opacity:.8;transition:opacity 450ms ease,stroke 450ms ease}
-.home-body [data-route][data-lit=true]{opacity:1;stroke:var(--sapphire-300)}
-.home-body .system-label{font-family:var(--font-ui);text-anchor:middle;fill:var(--text-2);font-size:var(--fs-caption);opacity:var(--asm-late,1)}
-.home-body .label-title{fill:#e1e5e7;font-size:var(--fs-small);font-weight:500;letter-spacing:-.02em}
-.home-body .label-brand{font-family:var(--font-brand);font-weight:700;font-size:17px;letter-spacing:.01em;fill:#e5e7e8}
-.home-body .label-small{font-size:var(--fs-label)}
-.home-body .label-bus{font-size:10px;fill:#969fa6}
-/* Motion layer (D9). The light that runs along every route is white and dim; on a lit route it turns sapphire and runs faster. Pads sit at
-   both ends of a route, packets are white dots. Lines, modules and text follow the pointer by 3, 11 and 15 diagram units (--px and --py are the pointer position, -0.5 to 0.5, set by home-architecture.js). */
-.home-body .system-flow{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:10 150;opacity:calc(.16 * var(--asm-late,1))}
-.home-body .system-flow.on{stroke:var(--sapphire-300);opacity:calc(.95 * var(--asm-late,1))}
-@keyframes system-flow{to{stroke-dashoffset:-160}}
-.home-body .system-pad{fill:var(--n-4);stroke:var(--line-3);stroke-width:1;opacity:var(--asm-pad,1)}
-.home-body .system-pad.on{stroke:var(--sapphire-300)}
-.home-body .system-packet{fill:#fff;opacity:0}
-.home-body .network-graph{--px:0;--py:0}
-@media(prefers-reduced-motion:no-preference){
-  .home-body .network-graph[data-live] .system-flow{animation:system-flow 4.2s linear infinite}
-  .home-body .network-graph[data-live] .system-flow.on{animation-duration:2.2s}
-  .home-body .network-graph[data-live] .system-layer-lines{transform:translate(calc(var(--px) * 3px),calc(var(--py) * 3px))}
-  .home-body .network-graph[data-live] .system-layer-text{transform:translate(calc(var(--px) * 15px),calc(var(--py) * 12px))}
-  .home-body .network-graph[data-live] .part-frame{transform:translate(calc(var(--part-unit) * var(--px) * 11),calc(var(--part-unit) * var(--py) * 9))}
-}
-@media(prefers-reduced-motion:reduce){
-  .home-body .system-flow{opacity:0}
-}
+/* Matte-black anodized silkscreen architecture canvas (home-architecture.js). */
+.home-body .network-scene{position:relative;width:100%;aspect-ratio:740 / 540;user-select:none}
+.home-body .arch-canvas{display:block;width:100%;height:100%}
+.home-body .arch-hit-layer{position:absolute;inset:0;pointer-events:none}
+.home-body .arch-hit{position:absolute;min-width:24px;min-height:24px;padding:0;border:0;border-radius:4px;background:transparent;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;appearance:none}
+.home-body .arch-hit:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px}
 @media(max-width:1000px){
   .home-body .system-experience{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:30px}
   .home-body .system-heading h2{font-size:34px}
@@ -2365,21 +2305,16 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 }
 @media(max-width:520px){
   .home-body .system-tabs{grid-template-columns:1fr 1fr;gap:0 20px}
-  .home-body .network-desktop{display:none}.home-body .network-mobile{display:block}
+  .home-body .network-scene{aspect-ratio:430 / 590}
   .home-body .system-visual{max-width:420px}
   .home-body .system-spotlight{text-align:left}
   .home-body .system-experience{gap:26px}.home-body .system-panels{min-height:155px}
-  .home-body .network-mobile .part-name{font-size:calc(var(--part-unit) * 16);left:calc(var(--part-unit) * 12);bottom:calc(var(--part-unit) * 12)}
-  .home-body .network-mobile .part-management .part-name{font-size:calc(var(--part-unit) * 12);left:calc(var(--part-unit) * 10);bottom:calc(var(--part-unit) * 11)}
-  .home-body .network-mobile .part-interface .part-name{font-size:calc(var(--part-unit) * 10);left:calc(var(--part-unit) * 7);bottom:calc(var(--part-unit) * 9)}
-  .home-body .network-mobile .part-switch .part-name{font-size:calc(var(--part-unit) * 12);left:calc(var(--part-unit) * 12);bottom:calc(var(--part-unit) * 11)}
-  .home-body .network-mobile .label-small{font-size:var(--fs-caption)}.home-body .network-mobile .label-brand{font-size:var(--fs-lead-l)}
 }
 @media(pointer:coarse){
   .home-body .system-spotlight-link{padding-block:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .home-body .part-frost, .home-body .part-interior, .home-body .system-network-wire, .home-body .system-bus-wire, .home-body .engine-label, .home-body .engine-topic-toggle, .home-body .topic-chevron, .home-body .system-tabs button, .home-body .system-tabs button::after, .home-body .system-spotlight-link, .home-body .system-spotlight-text, .home-body .system-spotlight-arrow{transition:none}
+  .home-body .engine-label, .home-body .engine-topic-toggle, .home-body .topic-chevron, .home-body .system-tabs button, .home-body .system-tabs button::after, .home-body .system-spotlight-link, .home-body .system-spotlight-text, .home-body .system-spotlight-arrow{transition:none}
   .home-body .system-spotlight-link:hover .system-spotlight-arrow, .home-body .system-spotlight-link:focus-visible .system-spotlight-arrow{transform:none}
 }
 
@@ -2728,12 +2663,6 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   .fig-sweep.is-done .fig-ch { animation: none; color: var(--lit); background: none; }
   @keyframes fig-scan { to { background-position: 0 0; } }
 }
-
-/* The "TianshanOS" figure builds up while it scrolls in (system-power-on.js marks the figure with data-build and sets these per piece):
-   --e is how far a module is in place, --dx and --dy where it still is from its place, --w how much of a wire is drawn,
-   --asm-late and --asm-pad fade the labels, the travelling light and the pads in last. Without data-build the figure is as drawn. */
-.home-body .network-graph[data-build] .part-frame { opacity: var(--e, 1); translate: var(--dx, 0) var(--dy, 0); scale: calc(.94 + .06 * var(--e, 1)); }
-.home-body .network-graph[data-build] [data-route] { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--w, 1)); }
 
 /* "TTI" chapter: copy on the left, a canvas schematic on the right (assets/tti-chart.js draws it). Black with the page grain, padded like the other chapters. */
 .tti-section {
