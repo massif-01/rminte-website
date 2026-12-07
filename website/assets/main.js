@@ -651,7 +651,12 @@
     }
 
     let cleanChassis = null;
-    let frontImgStarted = false;
+    let frontLoadState = 'idle';
+    let frontRetries = 0;
+    let frontWarmupCleanup = null;
+    let lastScrollMode = null;
+    let lazyObs = null;
+    const maxFrontRetries = 2;
     const glassBox = {
       x: 0.0,
       y: (1017 - 843) / 1609,
@@ -660,16 +665,26 @@
     };
     let currentUnderGlow = 0.35;
 
-    const isScrollLed = () => !motion.matches && window.innerHeight >= (window.innerWidth <= 900 ? 700 : 620);
+    const isScrollLed = () => !motion.matches && window.innerHeight >= 620;
 
-    const loadFrontChassis = () => {
-      if (frontImgStarted || !isScrollLed()) return;
-      frontImgStarted = true;
+    const cancelFrontWarmup = () => {
+      if (!frontWarmupCleanup) return;
+      frontWarmupCleanup();
+      frontWarmupCleanup = null;
+    };
+
+    const loadFrontChassis = (allowRetry = false) => {
+      if (!isScrollLed() || frontLoadState === 'loading' || frontLoadState === 'loaded') return;
+      if (frontLoadState === 'failed' && (!allowRetry || frontRetries >= maxFrontRetries)) return;
+      cancelFrontWarmup();
+      frontLoadState = 'loading';
       const frontImg = new Image();
       frontImg.decoding = 'async';
       frontImg.onload = () => {
         // Keep full cropped native resolution (1062 x 1609) so hairline seams stay crisp.
         cleanChassis = frontImg;
+        frontLoadState = 'loaded';
+        lazyObs?.disconnect();
         frontCanvas.width = frontImg.naturalWidth;
         frontCanvas.height = frontImg.naturalHeight;
         chassisStage.style.aspectRatio = `${frontImg.naturalWidth} / ${frontImg.naturalHeight}`;
@@ -677,8 +692,35 @@
         const gcx = glassBox.x + glassBox.w / 2;
         const gcy = glassBox.y + glassBox.h / 2;
         chassisStage.style.transformOrigin = `${(gcx * 100).toFixed(2)}% ${(gcy * 100).toFixed(2)}%`;
+        renderFrameOnce(performance.now());
+      };
+      frontImg.onerror = () => {
+        frontRetries += 1;
+        frontLoadState = 'failed';
       };
       frontImg.src = 'assets/images/led-front-chassis.webp';
+    };
+
+    // Warm the 64 KB front chassis photo right after hero video starts playing—ahead of
+    // teardown's 2.6 MB frame warmup—so scrolling into #led-matrix on a cold cache never flashes blank.
+    const scheduleFrontWarmup = () => {
+      if (frontLoadState !== 'idle' || frontWarmupCleanup || !isScrollLed()) return;
+      if (navigator.connection?.saveData) return;
+      const runWarmup = () => {
+        frontWarmupCleanup = null;
+        if (isScrollLed()) loadFrontChassis();
+      };
+      const heroVideo = $('.hero-video');
+      if (!heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        runWarmup();
+        return;
+      }
+      const fallbackTimer = window.setTimeout(runWarmup, 1200);
+      heroVideo.addEventListener('playing', runWarmup, { once: true });
+      frontWarmupCleanup = () => {
+        window.clearTimeout(fallbackTimer);
+        heroVideo.removeEventListener('playing', runWarmup);
+      };
     };
 
     const syncStageInteractivity = (interactive) => {
@@ -699,11 +741,19 @@
 
     const updateScroll = () => {
       const scrollMode = isScrollLed();
+      const modeChanged = scrollMode !== lastScrollMode;
+      lastScrollMode = scrollMode;
       section.classList.toggle('is-scroll-led', scrollMode);
       if (!scrollMode) {
+        cancelFrontWarmup();
         clearInlineScrollStyles();
         syncStageInteractivity(true);
         return;
+      }
+      if (modeChanged) {
+        if (isVisible) loadFrontChassis(true);
+        else scheduleFrontWarmup();
+        if (cleanChassis && !rafId) renderFrameOnce(performance.now());
       }
       const rect = section.getBoundingClientRect();
       const range = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -775,28 +825,31 @@
 
     const syncLoop = () => {
       if (motion.matches) {
+        cancelFrontWarmup();
         stopLoop();
         renderFrameOnce(0);
         return;
       }
-      if (isVisible && !rafId) {
+      if (isVisible) {
         loadFrontChassis();
-        rafId = window.requestAnimationFrame(tick);
-      } else if (!isVisible) {
+        if (!rafId) rafId = window.requestAnimationFrame(tick);
+      } else {
         stopLoop();
       }
     };
 
     if ('IntersectionObserver' in window) {
-      const lazyObs = new IntersectionObserver((entries) => {
+      lazyObs = new IntersectionObserver((entries) => {
         if (!entries[0]?.isIntersecting) return;
         loadFrontChassis();
-        if (frontImgStarted) lazyObs.disconnect();
+        if (frontLoadState === 'loaded') lazyObs.disconnect();
       }, { rootMargin: '150% 0px' });
       lazyObs.observe(section);
 
       const playObs = new IntersectionObserver((entries) => {
-        isVisible = Boolean(entries[0]?.isIntersecting);
+        const entering = Boolean(entries[0]?.isIntersecting);
+        isVisible = entering;
+        if (entering) loadFrontChassis(true);
         syncLoop();
       }, { rootMargin: '160px 0px' });
       playObs.observe(section);

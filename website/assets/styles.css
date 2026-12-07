@@ -2966,6 +2966,43 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   }
 }
 
+@media (max-width: 640px) and (max-height: 760px) {
+  .led-section.is-scroll-led .led-sticky {
+    padding-top: 60px;
+    padding-bottom: 12px;
+  }
+
+  .led-section.is-scroll-led .led-intro-layer {
+    padding-top: 60px;
+    gap: 16px;
+  }
+
+  .led-section.is-scroll-led .led-grid {
+    gap: 14px;
+  }
+
+  .led-section.is-scroll-led .led-copy h2 {
+    margin-bottom: 10px;
+  }
+
+  .led-section.is-scroll-led .led-copy p {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+
+  .led-section.is-scroll-led .led-actions {
+    margin-top: 12px;
+  }
+
+  .led-section.is-scroll-led .led-board-frame {
+    padding: 8px;
+  }
+
+  .led-section.is-scroll-led .led-board-wrap {
+    max-width: min(216px, 100%, max(144px, calc(100svh - 460px)));
+  }
+}
+
 /* ============================================================
    NATIVE DIALOG: RM-01 MODELS & SPECS (CORE / PLUS / PRO / PRIME)
    ============================================================ */
