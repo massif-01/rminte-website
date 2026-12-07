@@ -371,6 +371,7 @@
       "about/index.html:101",
       "guides/index.html:82",
       "guides/index.html:106",
+      "guides/index.html:116",
       "guides/admin.html:80",
       "guides/admin.html:104",
       "guides/root.html:80",
@@ -466,7 +467,7 @@
     "en": "total power",
     "sources": [
       "assets/site-data.js.metrics.0.label",
-      "index.html:145"
+      "index.html:144"
     ]
   },
   {
@@ -474,7 +475,7 @@
     "en": "peak sessions",
     "sources": [
       "assets/site-data.js.metrics.1.label",
-      "index.html:146"
+      "index.html:145"
     ],
     "zhVariants": [
       "峰值并发"
@@ -485,7 +486,7 @@
     "en": "industrial runtime",
     "sources": [
       "assets/site-data.js.metrics.2.label",
-      "index.html:147"
+      "index.html:146"
     ]
   },
   {
@@ -493,7 +494,7 @@
     "en": "model scale",
     "sources": [
       "assets/site-data.js.metrics.3.label",
-      "index.html:148"
+      "index.html:147"
     ]
   },
   {
@@ -501,7 +502,7 @@
     "en": "Unplug it. Nothing stays behind.",
     "sources": [
       "assets/site-data.js.cartridgePillars.0.title",
-      "index.html:181"
+      "index.html:180"
     ]
   },
   {
@@ -509,7 +510,7 @@
     "en": "From model weights alone to complete agents, knowledge bases, and private data—you decide what lives on the card. Keep everything on it when privacy matters most: pull the card, and nothing stays behind.",
     "sources": [
       "assets/site-data.js.cartridgePillars.0.text",
-      "index.html:182"
+      "index.html:181"
     ]
   },
   {
@@ -517,7 +518,7 @@
     "en": "Bound to your machine. Unreadable anywhere else.",
     "sources": [
       "assets/site-data.js.cartridgePillars.1.title",
-      "index.html:185"
+      "index.html:184"
     ]
   },
   {
@@ -525,7 +526,7 @@
     "en": "The moment a card is activated in your RM-01, it cryptographically binds to the dedicated security chip inside. Even if lost or taken, it cannot be decrypted on another RM-01—or any other computer.",
     "sources": [
       "assets/site-data.js.cartridgePillars.1.text",
-      "index.html:186"
+      "index.html:185"
     ]
   },
   {
@@ -533,7 +534,7 @@
     "en": "One machine, many worlds—yours to build.",
     "sources": [
       "assets/site-data.js.cartridgePillars.2.title",
-      "index.html:189"
+      "index.html:188"
     ]
   },
   {
@@ -541,7 +542,7 @@
     "en": "Give every project or team member their own isolated card and switch in seconds, with zero environment conflicts. Use turnkey solution cards, or package and bind your own.",
     "sources": [
       "assets/site-data.js.cartridgePillars.2.text",
-      "index.html:190"
+      "index.html:189"
     ]
   },
   {
@@ -556,7 +557,7 @@
     "en": "Orchestrates the dedicated inference computer and application computer as one unified system—ready to run on site with no rewiring, power upgrades, or server room.",
     "sources": [
       "assets/site-data.js.pillars.0.text",
-      "index.html:228"
+      "index.html:227"
     ]
   },
   {
@@ -627,7 +628,7 @@
     "en": "Application computer",
     "sources": [
       "assets/site-data.js.teardownCallouts.0.name",
-      "index.html:295",
+      "index.html:294",
       "assets/i18n-ui.json"
     ]
   },
@@ -636,7 +637,7 @@
     "en": "Dedicated Intel x86 computer for agents, tool calls, and databases—never competing with inference.",
     "sources": [
       "assets/site-data.js.teardownCallouts.0.summary",
-      "index.html:295"
+      "index.html:294"
     ]
   },
   {
@@ -644,7 +645,7 @@
     "en": "Inference computer",
     "sources": [
       "assets/site-data.js.teardownCallouts.1.name",
-      "index.html:296",
+      "index.html:295",
       "assets/i18n-ui.json"
     ]
   },
@@ -653,7 +654,7 @@
     "en": "Dedicated CUDA compute with 32–128 GB VRAM focused purely on large models and long contexts.",
     "sources": [
       "assets/site-data.js.teardownCallouts.1.summary",
-      "index.html:296"
+      "index.html:295"
     ]
   },
   {
@@ -661,7 +662,7 @@
     "en": "Hardware encryption module",
     "sources": [
       "assets/site-data.js.teardownCallouts.2.name",
-      "index.html:297"
+      "index.html:296"
     ]
   },
   {
@@ -669,7 +670,7 @@
     "en": "Dedicated TPM 2.0 security chip isolating private keys in hardware for card binding and asset protection.",
     "sources": [
       "assets/site-data.js.teardownCallouts.2.summary",
-      "index.html:297"
+      "index.html:296"
     ]
   },
   {
@@ -677,7 +678,7 @@
     "en": "Onboard network module",
     "sources": [
       "assets/site-data.js.teardownCallouts.3.name",
-      "index.html:298"
+      "index.html:297"
     ]
   },
   {
@@ -685,7 +686,7 @@
     "en": "Onboard switch, internal routing, and ESP32 + W5500 out-of-band link uniting the whole system.",
     "sources": [
       "assets/site-data.js.teardownCallouts.3.summary",
-      "index.html:298"
+      "index.html:297"
     ]
   },
   {
@@ -693,7 +694,7 @@
     "en": "Power and thermal system",
     "sources": [
       "assets/site-data.js.teardownCallouts.4.name",
-      "index.html:299"
+      "index.html:298"
     ]
   },
   {
@@ -701,7 +702,7 @@
     "en": "Sealed Z-shaped air duct, 0.13 mm blades, and sequenced power delivery built for silent 24/7 loads.",
     "sources": [
       "assets/site-data.js.teardownCallouts.4.summary",
-      "index.html:299"
+      "index.html:298"
     ]
   },
   {
@@ -709,7 +710,7 @@
     "en": "Single-model entry · Front-end pipeline node",
     "sources": [
       "assets/site-data.js.specs.tiers.0.tagline",
-      "index.html:505"
+      "index.html:504"
     ]
   },
   {
@@ -760,7 +761,7 @@
     "en": "Multi-model office suite · Desktop workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.1.tagline",
-      "index.html:512"
+      "index.html:511"
     ]
   },
   {
@@ -807,7 +808,7 @@
     "en": "Native FP4 acceleration · High-concurrency workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.2.tagline",
-      "index.html:519"
+      "index.html:518"
     ]
   },
   {
@@ -843,7 +844,7 @@
     "en": "Large-model & multimodal flagship",
     "sources": [
       "assets/site-data.js.specs.tiers.3.tagline",
-      "index.html:526"
+      "index.html:525"
     ]
   },
   {
@@ -963,7 +964,7 @@
     "en": "Familiar ecosystem, zero rework",
     "sources": [
       "assets/site-data.js.engine.0.title",
-      "index.html:371"
+      "index.html:370"
     ]
   },
   {
@@ -971,7 +972,7 @@
     "en": "Custom vLLM preserves the Hugging Face ecosystem and accelerates inference with our own kernels, while our dedicated C++ and Rust engines tailor weight loading, operators, and runtime directly to model architectures and hardware. Both paths support RMQ models and expose OpenAI- and Anthropic Messages-compatible APIs, avoiding tedious migration work.",
     "sources": [
       "assets/site-data.js.engine.0.text",
-      "index.html:372"
+      "index.html:371"
     ]
   },
   {
@@ -1014,20 +1015,20 @@
     "en": "Close",
     "sources": [
       "assets/site-data.js.ui.closeMenu",
-      "index.html:117",
-      "index.html:565",
+      "index.html:116",
+      "index.html:564",
       "models/index.html:239",
       "models/index.html:276",
       "gallery/index.html:99",
       "gallery/index.html:189",
       "downloads/index.html:102",
-      "downloads/index.html:554",
-      "downloads/index.html:596",
+      "downloads/index.html:519",
+      "downloads/index.html:561",
       "about/index.html:94",
       "about/index.html:246",
       "guides/index.html:99",
-      "guides/index.html:282",
-      "guides/index.html:319",
+      "guides/index.html:297",
+      "guides/index.html:334",
       "guides/admin.html:97",
       "guides/admin.html:1901",
       "guides/root.html:97",
@@ -2663,7 +2664,6 @@
     "en": "9 chapters",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.admin.chapterCount",
-      "guides/index.html:162",
       "guides/admin.html:124"
     ]
   },
@@ -2720,7 +2720,7 @@
     "en": "Security guide",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.security.crumb",
-      "guides/index.html:181",
+      "guides/index.html:183",
       "guides/security.html:116"
     ]
   },
@@ -2771,7 +2771,7 @@
     "en": "Network configuration",
     "sources": [
       "scripts/build-guides.mjs.guideConfig.network.crumb",
-      "guides/index.html:199",
+      "guides/index.html:195",
       "guides/network.html:116"
     ]
   },
@@ -2897,7 +2897,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:608"
+      "downloads/index.html:573"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -3118,7 +3118,7 @@
     "en": "Please sign in first to download dealer resources.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.message",
-      "downloads/index.html:609"
+      "downloads/index.html:574"
     ]
   },
   {
@@ -3126,7 +3126,7 @@
     "en": "Head to the Application Cases page and sign in with your RMinte account.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:615"
+      "downloads/index.html:580"
     ]
   },
   {
@@ -3253,25 +3253,25 @@
     "zh": "RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte",
     "en": "RM-01 Portable AI Supercomputer | Local LLM Inference & AI Agents | RMinte",
     "sources": [
-      "index.html:78",
-      "index.html:82",
-      "index.html:90"
+      "index.html:77",
+      "index.html:81",
+      "index.html:89"
     ]
   },
   {
     "zh": "RM-01 桌面级便携 AI 超算，集成独立推理计算机与独立应用计算机，支持 CFexpress 物理换卡与硬件加密绑定，提供 Core、Plus、Pro、Prime 四档配置，搭载 TianshanOS 与自研推理引擎。",
     "en": "RM-01 is a portable desktop AI supercomputer uniting a dedicated inference computer and a dedicated application computer, with hardware-bound CFexpress model cards across Core, Plus, Pro, and Prime tiers powered by TianshanOS.",
     "sources": [
-      "index.html:79",
-      "index.html:83",
-      "index.html:91"
+      "index.html:78",
+      "index.html:82",
+      "index.html:90"
     ]
   },
   {
     "zh": "跳至主要内容",
     "en": "Skip to main content",
     "sources": [
-      "index.html:97",
+      "index.html:96",
       "about/index.html:66",
       "cases/index.html:55"
     ]
@@ -3280,7 +3280,7 @@
     "zh": "主导航",
     "en": "Main navigation",
     "sources": [
-      "index.html:99",
+      "index.html:98",
       "models/index.html:41",
       "gallery/index.html:73",
       "downloads/index.html:76",
@@ -3302,7 +3302,7 @@
     "zh": "页面导航",
     "en": "Page navigation",
     "sources": [
-      "index.html:103",
+      "index.html:102",
       "models/index.html:43",
       "gallery/index.html:77",
       "downloads/index.html:80",
@@ -3324,7 +3324,7 @@
     "zh": "打开菜单",
     "en": "Open menu",
     "sources": [
-      "index.html:106",
+      "index.html:105",
       "models/index.html:54",
       "gallery/index.html:88",
       "downloads/index.html:91",
@@ -3346,7 +3346,7 @@
     "zh": "移动导航",
     "en": "Mobile navigation",
     "sources": [
-      "index.html:119",
+      "index.html:118",
       "models/index.html:276",
       "gallery/index.html:101",
       "downloads/index.html:104",
@@ -3368,21 +3368,21 @@
     "zh": "RM-01 核心指标",
     "en": "RM-01 key specifications",
     "sources": [
-      "index.html:144"
+      "index.html:143"
     ]
   },
   {
     "zh": "RM-01 机身侧后方的数据连接与电源输入接口",
     "en": "Data connections and power input on the rear side of RM-01",
     "sources": [
-      "index.html:202"
+      "index.html:201"
     ]
   },
   {
     "zh": "两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。",
     "en": "Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.",
     "sources": [
-      "index.html:223",
+      "index.html:222",
       "assets/i18n-ui.json"
     ],
     "zhVariants": [
@@ -3393,126 +3393,126 @@
     "zh": "RM-01 可编程 32×32 点阵 LED 显示示意",
     "en": "Illustrative preview of RM-01's programmable 32×32 LED dot-matrix display",
     "sources": [
-      "index.html:260"
+      "index.html:259"
     ]
   },
   {
     "zh": "RM-01 硬件结构滚动帧动画",
     "en": "Scroll-driven animation of the RM-01 hardware structure",
     "sources": [
-      "index.html:278"
+      "index.html:277"
     ]
   },
   {
     "zh": "RM-01 硬件结构动态分解",
     "en": "Animated exploded view of the RM-01 hardware structure",
     "sources": [
-      "index.html:290"
+      "index.html:289"
     ]
   },
   {
     "zh": "RM-01 内部结构分组",
     "en": "RM-01 internal architecture groups",
     "sources": [
-      "index.html:293"
+      "index.html:292"
     ]
   },
   {
     "zh": "RM-01 内部核心模组",
     "en": "RM-01 internal hardware modules",
     "sources": [
-      "index.html:294"
+      "index.html:293"
     ]
   },
   {
     "zh": "EricLake 定制风扇叶片微距特写",
     "en": "Macro photograph of an EricLake custom fan blade",
     "sources": [
-      "index.html:323"
+      "index.html:322"
     ]
   },
   {
     "zh": "TTI 工作示意：TTO 观测，神经网络预测，TTI 调节，EricLake 散热",
     "en": "How TTI works: TTO observes, the neural network predicts, TTI regulates, EricLake cools",
     "sources": [
-      "index.html:340"
+      "index.html:339"
     ]
   },
   {
     "zh": "推理软件与 CUDA 计算平台的分层示意",
     "en": "Layered view of inference software and CUDA compute platform",
     "sources": [
-      "index.html:355"
+      "index.html:354"
     ]
   },
   {
     "zh": "RM-01 中央绒光肤感玻璃面板特写",
     "en": "Close-up of the central soft-touch glass panel on RM-01",
     "sources": [
-      "index.html:395"
+      "index.html:394"
     ]
   },
   {
     "zh": "铝合金机身工艺细节",
     "en": "Aluminum chassis craftsmanship detail",
     "sources": [
-      "index.html:417"
+      "index.html:416"
     ]
   },
   {
     "zh": "精细喷砂工艺细节",
     "en": "Fine bead-blasted finish detail",
     "sources": [
-      "index.html:427"
+      "index.html:426"
     ]
   },
   {
     "zh": "玻璃圆角与铝合金机身装配细节",
     "en": "Detail of the rounded glass corners and aluminum chassis assembly",
     "sources": [
-      "index.html:437"
+      "index.html:436"
     ]
   },
   {
     "zh": "精密装配与公差细节",
     "en": "Precision assembly and tolerance detail",
     "sources": [
-      "index.html:449"
+      "index.html:448"
     ]
   },
   {
     "zh": "关闭规格窗口",
     "en": "Close specifications",
     "sources": [
-      "index.html:496"
+      "index.html:495"
     ]
   },
   {
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:544"
+      "index.html:543"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:547"
+      "index.html:546"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:549"
+      "index.html:548"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:551"
+      "index.html:550"
     ]
   },
   {
@@ -4106,8 +4106,8 @@
     ]
   },
   {
-    "zh": "获取 RM-01 产品资料、TianshanOS 固件、设备使用指南及配套软件，查看当前公开的下载资源与工具。",
-    "en": "Download available RM-01 product documents, TianshanOS firmware, user guides, product materials and related software tools.",
+    "zh": "获取 RM-01 产品文档、宣介资料、TianshanOS 固件及配套软件。",
+    "en": "Download RM-01 product documents, brochures, TianshanOS firmware, and companion software.",
     "sources": [
       "downloads/index.html:56",
       "downloads/index.html:60",
@@ -4126,15 +4126,14 @@
     "en": "Download center",
     "sources": [
       "downloads/index.html:118",
-      "downloads/index.html:594"
+      "downloads/index.html:559"
     ]
   },
   {
-    "zh": "一站获取 RM-01 产品文档、宣介资料、TianshanOS 固件与配套软件，或直接打开在线工具。",
-    "en": "Your hub for RM-01 product documentation, brochures, TianshanOS firmware, companion software, and browser-based tools.",
+    "zh": "一站获取 RM-01 产品文档、宣介资料、TianshanOS 固件与配套软件。",
+    "en": "Your hub for RM-01 product documentation, brochures, TianshanOS firmware, and companion software.",
     "sources": [
-      "downloads/index.html:119",
-      "assets/i18n-ui.json"
+      "downloads/index.html:119"
     ]
   },
   {
@@ -4149,7 +4148,7 @@
     "en": "Product documents",
     "sources": [
       "downloads/index.html:126",
-      "downloads/index.html:148"
+      "downloads/index.html:144"
     ]
   },
   {
@@ -4157,7 +4156,7 @@
     "en": "Product materials",
     "sources": [
       "downloads/index.html:130",
-      "downloads/index.html:227"
+      "downloads/index.html:223"
     ]
   },
   {
@@ -4165,483 +4164,448 @@
     "en": "Firmware & software",
     "sources": [
       "downloads/index.html:134",
-      "downloads/index.html:359"
-    ]
-  },
-  {
-    "zh": "在线工具",
-    "en": "Online tools",
-    "sources": [
-      "downloads/index.html:138",
-      "downloads/index.html:473"
+      "downloads/index.html:355"
     ]
   },
   {
     "zh": "经销商资料",
     "en": "Dealer resources",
     "sources": [
-      "downloads/index.html:140",
-      "downloads/index.html:503"
+      "downloads/index.html:136",
+      "downloads/index.html:468"
     ]
   },
   {
     "zh": "RM-01 硬件安全说明（中文）",
     "en": "RM-01 Hardware Security (Chinese)",
     "sources": [
-      "downloads/index.html:155"
+      "downloads/index.html:151"
     ]
   },
   {
     "zh": "硬件安全与配套管理能力 · 中文 · 11 页 · PDF · 350 KB · 2026-09-11",
     "en": "Hardware security and supporting management functions · Chinese · 11 pages · PDF · 350 KB · 2026-09-11",
     "sources": [
-      "downloads/index.html:156"
+      "downloads/index.html:152"
     ]
   },
   {
     "zh": "下载",
     "en": "Download",
     "sources": [
-      "downloads/index.html:159",
-      "downloads/index.html:170",
-      "downloads/index.html:181",
-      "downloads/index.html:192",
-      "downloads/index.html:203",
+      "downloads/index.html:155",
+      "downloads/index.html:166",
+      "downloads/index.html:177",
+      "downloads/index.html:188",
+      "downloads/index.html:199",
+      "downloads/index.html:210",
       "downloads/index.html:214",
-      "downloads/index.html:218",
-      "downloads/index.html:219",
-      "downloads/index.html:238",
-      "downloads/index.html:249",
-      "downloads/index.html:260",
-      "downloads/index.html:271",
-      "downloads/index.html:282",
-      "downloads/index.html:293",
-      "downloads/index.html:304",
-      "downloads/index.html:315",
-      "downloads/index.html:326",
-      "downloads/index.html:337",
-      "downloads/index.html:348",
-      "downloads/index.html:381",
-      "downloads/index.html:392",
-      "downloads/index.html:403",
-      "downloads/index.html:425",
-      "downloads/index.html:436",
-      "downloads/index.html:447",
-      "downloads/index.html:458"
+      "downloads/index.html:215",
+      "downloads/index.html:234",
+      "downloads/index.html:245",
+      "downloads/index.html:256",
+      "downloads/index.html:267",
+      "downloads/index.html:278",
+      "downloads/index.html:289",
+      "downloads/index.html:300",
+      "downloads/index.html:311",
+      "downloads/index.html:322",
+      "downloads/index.html:333",
+      "downloads/index.html:344",
+      "downloads/index.html:378",
+      "downloads/index.html:389",
+      "downloads/index.html:400",
+      "downloads/index.html:422",
+      "downloads/index.html:433",
+      "downloads/index.html:444",
+      "downloads/index.html:455"
     ]
   },
   {
     "zh": "RM-01 硬件安全说明（英文）",
     "en": "RM-01 Hardware Security (English)",
     "sources": [
-      "downloads/index.html:166"
+      "downloads/index.html:162"
     ]
   },
   {
     "zh": "硬件安全与配套管理能力 · 英文 · 13 页 · PDF · 93 KB · 2026-09-11",
     "en": "Hardware security and supporting management functions · English · 13 pages · PDF · 93 KB · 2026-09-11",
     "sources": [
-      "downloads/index.html:167"
+      "downloads/index.html:163"
     ]
   },
   {
     "zh": "TianshanOS admin 日常使用指南（中英双语）",
     "en": "TianshanOS admin User Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:177"
+      "downloads/index.html:173"
     ]
   },
   {
     "zh": "admin 用户日常操作指南 · 中英双语 · 31 页 · PDF · 624 KB · 2026-12-01",
     "en": "Daily operations guide for admin users · Chinese and English · 31 pages · PDF · 624 KB · 2026-12-01",
     "sources": [
-      "downloads/index.html:178"
+      "downloads/index.html:174"
     ]
   },
   {
     "zh": "TianshanOS root 运维指南（中英双语）",
     "en": "TianshanOS root Operations Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:188"
+      "downloads/index.html:184"
     ]
   },
   {
     "zh": "root 用户运维操作指南 · 中英双语 · 67 页 · PDF · 816 KB · 2026-12-01",
     "en": "Operations guide for root users · Chinese and English · 67 pages · PDF · 816 KB · 2026-12-01",
     "sources": [
-      "downloads/index.html:189"
+      "downloads/index.html:185"
     ]
   },
   {
     "zh": "TianshanOS 安全页面完整操作指南（中文）",
     "en": "TianshanOS Complete Security Page Guide (Chinese)",
     "sources": [
-      "downloads/index.html:199"
+      "downloads/index.html:195"
     ]
   },
   {
     "zh": "安全页面操作、验证与恢复指南 · 中文 · 16 页 · PDF · 520 KB · 2026-11-03",
     "en": "Security Page operations, verification, and recovery · Chinese · 16 pages · PDF · 520 KB · 2026-11-03",
     "sources": [
-      "downloads/index.html:200"
+      "downloads/index.html:196"
     ]
   },
   {
     "zh": "TianshanOS 安全页面完整操作指南（英文）",
     "en": "TianshanOS Complete Security Page Guide (English)",
     "sources": [
-      "downloads/index.html:210"
+      "downloads/index.html:206"
     ]
   },
   {
     "zh": "安全页面操作、验证与恢复指南 · 英文 · 19 页 · PDF · 242 KB · 2026-11-03",
     "en": "Security Page operations, verification, and recovery · English · 19 pages · PDF · 242 KB · 2026-11-03",
     "sources": [
-      "downloads/index.html:211"
+      "downloads/index.html:207"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册（中文）",
     "en": "TianshanOS API User Guide (Chinese)",
     "sources": [
-      "downloads/index.html:218"
+      "downloads/index.html:214"
     ]
   },
   {
     "zh": "API 接入、任务示例与完整接口参考 · 中文 · 321 页 · PDF · 1772 KB · 2026-11-07",
     "en": "API integration, task examples, and complete reference · Chinese · 321 pages · PDF · 1772 KB · 2026-11-07",
     "sources": [
-      "downloads/index.html:218"
+      "downloads/index.html:214"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册（英文）",
     "en": "TianshanOS API User Guide (English)",
     "sources": [
-      "downloads/index.html:219"
+      "downloads/index.html:215"
     ]
   },
   {
     "zh": "API 接入、任务示例与完整接口参考 · 英文 · 311 页 · PDF · 1242 KB · 2026-11-07",
     "en": "API integration, task examples, and complete reference · English · 311 pages · PDF · 1242 KB · 2026-11-07",
     "sources": [
-      "downloads/index.html:219"
+      "downloads/index.html:215"
     ]
   },
   {
     "zh": "泛灵人工智能-中文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Chinese",
     "sources": [
-      "downloads/index.html:234"
+      "downloads/index.html:230"
     ]
   },
   {
     "zh": "2026 产品介绍 · 中文 · 24 页 · PDF · 23.3 MB",
     "en": "2026 product introduction · Chinese · 24 pages · PDF · 23.3 MB",
     "sources": [
-      "downloads/index.html:235"
+      "downloads/index.html:231"
     ]
   },
   {
     "zh": "泛灵人工智能-英文介绍-2026",
     "en": "RMinte AI Introduction 2026 — English",
     "sources": [
-      "downloads/index.html:245"
+      "downloads/index.html:241"
     ]
   },
   {
     "zh": "2026 产品介绍 · 英文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · English · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:246"
+      "downloads/index.html:242"
     ]
   },
   {
     "zh": "泛灵人工智能-日文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Japanese",
     "sources": [
-      "downloads/index.html:256"
+      "downloads/index.html:252"
     ]
   },
   {
     "zh": "2026 产品介绍 · 日文 · 24 页 · PDF · 23.3 MB",
     "en": "2026 product introduction · Japanese · 24 pages · PDF · 23.3 MB",
     "sources": [
-      "downloads/index.html:257"
+      "downloads/index.html:253"
     ]
   },
   {
     "zh": "泛灵人工智能-韩文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Korean",
     "sources": [
-      "downloads/index.html:267"
+      "downloads/index.html:263"
     ]
   },
   {
     "zh": "2026 产品介绍 · 韩文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · Korean · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:268"
+      "downloads/index.html:264"
     ]
   },
   {
     "zh": "泛灵人工智能-西班牙文介绍-2026",
     "en": "RMinte AI Introduction 2026 — Spanish",
     "sources": [
-      "downloads/index.html:278"
+      "downloads/index.html:274"
     ]
   },
   {
     "zh": "2026 产品介绍 · 西班牙文 · 24 页 · PDF · 23.2 MB",
     "en": "2026 product introduction · Spanish · 24 pages · PDF · 23.2 MB",
     "sources": [
-      "downloads/index.html:279"
+      "downloads/index.html:275"
     ]
   },
   {
     "zh": "RMinte Logo 与字标",
     "en": "RMinte logo & wordmark",
     "sources": [
-      "downloads/index.html:289"
+      "downloads/index.html:285"
     ]
   },
   {
     "zh": "经销商印刷用 · Illustrator 可编辑文件 · 75 KB",
     "en": "For dealer printing · Editable Illustrator file · 75 KB",
     "sources": [
-      "downloads/index.html:290"
+      "downloads/index.html:286"
     ]
   },
   {
     "zh": "RM-01 产品结构爆炸图",
     "en": "RM-01 product exploded view",
     "sources": [
-      "downloads/index.html:300"
+      "downloads/index.html:296"
     ]
   },
   {
     "zh": "新一代生产级 AI 交付基座 · 4724 × 4606 · JPG · 21.7 MB",
     "en": "Next-generation production AI delivery platform · 4724 × 4606 · JPG · 21.7 MB",
     "sources": [
-      "downloads/index.html:301"
+      "downloads/index.html:297"
     ]
   },
   {
     "zh": "RM-01 场景示例片",
     "en": "RM-01 scenario demo film",
     "sources": [
-      "downloads/index.html:311"
+      "downloads/index.html:307"
     ]
   },
   {
     "zh": "产品宣传视频 · QuickTime MOV · 40.8 MB",
     "en": "Product campaign film · QuickTime MOV · 40.8 MB",
     "sources": [
-      "downloads/index.html:312"
+      "downloads/index.html:308"
     ]
   },
   {
     "zh": "RM-01 宣传片",
     "en": "RM-01 promotional film",
     "sources": [
-      "downloads/index.html:322"
+      "downloads/index.html:318"
     ]
   },
   {
     "zh": "视频平台高清版本 · QuickTime MOV · 48.9 MB",
     "en": "HD edition for video platforms · QuickTime MOV · 48.9 MB",
     "sources": [
-      "downloads/index.html:323"
+      "downloads/index.html:319"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 A",
     "en": "RM-01 teardown film · Version A",
     "sources": [
-      "downloads/index.html:333"
+      "downloads/index.html:329"
     ]
   },
   {
     "zh": "产品主题视频 · MP4 · 260.3 MB",
     "en": "Product feature film · MP4 · 260.3 MB",
     "sources": [
-      "downloads/index.html:334"
+      "downloads/index.html:330"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 B",
     "en": "RM-01 teardown film · Version B",
     "sources": [
-      "downloads/index.html:344"
+      "downloads/index.html:340"
     ]
   },
   {
     "zh": "云栖大会现场宣传视频 · MP4 · 63.3 MB",
     "en": "Yunqi Conference campaign film · MP4 · 63.3 MB",
     "sources": [
-      "downloads/index.html:345"
+      "downloads/index.html:341"
     ]
   },
   {
     "zh": "TianshanOS 固件与软件",
     "en": "TianshanOS firmware and software",
     "sources": [
-      "downloads/index.html:366"
+      "downloads/index.html:362"
     ]
   },
   {
     "zh": "刷写固件须同时准备 TianShanOS.bin 与 www.bin 两个镜像文件。",
     "en": "Both TianShanOS.bin and www.bin image files are required when flashing firmware.",
     "sources": [
-      "downloads/index.html:367"
+      "downloads/index.html:363"
     ]
   },
   {
-    "zh": "查看发布说明",
-    "en": "Release notes",
+    "zh": "联网设备推荐：",
+    "en": "For networked devices:",
     "sources": [
-      "downloads/index.html:370",
-      "downloads/index.html:414"
-    ]
-  },
-  {
-    "zh": "TianshanOS 主固件镜像 · 刷机必需",
-    "en": "TianshanOS main firmware image · Required for flashing",
-    "sources": [
-      "downloads/index.html:378"
-    ]
-  },
-  {
-    "zh": "TianshanOS WebUI 文件系统镜像 · 刷机必需",
-    "en": "TianshanOS WebUI filesystem image · Required for flashing",
-    "sources": [
-      "downloads/index.html:389"
-    ]
-  },
-  {
-    "zh": "RM-01 联网工具 · v1.1.5 · 请按你的操作系统与使用习惯选择对应版本。",
-    "en": "RM-01 network connectivity tool · v1.1.5 · Choose the build that matches your operating system and workflow.",
-    "sources": [
-      "downloads/index.html:411"
-    ]
-  },
-  {
-    "zh": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
-    "en": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
-    "sources": [
-      "downloads/index.html:422"
-    ]
-  },
-  {
-    "zh": "macOS 应用包 · ZIP 压缩包 · v1.1.5 · 3.9 MB",
-    "en": "macOS app bundle · ZIP archive · v1.1.5 · 3.9 MB",
-    "sources": [
-      "downloads/index.html:433"
-    ]
-  },
-  {
-    "zh": "macOS Apple 芯片命令行工具 · arm64 · v1.1.5 · 7.3 MB",
-    "en": "macOS command-line tool for Apple silicon · arm64 · v1.1.5 · 7.3 MB",
-    "sources": [
-      "downloads/index.html:444"
-    ]
-  },
-  {
-    "zh": "Windows 压缩包 · ZIP · v1.1.5 · 69.7 MB",
-    "en": "Windows package · ZIP archive · v1.1.5 · 69.7 MB",
-    "sources": [
-      "downloads/index.html:455"
-    ]
-  },
-  {
-    "zh": "发布原则",
-    "en": "RELEASE POLICY",
-    "sources": [
-      "downloads/index.html:464"
-    ]
-  },
-  {
-    "zh": "所有固件与软件均在通过数字签名、适配验证及完整性校验后方可发布，请对照发布说明选择与设备匹配的版本。",
-    "en": "Every firmware and software release opens for download only after digital signing, compatibility validation, and integrity verification. Check the release notes to choose the version that matches your device.",
-    "sources": [
-      "downloads/index.html:465"
-    ]
-  },
-  {
-    "zh": "RM-01 灯板图形转换工具",
-    "en": "RM-01 LED matrix graphics converter",
-    "sources": [
-      "downloads/index.html:480"
-    ]
-  },
-  {
-    "zh": "Emoji2Pixel · 一键将 Emoji 或图片转化为适配 RM-01 灯板的像素画面与动效。",
-    "en": "Emoji2Pixel · Turn emojis or images into pixel graphics and animations tailored for the RM-01 LED matrix in one click.",
-    "sources": [
-      "downloads/index.html:481"
-    ]
-  },
-  {
-    "zh": "打开工具",
-    "en": "Open tool",
-    "sources": [
-      "downloads/index.html:484"
+      "downloads/index.html:364"
     ]
   },
   {
     "zh": "TianshanOS OTA 更新服务",
     "en": "TianshanOS OTA update service",
     "sources": [
-      "downloads/index.html:491"
+      "downloads/index.html:364",
+      "guides/index.html:231"
     ]
   },
   {
-    "zh": "为 RM-01 本机 OTA 页面提供 TianshanOS 正式固件与 WebUI 更新包。",
-    "en": "Delivers official TianshanOS firmware and WebUI update packages directly to the OTA page on your RM-01.",
+    "zh": "查看发布说明",
+    "en": "Release notes",
     "sources": [
-      "downloads/index.html:492"
+      "downloads/index.html:367",
+      "downloads/index.html:411"
     ]
   },
   {
-    "zh": "打开服务",
-    "en": "Open service",
+    "zh": "TianshanOS 主固件镜像 · 刷机必需",
+    "en": "TianshanOS main firmware image · Required for flashing",
     "sources": [
-      "downloads/index.html:495"
+      "downloads/index.html:375"
+    ]
+  },
+  {
+    "zh": "TianshanOS WebUI 文件系统镜像 · 刷机必需",
+    "en": "TianshanOS WebUI filesystem image · Required for flashing",
+    "sources": [
+      "downloads/index.html:386"
+    ]
+  },
+  {
+    "zh": "RM-01 联网工具 · v1.1.5 · 请按你的操作系统与使用习惯选择对应版本。",
+    "en": "RM-01 network connectivity tool · v1.1.5 · Choose the build that matches your operating system and workflow.",
+    "sources": [
+      "downloads/index.html:408"
+    ]
+  },
+  {
+    "zh": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
+    "en": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
+    "sources": [
+      "downloads/index.html:419"
+    ]
+  },
+  {
+    "zh": "macOS 应用包 · ZIP 压缩包 · v1.1.5 · 3.9 MB",
+    "en": "macOS app bundle · ZIP archive · v1.1.5 · 3.9 MB",
+    "sources": [
+      "downloads/index.html:430"
+    ]
+  },
+  {
+    "zh": "macOS Apple 芯片命令行工具 · arm64 · v1.1.5 · 7.3 MB",
+    "en": "macOS command-line tool for Apple silicon · arm64 · v1.1.5 · 7.3 MB",
+    "sources": [
+      "downloads/index.html:441"
+    ]
+  },
+  {
+    "zh": "Windows 压缩包 · ZIP · v1.1.5 · 69.7 MB",
+    "en": "Windows package · ZIP archive · v1.1.5 · 69.7 MB",
+    "sources": [
+      "downloads/index.html:452"
+    ]
+  },
+  {
+    "zh": "发布原则",
+    "en": "RELEASE POLICY",
+    "sources": [
+      "downloads/index.html:461"
+    ]
+  },
+  {
+    "zh": "所有固件与软件均在通过数字签名、适配验证及完整性校验后方可发布，请对照发布说明选择与设备匹配的版本。",
+    "en": "Every firmware and software release opens for download only after digital signing, compatibility validation, and integrity verification. Check the release notes to choose the version that matches your device.",
+    "sources": [
+      "downloads/index.html:462"
     ]
   },
   {
     "zh": "需在案例页登录后下载",
     "en": "Sign in on the cases page to download",
     "sources": [
-      "downloads/index.html:509"
+      "downloads/index.html:474"
     ]
   },
   {
     "zh": "面向经销商的产品与技术资料。",
     "en": "Product and technical materials for dealers.",
     "sources": [
-      "downloads/index.html:512"
+      "downloads/index.html:477"
     ]
   },
   {
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:611"
+      "downloads/index.html:576"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:617"
+      "downloads/index.html:582"
     ]
   },
   {
     "zh": "前往案例登录",
     "en": "Go to sign in",
     "sources": [
-      "downloads/index.html:619"
+      "downloads/index.html:584"
     ]
   },
   {
@@ -4813,8 +4777,8 @@
     ]
   },
   {
-    "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南，以及保修条款、维修费用公示与 RM Care 服务计划。",
-    "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, plus commercial hardware warranty, repair services, and RM Care availability.",
+    "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南、灯板工具与 OTA 更新服务，以及保修与 RM Care 服务计划。",
+    "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, LED matrix and OTA online tools, plus commercial hardware warranty and RM Care.",
     "sources": [
       "guides/index.html:53",
       "guides/index.html:57",
@@ -4829,24 +4793,17 @@
     ]
   },
   {
-    "zh": "按你的需要，直达对应支持",
-    "en": "Start from what you need",
+    "zh": "使用指南、在线工具与硬件服务",
+    "en": "Guides, online tools, and hardware service",
     "sources": [
-      "guides/index.html:115"
-    ]
-  },
-  {
-    "zh": "日常管理、系统运维、安全配置与硬件服务各有专册。选定入口，从手头的任务直接出发。",
-    "en": "Dedicated resources for daily management, system operations, security configuration, and hardware service. Pick your entry point and jump straight in.",
-    "sources": [
-      "guides/index.html:116"
+      "guides/index.html:117"
     ]
   },
   {
     "zh": "搜索指南",
     "en": "Search guides",
     "sources": [
-      "guides/index.html:123",
+      "guides/index.html:122",
       "guides/admin.html:134",
       "guides/root.html:134",
       "guides/network.html:134",
@@ -4856,49 +4813,17 @@
     ]
   },
   {
-    "zh": "输入功能，例如：OTA、SSH 密钥、风扇",
-    "en": "Search a feature, for example: OTA, SSH key, fan",
+    "zh": "搜索指南，例如：OTA、SSH 密钥、风扇",
+    "en": "Search guides, e.g. OTA, SSH key, fan",
     "sources": [
-      "guides/index.html:124",
-      "guides/admin.html:135",
-      "guides/root.html:135",
-      "guides/network.html:135",
-      "guides/security.html:135",
-      "guides/api.html:136",
-      "scripts/build-guides.mjs:430"
-    ]
-  },
-  {
-    "zh": "搜索",
-    "en": "Search",
-    "sources": [
-      "guides/index.html:127",
-      "guides/admin.html:138",
-      "guides/root.html:138",
-      "guides/network.html:138",
-      "guides/security.html:138",
-      "guides/api.html:139",
-      "scripts/build-guides.mjs:433"
-    ]
-  },
-  {
-    "zh": "试试：OTA 更新、远程主机、HTTPS 证书、自动化规则",
-    "en": "Try: OTA update, remote host, HTTPS certificate, automation rule",
-    "sources": [
-      "guides/index.html:129",
-      "guides/admin.html:140",
-      "guides/root.html:140",
-      "guides/network.html:140",
-      "guides/security.html:140",
-      "guides/api.html:141",
-      "scripts/build-guides.mjs:435"
+      "guides/index.html:123"
     ]
   },
   {
     "zh": "清除",
     "en": "Clear",
     "sources": [
-      "guides/index.html:133",
+      "guides/index.html:130",
       "guides/admin.html:144",
       "guides/root.html:144",
       "guides/network.html:144",
@@ -4908,215 +4833,211 @@
     ]
   },
   {
+    "zh": "支持入口",
+    "en": "Support directory",
+    "sources": [
+      "guides/index.html:136"
+    ]
+  },
+  {
     "zh": "让你的 Agent 帮你用好",
     "en": "Get more from",
     "sources": [
-      "guides/index.html:142"
+      "guides/index.html:140"
     ]
   },
   {
     "zh": "",
     "en": " with your agent",
     "sources": [
-      "guides/index.html:142"
+      "guides/index.html:140"
     ]
   },
   {
-    "zh": "从了解产品、申请样机，到系统配置与故障排查，让你的 Agent 直接调用官方资料，随时为你效劳。",
-    "en": "From exploring RM-01 and requesting a demo unit to system configuration and troubleshooting, let your agent draw directly on official documentation whenever you need a hand.",
+    "zh": "直接调用官方资料，覆盖系统配置与故障排查",
+    "en": "Draw directly on official docs for setup and troubleshooting",
     "sources": [
-      "guides/index.html:143"
+      "guides/index.html:141"
     ]
   },
   {
-    "zh": "角色指南",
-    "en": "Role guides",
+    "zh": "指南",
+    "en": "Guide",
     "sources": [
-      "guides/index.html:151",
-      "guides/index.html:155"
-    ],
-    "zhVariants": [
-      "角色指南列表"
+      "guides/index.html:154",
+      "guides/index.html:179"
     ]
   },
   {
-    "zh": "面向设备管理员。覆盖系统状态、设备面板、风扇、LED、网络、文件与 OTA 更新。",
-    "en": "For device administrators. Covers system status, device panels, fans, LEDs, networking, files, and OTA updates.",
+    "zh": "日常管理、风扇、LED、网络与 OTA",
+    "en": "Daily operations, fans, LEDs, networking, and OTA",
     "sources": [
-      "guides/index.html:160"
+      "guides/index.html:159"
     ]
   },
   {
-    "zh": "六种语言",
-    "en": "Six languages",
+    "zh": "高权限",
+    "en": "Privileged",
     "sources": [
-      "guides/index.html:162",
-      "guides/admin.html:125",
-      "guides/root.html:125",
-      "guides/network.html:125",
-      "guides/security.html:125",
-      "guides/api.html:126",
-      "scripts/build-guides.mjs:566"
+      "guides/index.html:167"
     ]
   },
   {
-    "zh": "面向系统运维人员。在日常能力之外，增加终端、远程指令与自动化管理。",
-    "en": "For system operators. Adds terminal, remote command, and automation management to the shared daily capabilities.",
+    "zh": "终端、远程指令与自动化运维",
+    "en": "Terminal, remote commands, and automation",
     "sources": [
-      "guides/index.html:171"
+      "guides/index.html:172"
     ]
   },
   {
-    "zh": "13 个章节 · 高权限操作",
-    "en": "13 chapters · Privileged operations",
-    "sources": [
-      "guides/index.html:173"
-    ]
-  },
-  {
-    "zh": "面向个人用户与安全管理员。覆盖账号安全、SSH 密钥、主机指纹、HTTPS、mTLS 与 Config Pack。",
-    "en": "For individual users and security administrators. Covers account security, SSH keys, host fingerprints, HTTPS, mTLS, and Config Pack.",
-    "sources": [
-      "guides/index.html:182"
-    ]
-  },
-  {
-    "zh": "8 个章节 · 安全操作",
-    "en": "8 chapters · Security operations",
+    "zh": "账号、SSH 密钥、HTTPS 与 Config Pack",
+    "en": "Accounts, SSH keys, HTTPS, and Config Pack",
     "sources": [
       "guides/index.html:184"
     ]
   },
   {
-    "zh": "专题指南",
-    "en": "Topic guides",
+    "zh": "专题",
+    "en": "Topic",
     "sources": [
       "guides/index.html:191",
-      "guides/index.html:195"
-    ],
-    "zhVariants": [
-      "专题指南列表"
+      "guides/index.html:203"
     ]
   },
   {
-    "zh": "说明 C1 与 C3 两条网络路径，以及用户设备联网、AI 辅助网络共享和整机接入上层网络的方法。",
-    "en": "Covers the C1 and C3 network paths, device connectivity, AI-assisted internet sharing, and upstream access for the complete system.",
+    "zh": "C1 / C3 路径、联网共享与上层接入",
+    "en": "C1 & C3 paths, internet sharing, and upstream access",
     "sources": [
-      "guides/index.html:200"
-    ]
-  },
-  {
-    "zh": "7 个章节 · 网络操作",
-    "en": "7 chapters · Network operations",
-    "sources": [
-      "guides/index.html:202"
+      "guides/index.html:196"
     ]
   },
   {
     "zh": "API 接入",
     "en": "API integration",
     "sources": [
-      "guides/index.html:208",
+      "guides/index.html:207",
       "guides/api.html:117",
       "guides/api.html:121"
     ]
   },
   {
-    "zh": "通过脚本或自有业务系统读取设备状态、下发控制指令并订阅实时事件，配套提供快速接入、任务示例与完整接口参考。",
-    "en": "Read device status, send control commands, and subscribe to real-time events from your scripts or business systems—backed by a quickstart, task examples, and full API reference.",
+    "zh": "设备状态读取、指令下发与事件订阅",
+    "en": "Read device status, send commands, and subscribe to events",
     "sources": [
-      "guides/index.html:209"
+      "guides/index.html:208"
     ]
   },
   {
-    "zh": "快速接入 · 任务示例 · 接口参考",
-    "en": "Quickstart · Task examples · API reference",
+    "zh": "工具",
+    "en": "Tool",
     "sources": [
-      "guides/index.html:210"
+      "guides/index.html:215"
     ]
   },
   {
-    "zh": "硬件服务与支持",
-    "en": "Hardware service & support",
+    "zh": "灯板图形转换工具",
+    "en": "LED matrix graphics converter",
     "sources": [
-      "guides/index.html:215",
-      "guides/index.html:218",
-      "guides/warranty.html:113",
-      "guides/care.html:113"
-    ],
-    "zhVariants": [
-      "硬件服务与支持列表"
+      "guides/index.html:219"
+    ]
+  },
+  {
+    "zh": "在线将 Emoji 或图片转为灯板像素动效",
+    "en": "Convert emojis or images into LED matrix pixel animations",
+    "sources": [
+      "guides/index.html:220"
+    ]
+  },
+  {
+    "zh": "服务",
+    "en": "Service",
+    "sources": [
+      "guides/index.html:227"
+    ]
+  },
+  {
+    "zh": "获取本机 OTA 地址与正式固件版本",
+    "en": "Get the device OTA endpoint and official firmware releases",
+    "sources": [
+      "guides/index.html:232"
+    ]
+  },
+  {
+    "zh": "售后",
+    "en": "Warranty",
+    "sources": [
+      "guides/index.html:239"
     ]
   },
   {
     "zh": "保修与维修服务",
     "en": "Warranty & repair",
     "sources": [
-      "guides/index.html:224",
+      "guides/index.html:243",
       "guides/warranty.html:115"
     ]
   },
   {
-    "zh": "查看 RM-01 标准 1 年商业保修条款、官方寄修流程、保外硬件维修费用公示，以及 TianshanOS、x86 应用系统与推理引擎官方恢复服务。",
-    "en": "Review the 1-year limited commercial hardware warranty, authorized-dealer and cross-border RMA process, data handling commitments, and regional repair support.",
+    "zh": "1 年商业保修、官方寄修与系统恢复",
+    "en": "1-year commercial warranty, RMA repair, and system recovery",
     "sources": [
-      "guides/index.html:225"
+      "guides/index.html:244"
+    ]
+  },
+  {
+    "zh": "售后",
+    "en": "Plan",
+    "sources": [
+      "guides/index.html:251"
     ]
   },
   {
     "zh": "Care 服务计划",
     "en": "Care service plans",
     "sources": [
-      "guides/index.html:236"
+      "guides/index.html:255"
     ]
   },
   {
-    "zh": "将主机非人为硬件保修延长至 2 年，涵盖散热风扇异响或衰减免费更换、境内双向顺丰包邮，并可选 RM Care+ 获得 2 次意外损坏优惠维修。",
-    "en": "Explore Mainland China 2-year RM Care plans and international commercial extended hardware maintenance options through authorized regional dealers.",
+    "zh": "中国大陆专享：2 年延保、风扇免费换与意外保障",
+    "en": "Mainland China only: 2-year coverage, free fan replacement, and Care+",
     "sources": [
-      "guides/index.html:237"
-    ]
-  },
-  {
-    "zh": "root 权限涉及设备底层、远程主机与自动化规则的变更，请按实际职责审慎选用对应指南。",
-    "en": "root privileges modify low-level device settings, remote hosts, and automation rules—choose the guide that matches your actual responsibilities.",
-    "sources": [
-      "guides/index.html:244"
+      "guides/index.html:256"
     ]
   },
   {
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:320"
+      "guides/index.html:335"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:321"
+      "guides/index.html:336"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:322"
+      "guides/index.html:337"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:374"
+      "guides/index.html:389"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:376"
+      "guides/index.html:391"
     ]
   },
   {
@@ -5162,6 +5083,54 @@
       "guides/warranty.html:111",
       "guides/care.html:111",
       "scripts/build-guides.mjs:555"
+    ]
+  },
+  {
+    "zh": "六种语言",
+    "en": "Six languages",
+    "sources": [
+      "guides/admin.html:125",
+      "guides/root.html:125",
+      "guides/network.html:125",
+      "guides/security.html:125",
+      "guides/api.html:126",
+      "scripts/build-guides.mjs:566"
+    ]
+  },
+  {
+    "zh": "输入功能，例如：OTA、SSH 密钥、风扇",
+    "en": "Search a feature, for example: OTA, SSH key, fan",
+    "sources": [
+      "guides/admin.html:135",
+      "guides/root.html:135",
+      "guides/network.html:135",
+      "guides/security.html:135",
+      "guides/api.html:136",
+      "scripts/build-guides.mjs:430"
+    ]
+  },
+  {
+    "zh": "搜索",
+    "en": "Search",
+    "sources": [
+      "guides/admin.html:138",
+      "guides/root.html:138",
+      "guides/network.html:138",
+      "guides/security.html:138",
+      "guides/api.html:139",
+      "scripts/build-guides.mjs:433"
+    ]
+  },
+  {
+    "zh": "试试：OTA 更新、远程主机、HTTPS 证书、自动化规则",
+    "en": "Try: OTA update, remote host, HTTPS certificate, automation rule",
+    "sources": [
+      "guides/admin.html:140",
+      "guides/root.html:140",
+      "guides/network.html:140",
+      "guides/security.html:140",
+      "guides/api.html:141",
+      "scripts/build-guides.mjs:435"
     ]
   },
   {
@@ -5345,6 +5314,14 @@
     "sources": [
       "guides/warranty.html:110",
       "guides/care.html:110"
+    ]
+  },
+  {
+    "zh": "硬件服务与支持",
+    "en": "Hardware service & support",
+    "sources": [
+      "guides/warranty.html:113",
+      "guides/care.html:113"
     ]
   },
   {
@@ -6027,6 +6004,13 @@
   {
     "zh": "交付工作成果",
     "en": "Deliver results",
+    "sources": [
+      "assets/i18n-ui.json"
+    ]
+  },
+  {
+    "zh": "一站获取 RM-01 产品文档、宣介资料、TianshanOS 固件与配套软件，或直接打开在线工具。",
+    "en": "Your hub for RM-01 product documentation, brochures, TianshanOS firmware, companion software, and browser-based tools.",
     "sources": [
       "assets/i18n-ui.json"
     ]
