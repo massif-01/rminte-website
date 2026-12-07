@@ -2017,6 +2017,111 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
+/* Standard site footer: unboxed actions (Contact | GitHub | X), keeping .guide-github-link intact. */
+.footer--standard .footer-actions {
+  gap: 6px;
+}
+
+.footer--standard .footer-contact,
+.footer--standard .footer-github,
+.footer--standard .footer-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 450;
+  text-decoration: none;
+  cursor: pointer;
+  transform: none;
+  transition: color var(--dur-hover) var(--ease-settle);
+}
+
+.footer--standard .footer-contact {
+  padding: 0 4px;
+  gap: 5px;
+}
+
+.footer--standard .footer-contact-arrow {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  opacity: 0.56;
+  transition: transform var(--dur-hover) var(--ease-settle), opacity var(--dur-hover) var(--ease-settle);
+}
+
+.footer--standard .footer-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+  background: var(--line-2);
+  flex: none;
+}
+
+.footer--standard .footer-icon-link {
+  min-width: 40px;
+  padding: 0 9px;
+}
+
+.footer--standard .footer-github svg.github {
+  width: 18px;
+  height: 18px;
+  transform: none;
+  transition: none;
+}
+
+.footer--standard .footer-x svg {
+  width: 15.5px;
+  height: 15.5px;
+  display: block;
+  flex: none;
+}
+
+.footer--standard .footer-contact:hover,
+.footer--standard .footer-github:hover,
+.footer--standard .footer-x:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  color: var(--text-1);
+}
+
+.footer--standard .footer-contact:hover .footer-contact-arrow {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+.footer--standard .footer-github:hover svg {
+  transform: none;
+}
+
+@media (max-width: 520px) {
+  .footer--standard .footer-actions {
+    margin-inline-start: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer--standard .footer-contact,
+  .footer--standard .footer-github,
+  .footer--standard .footer-x,
+  .footer--standard .footer-contact-arrow {
+    transition: none;
+  }
+
+  .footer--standard .footer-contact:hover .footer-contact-arrow {
+    transform: none;
+  }
+}
+
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
