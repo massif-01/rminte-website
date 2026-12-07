@@ -532,6 +532,7 @@
 
   function setupLedMatrix() {
     const section = $('#led-matrix');
+    const sticky = $('.led-sticky', section);
     const introLayer = $('.led-intro-layer', section);
     const introHead = $('.led-intro-head', section);
     const chassisStage = $('#ledChassisStage');
@@ -665,7 +666,31 @@
     };
     let currentUnderGlow = 0.35;
 
-    const isScrollLed = () => !motion.matches && window.innerHeight >= 620;
+    let stickyFitsViewport = true;
+
+    const getNavSafe = () => parseFloat(window.getComputedStyle(section).getPropertyValue('--led-nav-safe')) || 68;
+
+    const measureStickyFit = () => {
+      if (motion.matches || window.innerHeight < 620) {
+        stickyFitsViewport = false;
+        return;
+      }
+      if (!sticky) {
+        stickyFitsViewport = true;
+        return;
+      }
+      const wasScroll = section.classList.contains('is-scroll-led');
+      if (!wasScroll) section.classList.add('is-scroll-led');
+      const stickyH = sticky.offsetHeight;
+      stickyFitsViewport = stickyH <= window.innerHeight - getNavSafe() + 2;
+      if (stickyFitsViewport) {
+        section.style.setProperty('--led-h', `${stickyH}px`);
+      } else if (!wasScroll) {
+        section.classList.remove('is-scroll-led');
+      }
+    };
+
+    const isScrollLed = () => !motion.matches && window.innerHeight >= 620 && stickyFitsViewport;
 
     const cancelFrontWarmup = () => {
       if (!frontWarmupCleanup) return;
@@ -731,12 +756,18 @@
     };
 
     const clearInlineScrollStyles = () => {
+      section.style.removeProperty('--led-h');
       chassisStage.style.transform = '';
       introHead.style.opacity = '';
       introHead.style.transform = '';
       introLayer.style.opacity = '';
       stageLayer.style.opacity = '';
       stageLayer.style.transform = '';
+    };
+
+    const syncStickyHeight = () => {
+      if (!sticky) return;
+      section.style.setProperty('--led-h', `${sticky.offsetHeight}px`);
     };
 
     const updateScroll = () => {
@@ -751,28 +782,31 @@
         return;
       }
       if (modeChanged) {
+        syncStickyHeight();
         if (isVisible) loadFrontChassis(true);
         else scheduleFrontWarmup();
         if (cleanChassis && !rafId) renderFrameOnce(performance.now());
       }
       const rect = section.getBoundingClientRect();
-      const range = Math.max(1, section.offsetHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -rect.top / range));
+      const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
+      const stickyTop = sticky ? (parseFloat(window.getComputedStyle(sticky).top) || 0) : 0;
+      const range = Math.max(1, section.offsetHeight - stickyH);
+      const p = Math.min(1, Math.max(0, (stickyTop - rect.top) / range));
 
-      const zoomP = Math.min(1, p / 0.50);
+      const zoomP = Math.min(1, p / 0.68);
       const easedZoom = 1 - Math.pow(1 - zoomP, 2.2);
       chassisStage.style.transform = `scale(${(1 + easedZoom * 2.1).toFixed(3)})`;
 
-      const headAlpha = 1 - Math.min(1, p / 0.07);
+      const headAlpha = 1 - Math.min(1, p / 0.12);
       introHead.style.opacity = headAlpha.toFixed(3);
       introHead.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
 
-      currentUnderGlow = Math.min(0.95, 0.28 + (p / 0.42) * 0.67);
+      currentUnderGlow = Math.min(0.95, 0.28 + (p / 0.56) * 0.67);
 
-      const introAlpha = 1 - Math.min(1, Math.max(0, (p - 0.34) / 0.20));
+      const introAlpha = 1 - Math.min(1, Math.max(0, (p - 0.46) / 0.24));
       introLayer.style.opacity = introAlpha.toFixed(3);
 
-      const stageAlpha = Math.min(1, Math.max(0, (p - 0.42) / 0.20));
+      const stageAlpha = Math.min(1, Math.max(0, (p - 0.56) / 0.26));
       stageLayer.style.opacity = stageAlpha.toFixed(3);
       stageLayer.style.transform = `translateY(${((1 - stageAlpha) * 16).toFixed(1)}px)`;
       syncStageInteractivity(stageAlpha > 0.55);
@@ -860,13 +894,37 @@
     }
 
     const onViewportChange = () => {
+      measureStickyFit();
       updateScroll();
       syncLoop();
     };
 
+    if (sticky && 'ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (!isScrollLed()) return;
+        const stickyH = sticky.offsetHeight;
+        if (stickyH > window.innerHeight - getNavSafe() + 2) {
+          onViewportChange();
+          return;
+        }
+        syncStickyHeight();
+        updateScroll();
+      }).observe(sticky);
+    }
+
+    if ('MutationObserver' in window) {
+      new MutationObserver(onViewportChange).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    }
+
+    document.fonts?.ready?.then(onViewportChange);
+
     window.addEventListener('scroll', updateScroll, { passive: true });
     window.addEventListener('resize', onViewportChange);
     motion.addEventListener('change', onViewportChange);
+    measureStickyFit();
     updateScroll();
     renderFrameOnce(0);
   }
