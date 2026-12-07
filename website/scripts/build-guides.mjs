@@ -487,7 +487,7 @@ function siteNavigationTemplate() {
 }
 
 function pageTemplate(config, rendered) {
-  const guideAssetVersion = 'support-20261201';
+  const guideAssetVersion = 'support-20261207';
   const catalogVersion = 'about-20261130';
   const scFontVersion = '?v=narrative-20261206';
   const pageData = JSON.stringify({
@@ -518,7 +518,7 @@ function pageTemplate(config, rendered) {
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'cleanup-20261207' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261207' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -540,7 +540,7 @@ function pageTemplate(config, rendered) {
     })('../');
   </script>
   <script src="../assets/i18n.js?v=about-20261130" defer></script>
-  <script src="../assets/guides.js?v=support-20261201" defer></script>
+  <script src="../assets/guides.js?v=support-20261207" defer></script>
   <script src="../assets/site-data.js?v=cleanup-20261207" defer></script>
   <script src="../assets/footer.js?v=contact-20261207" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>

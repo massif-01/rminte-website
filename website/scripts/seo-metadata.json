@@ -46,8 +46,8 @@
       "en": "RM-01 Support | Guides, Warranty & RM Care | RMinte"
     },
     "description": {
-      "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南，以及保修条款、维修费用公示与 RM Care 服务计划。",
-      "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, plus commercial hardware warranty, repair services, and RM Care availability."
+      "zh": "浏览 RM-01 与 TianshanOS 支持中心，查找 admin、root、安全、网络配置与 API 指南、灯板工具与 OTA 更新服务，以及保修与 RM Care 服务计划。",
+      "en": "Browse RM-01 and TianshanOS Support for admin, root, security, network, and API guides, LED matrix and OTA online tools, plus commercial hardware warranty and RM Care."
     }
   },
   "admin": {
@@ -106,8 +106,8 @@
       "en": "RM-01 Downloads | TianshanOS Firmware, Guides & Software | RMinte"
     },
     "description": {
-      "zh": "获取 RM-01 产品资料、TianshanOS 固件、设备使用指南及配套软件，查看当前公开的下载资源与工具。",
-      "en": "Download available RM-01 product documents, TianshanOS firmware, user guides, product materials and related software tools."
+      "zh": "获取 RM-01 产品文档、宣介资料、TianshanOS 固件及配套软件。",
+      "en": "Download RM-01 product documents, brochures, TianshanOS firmware, and companion software."
     }
   },
   "about": {
