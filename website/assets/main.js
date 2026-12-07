@@ -666,7 +666,31 @@
     };
     let currentUnderGlow = 0.35;
 
-    const isScrollLed = () => !motion.matches && window.innerHeight >= 620;
+    let stickyFitsViewport = true;
+
+    const getNavSafe = () => parseFloat(window.getComputedStyle(section).getPropertyValue('--led-nav-safe')) || 68;
+
+    const measureStickyFit = () => {
+      if (motion.matches || window.innerHeight < 620) {
+        stickyFitsViewport = false;
+        return;
+      }
+      if (!sticky) {
+        stickyFitsViewport = true;
+        return;
+      }
+      const wasScroll = section.classList.contains('is-scroll-led');
+      if (!wasScroll) section.classList.add('is-scroll-led');
+      const stickyH = sticky.offsetHeight;
+      stickyFitsViewport = stickyH <= window.innerHeight - getNavSafe() + 2;
+      if (stickyFitsViewport) {
+        section.style.setProperty('--led-h', `${stickyH}px`);
+      } else if (!wasScroll) {
+        section.classList.remove('is-scroll-led');
+      }
+    };
+
+    const isScrollLed = () => !motion.matches && window.innerHeight >= 620 && stickyFitsViewport;
 
     const cancelFrontWarmup = () => {
       if (!frontWarmupCleanup) return;
@@ -737,7 +761,6 @@
       introHead.style.opacity = '';
       introHead.style.transform = '';
       introLayer.style.opacity = '';
-      section.style.removeProperty('--led-stage-alpha');
       stageLayer.style.opacity = '';
       stageLayer.style.transform = '';
     };
@@ -784,7 +807,6 @@
       introLayer.style.opacity = introAlpha.toFixed(3);
 
       const stageAlpha = Math.min(1, Math.max(0, (p - 0.56) / 0.26));
-      section.style.setProperty('--led-stage-alpha', stageAlpha.toFixed(3));
       stageLayer.style.opacity = stageAlpha.toFixed(3);
       stageLayer.style.transform = `translateY(${((1 - stageAlpha) * 16).toFixed(1)}px)`;
       syncStageInteractivity(stageAlpha > 0.55);
@@ -871,23 +893,38 @@
       syncLoop();
     }
 
+    const onViewportChange = () => {
+      measureStickyFit();
+      updateScroll();
+      syncLoop();
+    };
+
     if (sticky && 'ResizeObserver' in window) {
       new ResizeObserver(() => {
         if (!isScrollLed()) return;
+        const stickyH = sticky.offsetHeight;
+        if (stickyH > window.innerHeight - getNavSafe() + 2) {
+          onViewportChange();
+          return;
+        }
         syncStickyHeight();
         updateScroll();
       }).observe(sticky);
     }
 
-    const onViewportChange = () => {
-      if (isScrollLed()) syncStickyHeight();
-      updateScroll();
-      syncLoop();
-    };
+    if ('MutationObserver' in window) {
+      new MutationObserver(onViewportChange).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    }
+
+    document.fonts?.ready?.then(onViewportChange);
 
     window.addEventListener('scroll', updateScroll, { passive: true });
     window.addEventListener('resize', onViewportChange);
     motion.addEventListener('change', onViewportChange);
+    measureStickyFit();
     updateScroll();
     renderFrameOnce(0);
   }
