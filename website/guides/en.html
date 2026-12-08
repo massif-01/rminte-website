@@ -13,12 +13,12 @@
   <script src="../assets/motion.js?v=stage2-2" defer=""></script>
   <script src="../assets/input-mode.js?v=input-2" defer=""></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=footer-x-20261208">
+  <link rel="stylesheet" href="../assets/styles.css?v=footer-legal-20261208">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261207">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-20261207' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'footer-legal-20261208' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -42,8 +42,8 @@
   <script src="../assets/i18n.js?v=about-20261130" defer=""></script>
   <script src="../assets/guides.js?v=support-20261207" defer=""></script>
   <script src="../assets/knowledge-entry.js?v=knowledge-review-20261030" defer=""></script>
-  <script src="../assets/site-data.js?v=cleanup-20261207" defer=""></script>
-  <script src="../assets/footer.js?v=contact-20261207" defer=""></script>
+  <script src="../assets/site-data.js?v=footer-legal-20261208" defer=""></script>
+  <script src="../assets/footer.js?v=footer-legal-20261208" defer=""></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer=""></script>
   <script src="../assets/support-motion.js?v=support-1" defer=""></script>
 
@@ -264,8 +264,8 @@
     <div class="footer-brand">
       <img src="../assets/images/logo-white.svg" alt="RMinte">
       <div>
-      <p data-footer-text="footer">RMinte AI</p>
-      <span data-footer-text="copyright">© 2026 RMinte ( Chengdu ) Artificial Intelligence Technology Co., Ltd. · RM-01 Portable AI Supercomputer</span>
+      <p data-footer-text="footer">© 2026 RMinte and its affiliates. All rights reserved.</p>
+      <span data-footer-text="copyright">RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.</span>
       </div>
     </div>
     <a class="inception-membership" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">

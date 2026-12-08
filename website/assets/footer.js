@@ -6,9 +6,11 @@
 
   function updateLanguage() {
     const lang = document.documentElement.lang.split('-')[0];
+    const currentYear = String(Math.max(2026, new Date().getFullYear()));
     document.querySelectorAll('[data-footer-text]').forEach((element) => {
       const key = element.dataset.footerText;
-      const value = RM_I18N.text({ zh: window.RM_SOFT.ui.zh[key], en: window.RM_SOFT.ui.en[key] }, lang);
+      let value = RM_I18N.text({ zh: window.RM_SOFT.ui.zh[key], en: window.RM_SOFT.ui.en[key] }, lang);
+      if (key === 'footer') value = value.replace(/\b2026\b/, currentYear);
       element.replaceChildren(...value.split(/(RMinte(?:\s+AI\b)?|RM-01)/g).filter(Boolean).map((part) => {
         if (!/^(RMinte(?:\s+AI\b)?|RM-01)$/.test(part)) return document.createTextNode(part);
         const span = document.createElement('span');
