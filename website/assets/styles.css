@@ -1122,19 +1122,19 @@ body.teardown-active .ghost-button {
 }
 
 .footer p {
-  margin: 0 0 8px;
-  color: var(--ink);
+  margin: 0 0 2px;
+  color: var(--text-2);
 }
 
 .footer-brand > div > span {
-  color: var(--muted);
+  color: var(--text-3);
 }
 
 /* Shared site footer: membership stays with company identity, apart from action links. */
-.footer--standard .footer-inner { display:grid; grid-template-columns:minmax(0,max-content) 96px minmax(0,1fr) auto; align-items:center; gap:32px; }
-.footer--standard .footer-brand { align-items:center; gap:32px; }
+.footer--standard .footer-inner { display:grid; grid-template-columns:minmax(0,max-content) 96px minmax(0,1fr) auto; align-items:end; gap:32px; }
+.footer--standard .footer-brand { align-items:end; gap:32px; }
 .footer--standard .footer-actions { grid-column:4; }
-.footer--standard .footer-brand > div { min-width:0; }
+.footer--standard .footer-brand > div { min-width:0; margin-bottom:-3.5px; }
 .footer--standard .footer-brand > div > span { display:block; max-width:600px; }
 .footer--standard .inception-membership { display:block; width:96px; color:var(--text-3); text-decoration:none; border-radius:2px; }
 /* The viewport removes only the PNG's transparent margins; artwork pixels are unchanged. */
@@ -1150,7 +1150,7 @@ body.teardown-active .ghost-button {
   .footer--standard .footer-inner { grid-template-columns:minmax(0,1fr) auto; gap:24px 16px; }
   .footer--standard .footer-brand { display:contents; }
   .footer--standard .footer-brand > img { grid-row:1; grid-column:1; }
-  .footer--standard .footer-brand > div { grid-row:2; grid-column:1 / -1; }
+  .footer--standard .footer-brand > div { grid-row:2; grid-column:1 / -1; margin-bottom:0; }
   .footer--standard .inception-membership { grid-row:1; grid-column:2; }
   .footer--standard .footer-actions { grid-row:3; grid-column:1 / -1; justify-content:flex-start; }
 }
@@ -1988,13 +1988,14 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 .footer p {
-  font-size: var(--fs-caption);
+  font-size: var(--fs-note);
   font-weight: 400;
+  line-height: 1.4;
 }
 
 .footer-brand > div > span {
   font-size: var(--fs-label);
-  line-height: 1.8;
+  line-height: 1.45;
 }
 
 .footer-contact, .footer-github {

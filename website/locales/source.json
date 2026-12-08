@@ -218,7 +218,7 @@
     "sources": [
       "assets/site-data.js.nav.0.1",
       "models/index.html:44",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:78",
       "gallery/index.html:102",
       "downloads/index.html:81",
@@ -253,7 +253,7 @@
     "sources": [
       "assets/site-data.js.nav.1.1",
       "models/index.html:45",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:79",
       "gallery/index.html:103",
       "downloads/index.html:82",
@@ -288,7 +288,7 @@
     "sources": [
       "assets/site-data.js.nav.2.1",
       "models/index.html:46",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:80",
       "gallery/index.html:104",
       "downloads/index.html:83",
@@ -323,7 +323,7 @@
     "sources": [
       "assets/site-data.js.nav.3.1",
       "models/index.html:47",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:81",
       "gallery/index.html:105",
       "downloads/index.html:84",
@@ -348,7 +348,7 @@
       "guides/care.html:100",
       "cases/index.html:65",
       "cases/index.html:90",
-      "cases/index.html:187",
+      "cases/index.html:191",
       "scripts/build-guides.mjs:456",
       "scripts/build-guides.mjs:480"
     ],
@@ -362,7 +362,7 @@
     "sources": [
       "assets/site-data.js.nav.4.1",
       "models/index.html:48",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:82",
       "gallery/index.html:106",
       "downloads/index.html:85",
@@ -398,7 +398,7 @@
     "sources": [
       "assets/site-data.js.nav.5.1",
       "models/index.html:49",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:83",
       "gallery/index.html:107",
       "downloads/index.html:86",
@@ -433,7 +433,7 @@
     "sources": [
       "assets/site-data.js.nav.6.1",
       "models/index.html:50",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:84",
       "gallery/index.html:108",
       "downloads/index.html:87",
@@ -710,7 +710,7 @@
     "en": "Single-model entry · Front-end pipeline node",
     "sources": [
       "assets/site-data.js.specs.tiers.0.tagline",
-      "index.html:504"
+      "index.html:508"
     ]
   },
   {
@@ -761,7 +761,7 @@
     "en": "Multi-model office suite · Desktop workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.1.tagline",
-      "index.html:511"
+      "index.html:515"
     ]
   },
   {
@@ -808,7 +808,7 @@
     "en": "Native FP4 acceleration · High-concurrency workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.2.tagline",
-      "index.html:518"
+      "index.html:522"
     ]
   },
   {
@@ -844,7 +844,7 @@
     "en": "Large-model & multimodal flagship",
     "sources": [
       "assets/site-data.js.specs.tiers.3.tagline",
-      "index.html:525"
+      "index.html:529"
     ]
   },
   {
@@ -1016,37 +1016,37 @@
     "sources": [
       "assets/site-data.js.ui.closeMenu",
       "index.html:116",
-      "index.html:564",
-      "models/index.html:239",
-      "models/index.html:276",
+      "index.html:568",
+      "models/index.html:243",
+      "models/index.html:280",
       "gallery/index.html:99",
-      "gallery/index.html:189",
+      "gallery/index.html:193",
       "downloads/index.html:102",
-      "downloads/index.html:519",
-      "downloads/index.html:561",
+      "downloads/index.html:523",
+      "downloads/index.html:565",
       "about/index.html:94",
-      "about/index.html:246",
+      "about/index.html:250",
       "guides/index.html:99",
-      "guides/index.html:297",
-      "guides/index.html:334",
+      "guides/index.html:301",
+      "guides/index.html:338",
       "guides/admin.html:97",
-      "guides/admin.html:1901",
+      "guides/admin.html:1905",
       "guides/root.html:97",
-      "guides/root.html:2579",
+      "guides/root.html:2583",
       "guides/network.html:97",
-      "guides/network.html:1141",
+      "guides/network.html:1145",
       "guides/security.html:97",
-      "guides/security.html:1685",
+      "guides/security.html:1689",
       "guides/api.html:98",
-      "guides/api.html:24619",
+      "guides/api.html:24623",
       "guides/warranty.html:94",
-      "guides/warranty.html:479",
+      "guides/warranty.html:483",
       "guides/care.html:94",
-      "guides/care.html:490",
+      "guides/care.html:494",
       "cases/index.html:83",
-      "cases/index.html:150",
-      "cases/index.html:187",
-      "cases/index.html:189",
+      "cases/index.html:154",
+      "cases/index.html:191",
+      "cases/index.html:193",
       "scripts/build-guides.mjs:474",
       "assets/i18n-ui.json"
     ]
@@ -1621,15 +1621,15 @@
     ]
   },
   {
-    "zh": "泛灵（成都）人工智能科技有限公司",
-    "en": "RMinte AI",
+    "zh": "© 2026 泛灵（成都）人工智能科技有限公司及其关联公司 保留所有权利。",
+    "en": "© 2026 RMinte and its affiliates. All rights reserved.",
     "sources": [
       "assets/site-data.js.ui.footer"
     ]
   },
   {
-    "zh": "© 2026 RMinte ( Chengdu ) Artificial Intelligence Technology Co., Ltd. · RM-01 Portable AI Supercomputer",
-    "en": "© 2026 RMinte ( Chengdu ) Artificial Intelligence Technology Co., Ltd. · RM-01 Portable AI Supercomputer",
+    "zh": "RMinte 及相关标识为泛灵人工智能及其关联公司的商标或注册商标。",
+    "en": "RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.",
     "sources": [
       "assets/site-data.js.ui.copyright"
     ]
@@ -2897,7 +2897,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:573"
+      "downloads/index.html:577"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -3118,7 +3118,7 @@
     "en": "Please sign in first to download dealer resources.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.message",
-      "downloads/index.html:574"
+      "downloads/index.html:578"
     ]
   },
   {
@@ -3126,7 +3126,7 @@
     "en": "Head to the Application Cases page and sign in with your RMinte account.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:580"
+      "downloads/index.html:584"
     ]
   },
   {
@@ -3347,7 +3347,7 @@
     "en": "Mobile navigation",
     "sources": [
       "index.html:118",
-      "models/index.html:276",
+      "models/index.html:280",
       "gallery/index.html:101",
       "downloads/index.html:104",
       "about/index.html:96",
@@ -3484,35 +3484,35 @@
     "zh": "关闭规格窗口",
     "en": "Close specifications",
     "sources": [
-      "index.html:495"
+      "index.html:499"
     ]
   },
   {
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:543"
+      "index.html:547"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:546"
+      "index.html:550"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:548"
+      "index.html:552"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:550"
+      "index.html:554"
     ]
   },
   {
@@ -3997,7 +3997,7 @@
     "zh": "导航菜单",
     "en": "Navigation menu",
     "sources": [
-      "models/index.html:276",
+      "models/index.html:280",
       "assets/i18n-ui.json"
     ]
   },
@@ -4126,7 +4126,7 @@
     "en": "Download center",
     "sources": [
       "downloads/index.html:118",
-      "downloads/index.html:559"
+      "downloads/index.html:563"
     ]
   },
   {
@@ -4591,21 +4591,21 @@
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:576"
+      "downloads/index.html:580"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:582"
+      "downloads/index.html:586"
     ]
   },
   {
     "zh": "前往案例登录",
     "en": "Go to sign in",
     "sources": [
-      "downloads/index.html:584"
+      "downloads/index.html:588"
     ]
   },
   {
@@ -5009,35 +5009,35 @@
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:335"
+      "guides/index.html:339"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:336"
+      "guides/index.html:340"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:337"
+      "guides/index.html:341"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:389"
+      "guides/index.html:393"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:391"
+      "guides/index.html:395"
     ]
   },
   {

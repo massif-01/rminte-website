@@ -95,7 +95,9 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         const other=language==='zh'?'en':'zh';
         await page.locator('.language-toggle').first().click();await page.locator(`[data-language="${other}"]`).first().click();
         await expect(page.locator('html')).toHaveAttribute('lang',other==='zh'?'zh-CN':'en');
-        await expect(page.locator('.footer [data-footer-text=footer]')).toHaveText(other==='zh'?'泛灵（成都）人工智能科技有限公司':'RMinte AI');
+        const copyrightYear=String(Math.max(2026,new Date().getFullYear()));
+        await expect(page.locator('.footer [data-footer-text=footer]')).toHaveText(other==='zh'?`© ${copyrightYear} 泛灵（成都）人工智能科技有限公司及其关联公司 保留所有权利。`:`© ${copyrightYear} RMinte and its affiliates. All rights reserved.`);
+        await expect(page.locator('.footer [data-footer-text=copyright]')).toHaveText(other==='zh'?'RMinte 及相关标识为泛灵人工智能及其关联公司的商标或注册商标。':'RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.');
         await expect(page.locator('.footer [data-footer-text=contactButton]')).toHaveText(other==='zh'?'联系我们':'Contact');
         await page.locator('.language-toggle').first().click();await page.locator(`[data-language="${language}"]`).first().click();
         await expect(page.locator('html')).toHaveAttribute('lang',language==='zh'?'zh-CN':'en');
