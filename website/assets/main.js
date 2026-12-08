@@ -666,7 +666,101 @@
       w: (1355 - 476) / 1062,
       h: (1898 - 1017) / 1609
     };
-    let currentUnderGlow = 0.35;
+    let currentUnderGlow = 0;
+    let currentIntroAlpha = 1;
+    let lastDrawnFrontGlow = -1;
+
+    // Lazily pre-rendered radial sprites + static frosted-glass scatter map for #ledFrontCanvas.
+    // Built on first lit frame (avoiding eager allocation in reduced-motion / short viewports)
+    // and avoids per-frame ctx.filter blur (Safari jank + edge-box clipping).
+    const BLOOM_MARGIN = 0.16; // relative to gSize on each side (total 1.32x gSize, inside glassBox)
+    let frontGlowAssets = null;
+    let frontGlowInitFailed = false;
+
+    const makeDotSprite = (size, stops) => {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const g = c.getContext('2d');
+      if (!g) return null;
+      const r = size / 2;
+      const grad = g.createRadialGradient(r, r, 0, r, r, r);
+      for (const [offset, alpha] of stops) {
+        grad.addColorStop(offset, `rgba(255, 255, 255, ${alpha})`);
+      }
+      g.fillStyle = grad;
+      g.fillRect(0, 0, size, size);
+      return c;
+    };
+
+    const ensureFrontGlowAssets = () => {
+      if (frontGlowAssets || frontGlowInitFailed) return frontGlowAssets;
+      const softDotSprite = makeDotSprite(48, [
+        [0, 1],
+        [0.34, 0.94],
+        [0.58, 0.46],
+        [0.80, 0.12],
+        [1, 0]
+      ]);
+      const coreDotSprite = makeDotSprite(32, [
+        [0, 1],
+        [0.48, 0.96],
+        [0.78, 0.34],
+        [1, 0]
+      ]);
+      const haloSprite = makeDotSprite(64, [
+        [0, 0.42],
+        [0.28, 0.19],
+        [0.62, 0.05],
+        [1, 0]
+      ]);
+      const bloomBuf = document.createElement('canvas');
+      bloomBuf.width = 320;
+      bloomBuf.height = 320;
+      const bctx = bloomBuf.getContext('2d');
+      if (!softDotSprite || !coreDotSprite || !haloSprite || !bctx) {
+        frontGlowInitFailed = true;
+        return null;
+      }
+
+      const activeCells = [];
+      for (let y = 0; y < N; y += 1) {
+        for (let x = 0; x < N; x += 1) {
+          const base = logoGrid[y * N + x];
+          if (base >= 0.14) activeCells.push({ x, y, base, diag: (x + y) * 0.22 });
+        }
+      }
+
+      const span = bloomBuf.width;
+      const innerSize = span / (1 + BLOOM_MARGIN * 2);
+      const innerOrigin = (span - innerSize) / 2;
+      const pad = innerSize * 0.065;
+      const step = (innerSize - pad * 2) / (N - 1);
+      // Use screen accumulation so dense strokes stay silky without clipping to flat white blobs.
+      bctx.globalCompositeOperation = 'screen';
+      const midDiam = step * 3.1;
+      const wideDiam = step * 6.8;
+      for (let i = 0; i < activeCells.length; i += 1) {
+        const cell = activeCells[i];
+        const px = innerOrigin + pad + cell.x * step;
+        const py = innerOrigin + pad + cell.y * step;
+        bctx.globalAlpha = cell.base * 0.17;
+        bctx.drawImage(haloSprite, px - midDiam / 2, py - midDiam / 2, midDiam, midDiam);
+        bctx.globalAlpha = cell.base * 0.05;
+        bctx.drawImage(haloSprite, px - wideDiam / 2, py - wideDiam / 2, wideDiam, wideDiam);
+      }
+      bctx.globalAlpha = 1;
+      bctx.globalCompositeOperation = 'source-over';
+
+      frontGlowAssets = {
+        softDotSprite,
+        coreDotSprite,
+        bloomBuf,
+        activeCells,
+        brightBuf: new Float32Array(activeCells.length)
+      };
+      return frontGlowAssets;
+    };
 
     let stickyFitsViewport = true;
 
@@ -714,6 +808,7 @@
         lazyObs?.disconnect();
         frontCanvas.width = frontImg.naturalWidth;
         frontCanvas.height = frontImg.naturalHeight;
+        lastDrawnFrontGlow = -1;
         chassisStage.style.aspectRatio = `${frontImg.naturalWidth} / ${frontImg.naturalHeight}`;
 
         const gcx = glassBox.x + glassBox.w / 2;
@@ -787,7 +882,6 @@
         syncStickyHeight();
         if (isVisible) loadFrontChassis(true);
         else scheduleFrontWarmup();
-        if (cleanChassis && !rafId) renderFrameOnce(performance.now());
       }
       const rect = section.getBoundingClientRect();
       const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
@@ -803,23 +897,23 @@
       introHead.style.opacity = headAlpha.toFixed(3);
       introHead.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
 
-      currentUnderGlow = Math.min(0.95, 0.28 + (p / 0.56) * 0.67);
+      const rawGlow = Math.min(1, Math.max(0, (p - 0.02) / 0.34));
+      currentUnderGlow = rawGlow * rawGlow * (3 - 2 * rawGlow);
 
-      const introAlpha = 1 - Math.min(1, Math.max(0, (p - 0.46) / 0.24));
+      const introAlpha = 1 - Math.min(1, Math.max(0, (p - 0.50) / 0.22));
+      currentIntroAlpha = introAlpha;
       introLayer.style.opacity = introAlpha.toFixed(3);
 
-      const stageAlpha = Math.min(1, Math.max(0, (p - 0.56) / 0.26));
+      const stageAlpha = Math.min(1, Math.max(0, (p - 0.58) / 0.24));
       stageLayer.style.opacity = stageAlpha.toFixed(3);
       stageLayer.style.transform = `translateY(${((1 - stageAlpha) * 16).toFixed(1)}px)`;
       syncStageInteractivity(stageAlpha > 0.55);
+
+      if (modeChanged && cleanChassis && !rafId) renderFrameOnce(performance.now());
     };
 
     const fctx = frontCanvas.getContext('2d');
     const sctx = stageCanvas.getContext('2d');
-    const glowBuf = document.createElement('canvas');
-    glowBuf.width = 192;
-    glowBuf.height = 192;
-    const gctx = glowBuf.getContext('2d');
 
     let rafId = 0;
     let isVisible = false;
@@ -827,20 +921,88 @@
     const renderFrameOnce = (now) => {
       const time = motion.matches ? 0.5 : now * 0.001;
       drawMatrix(sctx, 0, 0, stageCanvas.width, time, 1, true, motion.matches ? 'logo' : null);
-      if (cleanChassis && fctx && isScrollLed()) {
+      if (cleanChassis && fctx && isScrollLed() && currentIntroAlpha > 0.001) {
+        const u = currentUnderGlow;
+        if (u <= 0.001) {
+          if (lastDrawnFrontGlow !== 0) {
+            fctx.clearRect(0, 0, frontCanvas.width, frontCanvas.height);
+            fctx.drawImage(cleanChassis, 0, 0);
+            lastDrawnFrontGlow = 0;
+          }
+          return;
+        }
+        const glowAssets = ensureFrontGlowAssets();
+        lastDrawnFrontGlow = u;
         fctx.clearRect(0, 0, frontCanvas.width, frontCanvas.height);
         fctx.drawImage(cleanChassis, 0, 0);
-        gctx.clearRect(0, 0, glowBuf.width, glowBuf.height);
-        drawMatrix(gctx, 0, 0, glowBuf.width, time, currentUnderGlow, false, 'logo');
+        if (!glowAssets) return;
+
+        // Subtle global AE exposure pullback (peaks at ~14%) so luminous white LEDs read clearly
+        // against the bright studio silver glass without creating a dark box patch along the seams.
+        const dim = 0.14 * Math.pow(u, 0.85);
+        fctx.fillStyle = `rgba(0, 0, 0, ${dim.toFixed(3)})`;
+        fctx.fillRect(0, 0, frontCanvas.width, frontCanvas.height);
+
         const gx = frontCanvas.width * glassBox.x;
         const gy = frontCanvas.height * glassBox.y;
         const gw = frontCanvas.width * glassBox.w;
         const gh = frontCanvas.height * glassBox.h;
         const gSize = Math.min(gw, gh) * 0.72;
+        const ox = gx + (gw - gSize) / 2;
+        const oy = gy + (gh - gSize) / 2;
+        const pad = gSize * 0.065;
+        const step = (gSize - pad * 2) / (N - 1);
+
+        const { softDotSprite, coreDotSprite, bloomBuf, activeCells, brightBuf } = glowAssets;
+        const phase = time * 2.0;
+        for (let i = 0; i < activeCells.length; i += 1) {
+          const cell = activeCells[i];
+          const shimmer = 0.93 + 0.07 * Math.sin(cell.diag - phase);
+          brightBuf[i] = Math.min(1, cell.base * shimmer);
+        }
+
         fctx.save();
+        // Keep emitted light strictly inside the glass panel (inset from hairline aluminum seams).
+        fctx.beginPath();
+        fctx.rect(gx + 4, gy + 4, gw - 8, gh - 8);
+        fctx.clip();
+
+        // Layer 1: Pre-rendered frosted-glass scatter aura (screen blend prevents blowing out dot gaps).
+        const bloomPower = Math.pow(u, 1.3);
+        const breath = 0.96 + 0.04 * Math.sin(time * 1.8);
+        const bloomSpan = gSize * (1 + BLOOM_MARGIN * 2);
+        const bloomOffset = gSize * BLOOM_MARGIN;
         fctx.globalCompositeOperation = 'screen';
-        fctx.filter = 'blur(1.4px)';
-        fctx.drawImage(glowBuf, gx + (gw - gSize) / 2, gy + (gh - gSize) / 2, gSize, gSize);
+        fctx.globalAlpha = Math.min(1, bloomPower * 0.68 * breath);
+        fctx.drawImage(bloomBuf, ox - bloomOffset, oy - bloomOffset, bloomSpan, bloomSpan);
+
+        // Layer 2a: Frosted dot skirts (screen blend for soft micro-etched glass halation around each LED).
+        const softDiam = step * 1.26;
+        const coreDiam = step * 0.82;
+        const softGain = Math.pow(u, 0.95);
+        const coreGain = Math.pow(u, 0.85);
+        for (let i = 0; i < activeCells.length; i += 1) {
+          const cell = activeCells[i];
+          const b = brightBuf[i];
+          const px = ox + pad + cell.x * step;
+          const py = oy + pad + cell.y * step;
+          const d = softDiam * (0.86 + b * 0.18);
+          fctx.globalAlpha = Math.min(1, b * softGain * 0.92);
+          fctx.drawImage(softDotSprite, px - d / 2, py - d / 2, d, d);
+        }
+
+        // Layer 2b: Pure incandescent white LED cores (source-over keeps inter-dot gaps clean even on bright silver).
+        fctx.globalCompositeOperation = 'source-over';
+        for (let i = 0; i < activeCells.length; i += 1) {
+          const cell = activeCells[i];
+          const b = brightBuf[i];
+          const px = ox + pad + cell.x * step;
+          const py = oy + pad + cell.y * step;
+          const d = coreDiam * (0.84 + b * 0.18);
+          fctx.globalAlpha = Math.min(1, b * coreGain * 0.94);
+          fctx.drawImage(coreDotSprite, px - d / 2, py - d / 2, d, d);
+        }
+
         fctx.restore();
       }
     };
