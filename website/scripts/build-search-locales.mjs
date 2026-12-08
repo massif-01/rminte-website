@@ -69,7 +69,9 @@ function localize(document, page) {
         }
       } else if (['desktopNav', 'mobileNav'].includes(attr(node, 'id'))) {
         for (const [id, label, options] of nav) {
-          const link = tree.createElement('a', node.namespaceURI, [{ name: 'href', value: englishLink(options?.href || `#${id}`, page.path) }]);
+          const attrs = [{ name: 'href', value: englishLink(options?.href || `#${id}`, page.path) }];
+          if (options?.className) attrs.push({ name: 'class', value: options.className });
+          const link = tree.createElement('a', node.namespaceURI, attrs);
           tree.insertText(link, label.en);
           tree.appendChild(node, link);
         }

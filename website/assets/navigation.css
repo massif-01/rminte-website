@@ -272,6 +272,17 @@ body.teardown-active .brand-mark, body.teardown-active .nav-island, body.teardow
   color: var(--text-2);
 }
 
+@media (max-width: 1380px) {
+  .nav-island {
+    gap: 3px;
+    padding: 4px 8px;
+  }
+
+  .nav-island a {
+    padding: 10px 13px;
+  }
+}
+
 @media (max-width: 1240px) {
   .nav-island {
     gap: 2px;
@@ -281,6 +292,35 @@ body.teardown-active .brand-mark, body.teardown-active .nav-island, body.teardow
   .nav-island a {
     padding: 10px 12px;
   }
+}
+
+.nav-island a.nav-open-day {
+  position: relative;
+  color: var(--sapphire-300);
+  font-weight: 500;
+}
+
+.nav-island a.nav-open-day::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 18px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--sapphire-300) 50%, transparent);
+  opacity: 0.9;
+  pointer-events: none;
+  transition: width var(--dur-hover) var(--ease-settle), opacity var(--dur-hover) var(--ease-settle);
+}
+
+.nav-island a.nav-open-day:hover::after {
+  width: 26px;
+  opacity: 1;
+}
+
+.mobile-links a.nav-open-day {
+  color: var(--sapphire-300);
 }
 
 .nav-island a:hover {
@@ -307,12 +347,12 @@ body.teardown-active .brand-mark, body.teardown-active .nav-island, body.teardow
   min-height: 38px;
   min-width: 56px;
 }
-html:lang(ja) :is(.home-body, .models-page, .guide-body, .gallery-body, .cases-body, .about-page), .language-options :lang(ja) {
+html:lang(ja) :is(.home-body, .models-page, .guide-body, .gallery-body, .cases-body, .about-page, .open-day-page), .language-options :lang(ja) {
   --font-ui: "Geist", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-mono: "Geist Mono", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", ui-monospace, monospace;
   --font-pixel: "Geist Pixel", "Geist Mono", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", ui-monospace, monospace;
 }
-html:lang(ko) :is(.home-body, .models-page, .guide-body, .gallery-body, .cases-body, .about-page), .language-options :lang(ko) {
+html:lang(ko) :is(.home-body, .models-page, .guide-body, .gallery-body, .cases-body, .about-page, .open-day-page), .language-options :lang(ko) {
   --font-ui: "Geist", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "Geist Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
   --font-pixel: "Geist Pixel", "Geist Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
@@ -420,12 +460,12 @@ html:lang(ko) :is(.home-body, .models-page, .guide-body, .gallery-body, .cases-b
     min-height: 42px;
   }
 }
-body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) {
+body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page, .open-day-page) {
   --safe-top: env(safe-area-inset-top, 0px);
   --page-top: calc(164px + var(--safe-top));
   --section-x: max(clamp(24px, 5.55vw, 88px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
-body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) .site-shell {
+body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page, .open-day-page) .site-shell {
   top: 0;
   left: 0;
   width: 100%;
@@ -434,7 +474,7 @@ body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) .s
   background-color: var(--bg);
   pointer-events: auto;
 }
-body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) .site-shell::after {
+body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page, .open-day-page) .site-shell::after {
   content: "";
   position: absolute;
   inset: 100% 0 auto;
@@ -444,8 +484,8 @@ body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) .s
 }
 body.teardown-active .brand-mark { background: none; }
 @media (max-width: 820px) {
-  body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) { --page-top: calc(124px + var(--safe-top)); }
-  body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page) .site-shell {
+  body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page, .open-day-page) { --page-top: calc(124px + var(--safe-top)); }
+  body:is(.guide-body, .download-body, .gallery-body, .cases-body, .about-page, .open-day-page) .site-shell {
     padding: calc(16px + var(--safe-top)) max(24px, env(safe-area-inset-right)) 20px max(24px, env(safe-area-inset-left));
   }
 }

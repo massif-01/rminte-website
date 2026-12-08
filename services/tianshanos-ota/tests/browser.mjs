@@ -73,7 +73,7 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
   const entry = page.locator('#releaseNotesTrigger');
   const dialog = page.locator('#releaseNotes');
   const close = page.locator('#releaseNotesClose');
-  await expect(page.locator('.nav-island a')).toHaveCount(7);
+  await expect(page.locator('.nav-island a')).toHaveCount(8);
   const chevron = picker.locator('svg');
   await expect(chevron).toHaveCSS('transition-property', 'none');
   await expect(picker).toHaveCSS('transition-property', 'none');
@@ -127,7 +127,7 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
   await menuButton.click();
   await expect(menu).toBeVisible();
   await expect(menu).toHaveCSS('transition-property', 'none');
-  await expect(menu.getByRole('link')).toHaveCount(7);
+  await expect(menu.getByRole('link')).toHaveCount(8);
   await expect(menu.getByRole('link', { name: 'À propos' })).toHaveAttribute('href', 'https://rminte.com/about/?lang=fr');
   await expect(menu.getByRole('button', { name: 'Fermer' })).toBeFocused();
   await page.keyboard.press('Escape');

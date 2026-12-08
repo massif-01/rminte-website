@@ -48,6 +48,9 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         await expect(page.locator('#create-user')).toBeVisible();
         await page.locator('#change-password').click();await expect(page.locator('#password-dialog')).toBeVisible();
         await page.keyboard.press('Escape');await expect(page.locator('#password-dialog')).not.toBeVisible();
+        await page.locator('#tab-open-day').click();await expect(page.locator('#open-day-panel')).toBeVisible();
+        await page.locator('#add-open-day').click();await expect(page.locator('#open-day-editor')).toBeVisible();
+        await page.keyboard.press('Escape');await expect(page.locator('#open-day-editor')).not.toBeVisible();
         await page.locator('#tab-inbox').click();await expect(page.locator('#inbox-panel')).toBeVisible();
         await page.locator('#logout').click();await expect(page.locator('#admin-login')).toBeVisible();
       } else if(descriptor.id==='lamp') {
@@ -59,7 +62,7 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
           await expect(menu).toHaveAttribute('aria-expanded','true');
           await expect(overlay).toBeVisible();
           await expect(overlay).toHaveCSS('transition-property','none');
-          await expect(overlay.getByRole('link')).toHaveCount(7);
+          await expect(overlay.getByRole('link')).toHaveCount(8);
           await expect(overlay.getByRole('link',{name:language==='zh'?'我们':'About',exact:true})).toBeVisible();
           await page.keyboard.press('Escape');
           await expect(overlay).toBeHidden();
@@ -101,6 +104,10 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         await expect(page.locator('.footer [data-footer-text=contactButton]')).toHaveText(other==='zh'?'联系我们':'Contact');
         await page.locator('.language-toggle').first().click();await page.locator(`[data-language="${language}"]`).first().click();
         await expect(page.locator('html')).toHaveAttribute('lang',language==='zh'?'zh-CN':'en');
+      }
+      if(descriptor.id==='open-day') {
+        await expect(page.locator('#dialStage')).toHaveClass(/is-ready/);
+        await expect(page.locator('#privateMailLink')).toHaveAttribute('href',/^mailto:support@rminte\.com\?subject=.+&body=.+/);
       }
       if(descriptor.id==='gallery') {
         const stage=page.locator('.visual-stage');

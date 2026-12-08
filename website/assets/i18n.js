@@ -145,7 +145,7 @@
         url.pathname = current === 'en' ? english : original;
         if (current !== 'en') url.searchParams.set('lang', current);
       } else {
-        if (!/^\/(?:index\.html)?$|^\/(?:models|gallery|downloads|about|guides)(?:\/|$)/.test(url.pathname)) return;
+        if (!/^\/(?:index\.html)?$|^\/(?:open-day|models|gallery|downloads|about|guides)(?:\/|$)/.test(url.pathname)) return;
         url.searchParams.set('lang', current);
       }
       propagatedLinks.set(link, {raw, generated: url.href});
@@ -155,6 +155,6 @@
   new MutationObserver(synchronizeLinks).observe(document.documentElement, {
     childList: true, subtree: true, attributes: true, attributeFilter: ['href']
   });
-  window.RM_I18N = {names,locales,valid,initial,fromHash,text,localize,apply,choose,mount,missing,hasCatalog,loadCatalog};
+  window.RM_I18N = {names,locales,valid,initial,current:()=>current,fromHash,text,localize,apply,choose,mount,missing,hasCatalog,loadCatalog};
   apply(current);
 })();

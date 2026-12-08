@@ -41,7 +41,7 @@ async function mount() {
   if (!document.querySelector("link[data-sample-font]")) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/assets/fonts/noto-sans-sc.css?v=narrative-20261206";
+    link.href = "/assets/fonts/noto-sans-sc.css?v=open-day-20261208";
     link.dataset.sampleFont = "";
     document.head.append(link);
   }

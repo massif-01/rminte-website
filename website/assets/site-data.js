@@ -1,5 +1,6 @@
 window.RM_SOFT = {
   nav: [
+    ['openDay', { zh: '技术开放日', en: 'Open Day' }, { href: 'open-day/index.html', className: 'nav-open-day' }],
     ['gallery', { zh: '图册', en: 'Gallery' }, { href: 'gallery/index.html' }],
     ['models', { zh: '模型', en: 'Models' }, { href: 'models/index.html' }],
     ['cartridge', { zh: '产品', en: 'Product' }],

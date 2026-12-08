@@ -1,6 +1,6 @@
 function prepareLanguage(defaultLanguage, languages) {
   const fontURLs = {
-    zh: 'https://rminte.com/assets/fonts/noto-sans-sc.css?v=narrative-20261206',
+    zh: 'https://rminte.com/assets/fonts/noto-sans-sc.css?v=open-day-20261208',
     ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap',
     ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap'
   };

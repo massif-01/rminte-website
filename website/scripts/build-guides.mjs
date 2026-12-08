@@ -450,6 +450,7 @@ function siteNavigationTemplate() {
       <img src="../assets/images/logo-white.svg" alt="RMinte">
     </a>
     <nav class="nav-island" data-bevel aria-label="页面导航" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation">
+      <a class="nav-open-day" href="../open-day/index.html" data-guide-text data-zh="技术开放日" data-en="Open Day">技术开放日</a>
       <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
       <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
@@ -474,6 +475,7 @@ function siteNavigationTemplate() {
         <button class="menu-close" type="button" aria-label="关闭" data-menu-close data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <nav class="mobile-links" aria-label="移动导航" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation">
+        <a class="nav-open-day" href="../open-day/index.html" data-guide-text data-zh="技术开放日" data-en="Open Day">技术开放日</a>
         <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
         <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
@@ -512,13 +514,13 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=input-2" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=footer-legal-20261208">
+  <link rel="stylesheet" href="../assets/styles.css?v=open-day-20261208">
   <link rel="stylesheet" href="../assets/guides.css?v=${guideAssetVersion}">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'footer-legal-20261208' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'open-day-20261208' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -539,9 +541,9 @@ function pageTemplate(config, rendered) {
       if (!c.load()) document.write('<script src="' + up + 'visitor-language.js"><\\/script><script>RM_CATALOG.load()<\\/script>');
     })('../');
   </script>
-  <script src="../assets/i18n.js?v=about-20261130" defer></script>
+  <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
   <script src="../assets/guides.js?v=support-20261207" defer></script>
-  <script src="../assets/site-data.js?v=footer-legal-20261208" defer></script>
+  <script src="../assets/site-data.js?v=open-day-20261208" defer></script>
   <script src="../assets/footer.js?v=footer-legal-20261208" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
