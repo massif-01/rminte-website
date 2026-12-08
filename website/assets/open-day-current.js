@@ -26,7 +26,7 @@
   function formatShortDate(isoDate, lang) {
     if (typeof isoDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
     const [, m, d] = isoDate.split('-').map(Number);
-    if (!m || !d) return '';
+    if (m < 1 || m > 12 || d < 1 || d > 31) return '';
     if (lang === 'zh' || lang === 'ja') return `${m} 月 ${d} 日`;
     if (lang === 'ko') return `${m}월 ${d}일`;
     if (lang === 'es') return `${d} ${MONTHS_ES[m - 1]}`;

@@ -282,10 +282,11 @@
   function renderVenue(locationText, mapUrl) {
     if (!venueSlot) return;
     venueSlot.replaceChildren();
-    if (mapUrl) {
+    const safeUrl = typeof mapUrl === 'string' && /^https:\/\//i.test(mapUrl) ? mapUrl : null;
+    if (safeUrl) {
       const a = document.createElement('a');
       a.className = 'od-venue-link';
-      a.href = mapUrl;
+      a.href = safeUrl;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       const span = document.createElement('span');
@@ -338,6 +339,13 @@
     }
 
     const [y, m, d] = session.eventDate.split('-').map(Number);
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) {
+      dialMonthLine.hidden = true;
+      viewport.hidden = true;
+      dialTba.hidden = false;
+      colophon.hidden = true;
+      return;
+    }
     dialMonthLine.textContent = formatYearMonth(y, m, siteLang);
     dialMonthLine.hidden = false;
     viewport.hidden = false;

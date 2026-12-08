@@ -3,8 +3,20 @@ import { exact, text, fail, iso } from "../sample-loan/domain.mjs";
 const ADMIN_GUARD =
   "EXISTS(SELECT 1 FROM users u JOIN sessions s ON s.user_id=u.id WHERE u.id=? AND s.token_hash=? AND s.expires_at>? AND u.role='admin' AND u.disabled_at IS NULL AND u.must_change_password=0 AND EXISTS(SELECT 1 FROM access_settings WHERE id=1 AND ready=1))";
 
+export function beijingNow(nowMs = Date.now()) {
+  const isoStr = new Date(nowMs + 8 * 3600 * 1000).toISOString();
+  return { date: isoStr.slice(0, 10), time: isoStr.slice(11, 16) };
+}
+
 export function beijingToday(nowMs = Date.now()) {
-  return new Date(nowMs + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  return beijingNow(nowMs).date;
+}
+
+export function isSessionActive(row, now) {
+  return (
+    row.event_date > now.date ||
+    (row.event_date === now.date && row.end_time > now.time)
+  );
 }
 
 export function isValidIsoDate(value) {
@@ -98,29 +110,30 @@ function serializeSession(row, { isCn = false, includeBothUrls = true } = {}) {
 }
 
 export async function getCurrentOpenDay(env, request, nowMs = Date.now()) {
-  const today = beijingToday(nowMs);
+  const now = beijingNow(nowMs);
   const country = request?.cf?.country || "";
   const isCn = country === "CN";
   const row = await env.CASE_DB.prepare(
-    "SELECT id,event_date,start_time,end_time,location_zh,location_en,map_url_cn,map_url_global,updated_at FROM open_day_sessions WHERE event_date>=? ORDER BY event_date ASC,start_time ASC,id ASC LIMIT 1",
+    "SELECT id,event_date,start_time,end_time,location_zh,location_en,map_url_cn,map_url_global,updated_at FROM open_day_sessions WHERE event_date>? OR (event_date=? AND end_time>?) ORDER BY event_date ASC,start_time ASC,id ASC LIMIT 1",
   )
-    .bind(today)
+    .bind(now.date, now.date, now.time)
     .first();
   return {
-    today,
+    today: now.date,
+    nowTime: now.time,
     isCn,
     session: row ? serializeSession(row, { isCn, includeBothUrls: true }) : null,
   };
 }
 
 export async function listOpenDaySessions(env, nowMs = Date.now()) {
-  const today = beijingToday(nowMs);
+  const now = beijingNow(nowMs);
   const { results } = await env.CASE_DB.prepare(
     "SELECT id,event_date,start_time,end_time,location_zh,location_en,map_url_cn,map_url_global,created_at,updated_at FROM open_day_sessions ORDER BY event_date DESC,start_time ASC,id ASC",
   ).all();
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   const upcoming = results
-    .filter((r) => r.event_date >= today)
+    .filter((r) => isSessionActive(r, now))
     .sort((a, b) =>
       cmp(a.event_date, b.event_date) ||
       cmp(a.start_time, b.start_time) ||
@@ -128,11 +141,12 @@ export async function listOpenDaySessions(env, nowMs = Date.now()) {
     );
   const currentId = upcoming[0]?.id || null;
   return {
-    today,
+    today: now.date,
+    nowTime: now.time,
     currentId,
     sessions: results.map((r) => ({
       ...serializeSession(r, { isCn: true, includeBothUrls: true }),
-      status: r.id === currentId ? "current" : r.event_date >= today ? "upcoming" : "past",
+      status: r.id === currentId ? "current" : isSessionActive(r, now) ? "upcoming" : "past",
     })),
   };
 }

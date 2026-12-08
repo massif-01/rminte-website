@@ -192,6 +192,7 @@ export function setupOpenDayAdmin({ api, toast, report }) {
     setError("");
     form.querySelectorAll("button,input").forEach((el) => (el.disabled = true));
     try {
+      const editedId = editing?.id || null;
       if (editing) {
         await api(`/api/admin/open-day/sessions/${editing.id}`, {
           method: "PUT",
@@ -207,7 +208,10 @@ export function setupOpenDayAdmin({ api, toast, report }) {
       dialog.close();
       await load();
       toast("已保存", "开放日排期已更新，官网将同步展示最近一期。");
-      opener?.focus();
+      const restoreTarget = editedId
+        ? slot.querySelector(`tr[data-od-id="${editedId}"] [data-edit-od]`) || root.querySelector("#add-open-day")
+        : opener;
+      restoreTarget?.focus();
       opener = null;
     } catch (error) {
       saving = false;
@@ -250,13 +254,15 @@ export function setupOpenDayAdmin({ api, toast, report }) {
       return;
     }
     if (btn.hasAttribute("data-confirm-od")) {
-      btn.disabled = true;
+      const ops = btn.closest(".ad-ops");
+      const buttons = ops ? Array.from(ops.querySelectorAll("button")) : [btn];
+      buttons.forEach((b) => { b.disabled = true; });
       try {
         await api(`/api/admin/open-day/sessions/${id}`, { method: "DELETE" });
         await load();
         toast("已删除", "排期已删除。");
       } catch (error) {
-        btn.disabled = false;
+        buttons.forEach((b) => { b.disabled = false; });
         report(error);
       }
     }
