@@ -67,7 +67,9 @@ function parseSessionPayload(data) {
     fail(422, "INVALID_FIELD", "结束时间必须晚于开始时间", { endTime: "结束时间需晚于开始时间" });
   }
   const locationZh = text(data.locationZh, "locationZh", 120);
+  if (/[\r\n]/.test(locationZh)) fail(422, "INVALID_FIELD", "中文地点名称不能包含换行", { locationZh: "请填写单行地点名称" });
   const locationEn = text(data.locationEn, "locationEn", 120);
+  if (/[\r\n]/.test(locationEn)) fail(422, "INVALID_FIELD", "英文地点名称不能包含换行", { locationEn: "请填写单行地点名称" });
   const mapUrlCn = normalizeMapUrl(data.mapUrlCn, "mapUrlCn");
   const mapUrlGlobal = normalizeMapUrl(data.mapUrlGlobal, "mapUrlGlobal");
   return { eventDate, startTime, endTime, locationZh, locationEn, mapUrlCn, mapUrlGlobal };

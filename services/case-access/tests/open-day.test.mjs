@@ -283,6 +283,20 @@ test("admin CRUD creates, lists, updates, deletes sessions and rejects invalid i
     /https/,
   );
 
+  await assert.rejects(
+    () =>
+      createOpenDaySession(env, admin, {
+        eventDate: "2026-12-20",
+        startTime: "14:00",
+        endTime: "18:00",
+        locationZh: "成都\n总部",
+        locationEn: "Chengdu",
+        mapUrlCn: "",
+        mapUrlGlobal: "",
+      }),
+    /换行/,
+  );
+
   const deleted = await deleteOpenDaySession(env, admin, created.session.id);
   assert.equal(deleted.ok, true);
   assert.equal(db.rows.size, 0);

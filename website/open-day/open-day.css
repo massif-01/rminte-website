@@ -243,6 +243,7 @@ body.open-day-page .brand-mark {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  max-width: 100%;
   padding-bottom: 3px;
   color: var(--text-1);
   font-size: 17px;
