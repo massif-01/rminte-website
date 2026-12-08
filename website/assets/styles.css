@@ -1185,13 +1185,21 @@ body.teardown-active .ghost-button {
   .footer--standard .footer-brand { grid-column:1 / -1; }
   .footer--standard .footer-actions { grid-column:auto; }
 }
-@media(max-width:520px) {
-  .footer--standard .footer-inner { grid-template-columns:minmax(0,1fr) auto; gap:24px 16px; }
+@media(max-width:820px) {
+  .footer--standard .footer-inner { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:22px 16px; }
   .footer--standard .footer-brand { display:contents; }
-  .footer--standard .footer-brand > img { grid-row:1; grid-column:1; }
+  .footer--standard .footer-brand > img { grid-row:1; grid-column:1; align-self:end; }
   .footer--standard .footer-brand > div { grid-row:2; grid-column:1 / -1; margin-bottom:0; }
-  .footer--standard .inception-membership { grid-row:1; grid-column:2; }
+  .footer--standard .inception-membership { grid-row:1; grid-column:2; justify-self:end; align-self:end; width:80px; }
+  .footer--standard .inception-logo { width:80px; height:28px; }
+  .footer--standard .inception-logo img { width:105.42px; left:-13.90px; top:-14.68px; }
   .footer--standard .footer-actions { grid-row:3; grid-column:1 / -1; justify-content:flex-start; }
+}
+@media(max-width:520px) {
+  .footer--standard .footer-inner { gap:20px 16px; }
+  .footer--standard .inception-membership { width:74px; }
+  .footer--standard .inception-logo { width:74px; height:26px; }
+  .footer--standard .inception-logo img { width:97.51px; left:-12.86px; top:-13.58px; }
 }
 
 .footer-actions {
@@ -2057,9 +2065,12 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-/* Standard site footer: unboxed actions (Contact | GitHub | X), keeping .guide-github-link intact. */
+/* Standard site footer: unboxed actions (Contact | GitHub | X), keeping .guide-github-link intact.
+   Optical offsets keep the full 44px tap targets while aligning visible ink/icon baselines and right edge. */
 .footer--standard .footer-actions {
   gap: 6px;
+  margin-bottom: -13.5px;
+  margin-inline-end: -14px;
 }
 
 .footer--standard .footer-contact,
@@ -2149,9 +2160,12 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   transform: none;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 820px) {
   .footer--standard .footer-actions {
+    margin-top: -8px;
+    margin-bottom: -13.5px;
     margin-inline-start: -4px;
+    margin-inline-end: 0;
   }
 }
 
@@ -2953,6 +2967,51 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   .home-body main > .craft-section { margin-top: -74px; }
 }
 
+/* Mobile-only (<=760px) vertical rhythm unification: keeps desktop & 768px tablet 100% untouched. */
+@media (max-width: 760px) {
+  .home-body main > .agent-terminal-section {
+    padding: 0;
+    min-height: clamp(540px, 74svh, 660px);
+  }
+
+  .home-body main > .agent-terminal-section .agent-terminal-grid {
+    padding: clamp(220px, 38svh, 320px) 0 44px;
+  }
+
+  .home-body main > .system-visual-section {
+    padding: 48px 0 32px;
+  }
+
+  .home-body main > .thermal-section {
+    min-height: clamp(580px, 78svh, 680px);
+    padding: 72px 0 56px;
+  }
+
+  .home-body main > .sapphire-section {
+    min-height: clamp(540px, 72svh, 640px);
+    padding: 56px 0;
+  }
+
+  .home-body main > .glass-touch-section {
+    min-height: clamp(540px, 72svh, 640px);
+    padding: 56px 0 48px;
+  }
+
+  .home-body main > .craft-section .craft-story-stage {
+    padding-top: 72px;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-body main > .sapphire-section {
+    padding: 72px 0 40px;
+  }
+
+  html:lang(zh) .home-body .system-panels {
+    min-height: 112px;
+  }
+}
+
 /* ============================================================
    PROGRAMMABLE 32x32 LED MATRIX CHAPTER
    Defaults to clean natural document flow (no-JS, reduced motion, landscape phones & short viewports).
@@ -3158,13 +3217,25 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
     padding: 12px 0 16px;
   }
 
+  .led-chassis-stage {
+    width: min(296px, 68vw, calc((100svh - 210px) * 0.60));
+  }
+
   .led-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .led-copy h2 {
+    margin-bottom: 14px;
+  }
+
+  .led-actions {
+    margin-top: 20px;
   }
 
   .led-board-wrap {
-    max-width: min(320px, 100%, max(196px, calc(100svh - var(--led-nav-safe) - 310px)));
+    max-width: min(280px, 100%, max(196px, calc(100svh - var(--led-nav-safe) - 290px)));
     width: 100%;
     margin-inline: auto;
   }
@@ -3201,7 +3272,7 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   }
 
   .led-section.is-scroll-led .led-board-wrap {
-    max-width: min(296px, 100%, max(180px, calc(100svh - var(--led-nav-safe) - 320px)));
+    max-width: min(268px, 100%, max(180px, calc(100svh - var(--led-nav-safe) - 320px)));
   }
 }
 

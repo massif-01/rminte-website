@@ -87,7 +87,8 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
         await expect(membership).toHaveAttribute('href','https://www.nvidia.com/en-us/startups/');
         await expect(membership.locator('img')).toHaveJSProperty('naturalWidth',1221);
         const markSize=await membership.locator('.inception-logo').boundingBox();
-        expect(markSize.width).toBe(96);expect(markSize.height).toBe(34);
+        const expectedMark=width<=520?{width:74,height:26}:width<=820?{width:80,height:28}:{width:96,height:34};
+        expect(markSize.width).toBe(expectedMark.width);expect(markSize.height).toBe(expectedMark.height);
         await expect(page.locator('.footer .footer-github')).toHaveAttribute('href','https://github.com/RMinte');
         await expect(page.locator('.footer .footer-x')).toHaveAttribute('href','https://x.com/rminteai');
         const contact=page.locator('[data-contact-toggle]');
