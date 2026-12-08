@@ -51,6 +51,8 @@ export async function startServer(root,port,logFile,{withoutDemoBinding=false,wi
     if(existsSync(join(root,'services/sample-loan')))cpSync(join(root,'services/sample-loan'),join(runtime,'services/sample-loan'),{recursive:true});
     const dealerCatalog=join(root,'services/case-access/dealer-materials.mjs');
     if(existsSync(dealerCatalog))copyFileSync(dealerCatalog,join(fixtures,'dealer-materials.mjs')); // Base snapshots can predate dealer resources.
+    const openDayModule=join(root,'services/case-access/open-day.mjs');
+    if(existsSync(openDayModule))copyFileSync(openDayModule,join(fixtures,'open-day.mjs')); // Base snapshots can predate open-day sessions.
     const registry=join(root,'services/case-access/tests/resources.json');
     const registered=caseResources(root),testResources=existsSync(registry)?JSON.parse(readFileSync(registry,'utf8')):{};
     if(Object.keys(testResources).some(id=>id in registered))throw new Error('Local fixtures must not override registered cases.');
