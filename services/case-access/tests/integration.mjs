@@ -96,6 +96,16 @@ try{
  const deniedDealer=await call(dealerPath,{cookie:user});ok('revoked dealer download explicitly denied',deniedDealer.status===403&&deniedDealer.body.code==='dealer_download_forbidden');
  ok('revoked dealer HEAD denied',(await call(dealerPath,{method:'HEAD',cookie:user})).status===403);
  ok('dealer revocation preserves case grant',(await call('/api/admin/users/'+account.id+'/cases',{cookie:admin})).body.case_ids[0]===allowed);
+ ok('anonymous rejected from admin open-day',(await call('/api/admin/open-day/sessions')).status===401);
+ ok('ordinary user rejected from admin open-day',(await call('/api/admin/open-day/sessions',{cookie:user})).status===403);
+ ok('cross-origin open-day write blocked',(await call('/api/admin/open-day/sessions',{method:'POST',cookie:dc,origin:'https://other.example',data:{eventDate:'2099-05-20',startTime:'14:00',endTime:'18:00',locationZh:'成都 · RMinte 实验室总部',locationEn:'Chengdu · RMinte Lab HQ',mapUrlCn:'',mapUrlGlobal:''}})).status===403);
+ const odCreated=await call('/api/admin/open-day/sessions',{method:'POST',cookie:dc,data:{eventDate:'2099-05-20',startTime:'14:00',endTime:'18:00',locationZh:'成都 · RMinte 实验室总部',locationEn:'Chengdu · RMinte Lab HQ',mapUrlCn:'https://surl.amap.com/test',mapUrlGlobal:'https://maps.google.com/?q=RMinte'}});
+ ok('delegate creates open-day session',odCreated.status===201&&odCreated.body.session?.eventDate==='2099-05-20');
+ const odPublic=await call('/api/open-day/current');
+ ok('public open-day reflects active session with no-store',odPublic.status===200&&odPublic.headers.get('cache-control').includes('no-store')&&odPublic.body.session?.id===odCreated.body.session.id&&odPublic.body.session?.mapUrl==='https://maps.google.com/?q=RMinte');
+ ok('delegate updates open-day session',(await call('/api/admin/open-day/sessions/'+odCreated.body.session.id,{method:'PUT',cookie:dc,data:{eventDate:'2099-05-21',startTime:'15:00',endTime:'19:00',locationZh:'成都 · RMinte 实验室总部',locationEn:'Chengdu · RMinte Lab HQ',mapUrlCn:'',mapUrlGlobal:'https://maps.google.com/?q=RMinte'}})).status===200);
+ ok('delegate deletes open-day session',(await call('/api/admin/open-day/sessions/'+odCreated.body.session.id,{method:'DELETE',cookie:dc})).status===200);
+ ok('public open-day clears after deletion',(await call('/api/open-day/current')).body.session===null);
  ok('owner disables delegate',(await call('/api/admin/admins/'+delegated.id,{method:'PATCH',cookie:admin,data:{enabled:false}})).status===200);
  ok('disabled session denied',(await call('/api/admin/users',{cookie:dc})).status===401);
  ok('disabled login denied',(await call('/api/login',{method:'POST',data:{username:delegated.username,password:next}})).status===401);

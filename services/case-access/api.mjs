@@ -2,6 +2,7 @@ import {sampleAccess} from '../sample-loan/access.mjs';
 import {digest,passwordMac,hashAdminPassword,verifyPassword,encryptPassword,decryptPassword,randomString,randomPassword} from './crypto.mjs';
 import {resources} from './resources.mjs';
 import {listDealerMaterials,dealerDownload,dealerCommand} from './dealer-materials.mjs';
+import {getCurrentOpenDay,listOpenDaySessions,createOpenDaySession,updateOpenDaySession,deleteOpenDaySession} from './open-day.mjs';
 import {LoanError} from '../sample-loan/domain.mjs';
 import {caseIds} from '../../website/assets/case-catalog.mjs';
 const H={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
@@ -43,6 +44,7 @@ export async function handleApi(request,env){
  const url=new URL(request.url),path=url.pathname,method=request.method;
  if(!env.CASE_DB)fail(503,'账号服务尚未配置');
  if(path==='/api/dealer-materials'&&method==='GET')return json(await listDealerMaterials(env,url.searchParams.get('lang')||'zh'));
+ if(path==='/api/open-day/current'&&method==='GET')return json(await getCurrentOpenDay(env,request));
  if(!env.CASE_SECRET)fail(503,'账号服务尚未配置');
  if(!['GET','HEAD'].includes(method)){
   if(request.headers.get('origin')!==url.origin)fail(403,'请求来源不正确');
@@ -122,6 +124,11 @@ export async function handleApi(request,env){
  if(path==='/api/admin/dealer-materials'&&method==='GET')return json(await listDealerMaterials(env));
  const dealerEdit=path.match(/^\/api\/admin\/dealer-materials(?:\/([a-z0-9-]+))?$/);
  if(dealerEdit && ((!dealerEdit[1]&&method==='POST') || (dealerEdit[1]&&['PATCH','PUT','DELETE','POST'].includes(method))))return json(await dealerCommand(request,env,user,dealerEdit[1],(method==='PATCH'||(method==='POST'&&!dealerEdit[1]))?await payload(request):null),method==='POST'&&!dealerEdit[1]?201:200);
+ if(path==='/api/admin/open-day/sessions'&&method==='GET')return json(await listOpenDaySessions(env));
+ if(path==='/api/admin/open-day/sessions'&&method==='POST')return json(await createOpenDaySession(env,user,await payload(request)),201);
+ const openDayEdit=path.match(/^\/api\/admin\/open-day\/sessions\/([a-f0-9-]+)$/);
+ if(openDayEdit&&method==='PUT')return json(await updateOpenDaySession(env,user,openDayEdit[1],await payload(request)));
+ if(openDayEdit&&method==='DELETE')return json(await deleteOpenDaySession(env,user,openDayEdit[1]));
  if(path==='/api/admin/password'&&method==='POST'){
   await limit(env,'password-change:'+user.id,5,900);
   const data=await payload(request),current=passwordField(data,'current_password'),next=passwordField(data,'new_password');

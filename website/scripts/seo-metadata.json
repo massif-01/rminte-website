@@ -157,5 +157,17 @@
       "zh": "了解 RM Care 与 RM Care+ 两年期官方硬件维护服务计划：主机延保至 2 年、散热风扇免费更换、境内双向顺丰包邮，以及 2 次意外损坏优惠维修。",
       "en": "Explore Mainland China RM Care and RM Care+ 2-year hardware maintenance plans and international commercial extended maintenance options through authorized regional dealers."
     }
+  },
+  "openDay": {
+    "file": "open-day/index.html",
+    "path": "/open-day/",
+    "title": {
+      "zh": "技术开放日 | 线下体验 RM-01 与本地 AI 部署交流 | RMinte",
+      "en": "Open Day | Hands-on RM-01 & Local AI Deployment | RMinte"
+    },
+    "description": {
+      "zh": "RMinte 成都实验室总部技术开放日：免报名如期到场，现场体验 RM-01 真机，围绕大模型与 AI 应用本地部署、FDE 及真实业务场景自由交流。",
+      "en": "RMinte Open Day at Chengdu Lab HQ: no registration required. Drop in to test RM-01 in person and discuss local model and AI app deployment, FDE, and real-world delivery."
+    }
   }
 }

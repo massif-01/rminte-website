@@ -4,6 +4,7 @@ import { localeCodes, translations } from './translations.js';
 
 const site = 'https://rminte.com';
 const navigation = [
+  ['openDay', '/open-day/', 'nav-open-day'],
   ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#cartridge'],
   ['cases', '/cases/'], ['guides', '/guides/'], ['downloads', '/downloads/'], ['about', '/about/']
 ];
@@ -25,7 +26,7 @@ export function homePage(origin, lang, release) {
     url.searchParams.set('lang', lang);
     return url.href;
   };
-  const navLinks = navigation.map(([key, path]) => `<a href="${siteLink(path)}" data-ota-site-link ${text(key)}</a>`).join('');
+  const navLinks = navigation.map(([key, path, cls]) => `<a${cls ? ` class="${cls}"` : ''} href="${siteLink(path)}" data-ota-site-link ${text(key)}</a>`).join('');
   const guide = `${site}/guides/admin#${lang}-section-43`;
   const [version, build = ''] = String(release.version).split('+');
   const notesURL = `/release-notes?release=${encodeURIComponent(release.snapshot)}`;

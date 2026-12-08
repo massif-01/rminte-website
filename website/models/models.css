@@ -241,6 +241,7 @@
     .mp-menu-dialog img { width:118px; }
     .mp-mobile-links { display:grid; counter-reset:menu-item; margin-top:40px; }
     .mp-mobile-links a { display:grid; grid-template-columns:44px 1fr; align-items:center; padding:22px 0; border-top:1px solid var(--line-2); font-size:min(32px,9.2vw); line-height:normal; font-weight:500; letter-spacing:-.03em; color:var(--ink); }
+    .mp-mobile-links a.nav-open-day { color:var(--sapphire-300); }
     .mp-mobile-links a:last-child { border-bottom:1px solid var(--line-2); }
     /* The number is decoration: the empty text after the slash keeps it out of the link's name */
     .mp-mobile-links a::before { counter-increment:menu-item; content:counter(menu-item,decimal-leading-zero) / ""; font:400 var(--fs-note)/1 var(--font-mono); letter-spacing:.04em; color:var(--text-3); }

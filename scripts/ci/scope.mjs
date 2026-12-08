@@ -8,6 +8,7 @@ import {workerPageManifest,workerPages,readWorkerPages,htmlPage} from './pages.m
 export const owner = 'massif-01';
 export const pages = [
   {id:'home', path:'/', file:'website/index.html', regions:['#hero','#engine','#teardown','#thermal','#sapphire','#craft']},
+  {id:'open-day', path:'/open-day/', file:'website/open-day/index.html', regions:['body']},
   {id:'gallery', path:'/gallery/', file:'website/gallery/index.html', regions:['body']},
   {id:'models', path:'/models/', file:'website/models/index.html', regions:['body']},
   {id:'cases', path:'/cases/', file:'website/cases/index.html', regions:['body']},
@@ -112,7 +113,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(file.startsWith('services/tianshanos-ota/')||file==='scripts/sync-tianshanos-release.mjs') {scope.ota=true;scope.fonts=true;continue;}
     if(file.startsWith('services/sample-loan/')){scope.sampleLoan=true;scope.caseService=true;scope.fonts=true;ids.add('sample-admin');ids.add('cases');continue;}
     if(file.startsWith('website/sample-loan/')){scope.sampleLoan=true;scope.fonts=true;['sample-admin','home','cases','downloads'].forEach(id=>ids.add(id));scope.widths=[1440,768,390,320];['ja','ko','es','fr'].forEach(lang=>languages.add(lang));continue;}
-    if(file.startsWith('services/case-access/')||file.startsWith('services/case-demos/')) {scope.caseService=true;if(file.startsWith('services/case-access/migrations/'))scope.caseMigrations=true;ids.add('cases');ids.add('admin');continue;}
+    if(file.startsWith('services/case-access/')||file.startsWith('services/case-demos/')) {scope.caseService=true;if(file.startsWith('services/case-access/migrations/'))scope.caseMigrations=true;ids.add('cases');ids.add('admin');if(file.includes('open-day')){ids.add('open-day');ids.add('home');}continue;}
     if(file==='scripts/build-service-brand.mjs') {scope.brand=true;scope.ota=true;continue;}
     if(/(?:seo|_worker\.js|_routes\.json|_headers|_redirects|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.navigationAll=true;addAll();if(file.endsWith('_worker.js'))scope.caseService=true;continue;}
     if(file.startsWith('website/scripts/')) {
@@ -138,6 +139,8 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(file.startsWith('website/guides/')||file.startsWith('website/assets/guides')) {scope.guides=true;guidePages();continue;}
     if(/website\/(?:gallery\/|assets\/gallery)/.test(file)) {ids.add('gallery');if(/\.(?:jpg|jpeg)$/i.test(file)){scope.exif=true;ids.add('home');scope.homeMotion=true;}continue;}
     if(/website\/(?:downloads\/|assets\/downloads)/.test(file)) {ids.add('downloads');continue;}
+    if(file.startsWith('website/open-day/')) {ids.add('open-day');scope.caseService=true;continue;}
+    if(file==='website/assets/open-day-current.js') {ids.add('home');ids.add('open-day');scope.caseService=true;continue;}
     if(file.startsWith('website/models/')) {ids.add('models');continue;}
     if(file.startsWith('website/cases/')) {ids.add('cases');continue;}
     if(file.startsWith('website/admin/')) {ids.add('admin');continue;}
@@ -178,7 +181,7 @@ export function context(root,{base,head,all=false}={}) {
     const sourceExists={before:page.file!==null&&baseFiles.has(page.file),after:page.file!==null&&existsSync(join(root,page.file))};
     return {...page,sourceExists,expected:{before:sourceExists.before||beforeRoutes.some(route=>route.path===page.path),after:sourceExists.after||afterRoutes.some(route=>route.path===page.path)}};
   });
-  scope.caseService ||= scope.pages.some(page=>['cases','admin'].includes(page.id));
+  scope.caseService ||= scope.pages.some(page=>['cases','admin','open-day'].includes(page.id));
   scope.caseDemos=scope.caseService&&existsSync(join(root,'services/case-demos/wrangler.jsonc'));
   scope.demos=scope.caseService?readDemos(root):[];
   scope.pagePaths=[...new Set([...currentFiles.map(file=>htmlPage(file).path),...afterRoutes.filter(route=>!route.runtime).map(route=>route.path)])];

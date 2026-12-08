@@ -78,6 +78,7 @@
       const desktopLink = document.createElement('a');
       desktopLink.href = options.href || `#${id}`;
       desktopLink.textContent = t(label);
+      if (options.className) desktopLink.className = options.className;
       if (!options.href) {
         desktopLink.dataset.navTarget = id;
         desktopLink.addEventListener('click', (event) => {
@@ -90,6 +91,7 @@
       const mobileLink = document.createElement('a');
       mobileLink.href = options.href || `#${id}`;
       mobileLink.textContent = t(label);
+      if (options.className) mobileLink.className = options.className;
       if (!options.href) {
         mobileLink.addEventListener('click', (event) => {
           event.preventDefault();
@@ -1477,6 +1479,7 @@
     RM_I18N.mount('[data-lang-toggle]', (next, position) => {
       lang = next;
       renderAll();
+      window.dispatchEvent(new CustomEvent('rm:languagechange', { detail: { lang } }));
       restoreReadingPosition(position);
     }, readingPosition);
 

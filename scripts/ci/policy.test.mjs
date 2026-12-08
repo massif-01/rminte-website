@@ -91,11 +91,15 @@ test('real divergent history classifies only the PR change, including renames an
 
 test('production Markdown, shared dependencies and new production files cannot use the documentation exemption',()=>{
   assert.equal(classify([{status:'M',paths:['website/guides/content/admin.md']}]).guides,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).pages.length,14);
+  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).pages.length,15);
   const sample=classify([{status:'M',paths:['services/sample-loan/commands.mjs']}]);
   assert.equal(sample.sampleLoan,true);assert.ok(sample.pages.some(p=>p.id==='sample-admin'));
+  const openDayPage=classify([{status:'M',paths:['website/open-day/open-day.js']}]);
+  assert.equal(openDayPage.caseService,true);assert.deepEqual(openDayPage.pages.map(p=>p.id),['open-day']);
+  const openDayApi=classify([{status:'M',paths:['services/case-access/open-day.mjs']}]);
+  assert.equal(openDayApi.caseService,true);assert.ok(['home','open-day','cases','admin'].every(id=>openDayApi.pages.some(p=>p.id===id)));
   const unknown=classify([{status:'A',paths:['website/new-feature/unknown.js']}]);
-  assert.equal(unknown.pages.length,14);assert.equal(unknown.homeMotion,true);
+  assert.equal(unknown.pages.length,15);assert.equal(unknown.homeMotion,true);
   const translated=classify([{status:'M',paths:['website/assets/translations/fr.js']}]);
   assert.ok(translated.languages.includes('fr'));
   assert.deepEqual(translated.pages.find(page=>page.id==='lamp').languages,['zh','en']);

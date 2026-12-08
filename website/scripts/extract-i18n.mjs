@@ -32,6 +32,7 @@ for(const [file,start,end,names] of [
  ['models/models.js','      const cases =','      function bilingual(',['cases','optimizationItems']],
  ['scripts/build-guides.mjs','const guideConfig =','extendPairs(guideConfig);',['guideConfig']],
  ['cases/cases.js','  const COPY =','  const esc =',['COPY']],
+ ['open-day/open-day.js','  const COPY =','  const WEEKDAYS =',['COPY']],
  ['assets/dealer-downloads.js','  const COPY =','  function render()', ['COPY']],
  ['assets/case-auth.js',' const PANEL=',' async function api(',['PANEL']]
 ]) {
@@ -42,7 +43,7 @@ for(const [file,start,end,names] of [
  walk(data,file);
 }
 function decode(text){return text.replace(/&(?:amp|quot|lt|gt|apos|#39|#x27);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&apos;':"'",'&#39;':"'",'&#x27;':"'"}[x]));}
-const pages=['index.html','models/index.html','gallery/index.html','downloads/index.html','about/index.html','guides/index.html',...['admin','root','network','security','api','warranty','care'].map(x=>`guides/${x}.html`),'cases/index.html'];
+const pages=['index.html','open-day/index.html','models/index.html','gallery/index.html','downloads/index.html','about/index.html','guides/index.html',...['admin','root','network','security','api','warranty','care'].map(x=>`guides/${x}.html`),'cases/index.html'];
 for(const file of [...pages, 'scripts/build-guides.mjs']) {
  const html=readFileSync(join(site,file),'utf8');
  for(const tag of html.matchAll(/<[a-zA-Z][^>]*>/g)) {

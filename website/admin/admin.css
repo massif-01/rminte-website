@@ -77,3 +77,15 @@
 .dealer-grant-group { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line-2); }
 .dealer-grant-group .name { min-width: 0; }
 .dealer-grant-group small { display: block; font-size: var(--fs-note); font-weight: 400; line-height: 1.7; color: var(--text-3); margin-top: 4px; }
+.open-day-editor { width: min(720px, calc(100vw - 32px)); max-width: 720px; max-height: 90dvh; overflow: auto; }
+.od-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.od-form-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+#open-day-panel .ad-head .ad-ops { flex-shrink: 0; flex-wrap: nowrap; }
+#open-day-panel .field-error { margin: 0 0 16px; font-size: 12px; line-height: 1.7; color: var(--text-2); padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 4px; }
+.od-status { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-note); color: var(--text-2); }
+.od-status-current { color: var(--text-1); font-weight: 500; }
+.od-status-current i { width: 6px; height: 6px; border-radius: 50%; background: var(--sapphire-300); display: inline-block; }
+.od-status-past { color: var(--text-3); }
+.od-ext-link { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--sapphire-300); text-underline-offset: 4px; font-size: var(--fs-note); }
+.od-link-dot { margin: 0 8px; color: var(--text-4); }
+@media (max-width: 640px) { .od-form-grid, .od-form-two { grid-template-columns: 1fr; } .open-day-editor { padding: 24px 18px; } }

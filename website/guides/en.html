@@ -13,12 +13,12 @@
   <script src="../assets/motion.js?v=stage2-2" defer=""></script>
   <script src="../assets/input-mode.js?v=input-2" defer=""></script>
   <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=footer-legal-20261208">
+  <link rel="stylesheet" href="../assets/styles.css?v=open-day-20261208">
   <link rel="stylesheet" href="../assets/guides.css?v=support-20261207">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'footer-legal-20261208' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'open-day-20261208' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -29,7 +29,7 @@
       // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
       // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
       // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=narrative-20261206', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=open-day-20261208', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
@@ -39,10 +39,10 @@
       if (!c.load()) document.write('<script src="' + up + 'visitor-language.js"><\/script><script>RM_CATALOG.load()<\/script>');
     })('../');
   </script>
-  <script src="../assets/i18n.js?v=about-20261130" defer=""></script>
+  <script src="../assets/i18n.js?v=open-day-20261208" defer=""></script>
   <script src="../assets/guides.js?v=support-20261207" defer=""></script>
   <script src="../assets/knowledge-entry.js?v=knowledge-review-20261030" defer=""></script>
-  <script src="../assets/site-data.js?v=footer-legal-20261208" defer=""></script>
+  <script src="../assets/site-data.js?v=open-day-20261208" defer=""></script>
   <script src="../assets/footer.js?v=footer-legal-20261208" defer=""></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer=""></script>
   <script src="../assets/support-motion.js?v=support-1" defer=""></script>
@@ -74,6 +74,7 @@
       <img src="../assets/images/logo-white.svg" alt="RMinte">
     </a>
     <nav class="nav-island" data-bevel="" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation">
+      <a class="nav-open-day" href="../open-day/index.html" data-guide-text="" data-zh="技术开放日" data-en="Open Day">Open Day</a>
       <a href="../gallery/index.html" data-guide-text="" data-zh="图册" data-en="Gallery">Gallery</a>
       <a href="/models/en" data-guide-text="" data-zh="模型" data-en="Models">Models</a>
       <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>
@@ -98,6 +99,7 @@
         <button class="menu-close" type="button" aria-label="Close" data-menu-close="" data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       </div>
       <nav class="mobile-links" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation">
+        <a class="nav-open-day" href="../open-day/index.html" data-guide-text="" data-zh="技术开放日" data-en="Open Day">Open Day</a>
         <a href="../gallery/index.html" data-guide-text="" data-zh="图册" data-en="Gallery">Gallery</a>
         <a href="/models/en" data-guide-text="" data-zh="模型" data-en="Models">Models</a>
         <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>

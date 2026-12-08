@@ -1,4 +1,4 @@
-@import url("navigation.css?v=shared-navigation-1");
+@import url("navigation.css?v=open-day-20261208");
 
 /* Brand tokens, typography and service components: brand.css. */
 
@@ -264,6 +264,45 @@ body.teardown-active .ghost-button {
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.9;
   text-wrap: pretty;
+}
+
+.agent-od-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 6px 0 8px;
+  color: var(--text-1);
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--link-line) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur-panel) var(--ease-reveal), color var(--dur-hover) var(--ease-settle);
+}
+
+.agent-od-link:hover,
+.agent-od-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.agent-od-link .od-link-date {
+  color: var(--sapphire-300);
+  font-weight: 450;
+}
+
+.agent-od-link .od-link-sep {
+  color: var(--text-4);
+}
+
+.agent-od-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--sapphire-300);
+  transition: transform var(--dur-hover) var(--ease-settle);
+}
+
+.agent-od-link:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .agent-terminal-media {

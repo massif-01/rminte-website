@@ -74,7 +74,7 @@ export function checkCss(root,file) {
 
 const sharedAssets = new Set([
   '/assets/brand.css', '/assets/styles.css', '/assets/navigation.css', '/assets/guides.css',
-  '/assets/case-ui.css', '/assets/i18n.js', '/assets/site-data.js',
+  '/assets/case-ui.css', '/assets/i18n.js', '/assets/site-data.js', '/assets/open-day-current.js',
   '/assets/fonts/noto-sans-sc.css', '/assets/translations/'
 ]);
 
