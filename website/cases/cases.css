@@ -14,7 +14,7 @@ html { scroll-padding-top: 120px; }
 }
 
 /* Hero */
-.cs-hero { position: relative; isolation: isolate; overflow: hidden; padding: 8px 0 clamp(36px, 5vw, 60px); }
+.cs-hero { position: relative; isolation: isolate; overflow: hidden; padding: 16px 0 clamp(36px, 5vw, 60px); }
 .cs-hero-art { position: absolute; z-index: -1; right: -12%; top: -18%; width: 84%; height: 136%; object-fit: cover; opacity: .72; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
 .cs-hero h1 { margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; color: var(--text-1); }
 .cs-hero h1 span { display: block; color: var(--text-3); }
