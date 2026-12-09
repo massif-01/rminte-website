@@ -72,7 +72,6 @@ RM_OTA.prepareLanguage(${scriptData(lang)}, ${scriptData(Object.keys(translation
   </dialog>
   <main class="ota-main">
     <section class="ota-hero">
-      <span class="brand-kicker"><span class="brand-name">RM-01</span> / <span class="brand-name">TianshanOS</span></span>
       <h1 ${text('pageTitle')}</h1>
       <p class="ota-lead" data-ota-html="lead">${copy.lead}</p>
     </section>

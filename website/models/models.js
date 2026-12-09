@@ -543,7 +543,7 @@
         menu.setAttribute('aria-label',RM_I18N.text({zh: '导航菜单', en: 'Navigation menu'}, lang));
         document.querySelector('.site-shell').setAttribute('aria-label',RM_I18N.text({zh: '主导航', en: 'Main navigation'}, lang));
         document.querySelector('.nav-island').setAttribute('aria-label',RM_I18N.text({zh: '页面导航', en: 'Page navigation'}, lang));
-        document.querySelector('.mp-mobile-links').setAttribute('aria-label',RM_I18N.text({zh: '移动导航', en: 'Mobile navigation'}, lang));
+        document.querySelector('#mobileMenu .mobile-links').setAttribute('aria-label',RM_I18N.text({zh: '移动导航', en: 'Mobile navigation'}, lang));
         document.getElementById('models').setAttribute('aria-label',RM_I18N.text({zh: '模型介绍', en: 'Model overview'}, lang));
         renderCaseDetail();
         document.querySelector('.mp-engine-tabs').setAttribute('aria-label',RM_I18N.text({zh: '推理实现', en: 'Inference engines'}, lang));
@@ -561,10 +561,20 @@
         });
       });
       RM_I18N.mount('#languageToggle', setLanguage);
-      menuToggle.addEventListener('click',() => { menu.showModal(); menuToggle.setAttribute('aria-expanded','true'); });
-      menu.addEventListener('close',() => menuToggle.setAttribute('aria-expanded','false'));
+      menuToggle.addEventListener('click',() => {
+        menu.showModal();
+        menuToggle.setAttribute('aria-expanded','true');
+        menu.scrollTop = 0;
+        menu.querySelector('.menu-close')?.focus({ preventScroll: true });
+        requestAnimationFrame(() => { if (menu.open) menu.classList.add('active'); });
+      });
+      menu.addEventListener('close',() => {
+        menu.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded','false');
+        if (narrowMenu.matches) menuToggle.focus({ preventScroll: true });
+      });
       document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click',() => button.closest('dialog').close()));
-      document.querySelectorAll('.mp-mobile-links a').forEach(link => link.addEventListener('click',() => menu.close()));
+      document.querySelectorAll('#mobileMenu .mobile-links a').forEach(link => link.addEventListener('click',() => menu.close()));
       const narrowMenu = matchMedia('(max-width:1120px)');
       narrowMenu.addEventListener('change',event => { if (!event.matches && menu.open) menu.close(); });
       const engineTabs = Array.from(document.querySelectorAll('[data-engine-tab]'));

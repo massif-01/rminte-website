@@ -37,7 +37,7 @@ body.open-day-page .brand-mark {
   margin: 0;
   font-size: var(--fs-h1);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.04em;
   color: var(--text-1);
 }
