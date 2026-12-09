@@ -91,7 +91,25 @@ test('real divergent history classifies only the PR change, including renames an
 
 test('production Markdown, shared dependencies and new production files cannot use the documentation exemption',()=>{
   assert.equal(classify([{status:'M',paths:['website/guides/content/admin.md']}]).guides,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).pages.length,15);
+  const brand=classify([{status:'M',paths:['website/assets/brand.css']}]);
+  assert.equal(brand.pages.length,15);assert.equal(brand.suites.homeMotion,true);assert.equal(brand.suites.layout,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/navigation.css']}]).suites.homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).suites.homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).suites.homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).suites.homeMotion,true);
+  const caseDemoJs=classify([{status:'M',paths:['website/assets/case-demo.js']}]);
+  assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);assert.equal(caseDemoJs.suites.caseDemo,true);assert.equal(caseDemoJs.suites.accountLifecycle,true);
+  const designDoc=classify([{status:'M',paths:['DESIGN.md']}]);
+  assert.equal(designDoc.pages.length,0);assert.equal(designDoc.suites.layout,false);assert.equal(designDoc.suites.operations,false);
+  assert.equal(classify([{status:'M',paths:['website/DESIGN.md']}]).pages.length,0);
+  const seoOnly=classify([{status:'M',paths:['website/sitemap.xml']}]);
+  assert.equal(seoOnly.seo,true);assert.equal(seoOnly.navigationAll,true);assert.equal(seoOnly.pages.length,0);
+  const englishMirror=classify([{status:'M',paths:['website/en.html']}]).pages.find(page=>page.file==='website/en.html');
+  assert.deepEqual(englishMirror.languages,['en']);
+  const dealerJs=classify([{status:'M',paths:['website/assets/dealer-downloads.js']}]);
+  assert.deepEqual(dealerJs.pages.map(p=>p.id),['downloads']);assert.equal(dealerJs.caseService,true);assert.equal(dealerJs.suites.accountPermissions,true);assert.equal(dealerJs.suites.accountLifecycle,false);
+  const portalJs=classify([{status:'M',paths:['website/assets/account-portal.mjs']}]);
+  assert.deepEqual(portalJs.pages.map(p=>p.id),['home','cases','downloads']);assert.equal(portalJs.caseService,true);assert.equal(portalJs.suites.accountPermissions,true);assert.equal(portalJs.suites.caseDemo,true);
   const sample=classify([{status:'M',paths:['services/sample-loan/commands.mjs']}]);
   assert.equal(sample.sampleLoan,true);assert.ok(sample.pages.some(p=>p.id==='sample-admin'));
   const openDayPage=classify([{status:'M',paths:['website/open-day/open-day.js']}]);
@@ -174,36 +192,56 @@ test('generated-output check detects stale files without changing the checkout',
   }finally{rmSync(root,{recursive:true,force:true});}
 });
 
-test('evidence for another Head, missing screenshots and altered image bytes fail the gate',()=>{
+test('default verify gate and on-demand WebP evidence gate reject mismatched Head, missing checks and altered files',()=>{
   const root=mkdtempSync(join(tmpdir(),'rminte-evidence-')),directory=join(root,'output/ci/evidence');
   try {
     mkdirSync(join(directory,'records'),{recursive:true});
-    const context={baseSha:'base',headSha:'head',testSha:'merge',scope:{pages:[{id:'gallery',regions:['main']}],languages:['en'],widths:[390]}};
-    writeFileSync(join(directory,'manifest.json'),JSON.stringify({...context,headSha:'old'}));assert.throws(()=>validateEvidence(root,context),/headSha/);
-    writeFileSync(join(directory,'manifest.json'),JSON.stringify(context));assert.throws(()=>validateEvidence(root,context),/Required screenshot missing/);
-    const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aK1cAAAAASUVORK5CYII=','base64');
-    writeFileSync(join(directory,'image.png'),bytes);
-    const records=['before','after'].map(phase=>({kind:'page',status:200,phase,page:'gallery',language:'en',width:390,region:'main',canvas:{width:1,height:1},images:[{file:'image.png',y:0,sha256:createHash('sha256').update(bytes).digest('hex')}]}));
-    writeFileSync(join(root,'output/ci/browser-results.json'),JSON.stringify({stats:{skipped:0,unexpected:0,flaky:0},suites:[{title:'operations gallery en 390px',specs:[{tests:[{expectedStatus:'passed',results:[{status:'passed'}]}]}]}]}));
-    writeFileSync(join(directory,'records/gallery.json'),JSON.stringify(records));assert.equal(validateEvidence(root,context).screenshots,2);
-    // Every band is checked, including gaps/overlap and a missing or changed final image.
-    writeFileSync(join(directory,'last.png'),bytes);
-    for(const record of records){record.canvas.height=2;record.images.push({...record.images[0],file:'last.png',y:1});}
-    const save=()=>writeFileSync(join(directory,'records/gallery.json'),JSON.stringify(records));save();
-    assert.equal(validateEvidence(root,context).screenshots,2);
-    records[1].images[1].y=2;save();assert.throws(()=>validateEvidence(root,context),/gap or overlap/);
-    records[1].images[1].y=0;save();assert.throws(()=>validateEvidence(root,context),/gap or overlap/);
-    records[1].images[1].y=1;records[1].images.pop();save();assert.throws(()=>validateEvidence(root,context),/Incomplete screenshot/);
+    const browserOk=JSON.stringify({stats:{skipped:0,unexpected:0,flaky:0},suites:[{title:'operations gallery en 390px',specs:[{tests:[{expectedStatus:'passed',results:[{status:'passed'}]}]}]}]});
+    writeFileSync(join(root,'output/ci/browser-results.json'),browserOk);
+
+    // 1. Default fast verify mode (no archival screenshots required; requires after route + layout check + operations)
+    const verifyCtx={evidence:false,baseSha:'base',headSha:'head',testSha:'merge',scope:{pages:[{id:'gallery',regions:['main'],expected:{before:true,after:true}}],languages:['en'],widths:[390]}};
+    writeFileSync(join(directory,'manifest.json'),JSON.stringify({...verifyCtx,headSha:'old'}));assert.throws(()=>validateEvidence(root,verifyCtx),/headSha/);
+    writeFileSync(join(directory,'manifest.json'),JSON.stringify(verifyCtx));assert.throws(()=>validateEvidence(root,verifyCtx),/Required route\/layout check missing/);
+    const verifyRec=[{kind:'page',status:200,phase:'after',page:'gallery',language:'en',width:390,region:'main',layoutChecked:true}];
+    writeFileSync(join(directory,'records/gallery.json'),JSON.stringify(verifyRec));
+    assert.equal(validateEvidence(root,verifyCtx).layoutChecks,1);
+    verifyCtx.scope.pages[0].expected.after=false;assert.throws(()=>validateEvidence(root,verifyCtx),/Undeclared HTML page/);
+    verifyCtx.scope.pages[0].expected.after=true;
+    writeFileSync(join(root,'output/ci/browser-results.json'),JSON.stringify({stats:{skipped:1},suites:[]}));assert.throws(()=>validateEvidence(root,verifyCtx),/without skips/);
+    writeFileSync(join(root,'output/ci/browser-results.json'),browserOk);
+
+    // 2. On-demand WebP evidence mode (before + after WebP checksums, dimensions & sampled ultra-tall pages)
+    const evidenceCtx={...verifyCtx,evidence:true};
+    writeFileSync(join(directory,'manifest.json'),JSON.stringify(evidenceCtx));
+    // Minimal valid 1x1 lossless WebP container
+    const webp=Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=','base64');
+    writeFileSync(join(directory,'image.webp'),webp);
+    const records=['before','after'].map(phase=>({kind:'page',status:200,phase,page:'gallery',language:'en',width:390,region:'main',sampled:false,canvas:{width:1,height:1},images:[{file:'image.webp',y:0,width:1,height:1,sha256:createHash('sha256').update(webp).digest('hex')}]}));
+    const save=()=>writeFileSync(join(directory,'records/gallery.json'),JSON.stringify(records));
+    save();
+    assert.equal(validateEvidence(root,evidenceCtx).screenshots,2);
+
+    // Coverage gap/overlap, missing file, non-WebP and altered bytes all fail
+    writeFileSync(join(directory,'last.webp'),webp);
+    for(const record of records){record.canvas.height=2;record.images.push({...record.images[0],file:'last.webp',y:1});}
+    save();assert.equal(validateEvidence(root,evidenceCtx).screenshots,2);
+    records[1].images[1].y=2;save();assert.throws(()=>validateEvidence(root,evidenceCtx),/gap or overlap/);
+    records[1].images[1].y=0;save();assert.throws(()=>validateEvidence(root,evidenceCtx),/gap or overlap/);
+    records[1].images[1].y=1;records[1].images.pop();save();assert.throws(()=>validateEvidence(root,evidenceCtx),/Incomplete screenshot/);
     records[1].images.push({...records[0].images[1]});save();
-    rmSync(join(directory,'last.png'));assert.throws(()=>validateEvidence(root,context),/Missing screenshot/);
-    writeFileSync(join(directory,'last.png'),Buffer.concat([bytes,Buffer.from('altered')]));assert.throws(()=>validateEvidence(root,context),/checksum/);
-    writeFileSync(join(directory,'last.png'),bytes);
-    context.scope.pages[0].sourceExists={before:true,after:false};context.scope.pages[0].expected={before:true,after:true};
-    assert.equal(validateEvidence(root,context).screenshots,2); // HTTP 200 still needs real PNGs after its source file moves.
-    context.scope.pages[0].expected.after=false;assert.throws(()=>validateEvidence(root,context),/Undeclared HTML page/);
-    context.scope.pages[0].expected.after=true;
-    writeFileSync(join(root,'output/ci/browser-results.json'),JSON.stringify({stats:{skipped:1},suites:[]}));assert.throws(()=>validateEvidence(root,context),/without skips/);
-    writeFileSync(join(directory,'image.png'),Buffer.concat([bytes,Buffer.from('altered')]));assert.throws(()=>validateEvidence(root,context),/checksum/);
+    rmSync(join(directory,'last.webp'));assert.throws(()=>validateEvidence(root,evidenceCtx),/Missing screenshot/);
+    writeFileSync(join(directory,'last.webp'),Buffer.concat([webp,Buffer.from('altered')]));assert.throws(()=>validateEvidence(root,evidenceCtx),/checksum/);
+    const fakePng=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aK1cAAAAASUVORK5CYII=','base64');
+    writeFileSync(join(directory,'last.webp'),fakePng);
+    records[1].images[1].sha256=createHash('sha256').update(fakePng).digest('hex');save();
+    assert.throws(()=>validateEvidence(root,evidenceCtx),/Invalid WebP screenshot/);
+    writeFileSync(join(directory,'last.webp'),webp);
+    records[1].images[1].sha256=createHash('sha256').update(webp).digest('hex');
+    // Sampled ultra-tall documents (top/mid/bottom viewport WebP) pass cleanly
+    for(const record of records){record.sampled=true;record.canvas.height=20000;record.images[1].y=19100;}
+    save();assert.equal(validateEvidence(root,evidenceCtx).screenshots,2);
+
     assert.throws(()=>gateResult([{name:'browser',required:true,status:'cancelled'}]),/did not pass/);
     assert.throws(()=>gateResult([{name:'browser',required:true,status:'skipped'}]),/did not pass/);
     assert.doesNotThrow(()=>gateResult([{name:'browser',required:false,status:'not-applicable'}]));

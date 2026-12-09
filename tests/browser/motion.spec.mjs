@@ -2,9 +2,9 @@ import {test,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {run,setup,afterURL} from './helpers.mjs';
 
-test.use({video:'on'});
+test.use({video:'retain-on-failure'});
 
-if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
+if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
   test.describe(`home motion ${language} ${width}px`,()=>{
     test.use({viewport:{width,height:900},reducedMotion:'no-preference',hasTouch:width===390});
     test('the product deep link clears the fixed header',async({page})=>{
@@ -17,6 +17,7 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
       })).toBe(true);
     });
     test('video, decomposition, light and all craft steps follow actual scrolling',async({page},testInfo)=>{
+      test.setTimeout(180_000);
       const audit=await setup(page,language);await page.goto(afterURL+'/?lang='+language,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
       const video=page.locator('#hero video').first();await expect.poll(()=>video.evaluate(v=>v.readyState>=2&&!v.paused)).toBe(true);
       // main.js restores the initial browser scroll position through 520ms.
@@ -36,8 +37,8 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
           else await expect.poll(readFrame,{timeout:20000}).toBe(totalFrames);
           await expect(callouts).toHaveAttribute('data-active-group',expectedGroup);
           frames.push(observedFrame);
-          const image=await page.screenshot();images.push(createHash('sha256').update(image).digest('hex'));
-          await testInfo.attach('teardown '+fraction,{body:image,contentType:'image/png'});
+          const image=await page.screenshot({type:'jpeg',quality:65});images.push(createHash('sha256').update(image).digest('hex'));
+          if(run.evidence)await testInfo.attach('teardown '+fraction,{body:image,contentType:'image/jpeg'});
         }
         expect(frames[0]).toBeLessThan(frames[1]);expect(frames[1]).toBeLessThan(frames[2]);expect(frames[5]).toBe(frames[0]);
         expect(images[0]).not.toBe(images[1]);expect(images[2]).not.toBe(images[3]);expect(images[3]).not.toBe(images[4]);
@@ -75,7 +76,7 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
         if(viewportFraction===.5)await expect.poll(()=>light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow')))).toBeGreaterThan(.995);
         else await expect.poll(()=>light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow')))).toBe(0);
         values.push(await light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow'))));
-        await testInfo.attach('sapphire '+viewportFraction,{body:await page.screenshot(),contentType:'image/png'});
+        if(run.evidence)await testInfo.attach('sapphire '+viewportFraction,{body:await page.screenshot({type:'jpeg',quality:70}),contentType:'image/jpeg'});
       }
       expect(values[1]).toBeGreaterThan(values[0]);expect(values[3]).toBeGreaterThan(values[2]);
       for(const index of [0,1,2,3,0]) {
@@ -83,7 +84,7 @@ if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [14
         await expect(page.locator('.craft-story-panel').nth(index)).toHaveClass(/is-active/);
         const textVisibility=await page.locator('.craft-story-text').evaluateAll(items=>items.map(item=>getComputedStyle(item).visibility));
         expect(textVisibility).toEqual([0,1,2,3].map(i=>i===index?'visible':'hidden'));
-        await testInfo.attach('craft '+index,{body:await page.screenshot(),contentType:'image/png'});
+        if(run.evidence)await testInfo.attach('craft '+index,{body:await page.screenshot({type:'jpeg',quality:70}),contentType:'image/jpeg'});
       }
       await expect(page.locator('.footer-contact')).toBeVisible();
       await page.emulateMedia({reducedMotion:'reduce'});

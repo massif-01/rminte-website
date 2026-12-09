@@ -3,7 +3,21 @@ name: Website PR checks
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      evidence:
+        description: Capture compressed WebP before/after visual evidence
+        type: boolean
+        default: false
+      all:
+        description: Run full-site scope regardless of diff
+        type: boolean
+        default: false
+      base:
+        description: Base ref for diff and before-snapshot comparison (defaults to origin/main)
+        type: string
+        default: origin/main
 
 permissions:
   contents: read
@@ -16,7 +30,9 @@ jobs:
   verify:
     name: Website verification
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 45
+    env:
+      RMINTE_EVIDENCE: ${{ github.event.inputs.evidence == 'true' && '1' || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -33,12 +49,26 @@ jobs:
         run: npm ci
       - name: Determine browser scope
         id: scope
-        run: node scripts/ci/scope.mjs
+        env:
+          INPUT_ALL: ${{ github.event.inputs.all }}
+          INPUT_BASE: ${{ github.event.inputs.base }}
+        run: |
+          args=()
+          if [ "$INPUT_ALL" = "true" ]; then args+=(--all); fi
+          if [ -n "$INPUT_BASE" ]; then args+=("--base=$INPUT_BASE"); fi
+          node scripts/ci/scope.mjs "${args[@]}"
       - name: Install Chromium
         if: ${{ steps.scope.outputs.browser == 'true' }}
         run: npx playwright install --with-deps chromium
-      - name: Verify the PR merge result and collect evidence
-        run: npm run verify
+      - name: Verify the PR merge result
+        env:
+          INPUT_ALL: ${{ github.event.inputs.all }}
+          INPUT_BASE: ${{ github.event.inputs.base }}
+        run: |
+          args=()
+          if [ "$INPUT_ALL" = "true" ]; then args+=(--all); fi
+          if [ -n "$INPUT_BASE" ]; then args+=("--base=$INPUT_BASE"); fi
+          npm run verify -- "${args[@]}"
       - name: Preserve results and diagnostic evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

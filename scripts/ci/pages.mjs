@@ -1,12 +1,22 @@
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {join,posix} from 'node:path';
+import {englishPages} from '../../website/scripts/seo.mjs';
 
 export const workerPageManifest='tests/browser/worker-pages.json';
+const englishMirrorFiles=new Set(Object.values(englishPages).map(page=>'website/'+page.file));
 
 export function htmlPage(file) {
   const path='/'+file.slice('website/'.length).replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'').split('/').map(encodeURIComponent).join('/');
   const standalone=file.startsWith('website/tianshanos-demo/');
-  return {id:'route-'+encodeURIComponent(file.slice('website/'.length)),path,file,regions:['body'],generic:true,...(standalone?{languages:['zh','en'],contentRoot:'body'}:{})};
+  const englishOnly=englishMirrorFiles.has(file);
+  return {
+    id:'route-'+encodeURIComponent(file.slice('website/'.length)),
+    path,
+    file,
+    regions:['body'],
+    generic:true,
+    ...(standalone?{languages:['zh','en'],contentRoot:'body'}:englishOnly?{languages:['en']}:{})
+  };
 }
 
 // A Worker can compute arbitrary URLs: its HTML entry points and their inputs must be declared.

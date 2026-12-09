@@ -30,7 +30,7 @@ async function fillApproval(form) {
     await form.locator(`[name=${key}]`).fill(value);
 }
 
-if (run.scope.sampleLoan)
+if (run.scope.suites.sampleLoan)
   test("sample loan: public application, approval and machine allocation", async ({
     page,
   }, testInfo) => {
@@ -451,7 +451,7 @@ if (run.scope.sampleLoan)
     if (errors.length) throw new Error(errors.join("\n"));
   });
 
-if (run.scope.sampleLoan)
+if (run.scope.suites.sampleLoan)
   test("sample loan: draft and approval with a machine outside inventory", async ({ page }, testInfo) => {
     await setup(page, "zh");
     await loginFixture(page, afterURL, "after");
@@ -569,7 +569,7 @@ if (run.scope.sampleLoan)
     }
   });
 
-if (run.scope.sampleLoan)
+if (run.scope.suites.sampleLoan)
   test("sample loan: navigation owns delayed detail responses and errors", async ({ page }) => {
     await setup(page, "zh");
     await loginFixture(page, afterURL, "after");
@@ -650,7 +650,7 @@ if (run.scope.sampleLoan)
     }
   });
 
-if (run.scope.sampleLoan)
+if (run.scope.suites.sampleLoan)
   test("sample loan: load failures recover without duplicate instances and anonymous visitors see no admin shell", async ({
     page,
   }) => {
