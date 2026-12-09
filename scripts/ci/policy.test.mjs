@@ -93,8 +93,9 @@ test('production Markdown, shared dependencies and new production files cannot u
   assert.equal(classify([{status:'M',paths:['website/guides/content/admin.md']}]).guides,true);
   const brand=classify([{status:'M',paths:['website/assets/brand.css']}]);
   assert.equal(brand.pages.length,15);assert.equal(brand.suites.homeMotion,true);assert.equal(brand.suites.layout,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/navigation.css']}]).suites.homeMotion,true);
   assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).suites.homeMotion,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).suites.homeMotion,false);
+  assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).suites.homeMotion,true);
   assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).suites.homeMotion,true);
   const caseDemoJs=classify([{status:'M',paths:['website/assets/case-demo.js']}]);
   assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);assert.equal(caseDemoJs.suites.caseDemo,true);assert.equal(caseDemoJs.suites.accountLifecycle,true);

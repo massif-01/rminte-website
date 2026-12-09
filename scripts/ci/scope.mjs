@@ -96,7 +96,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
   for(const file of files) {
     for(const page of catalog)if(page.dependencies?.some(input=>input.endsWith('/')?file.startsWith(input):file===input)){ids.add(page.id);scope.fonts=true;}
     if(otaRoutes.some(page=>page.dependencies.some(input=>input.endsWith('/')?file.startsWith(input):file===input))) {scope.ota=true;scope.brand=true;}
-    if(file===workerPageManifest) {pagesRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));ids.add('home');scope.ota ||= otaRoutes.length>0;scope.fonts=true;scope.navigationAll=true;continue;}
+    if(file===workerPageManifest) {pagesRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));scope.ota ||= otaRoutes.length>0;scope.fonts=true;scope.navigationAll=true;continue;}
     if(file.startsWith('services/official-knowledge-mcp/')||file.startsWith('docs/official-knowledge/')||/^website\/guides\/content\/api\/(?:zh|en)\//.test(file)||/^website\/guides\/content\/(?:admin|root|network|security\.(?:zh|en))\.md$/.test(file)) scope.knowledgeMcp=true;
     if(file.startsWith('services/official-knowledge-mcp/')) {
       if(destinations.has(file)&&configuredFiles.has(file))scope.configurationFiles.push(file);
@@ -133,8 +133,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(locale) languages.add(locale);
     if(/website\/(?:locales\/|assets\/translations\/)/.test(file)) {scope.translations=true;addAll();continue;}
     if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|input-mode\.js|fonts\/)/.test(file)) {
-      addAll();
-      if(/(?:brand\.css|styles\.css|motion\.js|site-data\.js)/.test(file)) scope.homeMotion=true;
+      addAll();scope.homeMotion=true;
       if(/(?:brand\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
       if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;}
       if(file.endsWith('i18n.js')) ['ja','ko','es','fr'].forEach(lang=>languages.add(lang));
@@ -155,8 +154,8 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     addAll();scope.homeMotion=true; // Unknown production assets can also affect normal homepage motion.
   }
   if(all) {addAll();Object.assign(scope,{fonts:true,brand:true,exif:true,guides:true,translations:true,seo:true,caseService:true,sampleLoan:true,caseMigrations:true,ota:true,knowledgeMcp:true,homeMotion:true,infrastructure:true,navigationAll:true});}
-  // A removed URL can still be linked by unchanged JavaScript-rendered navigation.
-  if(routeRemoved)ids.add('home');
+  // A removed or manifest-changed URL can still be linked by unchanged JavaScript-rendered navigation on any page.
+  if(routeRemoved||files.includes(workerPageManifest))catalog.forEach(page=>ids.add(page.id));
   scope.pages=[...catalog,...routes.values()].filter(page=>ids.has(page.id)).map(page=>({...page}));
   for(const page of scope.pages)for(const language of page.languages||[])languages.add(language);
   scope.languages=[...languages];
