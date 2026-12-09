@@ -1,5 +1,6 @@
 (function () {
   const scriptSrc = document.currentScript?.src || new URL('assets/footer.js', location.href).href;
+  const authUrl = new URL('./case-auth.js?v=account-portal-1', scriptSrc).href;
   const portalUrl = new URL('./account-portal.mjs?v=account-portal-1', scriptSrc).href;
   const popover = document.querySelector('[data-contact-popover]');
   const toggle = document.querySelector('[data-contact-toggle]');
@@ -8,22 +9,52 @@
   const accountToggle = document.querySelector('[data-account-toggle]');
   const HINT_KEY = 'rm-auth-hint';
   const SYNC_KEY = 'rm-auth-sync';
-  let signedIn = false;
-  let portalModule = null;
+  let authPromise = null;
+  let portalPromise = null;
+  let openSeq = 0;
+
+  function hasHint() {
+    try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; }
+  }
+
+  // Single Auth Store loader: every page shares the exact same CASE_AUTH singleton (serialized writeSession + generation guard).
+  function ensureAuth() {
+    if (window.CASE_AUTH) return Promise.resolve(window.CASE_AUTH);
+    if (!authPromise) {
+      authPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-rm-auth-store]');
+        if (existing) {
+          existing.addEventListener('load', () => (window.CASE_AUTH ? resolve(window.CASE_AUTH) : reject(new Error('Auth store unavailable'))), { once: true });
+          existing.addEventListener('error', () => { authPromise = null; reject(new Error('Auth store failed to load')); }, { once: true });
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = authUrl;
+        script.dataset.rmAuthStore = '1';
+        script.onload = () => (window.CASE_AUTH ? resolve(window.CASE_AUTH) : reject(new Error('Auth store unavailable')));
+        script.onerror = () => { script.remove(); authPromise = null; reject(new Error('Auth store failed to load')); };
+        document.head.appendChild(script);
+      });
+    }
+    return authPromise;
+  }
+
+  function isSignedIn() {
+    return !!window.CASE_AUTH?.user;
+  }
 
   function accountLabel(lang) {
     return RM_I18N.text(
-      signedIn
+      isSignedIn()
         ? { zh: '专属账号（已登录）', en: 'Account (signed in)' }
         : { zh: '授权登录', en: 'Sign in' },
       lang
     );
   }
 
-  function setAccountState(user) {
-    signedIn = !!user;
+  function syncAccountIcon() {
     if (!accountToggle) return;
-    if (signedIn) accountToggle.dataset.signedIn = 'true';
+    if (isSignedIn()) accountToggle.dataset.signedIn = 'true';
     else delete accountToggle.dataset.signedIn;
     const lang = document.documentElement.lang.split('-')[0];
     accountToggle.setAttribute('aria-label', accountLabel(lang));
@@ -44,13 +75,11 @@
         return span;
       }));
     });
-    close.setAttribute('aria-label', RM_I18N.text({zh: '关闭', en: 'Close'}, lang));
+    close.setAttribute('aria-label', RM_I18N.text({ zh: '关闭', en: 'Close' }, lang));
     if (accountToggle) accountToggle.setAttribute('aria-label', accountLabel(lang));
   }
 
-  // The panel is modal. While it is open the page behind is dimmed by a layer (a click on it closes the panel) and made inert, so it
-  // can neither be tabbed into nor clicked and is hidden from assistive technology. Focus lands on the close button and goes back to the
-  // button that opened the panel.
+  // The contact panel is modal: dims background, sets inert, traps focus cleanly.
   popover.setAttribute('aria-modal', 'true');
   popover.inert = true;
   const scrim = document.createElement('div');
@@ -59,7 +88,6 @@
   popover.before(scrim);
   let behind = [];
 
-  // Everything outside the branch that leads to the panel; what was already inert is left alone and stays so afterwards.
   function setBehind(inert) {
     if (!inert) {
       behind.forEach((element) => { element.inert = false; });
@@ -77,7 +105,6 @@
 
   function setOpen(open) {
     if (open === popover.classList.contains('active')) return;
-    // A click on the dimming layer moves focus to the page body before the click arrives, so that counts as "still in the panel" too
     const focused = document.activeElement;
     const restoreFocus = !open && (popover.contains(focused) || focused === document.body || !focused);
     popover.inert = !open;
@@ -92,53 +119,44 @@
     } else if (restoreFocus) toggle.focus({ preventScroll: true });
   }
 
-  async function loadPortal() {
-    if (!portalModule) portalModule = await import(portalUrl);
-    return portalModule;
+  function loadPortal() {
+    if (!portalPromise) {
+      portalPromise = import(portalUrl).catch((error) => {
+        portalPromise = null;
+        throw error;
+      });
+    }
+    return portalPromise;
   }
 
   async function openAccount(options = {}) {
+    const ticket = ++openSeq;
     setOpen(false);
     const mod = await loadPortal();
+    if (ticket !== openSeq) return;
+    if (options.isCurrent && !options.isCurrent()) return;
     await mod.openAccountPortal({ trigger: accountToggle, ...options });
   }
 
-  window.RM_ACCOUNT = {
-    open: openAccount,
-    openLogin: (options = {}) => openAccount({ mode: 'login', ...options }),
-    probeSession
-  };
-
-  function hasHint() {
-    try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; }
-  }
-
-  async function probeSession(force = false) {
-    // Pages with CASE_AUTH (e.g. /cases/) manage /api/session themselves; never issue duplicate requests.
-    if (window.CASE_AUTH && !force) {
-      setAccountState(window.CASE_AUTH.user);
-      return window.CASE_AUTH.user;
-    }
-    if (!force && !hasHint()) {
-      setAccountState(null);
+  async function refreshSession(force = false) {
+    if (!force && !window.CASE_AUTH && !hasHint()) {
+      syncAccountIcon();
       return null;
     }
     try {
-      const response = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' });
-      if (!response.ok) return null;
-      const data = await response.json();
-      const user = data?.user || null;
-      try {
-        if (user) localStorage.setItem(HINT_KEY, '1');
-        else localStorage.removeItem(HINT_KEY);
-      } catch {}
-      setAccountState(user);
-      window.dispatchEvent(new CustomEvent('rm-account-state', { detail: { user } }));
-      return user;
+      const auth = await ensureAuth();
+      return await auth.refresh();
     } catch {
-      return null;
+      return window.CASE_AUTH?.user ?? null;
     }
   }
+
+  window.RM_ACCOUNT = {
+    ensureAuth,
+    refreshSession,
+    open: openAccount,
+    openLogin: (options = {}) => openAccount({ mode: 'login', ...options })
+  };
 
   toggle.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -152,29 +170,31 @@
     openAccount({ trigger: accountToggle }).catch(() => {});
   });
 
-  window.addEventListener('case-auth-render', (event) => setAccountState(event.detail?.user ?? window.CASE_AUTH?.user));
-  window.addEventListener('case-auth-change', () => setAccountState(window.CASE_AUTH?.user ?? null));
-  window.addEventListener('rm-account-state', (event) => setAccountState(event.detail?.user ?? null));
+  window.addEventListener('case-auth-render', syncAccountIcon);
+  window.addEventListener('case-auth-change', syncAccountIcon);
   window.addEventListener('storage', (event) => {
     if (event.key !== SYNC_KEY && event.key !== HINT_KEY) return;
-    if (window.CASE_AUTH) window.CASE_AUTH.refresh().catch(() => {});
-    else probeSession(hasHint());
+    if (window.CASE_AUTH || hasHint()) refreshSession(true);
+    else syncAccountIcon();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    if (!window.CASE_AUTH && hasHint()) probeSession(true);
+    if (!window.CASE_AUTH && !hasHint()) return;
+    // Skip redundant refresh if a page-specific controller (like /cases/) owns auth and user already has active state;
+    // otherwise safely refresh under CASE_AUTH's generation guard.
+    if (!document.querySelector('#cases')) refreshSession(false);
   });
 
   const applicationLink = popover.querySelector('[data-sample-loan-open]');
   const applicationError = popover.querySelector('[data-sample-load-error]');
   popover.querySelector('[data-sample-reload]').addEventListener('click', () => location.reload());
-  applicationLink.addEventListener('click', async event => {
+  applicationLink.addEventListener('click', async (event) => {
     event.preventDefault();
     if (applicationLink.getAttribute('aria-disabled') === 'true') return;
     applicationError.hidden = true;
     applicationLink.setAttribute('aria-disabled', 'true');
     try {
-      const {openApplication} = await import('/sample-loan/application.mjs?v=copy-20261125');
+      const { openApplication } = await import('/sample-loan/application.mjs?v=copy-20261125');
       await openApplication(toggle);
       setOpen(false);
     } catch {
@@ -189,11 +209,12 @@
   });
   new MutationObserver(updateLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   updateLanguage();
+  syncAccountIcon();
 
-  // Only probe silently on non-case pages when a previous login hint exists (zero D1 cost for anonymous visitors).
+  // Only probe silently on non-case pages when a previous login hint exists (zero Worker/D1 requests for anonymous visitors).
   if (!window.CASE_AUTH && hasHint()) {
     const schedule = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
-    schedule(() => probeSession(false));
+    schedule(() => refreshSession(false));
   }
 
   // Direct login link support (?login=1 or #login) on any main-site page.

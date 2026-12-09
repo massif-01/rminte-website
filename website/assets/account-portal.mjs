@@ -23,16 +23,16 @@ const COPY = {
   close: { zh: '关闭', en: 'Close' }
 };
 
-const HINT_KEY = 'rm-auth-hint';
-const SYNC_KEY = 'rm-auth-sync';
 const KNOWN = { '用户名或密码不正确': COPY.badLogin };
 const CSS_URL = new URL('./case-ui.css?v=account-portal-1', import.meta.url).href;
+const AUTH_URL = new URL('./case-auth.js?v=account-portal-1', import.meta.url).href;
 
 let dialog = null;
 let body = null;
-let opener = null;
-let currentOptions = {};
+let activeOp = null;
+let opSeq = 0;
 let stylePromise = null;
+let authPromise = null;
 
 function currentLang() {
   return (document.documentElement.lang || 'zh').split('-')[0];
@@ -55,17 +55,12 @@ function markText(text) {
   return esc(text).replace(/(RMinte(?:\s+AI\b)?|RM-01)/g, '<span class="rm-mark">$1</span>');
 }
 
-function setHint(user, broadcast = false) {
-  try {
-    if (user) localStorage.setItem(HINT_KEY, '1');
-    else localStorage.removeItem(HINT_KEY);
-    if (broadcast) localStorage.setItem(SYNC_KEY, String(Date.now()));
-  } catch {}
+function isActive(op) {
+  return !!op && activeOp === op && (!op.options.isCurrent || op.options.isCurrent());
 }
 
-function emitState(user, changed = false) {
-  window.dispatchEvent(new CustomEvent('rm-account-state', { detail: { user } }));
-  if (changed) window.dispatchEvent(new CustomEvent('rm-account-change', { detail: { user } }));
+function isDialogActive(op) {
+  return isActive(op) && !!dialog?.open;
 }
 
 async function ensureStylesheet() {
@@ -83,71 +78,40 @@ async function ensureStylesheet() {
   await stylePromise;
 }
 
-async function apiRequest(path, options = {}) {
-  let response, data;
-  try {
-    response = await fetch(path, {
-      credentials: 'same-origin',
-      cache: 'no-store',
-      ...options,
-      headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
+// Always resolve the single serialized CASE_AUTH store (never issue parallel raw Cookie writes).
+function ensureAuth() {
+  if (window.CASE_AUTH) return Promise.resolve(window.CASE_AUTH);
+  if (window.RM_ACCOUNT?.ensureAuth) return window.RM_ACCOUNT.ensureAuth();
+  if (!authPromise) {
+    authPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = AUTH_URL;
+      script.dataset.rmAuthStore = '1';
+      script.onload = () => (window.CASE_AUTH ? resolve(window.CASE_AUTH) : reject(new Error('Auth store unavailable')));
+      script.onerror = () => { script.remove(); authPromise = null; reject(new Error('Auth store failed to load')); };
+      document.head.appendChild(script);
     });
-    data = await response.json();
-  } catch {
-    const error = new Error(tr(COPY.serviceDown));
-    error.unavailable = true;
-    throw error;
   }
-  if (!response.ok) {
-    const error = new Error(data?.error || tr(COPY.serviceDown));
-    error.status = response.status;
-    error.code = data?.code;
-    throw error;
-  }
-  return data;
-}
-
-async function fetchUser() {
-  if (window.CASE_AUTH) {
-    try { return await window.CASE_AUTH.refresh(); } catch { return window.CASE_AUTH.user; }
-  }
-  try {
-    const { user } = await apiRequest('/api/session');
-    setHint(user);
-    emitState(user);
-    return user;
-  } catch {
-    return null;
-  }
-}
-
-async function performLogin(username, password) {
-  if (window.CASE_AUTH) {
-    return await window.CASE_AUTH.login(username, password);
-  }
-  const { user } = await apiRequest('/api/login', {
-    method: 'POST',
-    body: JSON.stringify({ username, password })
-  });
-  setHint(user, true);
-  emitState(user, true);
-  return user;
-}
-
-async function performLogout() {
-  if (window.CASE_AUTH) {
-    await window.CASE_AUTH.logout();
-    return;
-  }
-  await apiRequest('/api/logout', { method: 'POST' });
-  setHint(null, true);
-  emitState(null, true);
+  return authPromise;
 }
 
 function explain(error) {
   if (error?.unavailable) return tr(COPY.serviceDown);
   if (KNOWN[error?.message]) return tr(KNOWN[error.message]);
   return error?.message || tr(COPY.serviceDown);
+}
+
+function closePortal({ restore = true, cancelled = true } = {}) {
+  const closing = activeOp;
+  activeOp = null;
+  closing?.controller.abort();
+  if (closing?.trigger?.hasAttribute?.('aria-expanded')) {
+    closing.trigger.setAttribute('aria-expanded', 'false');
+  }
+  if (dialog?.open) dialog.close();
+  body?.replaceChildren();
+  if (cancelled) closing?.options?.onCancel?.();
+  if (restore) closing?.trigger?.focus({ preventScroll: true });
 }
 
 function ensureDialog() {
@@ -181,40 +145,44 @@ function ensureDialog() {
     event.preventDefault();
     closePortal();
   });
+  dialog.addEventListener('close', () => {
+    if (activeOp) closePortal({ restore: false, cancelled: true });
+  });
   dialog.addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;
-    if (form.id !== 'account-portal-login') return;
+    const op = activeOp;
+    if (!op || form.id !== 'account-portal-login' || form !== op.form) return;
+
     const btn = form.querySelector('[type="submit"]');
     const slot = form.querySelector('[role="status"]');
     btn.disabled = true;
     try {
-      const user = await performLogin(form.username.value, form.password.value);
-      const onSuccess = currentOptions.onSuccess;
+      const auth = await ensureAuth();
+      // Serialized through CASE_AUTH.writeSession: concurrent/sequential logins never race on Set-Cookie.
+      const user = await auth.login(form.username.value, form.password.value);
+      // If the user closed the dialog or opened another operation while in flight, discard UI continuation.
+      if (!isDialogActive(op) || !form.isConnected || form !== op.form) return;
+      const onSuccess = op.options.onSuccess;
+      const restoreTrigger = op.trigger;
       form.reset();
-      closePortal(false);
+      closePortal({ restore: false, cancelled: false });
       if (onSuccess) await onSuccess(user);
-      else opener?.focus({ preventScroll: true });
+      else restoreTrigger?.focus({ preventScroll: true });
     } catch (error) {
+      if (!isDialogActive(op) || !form.isConnected || form !== op.form) return;
       slot.innerHTML = `<div class="cs-msg"><b>${esc(tr(COPY.loginFailed))}</b><span>${esc(explain(error))}</span></div>`;
     } finally {
-      btn.disabled = false;
+      if (form.isConnected) btn.disabled = false;
     }
   });
   return dialog;
 }
 
-function closePortal(restore = true) {
-  if (!dialog) return;
-  if (dialog.open) dialog.close();
-  if (opener?.hasAttribute?.('aria-expanded')) opener.setAttribute('aria-expanded', 'false');
-  body.replaceChildren();
-  if (restore) opener?.focus({ preventScroll: true });
-}
-
-function renderLogin(contextTitle) {
+function renderLogin(op) {
   dialog.querySelector('[data-ap-eyebrow]').textContent = tr(COPY.eyebrow);
   dialog.querySelector('[data-ap-close]').setAttribute('aria-label', tr(COPY.close));
+  const contextTitle = op.options.contextTitle;
   body.innerHTML =
     `<h2 id="account-portal-title" tabindex="-1">${esc(tr(COPY.signInTitle))}</h2>` +
     (contextTitle ? `<p class="name">${esc(contextTitle)}</p>` : '') +
@@ -225,13 +193,15 @@ function renderLogin(contextTitle) {
       `<div class="actions"><button class="cs-pill primary" type="submit">${esc(tr(COPY.submit))}</button></div>` +
       '<div role="status"></div>' +
     '</form>';
+  op.form = body.querySelector('#account-portal-login');
   enhancePasswords(body);
   refreshPasswordButtons(body);
 }
 
-function renderAccount(user) {
+function renderAccount(op, user) {
   dialog.querySelector('[data-ap-eyebrow]').textContent = tr(COPY.eyebrow);
   dialog.querySelector('[data-ap-close]').setAttribute('aria-label', tr(COPY.close));
+  op.form = null;
   const casesGranted = !user.must_change_password && (user.all_cases || (user.case_ids && user.case_ids.length > 0));
   const casesText = user.must_change_password
     ? tr(COPY.changePassword)
@@ -264,35 +234,71 @@ function renderAccount(user) {
 
   const signout = body.querySelector('[data-ap-signout]');
   signout.addEventListener('click', async () => {
+    if (!isDialogActive(op)) return;
     signout.disabled = true;
     try {
-      await performLogout();
-      renderLogin();
+      const auth = await ensureAuth();
+      await auth.logout();
+      if (!isDialogActive(op)) return;
+      renderLogin(op);
       body.querySelector('#account-portal-title')?.focus({ preventScroll: true });
     } catch (error) {
+      if (!isDialogActive(op)) return;
       const slot = body.querySelector('[role="status"]');
-      slot.innerHTML = `<div class="cs-msg"><span>${esc(explain(error))}</span></div>`;
+      if (slot) slot.innerHTML = `<div class="cs-msg"><span>${esc(explain(error))}</span></div>`;
     } finally {
-      signout.disabled = false;
+      if (signout.isConnected) signout.disabled = false;
     }
   });
 }
 
 export async function openAccountPortal(options = {}) {
-  currentOptions = options;
-  opener = options.trigger || document.activeElement;
-  await ensureStylesheet();
-  ensureDialog();
-  if (opener?.hasAttribute?.('aria-expanded')) opener.setAttribute('aria-expanded', 'true');
+  if (options.isCurrent && !options.isCurrent()) return;
+  const trigger =
+    options.trigger ||
+    (document.activeElement && document.activeElement !== document.body && document.activeElement.id !== 'main'
+      ? document.activeElement
+      : null);
 
-  let user = null;
-  if (options.mode !== 'login') {
-    user = await fetchUser();
+  // Invalidate and abort any superseded portal operation before starting the new one.
+  if (activeOp) {
+    const previous = activeOp;
+    activeOp = null;
+    previous.controller.abort();
+    if (previous.trigger?.hasAttribute?.('aria-expanded') && previous.trigger !== trigger) {
+      previous.trigger.setAttribute('aria-expanded', 'false');
+    }
+    previous.options?.onCancel?.();
   }
-  if (user && options.mode !== 'login') renderAccount(user);
-  else renderLogin(options.contextTitle);
+
+  const op = { id: ++opSeq, options, trigger, controller: new AbortController(), form: null };
+  activeOp = op;
+
+  let auth;
+  try {
+    [, auth] = await Promise.all([ensureStylesheet(), ensureAuth()]);
+  } catch {
+    if (isActive(op)) activeOp = null;
+    return;
+  }
+  if (!isActive(op)) return;
+
+  ensureDialog();
+  if (op.trigger?.hasAttribute?.('aria-expanded')) op.trigger.setAttribute('aria-expanded', 'true');
+
+  let user = auth.user;
+  if (options.mode !== 'login') {
+    try {
+      user = await auth.refresh({ isCurrent: () => isActive(op), signal: op.controller.signal });
+    } catch {
+      user = auth.user;
+    }
+    if (!isActive(op)) return;
+  }
+
+  if (user && options.mode !== 'login') renderAccount(op, user);
+  else renderLogin(op);
 
   if (!dialog.open) dialog.showModal();
-  const title = body.querySelector('#account-portal-title');
-  title?.focus({ preventScroll: true });
+  body.querySelector('#account-portal-title')?.focus({ preventScroll: true });
 }

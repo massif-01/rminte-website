@@ -1,4 +1,4 @@
-window.CASE_AUTH = (()=>{
+window.CASE_AUTH = window.CASE_AUTH || (()=>{
  let user=null, generation=0, query=0, writes=Promise.resolve();
  const HINT_KEY='rm-auth-hint', SYNC_KEY='rm-auth-sync';
  function syncHint(current, broadcast = false){
@@ -26,7 +26,7 @@ window.CASE_AUTH = (()=>{
  async function api(path,options={}){
   let response,data;
   try{
-   response=await fetch(path,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});
+   response=await fetch(path,{credentials:'same-origin',cache:'no-store',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});
    data=await response.json();
   }catch{const error=new Error('服务暂时不可用，请稍后重试');error.unavailable=true;if(response)error.status=response.status;throw error;}
   if(!response.ok){const error=new Error(data.error||'操作失败');Object.assign(error,{status:response.status,code:data.code,fieldErrors:data.fieldErrors});throw error;}return data;

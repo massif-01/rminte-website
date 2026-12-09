@@ -9,10 +9,11 @@
   const accessLoginBtn = document.querySelector("[data-dealer-login-inline]");
   const accessIcon = document.querySelector("[data-dealer-access-icon]");
   const accessDot = document.querySelector("[data-dealer-access-dot]");
-  let opener;
+
   let lang = RM_I18N.initial();
   let state = "login";
-  let currentUser = null;
+  let activeDownload = null;
+  let downloadSeq = 0;
 
   const COPY = {
     login: {
@@ -71,13 +72,23 @@
     signInNow: { zh: "立即登录", en: "Sign in" },
   };
 
+  function isCurrentDownload(op) {
+    return !!op && activeDownload === op;
+  }
+
+  function cancelDownloadOp(op = activeDownload) {
+    if (!op) return;
+    if (activeDownload === op) activeDownload = null;
+    op.controller?.abort();
+    op.link?.removeAttribute("aria-busy");
+  }
+
   function renderAccessBar() {
     if (!accessBar || !accessText) return;
-    const granted =
-      !!currentUser &&
-      !currentUser.must_change_password &&
-      (currentUser.role === "admin" || !!currentUser.can_download_dealer);
-    if (!currentUser) {
+    // Always read from the single CASE_AUTH source of truth (never maintain a shadow user copy).
+    const user = window.CASE_AUTH?.user ?? null;
+    const granted = !!window.CASE_AUTH?.canDownloadDealer?.();
+    if (!user) {
       accessBar.dataset.auth = "out";
       accessIcon?.removeAttribute("hidden");
       accessDot?.setAttribute("hidden", "");
@@ -90,18 +101,18 @@
       accessBar.dataset.auth = "granted";
       accessIcon?.setAttribute("hidden", "");
       accessDot?.removeAttribute("hidden");
-      accessText.textContent = `${RM_I18N.text(ACCESS_COPY.granted, lang)} · ${currentUser.username}`;
+      accessText.textContent = `${RM_I18N.text(ACCESS_COPY.granted, lang)} · ${user.username}`;
       if (accessLoginBtn) accessLoginBtn.hidden = true;
     } else {
       accessBar.dataset.auth = "denied";
       accessIcon?.setAttribute("hidden", "");
       accessDot?.removeAttribute("hidden");
-      accessText.textContent = `${RM_I18N.text(ACCESS_COPY.noPerm, lang)} · ${currentUser.username}`;
+      accessText.textContent = `${RM_I18N.text(ACCESS_COPY.noPerm, lang)} · ${user.username}`;
       if (accessLoginBtn) accessLoginBtn.hidden = true;
     }
   }
 
-  function render() {
+  function renderDialog(op = activeDownload) {
     for (const [element, key] of [
       [title, "title"],
       [message, "message"],
@@ -113,7 +124,7 @@
       element.textContent = RM_I18N.text(pair, lang);
     }
     loginBtn.hidden = state !== "login";
-    const requestedHeading = opener?.closest?.(".download-row")?.querySelector?.("h3");
+    const requestedHeading = op?.link?.closest?.(".download-row")?.querySelector?.("h3");
     if (requestedHeading)
       document.querySelector("#requestedFile").textContent = requestedHeading.textContent;
     renderAccessBar();
@@ -121,31 +132,11 @@
 
   window.addEventListener("download-language-change", (event) => {
     lang = event.detail;
-    render();
+    renderDialog();
   });
 
-  window.addEventListener("rm-account-state", (event) => {
-    currentUser = event.detail?.user ?? null;
-    renderAccessBar();
-  });
-
-  async function syncSession() {
-    if (window.RM_ACCOUNT?.probeSession) {
-      currentUser = await window.RM_ACCOUNT.probeSession(true);
-      renderAccessBar();
-      return;
-    }
-    try {
-      const res = await fetch("/api/session", {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      currentUser = data?.user || null;
-      renderAccessBar();
-    } catch {}
-  }
+  window.addEventListener("case-auth-render", renderAccessBar);
+  window.addEventListener("case-auth-change", renderAccessBar);
 
   const list = document.querySelector("#dealer-list");
   const STATUS = {
@@ -259,24 +250,28 @@
     }
   }
 
-  async function tryDownload(link) {
-    if (link.getAttribute("aria-busy") === "true") return;
-    opener = link;
-    link.setAttribute("aria-busy", "true");
+  async function runDownload(op) {
+    if (!isCurrentDownload(op)) return;
+    op.phase = "fetching";
+    op.controller = new AbortController();
+    op.link.setAttribute("aria-busy", "true");
     try {
-      // The download request itself checks the current session; no cached login decision.
-      const response = await fetch(link.href, {
+      // The download request itself enforces server-side session & dealer permission checks.
+      const response = await fetch(op.link.href, {
         credentials: "same-origin",
         cache: "no-store",
+        signal: op.controller.signal,
       });
+      if (!isCurrentDownload(op)) return;
       if (!response.ok) {
         state = response.status === 401 ? "login" : "unavailable";
         if (response.status === 401) {
-          currentUser = null;
-          renderAccessBar();
+          // Refresh via the single generation-guarded Auth Store (never clobbering concurrent logins).
+          window.RM_ACCOUNT?.refreshSession?.(true);
         }
         if (response.status === 403) {
           const { code } = await response.json();
+          if (!isCurrentDownload(op)) return;
           state =
             code === "dealer_download_forbidden"
               ? "forbidden"
@@ -284,25 +279,30 @@
                 ? "password"
                 : "unavailable";
         }
-        render();
-        dialog.showModal();
+        op.phase = "notice";
+        renderDialog(op);
+        if (!dialog.open) dialog.showModal();
         document.querySelector("[data-dealer-close]").focus({ preventScroll: true });
         return;
       }
       const blob = await response.blob();
+      if (!isCurrentDownload(op)) return;
       const url = URL.createObjectURL(blob);
       const download = document.createElement("a");
       download.href = url;
-      download.download = link.dataset.fileName;
+      download.download = op.link.dataset.fileName;
       download.click();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } catch {
+      cancelDownloadOp(op);
+    } catch (error) {
+      if (error?.name === "AbortError" || !isCurrentDownload(op)) return;
       state = "unavailable";
-      render();
-      dialog.showModal();
+      op.phase = "notice";
+      renderDialog(op);
+      if (!dialog.open) dialog.showModal();
       document.querySelector("[data-dealer-close]").focus({ preventScroll: true });
     } finally {
-      link.removeAttribute("aria-busy");
+      op.link.removeAttribute("aria-busy");
     }
   }
 
@@ -310,38 +310,44 @@
     const link = event.target.closest("[data-dealer-download]");
     if (!link) return;
     event.preventDefault();
-    tryDownload(link);
+    cancelDownloadOp();
+    const op = { id: ++downloadSeq, link, controller: null, phase: "init" };
+    activeDownload = op;
+    runDownload(op);
   });
 
   // In-place sign-in from the dealer section header
   accessLoginBtn?.addEventListener("click", () => {
     if (!window.RM_ACCOUNT) return;
-    window.RM_ACCOUNT.openLogin({
-      trigger: accessLoginBtn,
-      onSuccess: (user) => {
-        currentUser = user;
-        renderAccessBar();
-      },
-    });
+    cancelDownloadOp();
+    window.RM_ACCOUNT.openLogin({ trigger: accessLoginBtn });
   });
 
-  // In-place sign-in from the unauthenticated download modal, automatically resuming download
+  // In-place sign-in from the unauthenticated download modal, resuming strictly for the same operation token
   loginBtn?.addEventListener("click", (event) => {
     event.preventDefault();
-    const pendingLink = opener;
-    const fileTitle = pendingLink?.closest(".download-row")?.querySelector("h3")?.textContent || "";
+    const op = activeDownload;
+    if (!op) {
+      dialog.close();
+      return;
+    }
+    const fileTitle = op.link?.closest?.(".download-row")?.querySelector?.("h3")?.textContent || "";
+    op.phase = "login";
     dialog.close();
     if (!window.RM_ACCOUNT) {
       location.assign(`../cases/?lang=${lang}&login=1`);
       return;
     }
     window.RM_ACCOUNT.openLogin({
-      trigger: pendingLink,
+      trigger: op.link,
       contextTitle: fileTitle,
-      onSuccess: async (user) => {
-        currentUser = user;
-        renderAccessBar();
-        if (pendingLink) await tryDownload(pendingLink);
+      isCurrent: () => isCurrentDownload(op),
+      onSuccess: async () => {
+        if (!isCurrentDownload(op)) return;
+        await runDownload(op);
+      },
+      onCancel: () => {
+        if (isCurrentDownload(op)) cancelDownloadOp(op);
       },
     });
   });
@@ -363,14 +369,16 @@
       dialog.close();
   });
   dialog.addEventListener("close", () => {
-    // Only return focus when the user cancelled (not when transitioning into login dialog)
-    if (!document.querySelector("dialog.rm-account-dialog[open]")) {
-      opener?.focus({ preventScroll: true });
+    const op = activeDownload;
+    if (op && op.phase !== "login") {
+      const restoreLink = op.link;
+      cancelDownloadOp(op);
+      restoreLink?.focus({ preventScroll: true });
     }
   });
 
   window.addEventListener("download-language-change", loadCatalog);
   renderAccessBar();
   loadCatalog();
-  syncSession();
+  window.RM_ACCOUNT?.refreshSession?.(true);
 })();
