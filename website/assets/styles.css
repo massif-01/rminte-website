@@ -1,4 +1,4 @@
-@import url("navigation.css?v=open-day-20261208");
+@import url("navigation.css?v=clean-20261210");
 
 /* Brand tokens, typography and service components: brand.css. */
 
@@ -2381,7 +2381,7 @@ a:focus-visible, button:focus-visible {
 .ghost-button { border-radius: var(--radius-button); font-weight: 500; }
 .skip-link:focus-visible { border-radius: var(--radius-button); }
 @media (max-width: 820px) {
-  :root { --page-title: clamp(2.125rem, 5.5vw, 3rem); --page-top: 124px; --body-size: 15px; }
+  :root { --page-top: 124px; --body-size: 15px; }
 }
 
 /* Homepage inference engine and system architecture. */
