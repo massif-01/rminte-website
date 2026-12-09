@@ -134,7 +134,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(/website\/(?:locales\/|assets\/translations\/)/.test(file)) {scope.translations=true;addAll();continue;}
     if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|input-mode\.js|fonts\/)/.test(file)) {
       addAll();
-      if(/(?:styles\.css|motion\.js)/.test(file)) scope.homeMotion=true;
+      if(/(?:brand\.css|styles\.css|motion\.js|site-data\.js)/.test(file)) scope.homeMotion=true;
       if(/(?:brand\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
       if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;}
       if(file.endsWith('i18n.js')) ['ja','ko','es','fr'].forEach(lang=>languages.add(lang));
@@ -149,7 +149,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(file.startsWith('website/models/')) {ids.add('models');continue;}
     if(file.startsWith('website/cases/')) {ids.add('cases');continue;}
     if(file.startsWith('website/admin/')) {ids.add('admin');continue;}
-    if(/website\/assets\/case-(?:ui|auth|catalog)/.test(file)) {ids.add('cases');ids.add('admin');scope.caseService=true;continue;}
+    if(/website\/assets\/case-(?:ui|auth|catalog|demo)/.test(file)) {ids.add('cases');ids.add('admin');scope.caseService=true;continue;}
     if(file.startsWith('website/tools/emoji2pixel/')) {ids.add('lamp');continue;}
     if(file==='website/index.html'||/website\/assets\/(?:main\.js|engine|system|images\/|videos\/|teardown-frames)/.test(file)) {ids.add('home');scope.homeMotion=true;continue;}
     addAll();scope.homeMotion=true; // Unknown production assets can also affect normal homepage motion.

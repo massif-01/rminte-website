@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {run,layout,screenshotRegion} from './helpers.mjs';
+import {run,layout,screenshotRegion,verifyRegion} from './helpers.mjs';
 
 if(run.scope.infrastructure) {
   test('a hidden ancestor cannot conceal clipped text or gallery photography',async({page})=>{
@@ -8,6 +8,12 @@ if(run.scope.infrastructure) {
     await expect(layout(page)).rejects.toThrow(/text clipped/);
     await page.setContent('<main><figure class="visual-stage" style="width:100px;overflow:hidden;margin:0"><img class="product-image" width="300" height="150" alt="test fixture"></figure></main>');
     await expect(layout(page)).rejects.toThrow(/gallery image clipped/);
+  });
+
+  test('default verifyRegion decodes images and rejects corrupt HTTP-200 image bytes',async({page})=>{
+    await page.route('https://ci.invalid/corrupt.webp',route=>route.fulfill({status:200,contentType:'image/webp',body:Buffer.from('not-a-valid-webp')}));
+    await page.setContent('<main><img src="https://ci.invalid/corrupt.webp" loading="lazy" alt="corrupt"></main>');
+    await expect(verifyRegion(page,{id:'fixture',path:'/'},'zh',1440,'after','main',{problems:[],external:[]})).rejects.toThrow();
   });
 
   test('intentional scrollable content remains accessible and is not classified as clipping',async({page})=>{

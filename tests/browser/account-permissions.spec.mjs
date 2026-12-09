@@ -1,10 +1,11 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {run,afterURL,layout,setup} from './helpers.mjs';
+import {run,active,afterURL,layout,setup} from './helpers.mjs';
 
-// This spec uses only the ephemeral Pages/D1 fixture provisioned by the existing CI runner.
-if(run.scope.pages.some(p=>p.id==='admin'))for(const width of [1440,768,390,320]){
+// This spec exercises admin delegation, case grants, and dealer-download grant/download/revoke flows;
+// run it whenever admin or downloads (including dealer-downloads.js / account-portal.mjs) is in scope.
+if(active('admin')||active('downloads'))for(const width of [1440,768,390,320]){
  test.describe(`account permissions ${width}px`,()=>{
   test.use({viewport:{width,height:900}});
   test('owner delegation, forced password change, cross-admin user access and case grants',async({page,browser},testInfo)=>{

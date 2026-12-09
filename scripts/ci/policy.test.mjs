@@ -92,8 +92,12 @@ test('real divergent history classifies only the PR change, including renames an
 test('production Markdown, shared dependencies and new production files cannot use the documentation exemption',()=>{
   assert.equal(classify([{status:'M',paths:['website/guides/content/admin.md']}]).guides,true);
   assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).pages.length,15);
+  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).homeMotion,true);
   assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).homeMotion,false);
   assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).homeMotion,true);
+  const caseDemoJs=classify([{status:'M',paths:['website/assets/case-demo.js']}]);
+  assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);
   assert.equal(classify([{status:'M',paths:['DESIGN.md']}]).pages.length,0);
   assert.equal(classify([{status:'M',paths:['website/DESIGN.md']}]).pages.length,0);
   const seoOnly=classify([{status:'M',paths:['website/sitemap.xml']}]);

@@ -6,6 +6,10 @@ import {pathToFileURL} from 'node:url';
 import {operationName,operationLanguages,navigationPath,checkNavigation} from '../../scripts/ci/routes.mjs';
 import {run,setup,openPage,inspectRoute,layout,afterURL,createBrowserAccount,loginFixture} from './helpers.mjs';
 
+// Deduplicate runtime navigation HTTP checks by normalized URL key within each worker,
+// while still collecting DOM links across every page, language and viewport (catching language-specific dynamic links).
+const verifiedNavigationLinks=new Set();
+
 for(const descriptor of run.scope.pages)for(const language of operationLanguages(descriptor,run.scope.languages))for(const width of [1440,390]) {
   test.describe(operationName(descriptor,language,width),()=>{
     test.use({viewport:{width,height:900},hasTouch:width===390,locale:language==='zh'?'zh-CN':'en'});
@@ -26,10 +30,11 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
       if(descriptor.id==='sample-admin')await loginFixture(page,afterURL,'after');
       await openPage(page,descriptor,language);
       await layout(page);
-      const firstLanguage=operationLanguages(descriptor,run.scope.languages)[0];
-      if(width===1440&&language===firstLanguage) {
-        const links=(await page.locator('a[href],area[href]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).map(link=>navigationPath(link,page.url())).filter(Boolean);
-        await checkNavigation(afterURL,[...new Set(links)],run.scope.pagePaths);
+      const links=(await page.locator('a[href],area[href]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).map(link=>navigationPath(link,page.url())).filter(Boolean);
+      const pendingLinks=[...new Set(links)].filter(link=>!verifiedNavigationLinks.has(link));
+      if(pendingLinks.length) {
+        await checkNavigation(afterURL,pendingLinks,run.scope.pagePaths);
+        for(const link of pendingLinks)verifiedNavigationLinks.add(link);
       }
       if(descriptor.generic) {
         expect(audit.problems).toEqual([]);return;

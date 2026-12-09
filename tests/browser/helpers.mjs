@@ -112,7 +112,9 @@ export async function layout(page) {
 const MAX_FULL_CAPTURE_HEIGHT=16000;
 const WEBP_OPTIONS={quality:80,effort:4};
 
-export async function screenshotRegion(page,region,file) {
+// Single shared verification primitive for both default verify mode and on-demand WebP evidence mode:
+// ensures images decode cleanly, fonts settle, and layout checks run identically regardless of whether pixels are saved.
+async function prepareRegion(page,region) {
   const target=page.locator(region).first();await expect(target).toBeVisible();
   if(region==='body')await page.evaluate(()=>scrollTo({top:0,left:0,behavior:'instant'}));
   else await target.scrollIntoViewIfNeeded();
@@ -123,6 +125,11 @@ export async function screenshotRegion(page,region,file) {
     await document.fonts.ready;
     for(const video of document.querySelectorAll('video')){video.pause();if(video.readyState>0)video.currentTime=0;}
   });
+  return target;
+}
+
+export async function screenshotRegion(page,region,file) {
+  const target=await prepareRegion(page,region);
   if(region!=='body') {
     await layout(page);
     const raw=await target.screenshot({animations:'disabled',scale:'css'});
@@ -174,9 +181,7 @@ export async function screenshotRegion(page,region,file) {
 }
 
 export async function verifyRegion(page,descriptor,language,width,phase,region,audit) {
-  const target=page.locator(region).first();await expect(target).toBeVisible();
-  if(region==='body')await page.evaluate(()=>scrollTo({top:0,left:0,behavior:'instant'}));
-  else await target.scrollIntoViewIfNeeded();
+  await prepareRegion(page,region);
   await layout(page);
   expect(audit.problems).toEqual([]);
   const renderedLanguage=await page.locator('html').getAttribute('lang');
