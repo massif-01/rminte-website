@@ -4,8 +4,9 @@ import {join,resolve,dirname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {configuredFiles,readJsonc,caseResources} from './config.mjs';
 import {workerPageManifest,workerPages,readWorkerPages,htmlPage} from './pages.mjs';
+import {owner,checkDescription} from './pr-description.mjs';
 
-export const owner = 'massif-01';
+export {owner,checkDescription};
 export const pages = [
   {id:'home', path:'/', file:'website/index.html', regions:['#hero','#engine','#teardown','#thermal','#sapphire','#craft']},
   {id:'open-day', path:'/open-day/', file:'website/open-day/index.html', regions:['body']},
@@ -66,7 +67,8 @@ export function readDemos(root) {
 
 const infrastructure = path => /^(?:\.github\/workflows\/|scripts\/ci\/|tests\/browser\/|playwright\.config\.|package(?:-lock)?\.json$)/.test(path);
 const document = path => /^(?:docs\/|design-preview\/|copy-review\/|output\/)/.test(path)
-  || (/\.md$/i.test(path) && !path.startsWith('website/') && path!=='DESIGN.md')
+  || path==='website/DESIGN.md'
+  || (/\.md$/i.test(path) && !path.startsWith('website/'))
   || ['.gitignore','.github/CODEOWNERS','.github/pull_request_template.md'].includes(path);
 
 export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={}) {
@@ -89,11 +91,12 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
   const scope={files,changes,pages:[],languages:[],widths:[1440,390],fonts:false,brand:false,exif:false,guides:false,translations:false,seo:false,caseService:false,sampleLoan:false,caseMigrations:false,ota:false,knowledgeMcp:false,infrastructure:false,homeMotion:false,configurationFiles:[],navigationAll:false};
   const addAll=()=>{catalog.forEach(page=>ids.add(page.id));scope.widths=[1440,768,390,320];};
   const guidePages=()=>pages.filter(page=>page.id.startsWith('guide')).forEach(page=>ids.add(page.id));
-  if(changes.some(change=>/^[DR]/.test(change.status)&&/\.html?$/i.test(change.paths[0])))scope.navigationAll=true;
+  const routeRemoved=changes.some(change=>/^[DR]/.test(change.status)&&/\.html?$/i.test(change.paths[0]));
+  if(routeRemoved)scope.navigationAll=true;
   for(const file of files) {
     for(const page of catalog)if(page.dependencies?.some(input=>input.endsWith('/')?file.startsWith(input):file===input)){ids.add(page.id);scope.fonts=true;}
     if(otaRoutes.some(page=>page.dependencies.some(input=>input.endsWith('/')?file.startsWith(input):file===input))) {scope.ota=true;scope.brand=true;}
-    if(file===workerPageManifest) {pagesRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));scope.ota ||= otaRoutes.length>0;scope.fonts=true;scope.navigationAll=true;continue;}
+    if(file===workerPageManifest) {pagesRoutes.forEach(route=>ids.add(catalog.find(page=>page.path===route.path).id));ids.add('home');scope.ota ||= otaRoutes.length>0;scope.fonts=true;scope.navigationAll=true;continue;}
     if(file.startsWith('services/official-knowledge-mcp/')||file.startsWith('docs/official-knowledge/')||/^website\/guides\/content\/api\/(?:zh|en)\//.test(file)||/^website\/guides\/content\/(?:admin|root|network|security\.(?:zh|en))\.md$/.test(file)) scope.knowledgeMcp=true;
     if(file.startsWith('services/official-knowledge-mcp/')) {
       if(destinations.has(file)&&configuredFiles.has(file))scope.configurationFiles.push(file);
@@ -109,13 +112,13 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
       scope.fonts=true;
       continue;
     }
-    if(file==='DESIGN.md'||file==='website/DESIGN.md') {addAll();continue;}
     if(file.startsWith('services/tianshanos-ota/')||file==='scripts/sync-tianshanos-release.mjs') {scope.ota=true;scope.fonts=true;continue;}
     if(file.startsWith('services/sample-loan/')){scope.sampleLoan=true;scope.caseService=true;scope.fonts=true;ids.add('sample-admin');ids.add('cases');continue;}
     if(file.startsWith('website/sample-loan/')){scope.sampleLoan=true;scope.fonts=true;['sample-admin','home','cases','downloads'].forEach(id=>ids.add(id));scope.widths=[1440,768,390,320];['ja','ko','es','fr'].forEach(lang=>languages.add(lang));continue;}
     if(file.startsWith('services/case-access/')||file.startsWith('services/case-demos/')) {scope.caseService=true;if(file.startsWith('services/case-access/migrations/'))scope.caseMigrations=true;ids.add('cases');ids.add('admin');if(file.includes('open-day')){ids.add('open-day');ids.add('home');}continue;}
     if(file==='scripts/build-service-brand.mjs') {scope.brand=true;scope.ota=true;continue;}
-    if(/(?:seo|_worker\.js|_routes\.json|_headers|_redirects|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.navigationAll=true;addAll();if(file.endsWith('_worker.js'))scope.caseService=true;continue;}
+    if(/(?:_worker\.js|_routes\.json|_headers|_redirects)/.test(file)) {scope.seo=true;scope.navigationAll=true;addAll();if(file.endsWith('_worker.js'))scope.caseService=true;continue;}
+    if(/(?:seo|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.navigationAll=true;continue;}
     if(file.startsWith('website/scripts/')) {
       if(file.includes('build-fonts')) {scope.fonts=true;addAll();}
       else if(file.includes('gallery-exif')) {scope.exif=true;ids.add('gallery');}
@@ -129,8 +132,9 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     const locale=file.match(/(?:translations\/|locales\/)(ja|ko|es|fr)\.(?:js|json)$/)?.[1]||file.match(/\.(ja|ko|es|fr)\.md$/)?.[1];
     if(locale) languages.add(locale);
     if(/website\/(?:locales\/|assets\/translations\/)/.test(file)) {scope.translations=true;addAll();continue;}
-    if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|fonts\/)/.test(file)) {
-      addAll();scope.homeMotion=true;
+    if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|input-mode\.js|fonts\/)/.test(file)) {
+      addAll();
+      if(/(?:styles\.css|motion\.js)/.test(file)) scope.homeMotion=true;
       if(/(?:brand\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
       if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;}
       if(file.endsWith('i18n.js')) ['ja','ko','es','fr'].forEach(lang=>languages.add(lang));
@@ -138,20 +142,21 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     }
     if(file.startsWith('website/guides/')||file.startsWith('website/assets/guides')) {scope.guides=true;guidePages();continue;}
     if(/website\/(?:gallery\/|assets\/gallery)/.test(file)) {ids.add('gallery');if(/\.(?:jpg|jpeg)$/i.test(file)){scope.exif=true;ids.add('home');scope.homeMotion=true;}continue;}
-    if(/website\/(?:downloads\/|assets\/downloads)/.test(file)) {ids.add('downloads');continue;}
+    if(/website\/(?:downloads\/|assets\/(?:downloads|dealer-downloads))/.test(file)) {ids.add('downloads');if(file.includes('dealer-downloads'))scope.caseService=true;continue;}
+    if(file==='website/assets/account-portal.mjs') {['home','cases','downloads'].forEach(id=>ids.add(id));scope.caseService=true;continue;}
     if(file.startsWith('website/open-day/')) {ids.add('open-day');scope.caseService=true;continue;}
     if(file==='website/assets/open-day-current.js') {ids.add('home');ids.add('open-day');scope.caseService=true;continue;}
     if(file.startsWith('website/models/')) {ids.add('models');continue;}
     if(file.startsWith('website/cases/')) {ids.add('cases');continue;}
     if(file.startsWith('website/admin/')) {ids.add('admin');continue;}
-    if(/website\/assets\/case-(?:ui|auth)/.test(file)) {ids.add('cases');ids.add('admin');continue;}
+    if(/website\/assets\/case-(?:ui|auth|catalog)/.test(file)) {ids.add('cases');ids.add('admin');scope.caseService=true;continue;}
     if(file.startsWith('website/tools/emoji2pixel/')) {ids.add('lamp');continue;}
     if(file==='website/index.html'||/website\/assets\/(?:main\.js|engine|system|images\/|videos\/|teardown-frames)/.test(file)) {ids.add('home');scope.homeMotion=true;continue;}
     addAll();scope.homeMotion=true; // Unknown production assets can also affect normal homepage motion.
   }
   if(all) {addAll();Object.assign(scope,{fonts:true,brand:true,exif:true,guides:true,translations:true,seo:true,caseService:true,sampleLoan:true,caseMigrations:true,ota:true,knowledgeMcp:true,homeMotion:true,infrastructure:true,navigationAll:true});}
   // A removed URL can still be linked by unchanged JavaScript-rendered navigation.
-  if(scope.navigationAll)catalog.forEach(page=>ids.add(page.id));
+  if(routeRemoved)ids.add('home');
   scope.pages=[...catalog,...routes.values()].filter(page=>ids.has(page.id)).map(page=>({...page}));
   for(const page of scope.pages)for(const language of page.languages||[])languages.add(language);
   scope.languages=[...languages];
@@ -187,16 +192,6 @@ export function context(root,{base,head,all=false}={}) {
   scope.pagePaths=[...new Set([...currentFiles.map(file=>htmlPage(file).path),...afterRoutes.filter(route=>!route.runtime).map(route=>route.path)])];
   scope.navigationFiles=scope.navigationAll?[...new Set(currentFiles)]:[];
   return {schema:1,baseSha,headSha:git(root,'rev-parse',head).trim(),testSha:git(root,'rev-parse','HEAD').trim(),local:!process.env.CI,prNumber:pr?.number||null,author:pr?.user?.login||null,body:pr?.body||'',scope};
-}
-
-export function checkDescription({author,body}) {
-  if(!author||author===owner) return 'Owner/local run: no mandatory review material.';
-  for(const label of ['问题与原因','影响范围','验证结果','依据与限制']) {
-    const match=body.match(new RegExp(`^## ${label}\\s*\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`,'m'));
-    const content=match?.[1].replace(/<!--[\s\S]*?-->/g,'').trim();
-    if(!content||/^待填写|^TODO$/i.test(content)) throw new Error(`PR description missing: ${label}`);
-  }
-  return 'Contributor description fields are present; Owner judges their substance.';
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) {

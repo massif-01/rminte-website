@@ -13,7 +13,8 @@ import {checkNavigation} from './routes.mjs';
 
 const root=process.cwd(),output=join(root,'output/ci');mkdirSync(output,{recursive:true});
 const option=name=>process.argv.find(value=>value.startsWith(`--${name}=`))?.slice(name.length+3);
-const run=context(root,{base:option('base'),head:option('head'),all:process.argv.includes('--all')});
+const evidence=process.argv.includes('--evidence')||process.env.RMINTE_EVIDENCE==='1';
+const run={...context(root,{base:option('base'),head:option('head'),all:process.argv.includes('--all')}),evidence};
 for(const artifact of ['evidence','playwright-report','test-results','browser-results.json','secrets.json'])rmSync(join(output,artifact),{recursive:true,force:true});
 writeFileSync(join(output,'context.json'),JSON.stringify(run,null,2));
 const checks=[];
@@ -30,7 +31,7 @@ async function check(name,required,fn,note) {
 }
 async function command(program,args,name,cwd=root,env=process.env) {
   let result;
-  try {result=await promisify(execFile)(program,args,{cwd,env,encoding:'utf8',timeout:(name==='browser'?42:20)*60_000,maxBuffer:20_000_000});}
+  try {result=await promisify(execFile)(program,args,{cwd,env,encoding:'utf8',timeout:(name==='browser'?(evidence?42:27):20)*60_000,maxBuffer:20_000_000});}
   catch(error) {
     const log=(error.stdout||'')+(error.stderr||'');writeFileSync(join(output,name+'.log'),log);
     throw new Error(`${name}: exit ${error.code||error.signal}; see output/ci/${name}.log\n${log.slice(-3500)}`);
@@ -76,14 +77,16 @@ const runtimeRequired=run.scope.pages.length>0||run.scope.seo||run.scope.caseSer
 try {
   await check('local Pages runtime',runtimeRequired,async()=>{
     after=await startServer(root,8788,join(output,'after-server.log'));
-    if(run.scope.pages.length) {
+    if(evidence&&run.scope.pages.length) {
       beforeRoot=mkdtempSync(join(tmpdir(),'rminte-before-'));
       const archive=join(beforeRoot,'source.tar'),fd=openSync(archive,'w');
       try{execFileSync('git',['archive',run.baseSha],{cwd:root,stdio:['ignore',fd,'pipe']});}finally{closeSync(fd);}
       execFileSync('tar',['-xf',archive,'-C',beforeRoot]);rmSync(archive);
       before=await startServer(beforeRoot,8789,join(output,'before-server.log'));
     }
-    return 'Actual Pages routing and fresh local D1 fixtures; no production access.';
+    return evidence
+      ? 'Actual Pages routing and fresh local D1 fixtures (before + after for visual evidence); no production access.'
+      : 'Actual Pages routing and fresh local D1 fixtures; no production access.';
   },'No Worker, service or browser path required.');
   await check('internal navigation HTTP',source.navigation.length>0,()=>{
     if(!after)throw new Error('Local Pages runtime did not start.');
@@ -108,13 +111,19 @@ try {
     if(!after)throw new Error('Local Pages runtime did not start.');
     return command(process.execPath,['scripts/check-seo.mjs',after.url,'--environment=production'],'seo-http');
   },'No SEO or routing dependency changed.');
-  await check('browser operations and evidence',run.scope.pages.length>0,async()=>{
-    if(!after||!before)throw new Error('Before/after Pages runtimes did not start.');
+  await check(evidence?'browser operations and visual evidence':'browser operations and layout',run.scope.pages.length>0,async()=>{
+    if(!after||(evidence&&!before))throw new Error('Local Pages runtime did not start.');
     // API and browser suites share one synthetic IP; reset only the disposable fixture quota between suites.
     after.command(['d1','execute','CASE_DB','--local','--config',join(after.runtime,'services/case-access/wrangler.jsonc'),'--command','DELETE FROM rate_limits;']);
     mkdirSync(join(output,'evidence'),{recursive:true});
-    writeFileSync(join(output,'evidence/manifest.json'),JSON.stringify({schema:2,baseSha:run.baseSha,headSha:run.headSha,testSha:run.testSha,scope:run.scope,data:'Local D1 fixtures and synthetic OTA release. Admin currently supports Chinese only.'},null,2));
-    const env={...process.env,RMINTE_AFTER_URL:after.url,RMINTE_BEFORE_URL:before.url,RMINTE_AFTER_FIXTURE:after.runtime,RMINTE_BEFORE_FIXTURE:before.runtime};
+    writeFileSync(join(output,'evidence/manifest.json'),JSON.stringify({schema:3,mode:evidence?'evidence':'verify',baseSha:run.baseSha,headSha:run.headSha,testSha:run.testSha,scope:run.scope,data:'Local D1 fixtures and synthetic OTA release. Admin currently supports Chinese only.'},null,2));
+    const env={
+      ...process.env,
+      RMINTE_EVIDENCE:evidence?'1':'0',
+      RMINTE_AFTER_URL:after.url,
+      RMINTE_AFTER_FIXTURE:after.runtime,
+      ...(before?{RMINTE_BEFORE_URL:before.url,RMINTE_BEFORE_FIXTURE:before.runtime}:{})
+    };
     await command(process.execPath,['node_modules/@playwright/test/cli.js','test'],'browser',root,env);
     return validateEvidence(root,run);
   },run.scope.reason);

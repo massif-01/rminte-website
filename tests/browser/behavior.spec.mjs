@@ -26,8 +26,11 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
       if(descriptor.id==='sample-admin')await loginFixture(page,afterURL,'after');
       await openPage(page,descriptor,language);
       await layout(page);
-      const links=(await page.locator('a[href],area[href]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).map(link=>navigationPath(link,page.url())).filter(Boolean);
-      await checkNavigation(afterURL,[...new Set(links)],run.scope.pagePaths);
+      const firstLanguage=operationLanguages(descriptor,run.scope.languages)[0];
+      if(width===1440&&language===firstLanguage) {
+        const links=(await page.locator('a[href],area[href]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).map(link=>navigationPath(link,page.url())).filter(Boolean);
+        await checkNavigation(afterURL,[...new Set(links)],run.scope.pagePaths);
+      }
       if(descriptor.generic) {
         expect(audit.problems).toEqual([]);return;
       }

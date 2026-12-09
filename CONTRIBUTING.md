@@ -31,11 +31,11 @@ npm run verify -- --base=upstream/main
 
 已有 `upstream` 时只需 fetch。完整验证门禁自身时可以执行 `npm run verify -- --all`；通常按实际改动范围检查即可。
 
-`npm run evidence` 调用同一验证流程并重新生成必要证据。不要把两个命令连续运行当成两次不同验收。
+`npm run verify` 执行快速自动化门禁（仅启动当前分支的本地 Pages/Worker 运行时，检查静态资源、权限、交互、SEO、字体、翻译、路由及全断点布局防溢出；失败时自动保留截图、trace 与录屏，不默认生成全站前后对比图）。需要生成前后视觉对比图时，执行 `npm run evidence`（或在 GitHub Actions 手动触发 `Website PR checks` 并勾选 `evidence`），将按需同时启动 Base/Head 运行时并以高压缩比 WebP（超长文档采用保持原视口高度的顶／中／底采样）输出至 `output/ci/evidence/screens/`。
 
-验证结果在 `output/ci/report.md`。需要浏览器验证时，截图和过程记录在 `output/ci/playwright-report/index.html`，清单在 `output/ci/evidence/manifest.json`。完整报告不提交进源码仓库；按下文要求将必要截图上传为 GitHub 附件并嵌入 PR 正文。`output/ci/runtime-*` 是临时本地数据库和测试凭据，验证结束自动移除，也不属于上传材料。
+验证结果在 `output/ci/report.md`，诊断报告在 `output/ci/playwright-report/index.html`，清单在 `output/ci/evidence/manifest.json`。完整报告不提交进源码仓库；按下文要求将必要截图上传为 GitHub 附件并嵌入 PR 正文。`output/ci/runtime-*` 是临时本地数据库和测试凭据，验证结束自动移除，也不属于上传材料。
 
-验证需要空闲的主站端口 8788、8789，演示 Worker 端口 8888、8889，以及对应的 8988、8989、9088、9089 调试端口。它以实际 Pages 路由运行当前代码和 Base 代码，创建临时 D1 和测试账号，不使用生产密钥、数据库或 OTA 资源。报告中的 OTA 发布信息是明确标注的测试响应，不能当成设备或生产服务验收。
+默认验证需要空闲的主站端口 8788、演示 Worker 端口 8888 及对应调试端口 8988、9088（`npm run evidence` 额外使用 8789/8889/8989/9089 运行 Base 代码）。它以实际 Pages 路由运行本地代码，创建临时 D1 和测试账号，不使用生产密钥、数据库或 OTA 资源。报告中的 OTA 发布信息是明确标注的测试响应，不能当成设备或生产服务验收。
 
 ## 如何提交 PR
 
@@ -82,13 +82,14 @@ CI 根据真实 Git 差异选择检查范围，不能靠标签将生产改动归
 
 每次验证都使用校验 SHA-256 的固定版本 Gitleaks 扫描 PR 提交和当前改动文件，报告只保留位置与规则，不输出密钥值；首次运行需要下载官方工具。密钥检查失败后停止后续验证。组织上游还启用了仓库级密钥扫描和推送保护。若凭据已经公开，删除当前文件不能撤回历史中的泄露，须撤销或轮换该凭据。
 
-需要视觉证据时，CI 自动产生相同区域、语言、视口和状态的前后截图；作者仍须将覆盖本次修改的必要图片嵌入 PR 正文，CI 不会自动替作者完成这一步。首页还检查正常视频播放、滚动分解、宝石明暗和全部工艺步骤，保留过程证据。后台当前仅支持中文，报告如实标注；其他主站页面检查实际涉及的语言。
+默认 PR CI 专注于自动断言（路由状态、语言切换、全断点布局防溢出、交互权限、动效与案例演示），失败时自动附带截图、trace 与录屏；不再默认产出全站 `before/after` 归档长图。需要前后视觉对比图时，通过 `npm run evidence` 或手动 `workflow_dispatch`（勾选 `evidence`）按需生成压缩 WebP 截图；普通贡献者仍须按上文要求将覆盖本次修改的必要图片嵌入 PR 正文，CI 不会自动替作者完成这一步。首页动效测试仍完整检查正常视频播放、滚动分解、宝石明暗和全部工艺步骤。后台当前仅支持中文，报告如实标注；其他主站页面检查实际涉及的语言。
 
 在 PR 的 Checks 中打开 `Website PR checks`，下载本次运行的 artifact：
 
 - `report.md` 和 `report.json`：检查结果、不适用项和版本。
-- `playwright-report/index.html`：测试步骤及图片附件。
-- `evidence/manifest.json`：Base、Head、测试提交及截图校验信息。
+- `playwright-report/index.html`：测试步骤及失败诊断附件。
+- `evidence/manifest.json`：Base、Head、测试提交及路由／布局（或按需 WebP 截图）校验清单。
+- `evidence/screens/`：仅在 `--evidence` 模式下生成的单份压缩 WebP 前后截图。
 - 各项 `.log`、`test-results/`：失败原因、必要的 trace 和录屏。
 
 材料默认保留 30 天。新提交需要新的 CI 结果，旧 Head 截图不能替代当前证据。若材料过期，重新运行对应当前提交的检查。

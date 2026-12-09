@@ -3,7 +3,17 @@ name: Website PR checks
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      evidence:
+        description: Capture compressed WebP before/after visual evidence
+        type: boolean
+        default: false
+      all:
+        description: Run full-site scope regardless of diff
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,7 +26,9 @@ jobs:
   verify:
     name: Website verification
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 45
+    env:
+      RMINTE_EVIDENCE: ${{ github.event.inputs.evidence == 'true' && '1' || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -35,10 +47,15 @@ jobs:
         id: scope
         run: node scripts/ci/scope.mjs
       - name: Install Chromium
-        if: ${{ steps.scope.outputs.browser == 'true' }}
+        if: ${{ steps.scope.outputs.browser == 'true' || github.event.inputs.all == 'true' }}
         run: npx playwright install --with-deps chromium
-      - name: Verify the PR merge result and collect evidence
-        run: npm run verify
+      - name: Verify the PR merge result
+        run: |
+          if [ "${{ github.event.inputs.all }}" = "true" ]; then
+            npm run verify -- --all
+          else
+            npm run verify
+          fi
       - name: Preserve results and diagnostic evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
