@@ -20,7 +20,7 @@ async function mount() {
     "color:var(--text-1);font:400 15px/1.7 var(--font-ui);-webkit-font-smoothing:antialiased;color-scheme:dark";
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML =
-    '<link rel="stylesheet" href="/sample-loan/preview.css?v=sample-4"><link rel="stylesheet" href="/sample-loan/operations.css?v=nav-material-1"><style>:host([data-input="pointer"]) button:focus-visible,:host([data-input="pointer"]) a:focus-visible{outline:none}</style>' +
+    '<link rel="stylesheet" href="/sample-loan/preview.css?v=sample-4"><link rel="stylesheet" href="/sample-loan/operations.css?v=nav-material-1"><style>[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}:host([data-input="pointer"]) :is(button,a,summary,[role="button"]):focus-visible{outline:none}</style>' +
     definition.html;
   document.body.append(host);
   try {

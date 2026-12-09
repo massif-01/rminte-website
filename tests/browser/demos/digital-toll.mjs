@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 
 export default async function({page,frame,caseName,reopen=false,testInfo,language,width}) {
-  expect(caseName).toMatch(/AI 数字收费员|AI Digital Toll Operator/);
+  expect(caseName).toMatch(/数字收费员|Digital Toll Operator/);
   await expect(page.locator('#case-demo-modal')).toHaveCSS('background-color','rgb(20, 23, 27)');
   await expect(page.locator('#case-demo-modal')).toHaveCSS('box-shadow','none');
   await expect(frame.locator('html')).toHaveCSS('background-color','rgb(255, 255, 255)');

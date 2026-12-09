@@ -1,8 +1,64 @@
 (function () {
+  const scriptSrc = document.currentScript?.src || new URL('assets/footer.js', location.href).href;
+  const authUrl = new URL('./case-auth.js?v=account-portal-1', scriptSrc).href;
+  const portalUrl = new URL('./account-portal.mjs?v=account-portal-1', scriptSrc).href;
   const popover = document.querySelector('[data-contact-popover]');
   const toggle = document.querySelector('[data-contact-toggle]');
   const close = document.querySelector('[data-contact-close]');
   const links = popover?.querySelector('.contact-links');
+  const accountToggle = document.querySelector('[data-account-toggle]');
+  const HINT_KEY = 'rm-auth-hint';
+  const SYNC_KEY = 'rm-auth-sync';
+  let authPromise = null;
+  let portalPromise = null;
+  let openSeq = 0;
+
+  function hasHint() {
+    try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; }
+  }
+
+  // Single Auth Store loader: every page shares the exact same CASE_AUTH singleton (serialized writeSession + generation guard).
+  function ensureAuth() {
+    if (window.CASE_AUTH) return Promise.resolve(window.CASE_AUTH);
+    if (!authPromise) {
+      authPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-rm-auth-store]');
+        if (existing) {
+          existing.addEventListener('load', () => (window.CASE_AUTH ? resolve(window.CASE_AUTH) : reject(new Error('Auth store unavailable'))), { once: true });
+          existing.addEventListener('error', () => { authPromise = null; reject(new Error('Auth store failed to load')); }, { once: true });
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = authUrl;
+        script.dataset.rmAuthStore = '1';
+        script.onload = () => (window.CASE_AUTH ? resolve(window.CASE_AUTH) : reject(new Error('Auth store unavailable')));
+        script.onerror = () => { script.remove(); authPromise = null; reject(new Error('Auth store failed to load')); };
+        document.head.appendChild(script);
+      });
+    }
+    return authPromise;
+  }
+
+  function isSignedIn() {
+    return !!window.CASE_AUTH?.user;
+  }
+
+  function accountLabel(lang) {
+    return RM_I18N.text(
+      isSignedIn()
+        ? { zh: '专属账号（已登录）', en: 'Account (signed in)' }
+        : { zh: '授权登录', en: 'Sign in' },
+      lang
+    );
+  }
+
+  function syncAccountIcon() {
+    if (!accountToggle) return;
+    if (isSignedIn()) accountToggle.dataset.signedIn = 'true';
+    else delete accountToggle.dataset.signedIn;
+    const lang = document.documentElement.lang.split('-')[0];
+    accountToggle.setAttribute('aria-label', accountLabel(lang));
+  }
 
   function updateLanguage() {
     const lang = document.documentElement.lang.split('-')[0];
@@ -19,12 +75,11 @@
         return span;
       }));
     });
-    close.setAttribute('aria-label', RM_I18N.text({zh: '关闭', en: 'Close'}, lang));
+    close.setAttribute('aria-label', RM_I18N.text({ zh: '关闭', en: 'Close' }, lang));
+    if (accountToggle) accountToggle.setAttribute('aria-label', accountLabel(lang));
   }
 
-  // The panel is modal. While it is open the page behind is dimmed by a layer (a click on it closes the panel) and made inert, so it
-  // can neither be tabbed into nor clicked and is hidden from assistive technology. Focus lands on the close button and goes back to the
-  // button that opened the panel.
+  // The contact panel is modal: dims background, sets inert, traps focus cleanly.
   popover.setAttribute('aria-modal', 'true');
   popover.inert = true;
   const scrim = document.createElement('div');
@@ -33,7 +88,6 @@
   popover.before(scrim);
   let behind = [];
 
-  // Everything outside the branch that leads to the panel; what was already inert is left alone and stays so afterwards.
   function setBehind(inert) {
     if (!inert) {
       behind.forEach((element) => { element.inert = false; });
@@ -51,7 +105,6 @@
 
   function setOpen(open) {
     if (open === popover.classList.contains('active')) return;
-    // A click on the dimming layer moves focus to the page body before the click arrives, so that counts as "still in the panel" too
     const focused = document.activeElement;
     const restoreFocus = !open && (popover.contains(focused) || focused === document.body || !focused);
     popover.inert = !open;
@@ -66,22 +119,82 @@
     } else if (restoreFocus) toggle.focus({ preventScroll: true });
   }
 
+  function loadPortal() {
+    if (!portalPromise) {
+      portalPromise = import(portalUrl).catch((error) => {
+        portalPromise = null;
+        throw error;
+      });
+    }
+    return portalPromise;
+  }
+
+  async function openAccount(options = {}) {
+    const ticket = ++openSeq;
+    setOpen(false);
+    const mod = await loadPortal();
+    if (ticket !== openSeq) return;
+    if (options.isCurrent && !options.isCurrent()) return;
+    await mod.openAccountPortal({ trigger: accountToggle, ...options });
+  }
+
+  async function refreshSession(force = false) {
+    if (!force && !window.CASE_AUTH && !hasHint()) {
+      syncAccountIcon();
+      return null;
+    }
+    try {
+      const auth = await ensureAuth();
+      return await auth.refresh();
+    } catch {
+      return window.CASE_AUTH?.user ?? null;
+    }
+  }
+
+  window.RM_ACCOUNT = {
+    ensureAuth,
+    refreshSession,
+    open: openAccount,
+    openLogin: (options = {}) => openAccount({ mode: 'login', ...options })
+  };
+
   toggle.addEventListener('click', (event) => {
     event.stopPropagation();
     setOpen(!popover.classList.contains('active'));
   });
   popover.addEventListener('click', (event) => event.stopPropagation());
   close.addEventListener('click', () => setOpen(false));
+
+  accountToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openAccount({ trigger: accountToggle }).catch(() => {});
+  });
+
+  window.addEventListener('case-auth-render', syncAccountIcon);
+  window.addEventListener('case-auth-change', syncAccountIcon);
+  window.addEventListener('storage', (event) => {
+    if (event.key !== SYNC_KEY && event.key !== HINT_KEY) return;
+    if (window.CASE_AUTH || hasHint()) refreshSession(true);
+    else syncAccountIcon();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (!window.CASE_AUTH && !hasHint()) return;
+    // Skip redundant refresh if a page-specific controller (like /cases/) owns auth and user already has active state;
+    // otherwise safely refresh under CASE_AUTH's generation guard.
+    if (!document.querySelector('#cases')) refreshSession(false);
+  });
+
   const applicationLink = popover.querySelector('[data-sample-loan-open]');
   const applicationError = popover.querySelector('[data-sample-load-error]');
   popover.querySelector('[data-sample-reload]').addEventListener('click', () => location.reload());
-  applicationLink.addEventListener('click', async event => {
+  applicationLink.addEventListener('click', async (event) => {
     event.preventDefault();
     if (applicationLink.getAttribute('aria-disabled') === 'true') return;
     applicationError.hidden = true;
     applicationLink.setAttribute('aria-disabled', 'true');
     try {
-      const {openApplication} = await import('/sample-loan/application.mjs?v=copy-20261125');
+      const { openApplication } = await import('/sample-loan/application.mjs?v=copy-20261125');
       await openApplication(toggle);
       setOpen(false);
     } catch {
@@ -96,4 +209,21 @@
   });
   new MutationObserver(updateLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   updateLanguage();
+  syncAccountIcon();
+
+  // Only probe silently on non-case pages when a previous login hint exists (zero Worker/D1 requests for anonymous visitors).
+  if (!window.CASE_AUTH && hasHint()) {
+    const schedule = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
+    schedule(() => refreshSession(false));
+  }
+
+  // Direct login link support (?login=1 or #login) on any main-site page.
+  const params = new URLSearchParams(location.search);
+  if (params.get('login') === '1' || location.hash === '#login') {
+    params.delete('login');
+    const cleanQuery = params.toString();
+    const cleanHash = location.hash === '#login' ? '' : location.hash;
+    history.replaceState(null, '', location.pathname + (cleanQuery ? '?' + cleanQuery : '') + cleanHash);
+    setTimeout(() => openAccount({ trigger: accountToggle }).catch(() => {}), 60);
+  }
 })();

@@ -1,7 +1,7 @@
 import { setupDealerLibrary } from './dealer-admin.mjs?v=library-2';
 import { setupOpenDayAdmin } from './open-day-admin.mjs?v=open-day-20261208';
 import {enhancePasswords} from '../assets/password-field.mjs';
-import {groups,caseCatalog} from '../assets/case-catalog.mjs?v=copy-20261125';
+import {groups,caseCatalog} from '../assets/case-catalog.mjs?v=cases-v3-20261209';
 const $=s=>document.querySelector(s),api=CASE_AUTH.api;
 enhancePasswords(document);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

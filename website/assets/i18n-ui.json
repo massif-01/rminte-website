@@ -246,5 +246,13 @@
   {
     "zh": "Agent 推进任务",
     "en": "Agent execution"
+  },
+  {
+    "zh": "专属账号（已登录）",
+    "en": "Account (signed in)"
+  },
+  {
+    "zh": "文档语言版本",
+    "en": "Document language"
   }
 ]
