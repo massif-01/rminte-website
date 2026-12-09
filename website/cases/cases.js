@@ -1,5 +1,5 @@
 import {enhancePasswords,refreshPasswordButtons} from '../assets/password-field.mjs';
-import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
+import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=cases-v3-20261209';
 // Cases page, design system v2 (D10). The cards, the dialogs and the authorised-access panel are drawn here. Every visible string is a zh/en pair that is
 // painted in the visitor's language (RM_I18N.text: zh and en from the pair, ja/ko/es/fr from the catalogs by the English text) and painted again on a
 // language switch, so a dialog that is open keeps what was typed into it.
@@ -58,7 +58,7 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
   };
   const $ = (selector) => document.querySelector(selector);
-  const list = $('#cases'), dialog = $('.cs-dialog'), body = $('#dialog-body');
+  const list = $('#cases'), anchors = $('#case-anchors'), dialog = $('.cs-dialog'), body = $('#dialog-body');
   const overlay = $('#mobileOverlay'), menuButton = $('[data-menu-toggle]'), closeButton = $('[data-menu-close]');
   let lang = RM_I18N.initial(), opener = null, currentOperation = null;
 
@@ -96,22 +96,28 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
     return node;
   }
 
-  // The cards: one section per scenario group, built once. A sign-in or sign-out only changes the status line and the download row (updateCards).
+  // The cards: one precision cross-seam matrix per scenario group, built once. Sign-in/sign-out updates status visibility and download rows.
   function card(item, index) {
     const contact = item.supplier
       ? `<a class="cs-row" href="mailto:${esc(item.supplier.email)}">${t(COPY.contact, 'small')}<strong data-supplier="${index}">${esc(item.supplier.name.zh)}</strong><small>${t(COPY.contactEmail)} ${esc(item.supplier.email)}</small>${icons.arrow}</a>`
       : `<button class="cs-row" type="button" data-state="off" aria-disabled="true">${t(COPY.contact, 'small')}${t(COPY.contactPending, 'strong')}${icons.arrow}</button>`;
-    return `<article class="cs-card" data-bevel><div class="cs-summary"><div class="cs-copy">${t(COPY.signToDemo, 'p', ' class="cs-status"')}${t(item.name, 'h3')}${t(item.desc, 'p', ' class="desc"')}</div>`
+    return `<article class="cs-card"><div class="cs-copy">${t(COPY.signToDemo, 'p', ' class="cs-status" hidden')}${t(item.name, 'h3')}${t(item.desc, 'p', ' class="desc"')}</div>`
       + `<div class="cs-bar"><button class="cs-more" type="button" aria-expanded="false" aria-controls="p${index}">${t(COPY.more)}${icons.chevron}</button>`
-      + `<button class="cs-demo" type="button" data-action="demo" data-selected="${index}">${icons.play}${t(COPY.demo)}</button></div></div>`
-      + `<div class="cs-panel" id="p${index}" inert><div><button class="cs-row" type="button" data-action="download" data-selected="${index}">${t(COPY.materials, 'small')}${t(COPY.signToDownload, 'strong')}${icons.arrow}</button>`
-      + `${contact}</div></div></article>`;
+      + `<button class="cs-demo" type="button" data-action="demo" data-selected="${index}">${icons.play}${t(COPY.demo)}</button></div>`
+      + `<div class="cs-panel" id="p${index}" inert><div><div class="cs-panel-inner"><button class="cs-row" type="button" data-action="download" data-selected="${index}">${t(COPY.materials, 'small')}${t(COPY.signToDownload, 'strong')}${icons.arrow}</button>`
+      + `${contact}</div></div></div></article>`;
   }
   function build() {
+    if (anchors) {
+      anchors.innerHTML = groups.map((group, gi) => {
+        const count = cases.filter((item) => item.group === gi).length;
+        return `<a class="cs-anchor" href="#group-${gi}">${t(group)}<span>${count}</span></a>`;
+      }).join('');
+    }
     list.innerHTML = groups.map((group, gi) => {
       const members = cases.map((item, index) => [item, index]).filter(([item]) => item.group === gi);
       const count = t(members.length === 1 ? COPY.one : COPY.many, 'p', ` class="count"${members.length === 1 ? '' : ` data-n="${members.length}"`}`);
-      return `<section class="cs-group" aria-labelledby="g${gi}"><div class="cs-group-head"><span class="idx" aria-hidden="true">${String(gi + 1).padStart(2, '0')}</span>${t(group, 'h2', ` id="g${gi}"`)}${count}</div>`
+      return `<section class="cs-group" id="group-${gi}" aria-labelledby="g${gi}"><div class="cs-group-head">${t(group, 'h2', ` id="g${gi}"`)}${count}</div>`
         + `<div class="cs-cards">${members.map(([item, index]) => card(item, index)).join('')}</div></section>`;
     }).join('');
   }
@@ -120,6 +126,8 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
     list.querySelectorAll('.cs-status').forEach((status) => {
       const index=Number(status.closest('article').querySelector('[data-action="demo"]').dataset.selected);
       const granted=CASE_AUTH.canAccess(caseIds[index]);
+      // Hide repetitive locked status on anonymous views; show differentiated status once signed in.
+      status.hidden = !user;
       const [state,pair]=!user?['',COPY.signToDemo]:granted?['ok',COPY.demoOn]:['off',COPY.demoOff];
       if(state)status.dataset.state=state;else delete status.dataset.state;
       setPair(status,pair);
@@ -134,8 +142,8 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
   }
 
   // Dialogs
-  function open(html) {
-    if (!dialog.open) opener = document.activeElement;
+  function open(html, trigger = null) {
+    if (!dialog.open) opener = trigger || (document.activeElement !== document.body && document.activeElement?.id !== 'main' ? document.activeElement : null);
     body.innerHTML = html;
     enhancePasswords(body);
     paint(body);
@@ -173,9 +181,9 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
     dialog.close();body.replaceChildren();
     if (cancel) opener?.focus({preventScroll:true});
   }
-  function loginForm(item, op) {
+  function loginForm(item, op, trigger = null) {
     if (op) op.phase = 'login';
-    open(`${heading(COPY.signIn)}${item ? t(item.name, 'p', ' class="name"') : ''}${t(COPY.loginLead, 'p', ' class="lead"')}<form id="login-form">${field('account', COPY.username, 'text', 'username', 'username')}${field('password', COPY.password, 'password', 'current-password')}<div class="actions"><button class="cs-pill primary" type="submit">${t(COPY.signInSubmit)}</button></div>${status}</form>`);
+    open(`${heading(COPY.signIn)}${item ? t(item.name, 'p', ' class="name"') : ''}${t(COPY.loginLead, 'p', ' class="lead"')}<form id="login-form">${field('account', COPY.username, 'text', 'username', 'username')}${field('password', COPY.password, 'password', 'current-password')}<div class="actions"><button class="cs-pill primary" type="submit">${t(COPY.signInSubmit)}</button></div>${status}</form>`, op?.trigger || trigger);
     if(op)opener=op.trigger;
   }
   function startResource(kind, index, trigger, forceLogin = false) {
@@ -184,13 +192,13 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
     // Replace content without closing the shared preview or returning focus.
     if(previous) { if(previous.kind==='demo')CASE_DEMO.cleanup(previous);else previous.controller?.abort(); }
     currentOperation=op;
-    if (forceLogin || !CASE_AUTH.user) loginForm(op.item,op); else enterResource(op);
+    if (forceLogin || !CASE_AUTH.user) loginForm(op.item,op,trigger); else enterResource(op);
   }
   function action(type, selected, trigger) {
     if (type === 'demo' || type === 'download') { startResource(type,Number(selected),trigger);return; }
     if (currentOperation) endOperation(currentOperation);
-    if (type === 'login') { loginForm(null,null);return; }
-    open(`${heading(COPY.partner)}${t(COPY.partnerLead, 'p', ' class="lead"')}<form id="partner-form"><div class="cs-grid2">${field('name', COPY.name, 'text', 'name')}${field('company', COPY.company, 'text', 'organization')}</div>${field('email', COPY.email, 'email', 'email')}${area('reason', COPY.reason)}${area('ability', COPY.ability)}<div class="actions"><button class="cs-pill primary" type="submit">${t(COPY.submit)}</button></div>${status}${t(COPY.review, 'p', ' class="lead sm"')}</form>`);
+    if (type === 'login') { loginForm(null,null,trigger);return; }
+    open(`${heading(COPY.partner)}${t(COPY.partnerLead, 'p', ' class="lead"')}<form id="partner-form"><div class="cs-grid2">${field('name', COPY.name, 'text', 'name')}${field('company', COPY.company, 'text', 'organization')}</div>${field('email', COPY.email, 'email', 'email')}${area('reason', COPY.reason)}${area('ability', COPY.ability)}<div class="actions"><button class="cs-pill primary" type="submit">${t(COPY.submit)}</button></div>${status}${t(COPY.review, 'p', ' class="lead sm"')}</form>`, trigger);
   }
   function previewStatus(op,key) {
     if(!isCurrent(op))return;
@@ -303,7 +311,6 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
   function applyLanguage(next) {
     lang = next;
     RM_I18N.apply(lang);
-    document.title = `${RM_I18N.text({zh: '应用案例', en: 'Application cases'}, lang)} · RMinte`;
     menuButton.setAttribute('aria-label', menuLabel(menuButton.classList.contains('active')));
     paint();
     if(currentOperation?.kind==='demo'&&currentOperation.phase!=='login'){
@@ -313,21 +320,6 @@ import {groups,cases,caseIds} from '../assets/case-catalog.mjs?v=copy-20261125';
   }
 
   build();
-  // Measure the content so both summary and panel heights follow translated text
-  // and can shrink as well as grow without observing their animated wrappers.
-  function alignCardHeights() {
-    const height = Math.max(...Array.from(list.querySelectorAll('.cs-summary'), (summary) =>
-      summary.querySelector('.cs-copy').getBoundingClientRect().height
-      + parseFloat(getComputedStyle(summary.querySelector('.cs-copy')).marginBottom)
-      + summary.querySelector('.cs-bar').getBoundingClientRect().height));
-    const panelHeight = Math.max(...Array.from(list.querySelectorAll('.cs-panel > div'), (panel) =>
-      Array.from(panel.children).reduce((sum, row) => sum + row.getBoundingClientRect().height, 0)));
-    list.style.setProperty('--case-summary-height', `${Math.ceil(height)}px`);
-    list.style.setProperty('--case-panel-height', `${Math.ceil(panelHeight)}px`);
-  }
-  const cardSizeObserver = new ResizeObserver(alignCardHeights);
-  list.querySelectorAll('.cs-copy, .cs-bar, .cs-row').forEach((content) => cardSizeObserver.observe(content));
-  alignCardHeights();
   window.addEventListener('case-auth-render',()=>{
     updateCards();const op=currentOperation;
     if(op?.kind==='demo'&&op.frame&&(!CASE_AUTH.user||!CASE_AUTH.canAccess(op.id)))endOperation(op);

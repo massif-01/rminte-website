@@ -33,7 +33,8 @@ for(const [file,start,end,names] of [
  ['scripts/build-guides.mjs','const guideConfig =','extendPairs(guideConfig);',['guideConfig']],
  ['cases/cases.js','  const COPY =','  const esc =',['COPY']],
  ['open-day/open-day.js','  const COPY =','  const WEEKDAYS =',['COPY']],
- ['assets/dealer-downloads.js','  const COPY =','  function render()', ['COPY']],
+ ['assets/dealer-downloads.js','  const COPY =','  function renderAccessBar()', ['COPY','ACCESS_COPY']],
+ ['assets/account-portal.mjs','const COPY =','const HINT_KEY =', ['COPY']],
  ['assets/case-auth.js',' const PANEL=',' async function api(',['PANEL']]
 ]) {
  const code=readFileSync(join(site,file),'utf8');

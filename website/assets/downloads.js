@@ -4,25 +4,144 @@
   let lang = RM_I18N.initial();
   let currentRelease;
 
+  // Multi-language merged rows: selecting a language updates spec/size/date and the single right-aligned download link.
+  const VARIANTS = {
+    'hardware-security': [
+      { lang: 'zh', label: '中文', href: '../assets/downloads/rm01-hardware-security-zh.pdf', download: 'RM-01-硬件安全说明-ZH.pdf', pages: 11, size: '350 KB', date: '2026-09-11' },
+      { lang: 'en', label: 'EN', href: '../assets/downloads/rm01-hardware-security-en.pdf', download: 'RM-01-Hardware-Security-EN.pdf', pages: 13, size: '93 KB', date: '2026-09-11' }
+    ],
+    'security-guide': [
+      { lang: 'zh', label: '中文', href: '../assets/downloads/tianshanos-security-page-guide-zh.pdf?v=guides-064-20261103', download: 'TianShanOS-Security-Page-Guide-Chinese.pdf', pages: 16, size: '520 KB', date: '2026-11-03' },
+      { lang: 'en', label: 'EN', href: '../assets/downloads/tianshanos-security-page-guide-en.pdf?v=guides-064-20261103', download: 'TianShanOS-Security-Page-Guide-English.pdf', pages: 19, size: '242 KB', date: '2026-11-03' }
+    ],
+    'api-guide': [
+      { lang: 'zh', label: '中文', href: '../assets/downloads/tianshanos-api-user-guide-zh.pdf?v=api-20261107', download: 'TianshanOS-API-User-Guide-Chinese.pdf', pages: 321, size: '1.7 MB', date: '2026-11-07' },
+      { lang: 'en', label: 'EN', href: '../assets/downloads/tianshanos-api-user-guide-en.pdf?v=api-20261107', download: 'TianshanOS-API-User-Guide-English.pdf', pages: 311, size: '1.2 MB', date: '2026-11-07' }
+    ],
+    'intro-2026': [
+      { lang: 'zh', label: '中文', href: 'https://downloads.rminte.com/materials/rminte-introduction-2026-zh-20260907.pdf', download: 'RMinte-产品介绍-2026-ZH.pdf', pages: 24, size: '23.3 MB', date: '' },
+      { lang: 'en', label: 'EN', href: 'https://downloads.rminte.com/materials/rminte-introduction-2026-en-20260907.pdf', download: 'RMinte-Introduction-2026-EN.pdf', pages: 24, size: '23.2 MB', date: '' },
+      { lang: 'ja', label: '日本語', href: 'https://downloads.rminte.com/materials/rminte-introduction-2026-ja-20260907.pdf', download: 'RMinte-Introduction-2026-JA.pdf', pages: 24, size: '23.3 MB', date: '' },
+      { lang: 'ko', label: '한국어', href: 'https://downloads.rminte.com/materials/rminte-introduction-2026-ko-20260907.pdf', download: 'RMinte-Introduction-2026-KO.pdf', pages: 24, size: '23.2 MB', date: '' },
+      { lang: 'es', label: 'Español', href: 'https://downloads.rminte.com/materials/rminte-introduction-2026-es-20260907.pdf', download: 'RMinte-Introduction-2026-ES.pdf', pages: 24, size: '23.2 MB', date: '' }
+    ]
+  };
+
+  function formatPages(count, currentLang) {
+    if (!count) return '';
+    const unit = { zh: `${count} 页`, en: `${count} pages`, ja: `${count} ページ`, ko: `${count} 페이지`, es: `${count} páginas`, fr: `${count} pages` };
+    return unit[currentLang] || unit.en;
+  }
+
+  function pickDefaultVariant(list, currentLang) {
+    return list.find((item) => item.lang === currentLang) || list.find((item) => item.lang === 'en') || list[0];
+  }
+
+  function renderFields(row, spec, size, meta) {
+    let fields = $('.download-fields', row);
+    if (!fields) {
+      fields = document.createElement('div');
+      fields.className = 'download-fields';
+      const copy = $('.download-copy', row);
+      if (copy) copy.after(fields);
+    }
+    const items = [
+      ['is-spec', spec],
+      ['is-size', size],
+      ['is-meta', meta]
+    ];
+    fields.replaceChildren(...items.map(([cls, value]) => {
+      const span = document.createElement('span');
+      const empty = !value;
+      span.className = `download-field ${cls}${empty ? ' is-empty' : ''}`;
+      if (empty) span.setAttribute('aria-hidden', 'true');
+      span.textContent = empty ? '—' : value;
+      return span;
+    }));
+  }
+
+  function applyVariant(row, variantLang, isManual = false) {
+    const key = row.dataset.variantGroup;
+    const list = VARIANTS[key];
+    if (!list) return;
+    const chosen = list.find((item) => item.lang === variantLang) || pickDefaultVariant(list, lang);
+    row.dataset.selectedVariant = chosen.lang;
+    if (isManual) row.dataset.manualVariant = 'true';
+    $$('.download-variant', row).forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.variantLang === chosen.lang));
+    });
+    const link = $('.download-action', row);
+    if (link) {
+      link.href = chosen.href;
+      link.setAttribute('download', chosen.download);
+    }
+    renderFields(row, formatPages(chosen.pages, lang), chosen.size, chosen.date);
+  }
+
+  function buildVariantRows() {
+    $$('[data-variant-group]').forEach((row) => {
+      const key = row.dataset.variantGroup;
+      const list = VARIANTS[key];
+      if (!list) return;
+      const copy = $('.download-copy', row);
+      let bar = $('.download-variants', copy);
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'download-variants';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', RM_I18N.text({ zh: '文档语言版本', en: 'Document language' }, lang));
+        list.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'download-variant';
+          btn.dataset.variantLang = item.lang;
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => applyVariant(row, item.lang, true));
+          bar.appendChild(btn);
+        });
+        copy.appendChild(bar);
+      } else {
+        bar.setAttribute('aria-label', RM_I18N.text({ zh: '文档语言版本', en: 'Document language' }, lang));
+      }
+      const nextLang = row.dataset.manualVariant ? row.dataset.selectedVariant : pickDefaultVariant(list, lang).lang;
+      applyVariant(row, nextLang, false);
+    });
+  }
+
+  function renderStaticRowFields() {
+    $$('.download-row[data-spec], .download-row[data-size], .download-row[data-meta], .download-row[data-pages]').forEach((row) => {
+      if (row.dataset.variantGroup) return;
+      const pages = row.dataset.pages ? formatPages(Number(row.dataset.pages), lang) : '';
+      const spec = pages || (row.dataset.specZh ? RM_I18N.text({ zh: row.dataset.specZh, en: row.dataset.specEn || row.dataset.specZh }, lang) : (row.dataset.spec || ''));
+      const size = row.dataset.size || '';
+      const meta = row.dataset.meta || '';
+      renderFields(row, spec, size, meta);
+    });
+  }
+
   function applyRelease() {
     if (!currentRelease) return;
-    $$("[data-tianshan-file]").forEach(link => {
+    $$('[data-tianshan-file]').forEach((link) => {
       const kind = link.dataset.tianshanFile;
+      const row = link.closest('.download-row');
       link.href = `https://ota.rminte.com/${kind}?release=${currentRelease.snapshot}`;
-      const line = $("p[data-download-text]", link.closest(".download-row"));
-      line.textContent = `${RM_I18N.text(line.dataset, lang)} · ${currentRelease.tag} · ${(currentRelease[kind].size / 1024 / 1024).toFixed(1)} MB`;
+      if (row && currentRelease[kind]) {
+        const mb = `${(currentRelease[kind].size / 1024 / 1024).toFixed(1)} MB`;
+        row.dataset.size = mb;
+        row.dataset.meta = currentRelease.tag;
+        renderFields(row, '', mb, currentRelease.tag);
+      }
     });
   }
 
   async function loadRelease() {
     try {
-      const response = await fetch("https://ota.rminte.com/release", { cache: "no-store" });
+      const response = await fetch('https://ota.rminte.com/release', { cache: 'no-store' });
       if (!response.ok) throw new Error(`Release lookup: ${response.status}`);
       currentRelease = await response.json();
       applyRelease();
-      applyBrandFonts();
     } catch (error) {
-      console.warn("TianShanOS release metadata unavailable", error);
+      console.warn('TianShanOS release metadata unavailable', error);
     }
   }
 
@@ -30,13 +149,11 @@
     const textNodes = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
-
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
       if (!parent || parent.closest('.rm-mark, [data-brand-font="ui"], script, style')) continue;
       if (/(?:RM-01|TianShanOS|TianshanOS|RMinte(?:\s+AI\b)?)(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/.test(node.nodeValue)) textNodes.push(node);
     }
-
     textNodes.forEach((textNode) => {
       const parts = textNode.nodeValue.split(/(RM-01|TianShanOS|TianshanOS|RMinte(?:\s+AI\b)?)(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g);
       const fragment = document.createDocumentFragment();
@@ -54,15 +171,6 @@
     });
   }
 
-  // A document line reads "description · language · N pages · PDF · size · date" in every language. Where it carries pages or a
-  // date, the parts after the description are laid out as fields (language, pages, size, date); the text itself is unchanged.
-  const PAGES = /^\d+\s*(?:页|pages?|ページ|페이지|쪽|páginas?)$/i;
-  const SIZE = /^[\d.,]+\s?(?:[KMG]B|[KMG]o)$/;
-  const DATE = /^\d{4}-\d{2}-\d{2}$/;
-  const FORMAT = /^[A-Z0-9]{2,5}$/;
-
-  // Every action is named after the file it belongs to ("Download" plus the file title): the bare word, repeated for every file,
-  // tells a screen reader's link list nothing. Both pieces already exist in all six languages, so there is no new wording.
   function nameActions() {
     $$('.download-row, .download-release-row').forEach((row, index) => {
       const title = $('h3', row), action = $('.download-action, .download-release-link', row), label = action && $('[data-download-text]', action);
@@ -73,41 +181,6 @@
     });
   }
 
-  function enhanceRows() {
-    $$('.download-row').forEach((row) => {
-      row.querySelector('.download-fields')?.remove();
-      const copy = row.querySelector('.download-copy');
-      const line = copy && copy.querySelector('p[data-download-text]');
-      if (!line) return;
-      const parts = line.textContent.split(' · ').map((part) => part.trim());
-      const pagesAt = parts.findIndex((part, index) => index > 0 && PAGES.test(part));
-      if (pagesAt < 0 && !parts.some((part, index) => index > 0 && DATE.test(part))) return; // not a document line: stays one muted line
-      const fields = document.createElement('div');
-      fields.className = 'download-fields';
-      const seen = new Set();
-      parts.slice(1).forEach((part, offset) => {
-        const index = offset + 1;
-        const kind = index === pagesAt - 1 ? 'language' : PAGES.test(part) ? 'pages' : SIZE.test(part) ? 'size' : DATE.test(part) ? 'date' : FORMAT.test(part) ? 'format' : 'other';
-        seen.add(kind);
-        const field = document.createElement('span');
-        field.className = `download-field is-${kind}`;
-        field.textContent = part;
-        fields.append(field);
-      });
-      ['language', 'pages', 'size', 'date'].forEach((kind) => {
-        if (seen.has(kind)) return;
-        const empty = document.createElement('span');
-        empty.className = `download-field is-${kind} is-empty`;
-        empty.setAttribute('aria-hidden', 'true');
-        empty.textContent = '—';
-        fields.append(empty);
-      });
-      line.textContent = parts[0];
-      copy.after(fields);
-    });
-  }
-
-  // The index marks the category being read: the last one whose top is above the reading line, and the last one at the page end
   function setupIndex() {
     const links = $$('.download-overview-item');
     const sections = links.map((link) => $(link.getAttribute('href'))).filter(Boolean);
@@ -134,31 +207,30 @@
 
   function applyLanguage(nextLang) {
     lang = nextLang;
-
     RM_I18N.apply(lang);
 
     $$('[data-download-text]').forEach((element) => {
       const value = RM_I18N.text(element.dataset, lang);
       if (value !== undefined) element.textContent = value;
     });
-    enhanceRows();
+    // Reset manual selection when visitor switches site language so default document matches new language.
+    $$('[data-variant-group]').forEach((row) => { delete row.dataset.manualVariant; });
+    buildVariantRows();
+    renderStaticRowFields();
     applyRelease();
     applyBrandFonts();
-
-
 
     const menuButton = $('[data-menu-toggle]');
     if (menuButton) {
       const open = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-label', RM_I18N.text({zh: open ? '关闭菜单' : '打开菜单', en: open ? 'Close menu' : 'Open menu'}, lang));
+      menuButton.setAttribute('aria-label', RM_I18N.text({ zh: open ? '关闭菜单' : '打开菜单', en: open ? 'Close menu' : 'Open menu' }, lang));
     }
 
-    RM_I18N.apply(lang);
     window.dispatchEvent(new CustomEvent('download-language-change', { detail: lang }));
   }
 
   function setupLanguage() {
-    RM_I18N.mount('[data-download-lang-toggle]', next => applyLanguage(next));
+    RM_I18N.mount('[data-download-lang-toggle]', (next) => applyLanguage(next));
     applyLanguage(lang);
   }
 
@@ -168,7 +240,6 @@
     if (!overlay || !button) return;
 
     overlay.inert = true;
-    // While the full-screen menu is open nothing behind it may be reached from the keyboard (the overlay covers the page and the menu button)
     const pageParts = ['.skip-link', '.site-shell', 'main', 'body > .footer'].map((selector) => $(selector)).filter(Boolean);
     function setOpen(open) {
       const restoreFocus = !open && overlay.contains(document.activeElement);
@@ -180,7 +251,7 @@
       overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
       button.classList.toggle('active', open);
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      button.setAttribute('aria-label', RM_I18N.text({zh: open ? '关闭菜单' : '打开菜单', en: open ? 'Close menu' : 'Open menu'}, lang));
+      button.setAttribute('aria-label', RM_I18N.text({ zh: open ? '关闭菜单' : '打开菜单', en: open ? 'Close menu' : 'Open menu' }, lang));
     }
 
     button.addEventListener('click', () => setOpen(!button.classList.contains('active')));
@@ -191,7 +262,10 @@
     });
   }
 
-  window.addEventListener('download-resources-change',()=>{nameActions();applyBrandFonts(document.querySelector('#dealer-list'));});
+  window.addEventListener('download-resources-change', () => {
+    nameActions();
+    applyBrandFonts(document.querySelector('#dealer-list'));
+  });
   nameActions();
   setupLanguage();
   setupMenu();

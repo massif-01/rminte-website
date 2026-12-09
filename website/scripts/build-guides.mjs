@@ -512,15 +512,15 @@ function pageTemplate(config, rendered) {
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/favicon.png?v=20261009"><link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/favicon.svg?v=20261009">
   <link rel="preload" href="../assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/motion.js?v=stage2-2" defer></script>
-  <script src="../assets/input-mode.js?v=input-2" defer></script>
-  <link rel="stylesheet" href="../assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="../assets/styles.css?v=mobile-rhythm-20261209">
-  <link rel="stylesheet" href="../assets/guides.css?v=${guideAssetVersion}">
+  <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
+  <link rel="stylesheet" href="../assets/brand.css?v=focus-20261209">
+  <link rel="stylesheet" href="../assets/styles.css?v=focus-20261209">
+  <link rel="stylesheet" href="../assets/guides.css?v=focus-20261209">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'open-day-20261208' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'account-portal-20261209' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -544,7 +544,7 @@ function pageTemplate(config, rendered) {
   <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
   <script src="../assets/guides.js?v=support-20261207" defer></script>
   <script src="../assets/site-data.js?v=open-day-20261208" defer></script>
-  <script src="../assets/footer.js?v=footer-legal-20261208" defer></script>
+  <script src="../assets/footer.js?v=account-portal-1" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
 <body class="guide-body guide-doc-body guide-accent-${config.accent}">

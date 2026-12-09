@@ -45,8 +45,8 @@
     ]
   },
   {
-    "zh": "AI 数字收费员",
-    "en": "AI Digital Toll Operator",
+    "zh": "数字收费员",
+    "en": "Digital Toll Operator",
     "sources": [
       "assets/case-catalog.mjs.cases.0.name"
     ]
@@ -59,8 +59,8 @@
     ]
   },
   {
-    "zh": "AI 信息资产审计",
-    "en": "AI Information Asset Audit",
+    "zh": "信息资产审计",
+    "en": "Information Asset Audit",
     "sources": [
       "assets/case-catalog.mjs.cases.1.name"
     ]
@@ -73,8 +73,8 @@
     ]
   },
   {
-    "zh": "基层事务 AI 助理",
-    "en": "Community Affairs AI Assistant",
+    "zh": "基层事务助理",
+    "en": "Community Affairs Assistant",
     "sources": [
       "assets/case-catalog.mjs.cases.2.name"
     ]
@@ -87,8 +87,8 @@
     ]
   },
   {
-    "zh": "AI 节能调度专家",
-    "en": "AI Energy Dispatch Expert",
+    "zh": "企业节能调度",
+    "en": "Enterprise Energy Dispatch",
     "sources": [
       "assets/case-catalog.mjs.cases.3.name"
     ]
@@ -101,8 +101,8 @@
     ]
   },
   {
-    "zh": "AI 文档识别与翻译知识库",
-    "en": "AI Document Recognition, Translation and Knowledge Base",
+    "zh": "文档识别与翻译知识库",
+    "en": "Document Recognition, Translation and Knowledge Base",
     "sources": [
       "assets/case-catalog.mjs.cases.4.name"
     ]
@@ -115,8 +115,8 @@
     ]
   },
   {
-    "zh": "AI 录音卡片会议总结",
-    "en": "AI Recording Card Meeting Summaries",
+    "zh": "录音卡片会议纪要",
+    "en": "Recording Card Meeting Summaries",
     "sources": [
       "assets/case-catalog.mjs.cases.5.name"
     ]
@@ -129,8 +129,8 @@
     ]
   },
   {
-    "zh": "AI 企业档案管理",
-    "en": "AI Enterprise Archive Management",
+    "zh": "企业档案管理",
+    "en": "Enterprise Archive Management",
     "sources": [
       "assets/case-catalog.mjs.cases.6.name"
     ]
@@ -143,8 +143,8 @@
     ]
   },
   {
-    "zh": "无人机机场 AI 分析师",
-    "en": "Drone Airport AI Analyst",
+    "zh": "无人机机场影像分析",
+    "en": "Drone Dock Aerial Analysis",
     "sources": [
       "assets/case-catalog.mjs.cases.7.name"
     ]
@@ -157,8 +157,8 @@
     ]
   },
   {
-    "zh": "AI 汽车研发与工业建模",
-    "en": "AI Automotive R&D and Industrial Modelling",
+    "zh": "汽车研发与工业建模",
+    "en": "Automotive R&D and Industrial Modelling",
     "sources": [
       "assets/case-catalog.mjs.cases.8.name"
     ]
@@ -171,8 +171,8 @@
     ]
   },
   {
-    "zh": "刑事律师材料与线索 AI 整理师",
-    "en": "AI Organiser for Criminal Defence Materials and Leads",
+    "zh": "刑事律师材料与线索整理",
+    "en": "Criminal Defence Materials and Leads",
     "sources": [
       "assets/case-catalog.mjs.cases.9.name"
     ]
@@ -185,8 +185,8 @@
     ]
   },
   {
-    "zh": "AI 汽车功能安全检测",
-    "en": "AI Automotive Functional Safety Inspection",
+    "zh": "汽车功能安全检测",
+    "en": "Automotive Functional Safety Inspection",
     "sources": [
       "assets/case-catalog.mjs.cases.10.name"
     ]
@@ -218,10 +218,11 @@
     "sources": [
       "assets/site-data.js.nav.0.1",
       "open-day/open-day.js.COPY.title",
+      "index.html:211",
       "open-day/index.html:73",
       "open-day/index.html:98",
       "models/index.html:44",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:78",
       "gallery/index.html:103",
       "downloads/index.html:81",
@@ -244,8 +245,8 @@
       "guides/warranty.html:98",
       "guides/care.html:73",
       "guides/care.html:98",
-      "cases/index.html:61",
-      "cases/index.html:87",
+      "cases/index.html:79",
+      "cases/index.html:105",
       "scripts/build-guides.mjs:453",
       "scripts/build-guides.mjs:478"
     ]
@@ -258,7 +259,7 @@
       "open-day/index.html:74",
       "open-day/index.html:99",
       "models/index.html:45",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:79",
       "gallery/index.html:104",
       "downloads/index.html:82",
@@ -281,8 +282,8 @@
       "guides/warranty.html:99",
       "guides/care.html:74",
       "guides/care.html:99",
-      "cases/index.html:62",
-      "cases/index.html:88",
+      "cases/index.html:80",
+      "cases/index.html:106",
       "scripts/build-guides.mjs:454",
       "scripts/build-guides.mjs:479"
     ]
@@ -295,7 +296,7 @@
       "open-day/index.html:75",
       "open-day/index.html:100",
       "models/index.html:46",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:80",
       "gallery/index.html:105",
       "downloads/index.html:83",
@@ -318,8 +319,8 @@
       "guides/warranty.html:100",
       "guides/care.html:75",
       "guides/care.html:100",
-      "cases/index.html:63",
-      "cases/index.html:89",
+      "cases/index.html:81",
+      "cases/index.html:107",
       "scripts/build-guides.mjs:455",
       "scripts/build-guides.mjs:480"
     ]
@@ -332,7 +333,7 @@
       "open-day/index.html:76",
       "open-day/index.html:101",
       "models/index.html:47",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:81",
       "gallery/index.html:106",
       "downloads/index.html:84",
@@ -355,8 +356,8 @@
       "guides/warranty.html:101",
       "guides/care.html:76",
       "guides/care.html:101",
-      "cases/index.html:64",
-      "cases/index.html:90",
+      "cases/index.html:82",
+      "cases/index.html:108",
       "scripts/build-guides.mjs:456",
       "scripts/build-guides.mjs:481"
     ]
@@ -366,10 +367,11 @@
     "en": "Application cases",
     "sources": [
       "assets/site-data.js.nav.4.1",
+      "assets/account-portal.mjs.COPY.casesLabel",
       "open-day/index.html:77",
       "open-day/index.html:102",
       "models/index.html:48",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:82",
       "gallery/index.html:107",
       "downloads/index.html:85",
@@ -392,9 +394,9 @@
       "guides/warranty.html:102",
       "guides/care.html:77",
       "guides/care.html:102",
-      "cases/index.html:66",
-      "cases/index.html:92",
-      "cases/index.html:193",
+      "cases/index.html:84",
+      "cases/index.html:110",
+      "cases/index.html:218",
       "scripts/build-guides.mjs:457",
       "scripts/build-guides.mjs:482"
     ],
@@ -410,7 +412,7 @@
       "open-day/index.html:78",
       "open-day/index.html:103",
       "models/index.html:49",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:83",
       "gallery/index.html:108",
       "downloads/index.html:86",
@@ -434,8 +436,8 @@
       "guides/warranty.html:103",
       "guides/care.html:78",
       "guides/care.html:103",
-      "cases/index.html:67",
-      "cases/index.html:93",
+      "cases/index.html:85",
+      "cases/index.html:111",
       "scripts/build-guides.mjs:458",
       "scripts/build-guides.mjs:483"
     ]
@@ -448,7 +450,7 @@
       "open-day/index.html:79",
       "open-day/index.html:104",
       "models/index.html:50",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:84",
       "gallery/index.html:109",
       "downloads/index.html:87",
@@ -471,8 +473,8 @@
       "guides/warranty.html:104",
       "guides/care.html:79",
       "guides/care.html:104",
-      "cases/index.html:68",
-      "cases/index.html:94",
+      "cases/index.html:86",
+      "cases/index.html:112",
       "scripts/build-guides.mjs:459",
       "scripts/build-guides.mjs:484"
     ]
@@ -485,7 +487,7 @@
       "open-day/index.html:80",
       "open-day/index.html:105",
       "models/index.html:51",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:85",
       "gallery/index.html:110",
       "downloads/index.html:88",
@@ -508,8 +510,8 @@
       "guides/warranty.html:105",
       "guides/care.html:80",
       "guides/care.html:105",
-      "cases/index.html:69",
-      "cases/index.html:95",
+      "cases/index.html:87",
+      "cases/index.html:113",
       "scripts/build-guides.mjs:460",
       "scripts/build-guides.mjs:485"
     ]
@@ -762,7 +764,7 @@
     "en": "Single-model entry · Front-end pipeline node",
     "sources": [
       "assets/site-data.js.specs.tiers.0.tagline",
-      "index.html:515"
+      "index.html:519"
     ]
   },
   {
@@ -813,7 +815,7 @@
     "en": "Multi-model office suite · Desktop workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.1.tagline",
-      "index.html:522"
+      "index.html:526"
     ]
   },
   {
@@ -860,7 +862,7 @@
     "en": "Native FP4 acceleration · High-concurrency workhorse",
     "sources": [
       "assets/site-data.js.specs.tiers.2.tagline",
-      "index.html:529"
+      "index.html:533"
     ]
   },
   {
@@ -896,7 +898,7 @@
     "en": "Large-model & multimodal flagship",
     "sources": [
       "assets/site-data.js.specs.tiers.3.tagline",
-      "index.html:536"
+      "index.html:540"
     ]
   },
   {
@@ -1067,40 +1069,41 @@
     "en": "Close",
     "sources": [
       "assets/site-data.js.ui.closeMenu",
+      "assets/account-portal.mjs.COPY.close",
       "index.html:117",
-      "index.html:575",
+      "index.html:579",
       "open-day/index.html:95",
-      "open-day/index.html:209",
-      "models/index.html:244",
-      "models/index.html:281",
+      "open-day/index.html:213",
+      "models/index.html:248",
+      "models/index.html:285",
       "gallery/index.html:100",
-      "gallery/index.html:195",
+      "gallery/index.html:199",
       "downloads/index.html:103",
-      "downloads/index.html:525",
-      "downloads/index.html:567",
+      "downloads/index.html:456",
+      "downloads/index.html:498",
       "about/index.html:95",
-      "about/index.html:252",
+      "about/index.html:256",
       "guides/index.html:100",
-      "guides/index.html:303",
-      "guides/index.html:340",
+      "guides/index.html:307",
+      "guides/index.html:344",
       "guides/admin.html:98",
-      "guides/admin.html:1907",
+      "guides/admin.html:1911",
       "guides/root.html:98",
-      "guides/root.html:2585",
+      "guides/root.html:2589",
       "guides/network.html:98",
-      "guides/network.html:1147",
+      "guides/network.html:1151",
       "guides/security.html:98",
-      "guides/security.html:1691",
+      "guides/security.html:1695",
       "guides/api.html:99",
-      "guides/api.html:24625",
+      "guides/api.html:24629",
       "guides/warranty.html:95",
-      "guides/warranty.html:485",
+      "guides/warranty.html:489",
       "guides/care.html:95",
-      "guides/care.html:496",
-      "cases/index.html:84",
-      "cases/index.html:156",
-      "cases/index.html:193",
-      "cases/index.html:195",
+      "guides/care.html:500",
+      "cases/index.html:102",
+      "cases/index.html:181",
+      "cases/index.html:218",
+      "cases/index.html:220",
       "scripts/build-guides.mjs:475",
       "assets/i18n-ui.json"
     ]
@@ -2951,7 +2954,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:579"
+      "downloads/index.html:510"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -3005,45 +3008,55 @@
     "sources": [
       "cases/cases.js.COPY.signIn",
       "cases/cases.js.COPY.signInSubmit",
-      "assets/case-auth.js.PANEL.signIn"
+      "assets/dealer-downloads.js.ACCESS_COPY.signInNow",
+      "assets/account-portal.mjs.COPY.signInTitle",
+      "assets/account-portal.mjs.COPY.submit",
+      "assets/case-auth.js.PANEL.signIn",
+      "downloads/index.html:521"
     ],
     "zhVariants": [
-      "登录"
+      "登录",
+      "立即登录"
     ]
   },
   {
     "zh": "请使用 RMinte 分发的专属账号登录，即可体验已授权的交互演示并下载相关资料。",
     "en": "Sign in with your RMinte-issued account to explore authorised interactive demos and download related materials.",
     "sources": [
-      "cases/cases.js.COPY.loginLead"
+      "cases/cases.js.COPY.loginLead",
+      "assets/account-portal.mjs.COPY.signInLead"
     ]
   },
   {
     "zh": "用户名",
     "en": "Username",
     "sources": [
-      "cases/cases.js.COPY.username"
+      "cases/cases.js.COPY.username",
+      "assets/account-portal.mjs.COPY.username"
     ]
   },
   {
     "zh": "密码",
     "en": "Password",
     "sources": [
-      "cases/cases.js.COPY.password"
+      "cases/cases.js.COPY.password",
+      "assets/account-portal.mjs.COPY.password"
     ]
   },
   {
     "zh": "未能登录",
     "en": "COULD NOT SIGN IN",
     "sources": [
-      "cases/cases.js.COPY.loginFailed"
+      "cases/cases.js.COPY.loginFailed",
+      "assets/account-portal.mjs.COPY.loginFailed"
     ]
   },
   {
     "zh": "用户名或密码不正确",
     "en": "The username or password is incorrect",
     "sources": [
-      "cases/cases.js.COPY.badLogin"
+      "cases/cases.js.COPY.badLogin",
+      "assets/account-portal.mjs.COPY.badLogin"
     ]
   },
   {
@@ -3051,7 +3064,7 @@
     "en": "Become a software partner",
     "sources": [
       "cases/cases.js.COPY.partner",
-      "cases/index.html:112"
+      "cases/index.html:134"
     ]
   },
   {
@@ -3164,6 +3177,7 @@
     "en": "The account service is temporarily unavailable",
     "sources": [
       "cases/cases.js.COPY.serviceDown",
+      "assets/account-portal.mjs.COPY.serviceDown",
       "assets/case-auth.js.PANEL.unavailable"
     ]
   },
@@ -3266,19 +3280,18 @@
     ]
   },
   {
-    "zh": "请先登录，再下载经销商资料。",
-    "en": "Please sign in first to download dealer resources.",
+    "zh": "请先登录 RMinte 专属账号，再下载经销商资料。",
+    "en": "Please sign in with your RMinte account to download dealer resources.",
     "sources": [
-      "assets/dealer-downloads.js.COPY.login.message",
-      "downloads/index.html:580"
+      "assets/dealer-downloads.js.COPY.login.message"
     ]
   },
   {
-    "zh": "前往应用案例页，使用 RMinte 专属账号即可登录。",
-    "en": "Head to the Application Cases page and sign in with your RMinte account.",
+    "zh": "登录成功后将自动开始下载当前文件。",
+    "en": "Your download will start automatically once you sign in.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:586"
+      "downloads/index.html:517"
     ]
   },
   {
@@ -3339,6 +3352,104 @@
     ]
   },
   {
+    "zh": "需授权登录后下载",
+    "en": "Sign in required to download",
+    "sources": [
+      "assets/dealer-downloads.js.ACCESS_COPY.signedOut"
+    ]
+  },
+  {
+    "zh": "已授权下载",
+    "en": "Download authorised",
+    "sources": [
+      "assets/dealer-downloads.js.ACCESS_COPY.granted"
+    ]
+  },
+  {
+    "zh": "当前账号未开通下载权限",
+    "en": "Dealer downloads not enabled",
+    "sources": [
+      "assets/dealer-downloads.js.ACCESS_COPY.noPerm"
+    ]
+  },
+  {
+    "zh": "专属账号",
+    "en": "Account",
+    "sources": [
+      "assets/account-portal.mjs.COPY.eyebrow"
+    ]
+  },
+  {
+    "zh": "经销商资料",
+    "en": "Dealer resources",
+    "sources": [
+      "assets/account-portal.mjs.COPY.dealerLabel",
+      "downloads/index.html:138",
+      "downloads/index.html:394"
+    ]
+  },
+  {
+    "zh": "全部案例",
+    "en": "All cases",
+    "sources": [
+      "assets/account-portal.mjs.COPY.allCases",
+      "assets/case-auth.js.PANEL.all"
+    ]
+  },
+  {
+    "zh": "已授权 {n} 个案例",
+    "en": "{n} cases authorised",
+    "sources": [
+      "assets/account-portal.mjs.COPY.casesCount",
+      "assets/case-auth.js.PANEL.count"
+    ]
+  },
+  {
+    "zh": "请先修改初始密码",
+    "en": "Change initial password first",
+    "sources": [
+      "assets/account-portal.mjs.COPY.changePassword"
+    ]
+  },
+  {
+    "zh": "已授权",
+    "en": "Authorised",
+    "sources": [
+      "assets/account-portal.mjs.COPY.granted"
+    ]
+  },
+  {
+    "zh": "未开通",
+    "en": "Not authorised",
+    "sources": [
+      "assets/account-portal.mjs.COPY.notGranted"
+    ]
+  },
+  {
+    "zh": "管理后台",
+    "en": "Admin console",
+    "sources": [
+      "assets/account-portal.mjs.COPY.admin",
+      "assets/case-auth.js.PANEL.admin"
+    ]
+  },
+  {
+    "zh": "样机管理",
+    "en": "Demo unit management",
+    "sources": [
+      "assets/account-portal.mjs.COPY.sample",
+      "assets/case-auth.js.PANEL.sample"
+    ]
+  },
+  {
+    "zh": "退出登录",
+    "en": "Sign out",
+    "sources": [
+      "assets/account-portal.mjs.COPY.signOut",
+      "assets/case-auth.js.PANEL.signOut"
+    ]
+  },
+  {
     "zh": "授权访问",
     "en": "AUTHORISED ACCESS",
     "sources": [
@@ -3346,8 +3457,8 @@
     ]
   },
   {
-    "zh": "已有 RMinte 专属账号？登录后即可体验已授权演示并下载资料。",
-    "en": "Already have an RMinte account? Sign in to access authorised demos and downloads.",
+    "zh": "已有专属账号？",
+    "en": "Have an RMinte account?",
     "sources": [
       "assets/case-auth.js.PANEL.hint"
     ]
@@ -3360,45 +3471,10 @@
     ]
   },
   {
-    "zh": "全部案例",
-    "en": "All cases",
-    "sources": [
-      "assets/case-auth.js.PANEL.all"
-    ]
-  },
-  {
-    "zh": "已授权 {n} 个案例",
-    "en": "{n} cases authorised",
-    "sources": [
-      "assets/case-auth.js.PANEL.count"
-    ]
-  },
-  {
     "zh": "请先到管理后台修改初始密码",
     "en": "Change your initial password in the admin console first",
     "sources": [
       "assets/case-auth.js.PANEL.changePassword"
-    ]
-  },
-  {
-    "zh": "管理后台",
-    "en": "Admin console",
-    "sources": [
-      "assets/case-auth.js.PANEL.admin"
-    ]
-  },
-  {
-    "zh": "样机管理",
-    "en": "Demo unit management",
-    "sources": [
-      "assets/case-auth.js.PANEL.sample"
-    ]
-  },
-  {
-    "zh": "退出登录",
-    "en": "Sign out",
-    "sources": [
-      "assets/case-auth.js.PANEL.signOut"
     ]
   },
   {
@@ -3426,7 +3502,7 @@
       "index.html:97",
       "open-day/index.html:66",
       "about/index.html:66",
-      "cases/index.html:55"
+      "cases/index.html:73"
     ]
   },
   {
@@ -3447,7 +3523,7 @@
       "guides/api.html:72",
       "guides/warranty.html:68",
       "guides/care.html:68",
-      "cases/index.html:56",
+      "cases/index.html:74",
       "scripts/build-guides.mjs:448",
       "assets/i18n-ui.json"
     ]
@@ -3470,7 +3546,7 @@
       "guides/api.html:76",
       "guides/warranty.html:72",
       "guides/care.html:72",
-      "cases/index.html:60",
+      "cases/index.html:78",
       "scripts/build-guides.mjs:452",
       "assets/i18n-ui.json"
     ]
@@ -3493,7 +3569,7 @@
       "guides/api.html:88",
       "guides/warranty.html:84",
       "guides/care.html:84",
-      "cases/index.html:73",
+      "cases/index.html:91",
       "scripts/build-guides.mjs:464",
       "assets/i18n-ui.json"
     ]
@@ -3504,7 +3580,7 @@
     "sources": [
       "index.html:119",
       "open-day/index.html:97",
-      "models/index.html:281",
+      "models/index.html:285",
       "gallery/index.html:102",
       "downloads/index.html:105",
       "about/index.html:97",
@@ -3516,7 +3592,7 @@
       "guides/api.html:101",
       "guides/warranty.html:97",
       "guides/care.html:97",
-      "cases/index.html:86",
+      "cases/index.html:104",
       "scripts/build-guides.mjs:477",
       "assets/i18n-ui.json"
     ]
@@ -3641,35 +3717,35 @@
     "zh": "关闭规格窗口",
     "en": "Close specifications",
     "sources": [
-      "index.html:506"
+      "index.html:510"
     ]
   },
   {
     "zh": "关闭演示",
     "en": "Close demo",
     "sources": [
-      "index.html:554"
+      "index.html:558"
     ]
   },
   {
     "zh": "以下为 TianshanOS 界面演示，数据仅供展示，不代表真实设备状态。",
     "en": "This is a TianshanOS interface demo. All data is illustrative and does not represent a real device.",
     "sources": [
-      "index.html:557"
+      "index.html:561"
     ]
   },
   {
     "zh": "TianshanOS 界面预览",
     "en": "TianshanOS interface preview",
     "sources": [
-      "index.html:559"
+      "index.html:563"
     ]
   },
   {
     "zh": "请用电脑查看完整演示。",
     "en": "Please use a computer to view the full demo.",
     "sources": [
-      "index.html:561"
+      "index.html:565"
     ]
   },
   {
@@ -3706,7 +3782,7 @@
       "guides/api.html:73",
       "guides/warranty.html:69",
       "guides/care.html:69",
-      "cases/index.html:57",
+      "cases/index.html:75",
       "scripts/build-guides.mjs:449"
     ]
   },
@@ -4213,7 +4289,7 @@
     "zh": "导航菜单",
     "en": "Navigation menu",
     "sources": [
-      "models/index.html:281",
+      "models/index.html:285",
       "assets/i18n-ui.json"
     ]
   },
@@ -4323,7 +4399,7 @@
     "en": "Download center",
     "sources": [
       "downloads/index.html:120",
-      "downloads/index.html:565"
+      "downloads/index.html:496"
     ]
   },
   {
@@ -4345,7 +4421,7 @@
     "en": "Product documents",
     "sources": [
       "downloads/index.html:128",
-      "downloads/index.html:146"
+      "downloads/index.html:145"
     ]
   },
   {
@@ -4353,7 +4429,7 @@
     "en": "Product materials",
     "sources": [
       "downloads/index.html:132",
-      "downloads/index.html:225"
+      "downloads/index.html:205"
     ]
   },
   {
@@ -4361,341 +4437,159 @@
     "en": "Firmware & software",
     "sources": [
       "downloads/index.html:136",
-      "downloads/index.html:357"
+      "downloads/index.html:287"
     ]
   },
   {
-    "zh": "经销商资料",
-    "en": "Dealer resources",
+    "zh": "RM-01 硬件安全说明",
+    "en": "RM-01 Hardware Security",
     "sources": [
-      "downloads/index.html:138",
-      "downloads/index.html:470"
-    ]
-  },
-  {
-    "zh": "RM-01 硬件安全说明（中文）",
-    "en": "RM-01 Hardware Security (Chinese)",
-    "sources": [
-      "downloads/index.html:153"
-    ]
-  },
-  {
-    "zh": "硬件安全与配套管理能力 · 中文 · 11 页 · PDF · 350 KB · 2026-09-11",
-    "en": "Hardware security and supporting management functions · Chinese · 11 pages · PDF · 350 KB · 2026-09-11",
-    "sources": [
-      "downloads/index.html:154"
+      "downloads/index.html:152"
     ]
   },
   {
     "zh": "下载",
     "en": "Download",
     "sources": [
-      "downloads/index.html:157",
-      "downloads/index.html:168",
-      "downloads/index.html:179",
-      "downloads/index.html:190",
-      "downloads/index.html:201",
-      "downloads/index.html:212",
-      "downloads/index.html:216",
-      "downloads/index.html:217",
+      "downloads/index.html:155",
+      "downloads/index.html:165",
+      "downloads/index.html:175",
+      "downloads/index.html:185",
+      "downloads/index.html:195",
+      "downloads/index.html:215",
+      "downloads/index.html:226",
       "downloads/index.html:236",
-      "downloads/index.html:247",
-      "downloads/index.html:258",
-      "downloads/index.html:269",
-      "downloads/index.html:280",
-      "downloads/index.html:291",
-      "downloads/index.html:302",
-      "downloads/index.html:313",
-      "downloads/index.html:324",
-      "downloads/index.html:335",
-      "downloads/index.html:346",
-      "downloads/index.html:380",
-      "downloads/index.html:391",
-      "downloads/index.html:402",
-      "downloads/index.html:424",
-      "downloads/index.html:435",
-      "downloads/index.html:446",
-      "downloads/index.html:457"
-    ]
-  },
-  {
-    "zh": "RM-01 硬件安全说明（英文）",
-    "en": "RM-01 Hardware Security (English)",
-    "sources": [
-      "downloads/index.html:164"
-    ]
-  },
-  {
-    "zh": "硬件安全与配套管理能力 · 英文 · 13 页 · PDF · 93 KB · 2026-09-11",
-    "en": "Hardware security and supporting management functions · English · 13 pages · PDF · 93 KB · 2026-09-11",
-    "sources": [
-      "downloads/index.html:165"
+      "downloads/index.html:246",
+      "downloads/index.html:257",
+      "downloads/index.html:267",
+      "downloads/index.html:277",
+      "downloads/index.html:309",
+      "downloads/index.html:320",
+      "downloads/index.html:331",
+      "downloads/index.html:351",
+      "downloads/index.html:361",
+      "downloads/index.html:371",
+      "downloads/index.html:381"
     ]
   },
   {
     "zh": "TianshanOS admin 日常使用指南（中英双语）",
     "en": "TianshanOS admin User Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:175"
-    ]
-  },
-  {
-    "zh": "admin 用户日常操作指南 · 中英双语 · 31 页 · PDF · 624 KB · 2026-12-01",
-    "en": "Daily operations guide for admin users · Chinese and English · 31 pages · PDF · 624 KB · 2026-12-01",
-    "sources": [
-      "downloads/index.html:176"
+      "downloads/index.html:162"
     ]
   },
   {
     "zh": "TianshanOS root 运维指南（中英双语）",
     "en": "TianshanOS root Operations Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:186"
+      "downloads/index.html:172"
     ]
   },
   {
-    "zh": "root 用户运维操作指南 · 中英双语 · 67 页 · PDF · 816 KB · 2026-12-01",
-    "en": "Operations guide for root users · Chinese and English · 67 pages · PDF · 816 KB · 2026-12-01",
+    "zh": "TianshanOS 安全页面完整操作指南",
+    "en": "TianshanOS Complete Security Page Guide",
     "sources": [
-      "downloads/index.html:187"
+      "downloads/index.html:182"
     ]
   },
   {
-    "zh": "TianshanOS 安全页面完整操作指南（中文）",
-    "en": "TianshanOS Complete Security Page Guide (Chinese)",
+    "zh": "TianshanOS API 使用手册",
+    "en": "TianshanOS API User Guide",
     "sources": [
-      "downloads/index.html:197"
+      "downloads/index.html:192",
+      "guides/api.html:124"
     ]
   },
   {
-    "zh": "安全页面操作、验证与恢复指南 · 中文 · 16 页 · PDF · 520 KB · 2026-11-03",
-    "en": "Security Page operations, verification, and recovery · Chinese · 16 pages · PDF · 520 KB · 2026-11-03",
+    "zh": "RMinte 产品介绍（2026）",
+    "en": "RMinte Product Introduction (2026)",
     "sources": [
-      "downloads/index.html:198"
-    ]
-  },
-  {
-    "zh": "TianshanOS 安全页面完整操作指南（英文）",
-    "en": "TianshanOS Complete Security Page Guide (English)",
-    "sources": [
-      "downloads/index.html:208"
-    ]
-  },
-  {
-    "zh": "安全页面操作、验证与恢复指南 · 英文 · 19 页 · PDF · 242 KB · 2026-11-03",
-    "en": "Security Page operations, verification, and recovery · English · 19 pages · PDF · 242 KB · 2026-11-03",
-    "sources": [
-      "downloads/index.html:209"
-    ]
-  },
-  {
-    "zh": "TianshanOS API 使用手册（中文）",
-    "en": "TianshanOS API User Guide (Chinese)",
-    "sources": [
-      "downloads/index.html:216"
-    ]
-  },
-  {
-    "zh": "API 接入、任务示例与完整接口参考 · 中文 · 321 页 · PDF · 1772 KB · 2026-11-07",
-    "en": "API integration, task examples, and complete reference · Chinese · 321 pages · PDF · 1772 KB · 2026-11-07",
-    "sources": [
-      "downloads/index.html:216"
-    ]
-  },
-  {
-    "zh": "TianshanOS API 使用手册（英文）",
-    "en": "TianshanOS API User Guide (English)",
-    "sources": [
-      "downloads/index.html:217"
-    ]
-  },
-  {
-    "zh": "API 接入、任务示例与完整接口参考 · 英文 · 311 页 · PDF · 1242 KB · 2026-11-07",
-    "en": "API integration, task examples, and complete reference · English · 311 pages · PDF · 1242 KB · 2026-11-07",
-    "sources": [
-      "downloads/index.html:217"
-    ]
-  },
-  {
-    "zh": "泛灵人工智能-中文介绍-2026",
-    "en": "RMinte AI Introduction 2026 — Chinese",
-    "sources": [
-      "downloads/index.html:232"
-    ]
-  },
-  {
-    "zh": "2026 产品介绍 · 中文 · 24 页 · PDF · 23.3 MB",
-    "en": "2026 product introduction · Chinese · 24 pages · PDF · 23.3 MB",
-    "sources": [
-      "downloads/index.html:233"
-    ]
-  },
-  {
-    "zh": "泛灵人工智能-英文介绍-2026",
-    "en": "RMinte AI Introduction 2026 — English",
-    "sources": [
-      "downloads/index.html:243"
-    ]
-  },
-  {
-    "zh": "2026 产品介绍 · 英文 · 24 页 · PDF · 23.2 MB",
-    "en": "2026 product introduction · English · 24 pages · PDF · 23.2 MB",
-    "sources": [
-      "downloads/index.html:244"
-    ]
-  },
-  {
-    "zh": "泛灵人工智能-日文介绍-2026",
-    "en": "RMinte AI Introduction 2026 — Japanese",
-    "sources": [
-      "downloads/index.html:254"
-    ]
-  },
-  {
-    "zh": "2026 产品介绍 · 日文 · 24 页 · PDF · 23.3 MB",
-    "en": "2026 product introduction · Japanese · 24 pages · PDF · 23.3 MB",
-    "sources": [
-      "downloads/index.html:255"
-    ]
-  },
-  {
-    "zh": "泛灵人工智能-韩文介绍-2026",
-    "en": "RMinte AI Introduction 2026 — Korean",
-    "sources": [
-      "downloads/index.html:265"
-    ]
-  },
-  {
-    "zh": "2026 产品介绍 · 韩文 · 24 页 · PDF · 23.2 MB",
-    "en": "2026 product introduction · Korean · 24 pages · PDF · 23.2 MB",
-    "sources": [
-      "downloads/index.html:266"
-    ]
-  },
-  {
-    "zh": "泛灵人工智能-西班牙文介绍-2026",
-    "en": "RMinte AI Introduction 2026 — Spanish",
-    "sources": [
-      "downloads/index.html:276"
-    ]
-  },
-  {
-    "zh": "2026 产品介绍 · 西班牙文 · 24 页 · PDF · 23.2 MB",
-    "en": "2026 product introduction · Spanish · 24 pages · PDF · 23.2 MB",
-    "sources": [
-      "downloads/index.html:277"
+      "downloads/index.html:212"
     ]
   },
   {
     "zh": "RMinte Logo 与字标",
     "en": "RMinte logo & wordmark",
     "sources": [
-      "downloads/index.html:287"
+      "downloads/index.html:222"
     ]
   },
   {
-    "zh": "经销商印刷用 · Illustrator 可编辑文件 · 75 KB",
-    "en": "For dealer printing · Editable Illustrator file · 75 KB",
+    "zh": "经销商印刷用",
+    "en": "For dealer printing",
     "sources": [
-      "downloads/index.html:288"
+      "downloads/index.html:223"
     ]
   },
   {
     "zh": "RM-01 产品结构爆炸图",
     "en": "RM-01 product exploded view",
     "sources": [
-      "downloads/index.html:298"
-    ]
-  },
-  {
-    "zh": "新一代生产级 AI 交付基座 · 4724 × 4606 · JPG · 21.7 MB",
-    "en": "Next-generation production AI delivery platform · 4724 × 4606 · JPG · 21.7 MB",
-    "sources": [
-      "downloads/index.html:299"
+      "downloads/index.html:233"
     ]
   },
   {
     "zh": "RM-01 场景示例片",
     "en": "RM-01 scenario demo film",
     "sources": [
-      "downloads/index.html:309"
-    ]
-  },
-  {
-    "zh": "产品宣传视频 · QuickTime MOV · 40.8 MB",
-    "en": "Product campaign film · QuickTime MOV · 40.8 MB",
-    "sources": [
-      "downloads/index.html:310"
+      "downloads/index.html:243"
     ]
   },
   {
     "zh": "RM-01 宣传片",
     "en": "RM-01 promotional film",
     "sources": [
-      "downloads/index.html:320"
+      "downloads/index.html:253"
     ]
   },
   {
-    "zh": "视频平台高清版本 · QuickTime MOV · 48.9 MB",
-    "en": "HD edition for video platforms · QuickTime MOV · 48.9 MB",
+    "zh": "视频平台高清版",
+    "en": "HD edition for video platforms",
     "sources": [
-      "downloads/index.html:321"
+      "downloads/index.html:254"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 A",
     "en": "RM-01 teardown film · Version A",
     "sources": [
-      "downloads/index.html:331"
-    ]
-  },
-  {
-    "zh": "产品主题视频 · MP4 · 260.3 MB",
-    "en": "Product feature film · MP4 · 260.3 MB",
-    "sources": [
-      "downloads/index.html:332"
+      "downloads/index.html:264"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 B",
     "en": "RM-01 teardown film · Version B",
     "sources": [
-      "downloads/index.html:342"
-    ]
-  },
-  {
-    "zh": "云栖大会现场宣传视频 · MP4 · 63.3 MB",
-    "en": "Yunqi Conference campaign film · MP4 · 63.3 MB",
-    "sources": [
-      "downloads/index.html:343"
+      "downloads/index.html:274"
     ]
   },
   {
     "zh": "TianshanOS 固件与软件",
     "en": "TianshanOS firmware and software",
     "sources": [
-      "downloads/index.html:364"
+      "downloads/index.html:293"
     ]
   },
   {
     "zh": "刷写固件须同时准备 TianShanOS.bin 与 www.bin 两个镜像文件。",
     "en": "Both TianShanOS.bin and www.bin image files are required when flashing firmware.",
     "sources": [
-      "downloads/index.html:365"
+      "downloads/index.html:294"
     ]
   },
   {
     "zh": "联网设备推荐：",
     "en": "For networked devices:",
     "sources": [
-      "downloads/index.html:366"
+      "downloads/index.html:295"
     ]
   },
   {
     "zh": "TianshanOS OTA 更新服务",
     "en": "TianshanOS OTA update service",
     "sources": [
-      "downloads/index.html:366",
+      "downloads/index.html:295",
       "guides/index.html:233"
     ]
   },
@@ -4703,106 +4597,71 @@
     "zh": "查看发布说明",
     "en": "Release notes",
     "sources": [
-      "downloads/index.html:369",
-      "downloads/index.html:413"
+      "downloads/index.html:298",
+      "downloads/index.html:341"
     ]
   },
   {
-    "zh": "TianshanOS 主固件镜像 · 刷机必需",
-    "en": "TianshanOS main firmware image · Required for flashing",
+    "zh": "主固件镜像 · 刷机必需",
+    "en": "Main firmware image · Required for flashing",
     "sources": [
-      "downloads/index.html:377"
+      "downloads/index.html:306"
     ]
   },
   {
-    "zh": "TianshanOS WebUI 文件系统镜像 · 刷机必需",
-    "en": "TianshanOS WebUI filesystem image · Required for flashing",
+    "zh": "WebUI 文件系统镜像 · 刷机必需",
+    "en": "WebUI filesystem image · Required for flashing",
     "sources": [
-      "downloads/index.html:388"
+      "downloads/index.html:317"
     ]
   },
   {
-    "zh": "RM-01 联网工具 · v1.1.5 · 请按你的操作系统与使用习惯选择对应版本。",
-    "en": "RM-01 network connectivity tool · v1.1.5 · Choose the build that matches your operating system and workflow.",
+    "zh": "Apple 芯片桌面端",
+    "en": "Apple silicon desktop app",
     "sources": [
-      "downloads/index.html:410"
+      "downloads/index.html:328"
     ]
   },
   {
-    "zh": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
-    "en": "Linux x86_64 · AppImage · v1.1.5 · 47.1 MB",
+    "zh": "RM-01 联网工具 · 请按操作系统选择对应版本。",
+    "en": "RM-01 network connectivity tool · Choose the build for your operating system.",
     "sources": [
-      "downloads/index.html:421"
-    ]
-  },
-  {
-    "zh": "macOS 应用包 · ZIP 压缩包 · v1.1.5 · 3.9 MB",
-    "en": "macOS app bundle · ZIP archive · v1.1.5 · 3.9 MB",
-    "sources": [
-      "downloads/index.html:432"
-    ]
-  },
-  {
-    "zh": "macOS Apple 芯片命令行工具 · arm64 · v1.1.5 · 7.3 MB",
-    "en": "macOS command-line tool for Apple silicon · arm64 · v1.1.5 · 7.3 MB",
-    "sources": [
-      "downloads/index.html:443"
-    ]
-  },
-  {
-    "zh": "Windows 压缩包 · ZIP · v1.1.5 · 69.7 MB",
-    "en": "Windows package · ZIP archive · v1.1.5 · 69.7 MB",
-    "sources": [
-      "downloads/index.html:454"
+      "downloads/index.html:338"
     ]
   },
   {
     "zh": "发布原则",
     "en": "RELEASE POLICY",
     "sources": [
-      "downloads/index.html:463"
+      "downloads/index.html:387"
     ]
   },
   {
     "zh": "所有固件与软件均在通过数字签名、适配验证及完整性校验后方可发布，请对照发布说明选择与设备匹配的版本。",
     "en": "Every firmware and software release opens for download only after digital signing, compatibility validation, and integrity verification. Check the release notes to choose the version that matches your device.",
     "sources": [
-      "downloads/index.html:464"
+      "downloads/index.html:388"
     ]
   },
   {
-    "zh": "需在案例页登录后下载",
-    "en": "Sign in on the cases page to download",
+    "zh": "请先登录，再下载经销商资料。",
+    "en": "Please sign in first to download dealer resources.",
     "sources": [
-      "downloads/index.html:476"
-    ]
-  },
-  {
-    "zh": "面向经销商的产品与技术资料。",
-    "en": "Product and technical materials for dealers.",
-    "sources": [
-      "downloads/index.html:479"
+      "downloads/index.html:511"
     ]
   },
   {
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:582"
+      "downloads/index.html:513"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:588"
-    ]
-  },
-  {
-    "zh": "前往案例登录",
-    "en": "Go to sign in",
-    "sources": [
-      "downloads/index.html:590"
+      "downloads/index.html:519"
     ]
   },
   {
@@ -5206,35 +5065,35 @@
     "zh": "复制给你的 Agent",
     "en": "Copy this to your agent",
     "sources": [
-      "guides/index.html:341"
+      "guides/index.html:345"
     ]
   },
   {
     "zh": "复制下方指令发给你的 Agent，几秒即可完成官方资料接入。",
     "en": "Copy the prompt below and send it to your agent to connect official documentation in seconds.",
     "sources": [
-      "guides/index.html:342"
+      "guides/index.html:346"
     ]
   },
   {
     "zh": "接入指令",
     "en": "Setup instructions",
     "sources": [
-      "guides/index.html:343"
+      "guides/index.html:347"
     ]
   },
   {
     "zh": "复制指令",
     "en": "Copy instructions",
     "sources": [
-      "guides/index.html:395"
+      "guides/index.html:399"
     ]
   },
   {
     "zh": "连接后即可查询 RM-01 官方资料。",
     "en": "Connect to search the official RM-01 sources.",
     "sources": [
-      "guides/index.html:397"
+      "guides/index.html:401"
     ]
   },
   {
@@ -5471,13 +5330,6 @@
       "guides/api.html:17",
       "guides/api.html:25",
       "guides/api.html:125"
-    ]
-  },
-  {
-    "zh": "TianshanOS API 使用手册",
-    "en": "TianshanOS API User Guide",
-    "sources": [
-      "guides/api.html:124"
     ]
   },
   {
@@ -5954,45 +5806,70 @@
     ]
   },
   {
+    "zh": "应用案例 | RM-01 本地 AI 行业落地场景 | RMinte",
+    "en": "Application Cases | RM-01 Local AI Industry Deployments | RMinte",
+    "sources": [
+      "cases/index.html:13",
+      "cases/index.html:17",
+      "cases/index.html:25"
+    ]
+  },
+  {
+    "zh": "浏览 RM-01 在交通服务、企业运营、公共事务、文档与知识及工业研发等真实业务现场的本地 AI 应用案例、方案资料与交互演示。",
+    "en": "Explore RM-01 local AI deployments across transport, enterprise operations, public affairs, documents and knowledge, and industrial R&D with materials and interactive demos.",
+    "sources": [
+      "cases/index.html:14",
+      "cases/index.html:18",
+      "cases/index.html:26"
+    ]
+  },
+  {
     "zh": "应用案例",
     "en": "APPLICATION CASES",
     "sources": [
-      "cases/index.html:103"
+      "cases/index.html:121"
     ]
   },
   {
     "zh": "让 AI 走进",
     "en": "Bringing AI into",
     "sources": [
-      "cases/index.html:104"
+      "cases/index.html:122"
     ]
   },
   {
     "zh": "具体的工作",
     "en": "real work",
     "sources": [
-      "cases/index.html:104"
+      "cases/index.html:122"
     ]
   },
   {
     "zh": "从日常办公到工业研发，看本地 AI 如何在真实业务现场跑起来。挑选贴近你业务的行业场景，查看方案资料与交互演示。",
     "en": "From everyday office operations to industrial R&D, see how local AI runs on real business sites. Pick the scenarios closest to your field to explore materials and interactive demos.",
     "sources": [
-      "cases/index.html:105"
+      "cases/index.html:123"
+    ]
+  },
+  {
+    "zh": "行业场景分类",
+    "en": "Industry categories",
+    "sources": [
+      "cases/index.html:126"
     ]
   },
   {
     "zh": "让你的应用，被更多人看见",
     "en": "Let more people see your application",
     "sources": [
-      "cases/index.html:110"
+      "cases/index.html:130"
     ]
   },
   {
     "zh": "携手 RM-01，将你的软件能力封装为即插即用的本地 AI 交付方案。",
     "en": "Partner with RM-01 to package your software into ready-to-deploy local AI solutions.",
     "sources": [
-      "cases/index.html:111"
+      "cases/index.html:131"
     ]
   },
   {
@@ -6257,6 +6134,20 @@
   {
     "zh": "Agent 推进任务",
     "en": "Agent execution",
+    "sources": [
+      "assets/i18n-ui.json"
+    ]
+  },
+  {
+    "zh": "专属账号（已登录）",
+    "en": "Account (signed in)",
+    "sources": [
+      "assets/i18n-ui.json"
+    ]
+  },
+  {
+    "zh": "文档语言版本",
+    "en": "Document language",
     "sources": [
       "assets/i18n-ui.json"
     ]

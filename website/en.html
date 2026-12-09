@@ -20,7 +20,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'open-day-20261208' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'account-portal-20261209' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -58,16 +58,16 @@
     })();
   </script>
   <script src="assets/motion.js?v=stage2-2" defer=""></script>
-  <script src="assets/input-mode.js?v=input-2" defer=""></script>
-  <link rel="stylesheet" href="assets/brand.css?v=nav-material-1">
-  <link rel="stylesheet" href="assets/styles.css?v=mobile-rhythm-20261209">
+  <script src="assets/input-mode.js?v=focus-20261209" defer=""></script>
+  <link rel="stylesheet" href="assets/brand.css?v=focus-20261209">
+  <link rel="stylesheet" href="assets/styles.css?v=focus-20261209">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
   <script src="assets/site-data.js?v=open-day-20261208" defer=""></script>
   <script src="assets/home-architecture.js?v=matte-etch-20261207" defer=""></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer=""></script>
   <script src="assets/main.js?v=led-white-glow-20261209" defer=""></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
-  <script src="assets/footer.js?v=footer-legal-20261208" defer=""></script>
+  <script src="assets/footer.js?v=account-portal-1" defer=""></script>
   <script src="assets/nav-glide.js?v=glide-1" defer=""></script>
   <script src="assets/tti-chart.js?v=tti-4" defer=""></script>
   <script src="assets/figure-sweep.js?v=sweep-1" defer=""></script>
@@ -462,6 +462,10 @@ A standard for every detail.</h2>
       <button class="footer-contact" type="button" aria-expanded="false" aria-controls="contactPopover" data-contact-toggle="">
         <span data-footer-text="contactButton">Contact</span>
         <svg class="footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+      </button>
+      <button class="footer-account footer-icon-link" type="button" aria-label="授权登录" aria-expanded="false" data-account-toggle="">
+        <svg class="footer-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.25" r="3.75"></circle><path d="M5 19.75c0-3.45 3.13-5.75 7-5.75s7 2.3 7 5.75"></path></svg>
+        <span class="footer-account-dot" aria-hidden="true"></span>
       </button>
       <span class="footer-divider" aria-hidden="true"></span>
       <a class="footer-github footer-icon-link" href="https://github.com/RMinte" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

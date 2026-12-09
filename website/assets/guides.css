@@ -223,7 +223,7 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 .support-lead { margin: 16px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.65; }
 .support-search-form { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px; border-radius: var(--radius-button); background: var(--panel); border: 1px solid rgba(255, 255, 255, .06); transition: background var(--dur-hover) var(--ease-settle), border-color var(--dur-hover) var(--ease-settle); }
 .support-search-form:hover { border-color: var(--line-2); }
-.support-search-form:focus-within { background: var(--panel-strong); border-color: rgba(168, 184, 240, .55); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.support-search-form:focus-within { background: var(--panel-strong); border-color: var(--line-3); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .support-search-field { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; cursor: text; }
 .support-search-field input { width: 100%; border: 0; outline: 0; padding: 0; color: var(--text-1); background: transparent; font: 400 14px / 1.5 var(--font-ui); }
 .support-search-field input::placeholder { color: var(--text-3); opacity: 1; }

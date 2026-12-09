@@ -2065,15 +2065,16 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-/* Standard site footer: unboxed actions (Contact | GitHub | X), keeping .guide-github-link intact.
+/* Standard site footer: unboxed actions (Contact | Account GitHub X), keeping .guide-github-link intact.
    Optical offsets keep the full 44px tap targets while aligning visible ink/icon baselines and right edge. */
 .footer--standard .footer-actions {
-  gap: 6px;
+  gap: 2px;
   margin-bottom: -13.5px;
   margin-inline-end: -14px;
 }
 
 .footer--standard .footer-contact,
+.footer--standard .footer-account,
 .footer--standard .footer-github,
 .footer--standard .footer-x {
   display: inline-flex;
@@ -2118,8 +2119,39 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 .footer--standard .footer-icon-link {
+  position: relative;
   min-width: 44px;
   padding: 0 10px;
+}
+
+.footer--standard .footer-account svg.footer-account-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+}
+
+.footer--standard .footer-account-dot {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--sapphire-300);
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-settle), transform var(--dur-hover) var(--ease-settle);
+}
+
+.footer--standard .footer-account[data-signed-in="true"] {
+  color: var(--text-1);
+}
+
+.footer--standard .footer-account[data-signed-in="true"] .footer-account-dot {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .footer--standard .footer-github svg.github {
@@ -2139,6 +2171,9 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 .footer--standard .footer-contact:hover,
 .footer--standard .footer-contact:focus-visible,
 .footer--standard .footer-contact[aria-expanded="true"],
+.footer--standard .footer-account:hover,
+.footer--standard .footer-account:focus-visible,
+.footer--standard .footer-account[aria-expanded="true"],
 .footer--standard .footer-github:hover,
 .footer--standard .footer-github:focus-visible,
 .footer--standard .footer-x:hover,
@@ -2171,6 +2206,8 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 
 @media (prefers-reduced-motion: reduce) {
   .footer--standard .footer-contact,
+  .footer--standard .footer-account,
+  .footer--standard .footer-account-dot,
   .footer--standard .footer-github,
   .footer--standard .footer-x,
   .footer--standard .footer-contact-arrow {
@@ -3553,9 +3590,17 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   mask-composite: intersect;
 }
 
-/* No focus ring on links and buttons while the last input was a pointer (assets/input-mode.js sets data-input="pointer"; any key clears it).
+/* Programmatic skip/heading focus targets never paint a page-wide outline. */
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible,
+h2[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* No focus ring on interactive controls while the last input was a pointer (assets/input-mode.js sets data-input="pointer"; navigation keys clear it).
    Safari does not focus a clicked button, so a dialog that moves focus to its close button by script otherwise gets a ring round the round
    close button that stays until the next click elsewhere. Text fields keep theirs. */
-html[data-input="pointer"] :is(a, button, summary, [role="button"], .specs-body):focus-visible {
+html[data-input="pointer"] :is(a, button, summary, [role="button"], [role="tab"], .specs-body, .guide-table-wrap, .guide-code pre):focus-visible {
   outline: none;
 }

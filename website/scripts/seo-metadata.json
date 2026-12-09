@@ -169,5 +169,17 @@
       "zh": "RMinte 成都实验室总部技术开放日：免报名如期到场，现场体验 RM-01 真机，围绕大模型与 AI 应用本地部署、FDE 及真实业务场景自由交流。",
       "en": "RMinte Open Day at Chengdu Lab HQ: no registration required. Drop in to test RM-01 in person and discuss local model and AI app deployment, FDE, and real-world delivery."
     }
+  },
+  "cases": {
+    "file": "cases/index.html",
+    "path": "/cases/",
+    "title": {
+      "zh": "应用案例 | RM-01 本地 AI 行业落地场景 | RMinte",
+      "en": "Application Cases | RM-01 Local AI Industry Deployments | RMinte"
+    },
+    "description": {
+      "zh": "浏览 RM-01 在交通服务、企业运营、公共事务、文档与知识及工业研发等真实业务现场的本地 AI 应用案例、方案资料与交互演示。",
+      "en": "Explore RM-01 local AI deployments across transport, enterprise operations, public affairs, documents and knowledge, and industrial R&D with materials and interactive demos."
+    }
   }
 }

@@ -104,8 +104,8 @@
   --fs-h3: 24px;         /* headings inside content */
   --fs-h1: clamp(40px, 4.4vw, 64px); /* page title */
 
-  /* Keyboard focus ring: sapphire, 2px */
-  --focus-ring: var(--sapphire-300);
+  /* Keyboard focus ring: restrained silver-white, 2px (consistent across all pages) */
+  --focus-ring: rgba(242, 244, 246, 0.72);
 
   /* Figures: Geist Pixel from 28px up, Geist Mono below (the faces are declared below).
      Chinese, Japanese and Korean text set in these stacks must keep the page's own CJK face, so it follows the figures
@@ -180,7 +180,9 @@
 .brand-page * {box-sizing:border-box}
 .brand-page a {color:inherit; text-decoration:none}
 :where(.brand-page) button, :where(.brand-page) input, :where(.brand-page) select {font:inherit}
-.brand-page :focus-visible {outline:2px solid var(--focus-ring); outline-offset:4px}
+.brand-page :is(a, button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {outline:2px solid var(--focus-ring); outline-offset:4px}
+main[tabindex="-1"]:focus, main[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible {outline:none}
+html[data-input="pointer"] .brand-page :is(a, button, summary, [role="button"], [role="tab"]):focus-visible {outline:none}
 .brand-page button {cursor:pointer}
 .brand-page button:disabled {opacity:.4; cursor:not-allowed}
 
