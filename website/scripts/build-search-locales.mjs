@@ -75,6 +75,8 @@ function localize(document, page) {
           tree.insertText(link, label.en);
           tree.appendChild(node, link);
         }
+      } else if (attr(node, 'data-guide-placeholder') !== undefined && translation !== undefined) {
+        setAttr(node, 'placeholder', translation);
       } else if (translation !== undefined && !['meta', 'script', 'title'].includes(node.tagName)) {
         setText(node, translation);
       }

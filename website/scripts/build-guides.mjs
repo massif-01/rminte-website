@@ -513,9 +513,9 @@ function pageTemplate(config, rendered) {
   <link rel="preload" href="../assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
-  <link rel="stylesheet" href="../assets/brand.css?v=focus-20261209">
-  <link rel="stylesheet" href="../assets/styles.css?v=focus-20261209">
-  <link rel="stylesheet" href="../assets/guides.css?v=focus-20261209">
+  <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
+  <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
+  <link rel="stylesheet" href="../assets/guides.css?v=clean-20261210">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
@@ -560,7 +560,6 @@ ${siteNavigationTemplate()}
         <span class="guide-breadcrumb-sep" aria-hidden="true" data-guide-crumb-sep hidden>/</span>
         <span class="guide-breadcrumb-chapter" data-guide-crumb-chapter hidden></span>
       </div>
-      <p class="eyebrow" data-guide-text data-zh="${escapeHtml(config.label.zh)}" data-en="${escapeHtml(config.label.en)}">${escapeHtml(config.label.zh)}</p>
       <h1 data-guide-text data-zh="${escapeHtml(config.title.zh)}" data-en="${escapeHtml(config.title.en)}">${escapeHtml(config.title.zh)}</h1>
       <p class="guide-doc-lead" data-guide-text data-zh="${escapeHtml(config.description.zh)}" data-en="${escapeHtml(config.description.en)}">${escapeHtml(config.description.zh)}</p>
       <div class="guide-doc-meta">
