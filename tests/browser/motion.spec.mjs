@@ -4,7 +4,7 @@ import {run,setup,afterURL} from './helpers.mjs';
 
 test.use({video:'retain-on-failure'});
 
-if(run.scope.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
+if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
   test.describe(`home motion ${language} ${width}px`,()=>{
     test.use({viewport:{width,height:900},reducedMotion:'no-preference',hasTouch:width===390});
     test('the product deep link clears the fixed header',async({page})=>{

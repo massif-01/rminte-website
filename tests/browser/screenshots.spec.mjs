@@ -5,7 +5,7 @@ test.use({video:'off',trace:{mode:'retain-on-failure',snapshots:false,screenshot
 
 const phases=run.evidence?[['before',beforeURL],['after',afterURL]]:[['after',afterURL]];
 
-for(const descriptor of run.scope.pages)for(const language of languages(descriptor))for(const width of run.scope.widths)for(const [phase,base] of phases) {
+if(run.scope.suites.layout)for(const descriptor of run.scope.pages)for(const language of languages(descriptor))for(const width of run.scope.widths)for(const [phase,base] of phases) {
   test.describe(`${descriptor.id} ${language} ${width}px ${phase}`,()=>{
     test.use({viewport:{width,height:900},hasTouch:width<=768,locale:language==='zh'?'zh-CN':language});
     test(run.evidence?'captures compressed visual evidence with layout and route checks':'route, language, console and layout stay clean',async({page})=>{

@@ -1,11 +1,10 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {run,active,afterURL,layout,setup} from './helpers.mjs';
+import {run,afterURL,layout,setup} from './helpers.mjs';
 
-// This spec exercises admin delegation, case grants, and dealer-download grant/download/revoke flows;
-// run it whenever admin or downloads (including dealer-downloads.js / account-portal.mjs) is in scope.
-if(active('admin')||active('downloads'))for(const width of [1440,768,390,320]){
+// Bound explicitly to the declarative suite contract in scripts/ci/scope.mjs.
+if(run.scope.suites.accountPermissions)for(const width of [1440,768,390,320]){
  test.describe(`account permissions ${width}px`,()=>{
   test.use({viewport:{width,height:900}});
   test('owner delegation, forced password change, cross-admin user access and case grants',async({page,browser},testInfo)=>{
@@ -51,7 +50,7 @@ if(active('admin')||active('downloads'))for(const width of [1440,768,390,320]){
  });
 }
 
-if(run.scope.pages.some(p=>p.id==='admin'))test.describe('account editor lifecycle regressions',()=>{
+if(run.scope.suites.accountLifecycle)test.describe('account editor lifecycle regressions',()=>{
  async function ownerLogin(page){
   const password=readFileSync(join(process.env.RMINTE_AFTER_FIXTURE,'services/case-access/.local/admin-login.txt'),'utf8').match(/密码：(.*)/)[1];
   await page.goto(afterURL+'/admin/');await page.getByLabel('用户名',{exact:true}).fill('admin');await page.getByLabel('密码',{exact:true}).fill(password);await page.getByRole('button',{name:'登录',exact:true}).click();await expect(page.locator('#users-panel')).toBeVisible();return password;

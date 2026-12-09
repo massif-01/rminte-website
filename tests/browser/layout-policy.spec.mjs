@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {run,layout,screenshotRegion,verifyRegion} from './helpers.mjs';
 
-if(run.scope.infrastructure) {
+if(run.scope.suites.selfTest) {
   test('a hidden ancestor cannot conceal clipped text or gallery photography',async({page})=>{
     await page.setContent('<main><div style="width:90px;height:22px;overflow:hidden"><h1 style="width:320px;margin:0">Clipped product heading</h1></div></main>');
     await expect(layout(page)).rejects.toThrow(/text clipped/);

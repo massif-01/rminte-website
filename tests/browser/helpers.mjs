@@ -157,7 +157,7 @@ export async function screenshotRegion(page,region,file) {
     if(canvas.height<=MAX_FULL_CAPTURE_HEIGHT) {
       const raw=await page.screenshot({fullPage:true,scale:'css',animations:'allow',caret:'initial'});
       const meta=await sharp(raw).webp(WEBP_OPTIONS).toFile(file);
-      return {canvas,viewport,sampled:false,images:[{path:file,y:0,width:meta.width,height:meta.height}]};
+      return {canvas:{width:meta.width,height:meta.height},viewport,sampled:false,images:[{path:file,y:0,width:meta.width,height:meta.height}]};
     }
     // Ultra-tall documents (e.g. 400,000px mobile API guide): keep the real viewport untouched so vh/sticky layout never shifts,
     // and capture top / middle / bottom viewport samples as compact WebP instead of stretching the viewport or tiling dozens of PNGs.

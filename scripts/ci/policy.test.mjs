@@ -91,23 +91,24 @@ test('real divergent history classifies only the PR change, including renames an
 
 test('production Markdown, shared dependencies and new production files cannot use the documentation exemption',()=>{
   assert.equal(classify([{status:'M',paths:['website/guides/content/admin.md']}]).guides,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).pages.length,15);
-  assert.equal(classify([{status:'M',paths:['website/assets/brand.css']}]).homeMotion,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).homeMotion,true);
-  assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).homeMotion,false);
-  assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).homeMotion,true);
+  const brand=classify([{status:'M',paths:['website/assets/brand.css']}]);
+  assert.equal(brand.pages.length,15);assert.equal(brand.suites.homeMotion,true);assert.equal(brand.suites.layout,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).suites.homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).suites.homeMotion,false);
+  assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).suites.homeMotion,true);
   const caseDemoJs=classify([{status:'M',paths:['website/assets/case-demo.js']}]);
-  assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);
-  assert.equal(classify([{status:'M',paths:['DESIGN.md']}]).pages.length,0);
+  assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);assert.equal(caseDemoJs.suites.caseDemo,true);assert.equal(caseDemoJs.suites.accountLifecycle,true);
+  const designDoc=classify([{status:'M',paths:['DESIGN.md']}]);
+  assert.equal(designDoc.pages.length,0);assert.equal(designDoc.suites.layout,false);assert.equal(designDoc.suites.operations,false);
   assert.equal(classify([{status:'M',paths:['website/DESIGN.md']}]).pages.length,0);
   const seoOnly=classify([{status:'M',paths:['website/sitemap.xml']}]);
   assert.equal(seoOnly.seo,true);assert.equal(seoOnly.navigationAll,true);assert.equal(seoOnly.pages.length,0);
   const englishMirror=classify([{status:'M',paths:['website/en.html']}]).pages.find(page=>page.file==='website/en.html');
   assert.deepEqual(englishMirror.languages,['en']);
   const dealerJs=classify([{status:'M',paths:['website/assets/dealer-downloads.js']}]);
-  assert.deepEqual(dealerJs.pages.map(p=>p.id),['downloads']);assert.equal(dealerJs.caseService,true);
+  assert.deepEqual(dealerJs.pages.map(p=>p.id),['downloads']);assert.equal(dealerJs.caseService,true);assert.equal(dealerJs.suites.accountPermissions,true);assert.equal(dealerJs.suites.accountLifecycle,false);
   const portalJs=classify([{status:'M',paths:['website/assets/account-portal.mjs']}]);
-  assert.deepEqual(portalJs.pages.map(p=>p.id),['home','cases','downloads']);assert.equal(portalJs.caseService,true);
+  assert.deepEqual(portalJs.pages.map(p=>p.id),['home','cases','downloads']);assert.equal(portalJs.caseService,true);assert.equal(portalJs.suites.accountPermissions,true);assert.equal(portalJs.suites.caseDemo,true);
   const sample=classify([{status:'M',paths:['services/sample-loan/commands.mjs']}]);
   assert.equal(sample.sampleLoan,true);assert.ok(sample.pages.some(p=>p.id==='sample-admin'));
   const openDayPage=classify([{status:'M',paths:['website/open-day/open-day.js']}]);

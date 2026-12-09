@@ -160,7 +160,19 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
   scope.pages=[...catalog,...routes.values()].filter(page=>ids.has(page.id)).map(page=>({...page}));
   for(const page of scope.pages)for(const language of page.languages||[])languages.add(language);
   scope.languages=[...languages];
-  scope.reason=scope.pages.length ? 'Browser checks follow the changed production dependencies.' : 'No affected website UI; screenshots are not applicable.';
+  // Explicit declarative browser suite contract: specs bind to these booleans instead of inferring from page IDs.
+  scope.suites={
+    layout:scope.pages.length>0,
+    operations:scope.pages.length>0,
+    homeMotion:scope.homeMotion,
+    caseDemo:scope.pages.some(page=>page.id==='cases'),
+    accountPermissions:scope.pages.some(page=>['admin','downloads'].includes(page.id)),
+    accountLifecycle:scope.pages.some(page=>page.id==='admin'),
+    sampleLoan:scope.sampleLoan,
+    tianshanosDemo:scope.infrastructure||scope.files.some(file=>file.startsWith('website/tianshanos-demo/')),
+    selfTest:scope.infrastructure
+  };
+  scope.reason=scope.pages.length ? 'Browser checks follow the changed production dependencies.' : 'No affected website UI; browser checks are not applicable.';
   return scope;
 }
 
@@ -195,7 +207,8 @@ export function context(root,{base,head,all=false}={}) {
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
-  const run=context(process.cwd());
-  console.log(JSON.stringify({pages:run.scope.pages.map(p=>p.path),languages:run.scope.languages,widths:run.scope.widths,reason:run.scope.reason}));
+  const option=name=>process.argv.find(value=>value.startsWith(`--${name}=`))?.slice(name.length+3);
+  const run=context(process.cwd(),{base:option('base'),head:option('head'),all:process.argv.includes('--all')});
+  console.log(JSON.stringify({pages:run.scope.pages.map(p=>p.path),languages:run.scope.languages,widths:run.scope.widths,suites:run.scope.suites,reason:run.scope.reason}));
   if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,`browser=${run.scope.pages.length>0||run.scope.ota}\n`,{flag:'a'});
 }

@@ -3,7 +3,7 @@ import {promisify} from 'node:util';
 import {mkdirSync,writeFileSync,readFileSync,rmSync,mkdtempSync,openSync,closeSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {context,checkDescription} from './scope.mjs';
+import {context} from './scope.mjs';
 import {staticChecks,generatedCheck} from './static.mjs';
 import {startServer} from './serve.mjs';
 import {validateEvidence,gateResult,writeReport} from './report.mjs';
@@ -40,9 +40,9 @@ async function command(program,args,name,cwd=root,env=process.env) {
   return `See ${name}.log`;
 }
 
-await check('PR description',true,()=>checkDescription(run));
+// PR description format is owned exclusively by .github/workflows/pr-description.yml (responds to edited events without re-running code tests).
 await check('secret protection',true,()=>scanSecrets(root,run));
-requirePassing('PR input checks');
+requirePassing('Security checks');
 let source;
 await check('syntax and resources',true,()=>{source=staticChecks(root,run.scope);return {checked:source.checked,navigationTargets:source.navigation.length};});
 requirePassing('Source validation');

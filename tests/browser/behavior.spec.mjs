@@ -10,7 +10,7 @@ import {run,setup,openPage,inspectRoute,layout,afterURL,createBrowserAccount,log
 // while still collecting DOM links across every page, language and viewport (catching language-specific dynamic links).
 const verifiedNavigationLinks=new Set();
 
-for(const descriptor of run.scope.pages)for(const language of operationLanguages(descriptor,run.scope.languages))for(const width of [1440,390]) {
+if(run.scope.suites.operations)for(const descriptor of run.scope.pages)for(const language of operationLanguages(descriptor,run.scope.languages))for(const width of [1440,390]) {
   test.describe(operationName(descriptor,language,width),()=>{
     test.use({viewport:{width,height:900},hasTouch:width===390,locale:language==='zh'?'zh-CN':'en'});
     test('navigation, language and page operation remain usable',async({page,context},testInfo)=>{
@@ -260,7 +260,7 @@ for(const descriptor of run.scope.pages)for(const language of operationLanguages
 }
 
 // The standalone demo owns its rendered snapshots and does not use the main site's table styles.
-if(run.scope.infrastructure||run.scope.files.some(file=>file.startsWith('website/tianshanos-demo/'))) {
+if(run.scope.suites.tianshanosDemo) {
   for(const language of ['zh','en'])for(const width of [1440,768,390,320]) {
     test(`demo table layout survives navigation and rule execution ${language} ${width}px`,async({page})=>{
       await page.setViewportSize({width,height:1000});
