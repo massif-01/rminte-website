@@ -7,13 +7,17 @@
       "services/tianshanos-ota/wrangler.jsonc",
       "website/assets/brand.css",
       "website/assets/navigation.css",
+      "website/assets/styles.css",
+      "website/assets/site-data.js",
+      "website/locales/",
       "website/assets/fonts/",
       "website/assets/i18n.js",
       "website/assets/input-mode.js",
       "website/assets/motion.js",
       "website/assets/nav-glide.js",
       "website/assets/service-menu.js",
-      "website/assets/images/logo-white.svg"
+      "website/assets/images/logo-white.svg",
+      "website/assets/images/nvidia-inception-white.png"
     ]
   }
 ]

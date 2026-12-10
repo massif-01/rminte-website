@@ -2158,12 +2158,16 @@ async function refreshDocumentStatus() {
   }
 }
 setInterval(refreshDocumentStatus, 5000);
+const PUBLIC_LANG_LOCALES = { zh: "zh-CN", en: "en", ja: "ja", ko: "ko", es: "es-ES", fr: "fr-FR" };
 async function openPublicApplication() {
+  const param = new URLSearchParams(location.search).get("lang");
+  const lang = Object.hasOwn(PUBLIC_LANG_LOCALES, param) ? param : null;
+  if (lang) document.documentElement.lang = PUBLIC_LANG_LOCALES[lang];
   $("#admin-view").hidden = true;
   $("#admin-denied").hidden = true;
   $("#application-load-error").hidden = true;
   try {
-    await openApplication(null, () => location.replace("/cases/"));
+    await openApplication(null, () => location.replace(lang ? `/cases/?lang=${lang}` : "/cases/"));
   } catch {
     $("#application-load-error").hidden = false;
   }

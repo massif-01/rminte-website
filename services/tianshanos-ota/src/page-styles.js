@@ -1,6 +1,8 @@
 export const pageCSS = `
- .brand-mark svg{display:block;width:100%;height:auto}
- .ota-main{width:calc(100% - var(--section-x)*2);max-width:var(--section-w);margin:var(--page-top) auto 0}
+ .brand-page{overflow-x:clip}
+ .brand-mark svg,.footer-brand img,.footer--standard .inception-logo img{display:block}
+ .brand-mark svg{width:100%;height:auto}
+ .ota-main{width:calc(100% - var(--section-x)*2);max-width:var(--section-w);margin:var(--page-top) auto 0;padding-bottom:56px}
  .ota-hero{max-width:900px}.ota-hero h1{margin:0;font-size:clamp(44px,6.1vw,88px);font-weight:500;letter-spacing:-.05em;line-height:1}
  .ota-lead{max-width:640px;margin:28px 0 0;color:var(--text-2);font-size:var(--fs-body);line-height:1.85}
  .ota-address{margin:48px 0 0;padding:40px 44px}.ota-address label{display:block;color:var(--text-3);font-size:var(--fs-label);line-height:1.2;letter-spacing:.14em}
@@ -23,10 +25,9 @@ export const pageCSS = `
  .ota-links button{padding:0;border:0;background:transparent;color:inherit}
  .ota-links :is(a,button):hover{color:var(--text-1)}
  .ota-links svg{flex:none}
- .brand-name{font-family:var(--font-brand);font-weight:700;letter-spacing:.035em;text-transform:none;white-space:nowrap}.ota-github svg{width:18px;height:18px;flex-shrink:0}
- .brand-footer{margin-top:80px}
+ .brand-name{font-family:var(--font-brand);font-weight:700;letter-spacing:.035em;text-transform:none;white-space:nowrap}
  @media(max-width:900px){.ota-columns{grid-template-columns:1fr;row-gap:56px}.ota-address{padding:28px 24px}.ota-url{align-items:flex-start;flex-direction:column;gap:24px}}
- @media(max-width:767px){.ota-lead{margin-top:20px;font-size:var(--fs-compact)}.ota-address{margin-top:36px}.ota-columns{margin-top:56px}.ota-steps li{grid-template-columns:44px minmax(0,1fr)}.ota-steps li:before{font-size:28px}.release-list{grid-template-columns:minmax(60px,max-content) minmax(0,1fr) auto;column-gap:8px}.brand-footer{margin-top:56px}}
+ @media(max-width:767px){.ota-main{padding-bottom:36px}.ota-lead{margin-top:20px;font-size:var(--fs-compact)}.ota-address{margin-top:36px}.ota-columns{margin-top:56px}.ota-steps li{grid-template-columns:44px minmax(0,1fr)}.ota-steps li:before{font-size:28px}.release-list{grid-template-columns:minmax(60px,max-content) minmax(0,1fr) auto;column-gap:8px}}
 
 .release-notes {
   position: fixed; width: min(640px, calc(100% - 48px)); max-height: min(760px, calc(100dvh - 64px));
@@ -43,7 +44,7 @@ export const pageCSS = `
 .release-notes-head h2 { margin: 0; font: 500 28px/1.3 var(--font-ui); letter-spacing: -.025em; }
 .release-notes-head p { margin: 8px 0 0; color: var(--text-2); font: 400 var(--fs-caption)/1.5 var(--font-mono); }
 .release-notes .contact-close { margin-top: -4px; }
-html[data-input="pointer"] :is(.ota-links button, .release-notes .contact-close):focus { outline: none; }
+html[data-input="pointer"] :is(.ota-links button, .release-notes .contact-close, .contact-popover :is(a, button), .footer--standard :is(a, button)):focus { outline: none; }
 .release-notes-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px 32px 30px; }
 .release-notes-scroll:focus-visible { outline-offset: -4px; }
 .release-notes article { color: var(--text-2); font: 400 var(--fs-body)/1.8 var(--font-ui); overflow-wrap: anywhere; }
