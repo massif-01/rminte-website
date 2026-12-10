@@ -3,6 +3,9 @@ import {createHash} from 'node:crypto';
 import {run,setup,afterURL} from './helpers.mjs';
 
 test.use({video:'retain-on-failure'});
+// motion.spec.mjs is the only suite with reducedMotion:'no-preference' (hero video + WebGL2 engineGlass).
+// Keep its cases in one worker so two SwiftShader WebGL2 instances do not contend on CI runners.
+test.describe.configure({mode:'default'});
 
 if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width of [1440,390]) {
   test.describe(`home motion ${language} ${width}px`,()=>{
@@ -65,17 +68,21 @@ if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width
         await expect(page.locator('#teardownLegend li')).toHaveCount(5);
         await expect(page.locator('#teardownLegend')).toBeVisible();
       }
-      const light=page.locator('.sapphire-light-image');await light.scrollIntoViewIfNeeded();await light.evaluate(e=>e.decode());
+      const light=page.locator('.sapphire-light-image');await expect(light).toHaveCount(1);await light.scrollIntoViewIfNeeded();await light.evaluate(e=>e.decode());
       const values=[];
       for(const viewportFraction of [.95,.5,.03,.5]) {
-        await light.evaluate((image,f)=>{
+        await page.evaluate(f=>{
+          const image=document.querySelector('.sapphire-light-image');
           const rect=image.getBoundingClientRect(),scale=Math.max(rect.width/image.naturalWidth,rect.height/image.naturalHeight),position=parseFloat(getComputedStyle(image).objectPosition.split(' ')[1])/100;
           const center=scrollY+rect.top+(rect.height-image.naturalHeight*scale)*position+574*scale;scrollTo({top:center-innerHeight*f,behavior:'instant'});
         },viewportFraction);
         // CSS scroll positions round to pixels; the glow rounds to three decimals.
-        if(viewportFraction===.5)await expect.poll(()=>light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow')))).toBeGreaterThan(.995);
-        else await expect.poll(()=>light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow')))).toBe(0);
-        values.push(await light.evaluate(e=>Number(e.style.getPropertyValue('--sapphire-glow'))));
+        // At 0.95/0.5 on 1440px, #engineArt's WebGL2 canvas still overlaps the top viewport edge under SwiftShader.
+        let observedGlow;
+        const readGlow=async()=>observedGlow=await page.evaluate(()=>Number(document.querySelector('.sapphire-light-image').style.getPropertyValue('--sapphire-glow')));
+        if(viewportFraction===.5)await expect.poll(readGlow,{timeout:20000}).toBeGreaterThan(.995);
+        else await expect.poll(readGlow,{timeout:20000}).toBe(0);
+        values.push(observedGlow);
         if(run.evidence)await testInfo.attach('sapphire '+viewportFraction,{body:await page.screenshot({type:'jpeg',quality:70}),contentType:'image/jpeg'});
       }
       expect(values[1]).toBeGreaterThan(values[0]);expect(values[3]).toBeGreaterThan(values[2]);
