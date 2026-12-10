@@ -20,7 +20,7 @@
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'account-portal-20261209' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-tabs-20261210' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="assets/brand.css?v=clean-20261210">
   <link rel="stylesheet" href="assets/styles.css?v=clean-20261210">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=open-day-20261208" defer=""></script>
+  <script src="assets/site-data.js?v=support-tabs-20261210" defer=""></script>
   <script src="assets/home-architecture.js?v=matte-etch-20261207" defer=""></script>
   <script src="assets/engine-glass.js?v=label-layout-1" defer=""></script>
   <script src="assets/main.js?v=led-white-glow-20261209" defer=""></script>
@@ -99,7 +99,7 @@
     <a class="brand-mark" href="#hero" aria-label="RMinte">
       <img src="assets/images/logo-white.svg" alt="RMinte">
     </a>
-    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="open-day/index.html" class="nav-open-day">Open Day</a><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+    <nav class="nav-island" data-bevel="" id="desktopNav" aria-label="Page navigation" data-i18n-aria-label-zh="页面导航" data-i18n-aria-label-en="Page navigation"><a href="open-day/index.html" class="nav-open-day">Open Day</a><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="about/index.html">About</a></nav>
     <div class="nav-actions">
       <button class="language-toggle" type="button" data-lang-toggle="">EN</button>
       <button class="menu-button" type="button" aria-label="Open menu" aria-controls="mobileOverlay" aria-expanded="false" data-menu-toggle="" data-i18n-aria-label-zh="打开菜单" data-i18n-aria-label-en="Open menu">
@@ -115,7 +115,7 @@
         <img class="mobile-menu-logo" src="assets/images/logo-white.svg" alt="RMinte">
         <button class="menu-close" type="button" aria-label="Close" data-menu-close="" data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       </div>
-      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="open-day/index.html" class="nav-open-day">Open Day</a><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="downloads/index.html">Downloads</a><a href="about/index.html">About</a></nav>
+      <nav class="mobile-links" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label-zh="移动导航" data-i18n-aria-label-en="Mobile navigation"><a href="open-day/index.html" class="nav-open-day">Open Day</a><a href="gallery/index.html">Gallery</a><a href="/models/en">Models</a><a href="#cartridge">Product</a><a href="cases/index.html">Application cases</a><a href="/guides/en">Support</a><a href="about/index.html">About</a></nav>
     </div>
   </div>
 

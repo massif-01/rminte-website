@@ -14,11 +14,11 @@
   <script src="../assets/input-mode.js?v=focus-20261209" defer=""></script>
   <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
   <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
-  <link rel="stylesheet" href="../assets/guides.css?v=clean-20261210">
+  <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'account-portal-20261209' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-tabs-20261210' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -42,7 +42,7 @@
   <script src="../assets/i18n.js?v=open-day-20261208" defer=""></script>
   <script src="../assets/guides.js?v=support-20261207" defer=""></script>
   <script src="../assets/knowledge-entry.js?v=knowledge-review-20261030" defer=""></script>
-  <script src="../assets/site-data.js?v=open-day-20261208" defer=""></script>
+  <script src="../assets/site-data.js?v=support-tabs-20261210" defer=""></script>
   <script src="../assets/footer.js?v=account-portal-1" defer=""></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer=""></script>
   <script src="../assets/support-motion.js?v=support-1" defer=""></script>
@@ -80,7 +80,6 @@
       <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>
       <a href="../cases/index.html" data-guide-text="" data-zh="案例" data-en="Application cases">Application cases</a>
       <a class="active" href="/guides/en" aria-current="page" data-guide-text="" data-zh="支持" data-en="Support">Support</a>
-      <a href="../downloads/index.html" data-guide-text="" data-zh="下载" data-en="Downloads">Downloads</a>
       <a href="../about/index.html" data-guide-text="" data-zh="我们" data-en="About">About</a>
     </nav>
     <div class="nav-actions">
@@ -105,7 +104,6 @@
         <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>
         <a href="../cases/index.html" data-guide-text="" data-zh="案例" data-en="Application cases">Application cases</a>
         <a class="active" href="/guides/en" aria-current="page" data-guide-text="" data-zh="支持" data-en="Support">Support</a>
-        <a href="../downloads/index.html" data-guide-text="" data-zh="下载" data-en="Downloads">Downloads</a>
         <a href="../about/index.html" data-guide-text="" data-zh="我们" data-en="About">About</a>
       </nav>
     </div>
@@ -115,7 +113,7 @@
     <section class="support-header" aria-labelledby="guideTitle" data-guide-search="">
       <div class="support-header-copy">
         <h1 id="guideTitle" data-guide-text="" data-zh="支持" data-en="Support">Support</h1>
-        <p class="support-lead" data-guide-text="" data-zh="使用指南、在线工具与硬件服务" data-en="Guides, online tools, and hardware service">Guides, online tools, and hardware service</p>
+        <p class="support-lead" data-guide-text="" data-zh="使用指南、在线工具、硬件服务与资源下载" data-en="Guides, online tools, hardware service, and downloads">Guides, online tools, hardware service, and downloads</p>
       </div>
       <form class="support-search-form" role="search" data-guide-search-form="">
         <label class="support-search-field">
@@ -133,6 +131,11 @@
         <div class="guide-search-result-list" data-guide-search-result-list=""></div>
       </div>
     </section>
+
+    <nav class="support-tabs" aria-label="Support sections" data-i18n-aria-label-zh="支持分类" data-i18n-aria-label-en="Support sections">
+      <a class="support-tab" href="/guides/en" aria-current="page" data-guide-text="" data-zh="指南与服务" data-en="Guides &amp; service">Guides &amp; service</a>
+      <a class="support-tab" href="../downloads/" data-guide-text="" data-zh="下载" data-en="Downloads">Downloads</a>
+    </nav>
 
     <section class="support-matrix" aria-label="Support directory" data-i18n-aria-label-zh="支持入口" data-i18n-aria-label-en="Support directory">
       <a class="support-entry support-agent" href="#knowledgeDialog" id="knowledgeEntryLink" data-arrow="ext" aria-haspopup="dialog" aria-controls="knowledgeDialog" aria-labelledby="knowledgeEntryTitle">

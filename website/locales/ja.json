@@ -861,5 +861,11 @@
   "Drone Dock Aerial Analysis": "ドローンポート空撮映像解析",
   "Automotive R&D and Industrial Modelling": "自動車研究開発・産業モデリング",
   "Criminal Defence Materials and Leads": "刑事弁護資料・証拠整理",
-  "Automotive Functional Safety Inspection": "自動車機能安全検証"
+  "Automotive Functional Safety Inspection": "自動車機能安全検証",
+  "Guides, online tools, hardware service, and downloads": "ガイド、オンラインツール、ハードウェアサービスとダウンロード",
+  "Filter downloads": "ダウンロードを絞り込む",
+  "Filter downloads, e.g. firmware, PDF, macOS": "ダウンロードを絞り込む（例：ファームウェア、PDF、macOS）",
+  "Support sections": "サポートの分類",
+  "Guides & service": "ガイド・サービス",
+  "No matching downloads.": "一致するダウンロード項目がありません。"
 }

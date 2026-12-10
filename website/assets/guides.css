@@ -215,8 +215,9 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 }
 
 /* Support v3: precision open-edged seam matrix, recessed search pill, naked 11x11 LED matrices. */
+@view-transition { navigation: auto; }
 .guide-home-main { padding-bottom: 72px; }
-.support-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); align-items: end; gap: 24px 48px; margin-bottom: 52px; }
+.support-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); align-items: end; gap: 24px 48px; margin-bottom: 40px; }
 .support-header h1 { margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
 .support-lead { margin: 18px 0 0; color: var(--text-2); font-size: var(--fs-body); line-height: 1.8; }
 .support-search-form { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px; border-radius: var(--radius-button); background: var(--panel); border: 1px solid rgba(255, 255, 255, .06); transition: background var(--dur-hover) var(--ease-settle), border-color var(--dur-hover) var(--ease-settle); }
@@ -228,7 +229,16 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 .support-search-form .guide-search-kbd { border: 0; padding: 0; }
 .support-search-results { grid-column: 1 / -1; margin-top: 8px; }
 
+/* In-page support view switcher (Guides & service / Downloads), flush with the precision seam matrix */
+.support-tabs { display: flex; align-items: center; gap: 32px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.support-tab { position: relative; display: inline-flex; align-items: center; padding: 0 0 16px; color: var(--text-3); font: 500 15px / 1.4 var(--font-ui); letter-spacing: -.01em; white-space: nowrap; transition: color var(--dur-hover) var(--ease-settle); }
+.support-tab:hover { color: var(--text-2); }
+.support-tab[aria-current="page"] { color: var(--text-1); }
+.support-tab[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sapphire-300); view-transition-name: support-tab-line; }
+.support-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 6px; border-radius: 4px; }
+
 .support-matrix { --seam: rgba(255, 255, 255, .075); --seam-outer: rgba(255, 255, 255, .12); border-top: 1px solid var(--seam-outer); border-bottom: 1px solid var(--seam-outer); }
+.support-tabs + .support-matrix { border-top: 0; }
 .support-entry { position: relative; color: var(--text-1); transition: background var(--dur-hover) var(--ease-settle); }
 .support-entry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; z-index: 2; }
 @media (hover: hover) {
@@ -269,7 +279,7 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 .support-entry[data-entry="root"]:hover .led-matrix .d-acc, .support-entry[data-entry="root"]:focus-visible .led-matrix .d-acc { stroke: var(--status-amber); }
 
 @media (max-width: 1024px) {
-  .support-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 36px; }
+  .support-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; }
   .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .support-cell:nth-child(3n) { border-right: 1px solid var(--seam); }
   .support-cell:nth-child(2n) { border-right: 0; }
@@ -278,6 +288,8 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 }
 @media (max-width: 680px) {
   .guide-home-main { padding-bottom: 48px; }
+  .support-tabs { gap: 24px; }
+  .support-tab { padding-bottom: 14px; font-size: 14.5px; }
   .support-agent { grid-template-columns: auto 1fr; align-items: start; gap: 22px 16px; padding: 26px 4px; --led-size: 44px; }
   .support-agent .support-kind { grid-column: 2; grid-row: 1; justify-self: end; }
   .support-agent-body { grid-column: 1 / -1; grid-row: 2; }
@@ -289,8 +301,11 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
   .support-cell:last-child { border-bottom: 0; }
   .support-cell h2 { margin-top: 22px; font-size: 18px; }
 }
+@media (max-width: 360px) {
+  .support-tabs { gap: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .support-search-form, .support-entry, .support-kind, .support-arrow, .led-matrix path { transition: none; }
+  .support-search-form, .support-tab, .support-entry, .support-kind, .support-arrow, .led-matrix path { transition: none; }
   .support-entry[data-arrow="right"]:hover .support-arrow, .support-entry[data-arrow="ext"]:hover .support-arrow { transform: none; }
 }
 
