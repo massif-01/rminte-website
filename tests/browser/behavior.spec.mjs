@@ -101,7 +101,28 @@ if(run.scope.suites.operations)for(const descriptor of run.scope.pages)for(const
         await expect(page.locator('.footer [data-footer-text=copyright]')).toHaveText(other==='zh-CN'?'RMinte 及相关标识为泛灵人工智能及其关联公司的商标或注册商标。':'RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.');
         await expect(page.locator('.footer [data-footer-text=contactButton]')).toHaveText(other==='zh-CN'?'联系我们':'Contact');
         await page.locator('#boardSettingsBtn').click();await expect(page.locator('#boardDialog')).toBeVisible();
+        await expect(page.locator('#displayWidthInput')).toHaveCSS('padding-right','36px');
         await page.keyboard.press('Escape');await expect(page.locator('#boardDialog')).not.toBeVisible();
+        if(width===1440) {
+          await page.locator('.source-tabs [data-source="emoji"]').click();
+          await expect(page.locator('#emojiSearchInput')).toHaveCSS('padding-left','44px');
+          await page.locator('#emojiGrid .emoji-btn').first().click();
+          await expect(page.locator('#selectToggleBtn')).toBeEnabled();
+          await contact.scrollIntoViewIfNeeded();await contact.click();
+          await expect(page.locator('[data-contact-popover]')).toHaveAttribute('aria-hidden','false');
+          await page.keyboard.press('a');
+          await expect(page.locator('#selectToggleBtn')).toHaveAttribute('aria-pressed','false');
+          await page.locator('[data-sample-loan-open]').click();
+          const loanApp=page.locator('[data-sample-loan-host]');
+          await loanApp.locator('#application-dialog').waitFor({state:'visible'});
+          const company=loanApp.locator('[name=company]');
+          await company.click();await page.keyboard.type('aif');await page.keyboard.press('Backspace');
+          await expect(company).toHaveValue('ai');
+          await expect(page.locator('#selectToggleBtn')).toHaveAttribute('aria-pressed','false');
+          await expect(page.locator('#colorSelectBtn')).toHaveAttribute('aria-pressed','false');
+          await page.keyboard.press('Escape');
+          await expect(loanApp.locator('#application-dialog')).not.toBeVisible();
+        }
       } else {
         if(width===390) {
           const menu=page.locator(descriptor.id==='models'?'#menuToggle':'[data-menu-toggle]');await expect(menu).toBeVisible();await menu.click();

@@ -148,6 +148,10 @@ function ensureDialog() {
   dialog.addEventListener('close', () => {
     if (activeOp) closePortal({ restore: false, cancelled: true });
   });
+  // Keep keyboard interactions inside the open account dialog from leaking to host-page global shortcuts.
+  dialog.addEventListener('keydown', (event) => {
+    if (dialog.open) event.stopPropagation();
+  });
   dialog.addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;

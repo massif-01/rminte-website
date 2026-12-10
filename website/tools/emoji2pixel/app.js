@@ -1319,8 +1319,15 @@ class Emoji2Pixel {
     }
 
     onKeyDown(e) {
-        if (document.querySelector('dialog[open]') || this.isPlaying) return;
-        const target = e.target;
+        const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+        const hasShadowDialog = path.some((node) => node && node.tagName === 'DIALOG' && node.open)
+            || Boolean(document.querySelector('[data-sample-loan-host]')?.shadowRoot?.querySelector('dialog[open]'));
+        const hasModalOverlay = Boolean(
+            document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([aria-hidden="true"])')
+            || this.mainCanvas?.closest('[inert]')
+        );
+        if (this.isPlaying || hasModalOverlay || hasShadowDialog) return;
+        const target = path[0] || e.target;
         const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
         if (isTyping) return;
 

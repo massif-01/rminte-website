@@ -23,6 +23,10 @@ async function mount() {
     '<link rel="stylesheet" href="/sample-loan/preview.css?v=sample-4"><link rel="stylesheet" href="/sample-loan/operations.css?v=nav-material-1"><style>[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}:host([data-input="pointer"]) :is(button,a,summary,[role="button"]):focus-visible{outline:none}</style>' +
     definition.html;
   document.body.append(host);
+  // Keep keyboard interactions inside an open Shadow DOM modal from bubbling into host-page global shortcuts.
+  host.addEventListener("keydown", (event) => {
+    if (root.querySelector("dialog[open]")) event.stopPropagation();
+  });
   try {
     await Promise.all(
       [...root.querySelectorAll("link[rel=stylesheet]")].map((link) =>

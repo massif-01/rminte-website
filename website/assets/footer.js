@@ -163,6 +163,10 @@
     setOpen(!popover.classList.contains('active'));
   });
   popover.addEventListener('click', (event) => event.stopPropagation());
+  // Keep non-Escape keystrokes inside the open contact dialog from leaking to host-page global shortcuts.
+  popover.addEventListener('keydown', (event) => {
+    if (popover.classList.contains('active') && event.key !== 'Escape') event.stopPropagation();
+  });
   close.addEventListener('click', () => setOpen(false));
 
   accountToggle?.addEventListener('click', (event) => {
