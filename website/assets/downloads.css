@@ -2,14 +2,10 @@
    unified 3-column right-aligned metadata axis across all 4 categories, inline variant language switcher,
    downgraded external release links, and in-place dealer login. */
 .download-body { min-height: 100dvh; }
-.download-main { position: relative; z-index: 2; width: min(var(--section-w), calc(100% - var(--section-x) * 2)); margin: auto; padding: var(--page-top) 0 20px; }
-.download-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 480px); align-items: end; column-gap: 56px; }
-.download-hero [data-brand-font="ui"] .rm-mark { font-family: inherit; font-weight: inherit; letter-spacing: inherit; }
-.download-hero h1 { margin: 0; font-size: var(--fs-h1); line-height: 1.12; font-weight: 500; letter-spacing: -.04em; text-wrap: balance; }
-.download-lead { max-width: 480px; margin: 0 0 4px; color: var(--text-2); font-size: var(--fs-body); line-height: 1.8; }
+.download-main { position: relative; z-index: 2; width: min(var(--section-w), calc(100% - var(--section-x) * 2)); margin: auto; padding: var(--page-top) 0 72px; }
 
 /* Category index (left) and lists (right) */
-.download-layout { display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 56px; }
+.download-layout { display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 48px; }
 .download-overview { position: sticky; top: 112px; display: grid; border-left: 1px solid var(--line-2); }
 .download-overview-item { position: relative; display: block; padding: 11px 0 11px 20px; color: var(--text-3); font-size: var(--fs-small); line-height: 1.5; transition: color var(--dur-hover) var(--ease-settle); }
 .download-overview-item strong { font-weight: 500; }
@@ -147,9 +143,7 @@
 .dealer-dialog .dealer-actions [hidden] { display: none; }
 
 @media (max-width: 1100px) {
-  .download-hero { grid-template-columns: 1fr; row-gap: 18px; }
-  .download-lead { margin: 0; }
-  .download-layout { grid-template-columns: 1fr; row-gap: 32px; margin-top: 40px; }
+  .download-layout { grid-template-columns: 1fr; row-gap: 32px; margin-top: 36px; }
   .download-overview {
     position: sticky; top: calc(74px + var(--safe-top, 0px)); z-index: 6;
     display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;

@@ -33,12 +33,12 @@
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
   <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
-  <link rel="stylesheet" href="../assets/guides.css?v=clean-20261210">
+  <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script id="guidePageData" type="application/json">{"title":{"zh":"TianshanOS 安全页面完整操作指南","en":"TianshanOS Security Page Guide","ja":"TianshanOS セキュリティページ操作ガイド","ko":"TianshanOS 보안 페이지 전체 운영 가이드","es":"Guía de la página de seguridad de TianshanOS","fr":"Guide de la page Sécurité de TianshanOS"},"copy":{"zh":"已复制","en":"Copied"},"copyDefault":{"zh":"复制","en":"Copy"}}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'account-portal-20261209' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-tabs-20261210' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -61,7 +61,7 @@
   </script>
   <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
   <script src="../assets/guides.js?v=support-20261207" defer></script>
-  <script src="../assets/site-data.js?v=open-day-20261208" defer></script>
+  <script src="../assets/site-data.js?v=support-tabs-20261210" defer></script>
   <script src="../assets/footer.js?v=account-portal-1" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
 </head>
@@ -79,7 +79,6 @@
       <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
       <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
-      <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
       <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
     </nav>
     <div class="nav-actions">
@@ -104,7 +103,6 @@
         <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
         <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
-        <a href="../downloads/index.html" data-guide-text data-zh="下载" data-en="Downloads">下载</a>
         <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
       </nav>
     </div>
