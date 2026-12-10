@@ -2158,11 +2158,22 @@ async function refreshDocumentStatus() {
   }
 }
 setInterval(refreshDocumentStatus, 5000);
-const PUBLIC_LANG_LOCALES = { zh: "zh-CN", en: "en", ja: "ja", ko: "ko", es: "es-ES", fr: "fr-FR" };
+const PUBLIC_LANGS = {
+  zh: { locale: "zh-CN", title: "样机申请 · RMinte" },
+  en: { locale: "en", title: "Demo unit application · RMinte" },
+  ja: { locale: "ja", title: "デモ機の貸出申請 · RMinte" },
+  ko: { locale: "ko", title: "샘플 장비 신청 · RMinte" },
+  es: { locale: "es-ES", title: "Solicitud de equipo de demostración · RMinte" },
+  fr: { locale: "fr-FR", title: "Demande de machine de démonstration · RMinte" },
+};
 async function openPublicApplication() {
   const param = new URLSearchParams(location.search).get("lang");
-  const lang = Object.hasOwn(PUBLIC_LANG_LOCALES, param) ? param : null;
-  if (lang) document.documentElement.lang = PUBLIC_LANG_LOCALES[lang];
+  const entry = Object.hasOwn(PUBLIC_LANGS, param) ? PUBLIC_LANGS[param] : null;
+  const lang = entry ? param : null;
+  if (entry) {
+    document.documentElement.lang = entry.locale;
+    document.title = entry.title;
+  }
   $("#admin-view").hidden = true;
   $("#admin-denied").hidden = true;
   $("#application-load-error").hidden = true;

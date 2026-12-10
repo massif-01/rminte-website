@@ -734,9 +734,10 @@ if (run.scope.suites.sampleLoan)
     ).toBeVisible();
     await expect(page.locator("#admin-view")).not.toBeVisible();
 
-    // Direct cross-origin entry from OTA preserves explicit ?lang= in the public application form and on close.
+    // Direct cross-origin entry from OTA preserves explicit ?lang= in the public application form, document title, and on close.
     await page.goto(afterURL + "/sample-loan/?lang=en#apply");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page).toHaveTitle("Demo unit application · RMinte");
     const englishDialog = page
       .locator("[data-sample-loan-host]")
       .locator("#application-dialog");
@@ -746,5 +747,12 @@ if (run.scope.suites.sampleLoan)
     );
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL(/\/cases\/\?lang=en$/);
+
+    await page.goto(afterURL + "/sample-loan/?lang=ja#apply");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page).toHaveTitle("デモ機の貸出申請 · RMinte");
+    await expect(
+      page.locator("[data-sample-loan-host]").locator("#application-dialog h1").first(),
+    ).toHaveText("デモ機の貸出申請");
     expect(errors).toEqual([]);
   });
