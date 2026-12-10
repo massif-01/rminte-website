@@ -91,19 +91,33 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
   await page.emulateMedia({ reducedMotion: 'reduce' });
 
   const labels = {
-    zh: ['zh-CN', '阅读更新说明', '更新说明', '关闭', '我们'],
-    en: ['en', 'Read release notes', 'Release notes', 'Close', 'About'],
-    ja: ['ja', '更新内容を読む', '更新内容', '閉じる', '私たち'],
-    ko: ['ko', '릴리스 노트 읽기', '릴리스 노트', '닫기', '소개'],
-    es: ['es-ES', 'Leer notas de la versión', 'Notas de la versión', 'Cerrar', 'Nosotros'],
-    fr: ['fr-FR', 'Lire les notes de version', 'Notes de version', 'Fermer', 'À propos']
+    zh: ['zh-CN', '阅读更新说明', '更新说明', '关闭', '我们', '联系我们'],
+    en: ['en', 'Read release notes', 'Release notes', 'Close', 'About', 'Contact'],
+    ja: ['ja', '更新内容を読む', '更新内容', '閉じる', '私たち', 'お問い合わせ'],
+    ko: ['ko', '릴리스 노트 읽기', '릴리스 노트', '닫기', '소개', '문의'],
+    es: ['es-ES', 'Leer notas de la versión', 'Notas de la versión', 'Cerrar', 'Nosotros', 'Contacto'],
+    fr: ['fr-FR', 'Lire les notes de version', 'Notes de version', 'Fermer', 'À propos', 'Contact']
   };
-  for (const [lang, [locale, read, title, closeLabel, about]] of Object.entries(labels)) {
+  const membership = page.locator('.footer.footer--standard .inception-membership');
+  await expect(membership).toHaveCount(1);
+  await expect(membership).toHaveAttribute('href', 'https://www.nvidia.com/en-us/startups/');
+  await expect(membership.locator('img')).toHaveJSProperty('naturalWidth', 1221);
+  const desktopMark = await membership.locator('.inception-logo').boundingBox();
+  assert.equal(desktopMark.width, 96);
+  assert.equal(desktopMark.height, 34);
+  await expect(page.locator('.footer .footer-github')).toHaveAttribute('href', 'https://github.com/RMinte');
+  await expect(page.locator('.footer .footer-x')).toHaveAttribute('href', 'https://x.com/rminteai');
+
+  const contact = page.locator('[data-contact-toggle]');
+  const contactPopover = page.locator('[data-contact-popover]');
+  for (const [lang, [locale, read, title, closeLabel, about, contactLabel]] of Object.entries(labels)) {
     await picker.click();
     await page.locator('[data-language="' + lang + '"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('#otaGuide')).toHaveAttribute('href', 'https://rminte.com/guides/admin#' + lang + '-section-43');
     await expect(page.locator('.nav-island a').last()).toHaveText(about);
+    await expect(contact.locator('[data-ota-footer-text="contactButton"]')).toHaveText(contactLabel);
+    await expect(page.locator('.footer .footer-account')).toHaveAttribute('href', 'https://rminte.com/?lang=' + lang + '#login');
     await expect(entry).toHaveText(read);
     await entry.click();
     await expect(dialog.getByRole('heading', { name: title })).toBeVisible();
@@ -118,9 +132,20 @@ test('the Wrangler-built OTA page copies its address and opens matching notes in
     await page.keyboard.press('Escape');
     await expect(entry).toBeFocused();
   }
+  await contact.scrollIntoViewIfNeeded();
+  await contact.click();
+  await expect(contactPopover).toHaveAttribute('aria-hidden', 'false');
+  await expect(contactPopover.locator('a[href^="mailto:"]').first()).toBeVisible();
+  await expect(contactPopover.locator('a[href*="sample-loan"]')).toHaveAttribute('href', 'https://rminte.com/sample-loan/?lang=fr#apply');
+  await page.keyboard.press('Escape');
+  await expect(contactPopover).toHaveAttribute('aria-hidden', 'true');
+  await expect(contact).toBeFocused();
   assert.equal(calls, 2, 'Changing the UI language preserves the loaded release notes');
 
   await page.setViewportSize({ width: 320, height: 700 });
+  const mobileMark = await membership.locator('.inception-logo').boundingBox();
+  assert.equal(mobileMark.width, 74);
+  assert.equal(mobileMark.height, 26);
   const menu = page.locator('#serviceMenu');
   const menuButton = page.locator('[data-service-menu]');
   await expect(menuButton).toHaveCSS('transition-property', 'none');

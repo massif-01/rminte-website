@@ -132,10 +132,10 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     const locale=file.match(/(?:translations\/|locales\/)(ja|ko|es|fr)\.(?:js|json)$/)?.[1]||file.match(/\.(ja|ko|es|fr)\.md$/)?.[1];
     if(locale) languages.add(locale);
     if(/website\/(?:locales\/|assets\/translations\/)/.test(file)) {scope.translations=true;addAll();continue;}
-    if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|input-mode\.js|fonts\/)/.test(file)) {
+    if(/website\/assets\/(?:brand\.css|styles\.css|navigation\.css|footer\.css|motion\.js|i18n\.js|site-data\.js|footer\.js|input-mode\.js|fonts\/)/.test(file)) {
       addAll();scope.homeMotion=true;
-      if(/(?:brand\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
-      if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;scope.ota=true;}
+      if(/(?:brand\.css|footer\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
+      if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;scope.brand=true;scope.ota=true;}
       if(file.endsWith('i18n.js')) ['ja','ko','es','fr'].forEach(lang=>languages.add(lang));
       continue;
     }

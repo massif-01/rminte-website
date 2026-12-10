@@ -18,7 +18,7 @@ export const translations = {
     notes: '更新说明', notesLoading: '正在加载更新说明…', notesEmpty: '这个版本没有发布说明。',
     notesFailed: '暂时无法加载更新说明。', retry: '重试', viewOnGitHub: '在 GitHub 查看',
     openDay: '技术开放日', gallery: '图册', models: '模型', product: '产品', cases: '案例', guides: '支持', about: '我们',
-    mainNav: '主导航', menu: '打开菜单', close: '关闭', contact: '联系我们', home: '返回主站'
+    mainNav: '主导航', menu: '打开菜单', close: '关闭'
   },
   en: {
     pageTitle: 'OTA update service',
@@ -36,7 +36,7 @@ export const translations = {
     notes: 'Release notes', notesLoading: 'Loading release notes…', notesEmpty: 'This release has no notes.',
     notesFailed: 'Release notes could not be loaded.', retry: 'Retry', viewOnGitHub: 'View on GitHub',
     openDay: 'Open Day', gallery: 'Gallery', models: 'Models', product: 'Product', cases: 'Application cases', guides: 'Support', about: 'About',
-    mainNav: 'Main navigation', menu: 'Open menu', close: 'Close', contact: 'Contact us', home: 'Back to RMinte'
+    mainNav: 'Main navigation', menu: 'Open menu', close: 'Close'
   },
   ja: {
     pageTitle: 'OTA 更新サービス',
@@ -54,7 +54,7 @@ export const translations = {
     notes: '更新内容', notesLoading: '更新内容を読み込み中…', notesEmpty: 'このリリースには更新内容がありません。',
     notesFailed: '更新内容を読み込めませんでした。', retry: '再試行', viewOnGitHub: 'GitHub で見る',
     openDay: 'オープンデー', gallery: 'ギャラリー', models: 'モデル', product: '製品', cases: '活用事例', guides: 'サポート', about: '私たち',
-    mainNav: 'メインナビゲーション', menu: 'メニューを開く', close: '閉じる', contact: 'お問い合わせ', home: 'RMinte に戻る'
+    mainNav: 'メインナビゲーション', menu: 'メニューを開く', close: '閉じる'
   },
   ko: {
     pageTitle: 'OTA 업데이트 서비스',
@@ -72,7 +72,7 @@ export const translations = {
     notes: '릴리스 노트', notesLoading: '릴리스 노트를 불러오는 중…', notesEmpty: '이 버전의 릴리스 노트가 없습니다.',
     notesFailed: '릴리스 노트를 불러올 수 없습니다.', retry: '다시 시도', viewOnGitHub: 'GitHub에서 보기',
     openDay: '오픈 데이', gallery: '갤러리', models: '모델', product: '제품', cases: '적용 사례', guides: '지원', about: '소개',
-    mainNav: '주 탐색', menu: '메뉴 열기', close: '닫기', contact: '문의하기', home: 'RMinte로 돌아가기'
+    mainNav: '주 탐색', menu: '메뉴 열기', close: '닫기'
   },
   es: {
     pageTitle: 'Servicio de actualizaciones OTA',
@@ -90,7 +90,7 @@ export const translations = {
     notes: 'Notas de la versión', notesLoading: 'Cargando notas de la versión…', notesEmpty: 'Esta versión no tiene notas.',
     notesFailed: 'No se pudieron cargar las notas de la versión.', retry: 'Reintentar', viewOnGitHub: 'Ver en GitHub',
     openDay: 'Jornada abierta', gallery: 'Galería', models: 'Modelos', product: 'Producto', cases: 'Casos de aplicación', guides: 'Soporte', about: 'Nosotros',
-    mainNav: 'Navegación principal', menu: 'Abrir menú', close: 'Cerrar', contact: 'Contáctanos', home: 'Volver a RMinte'
+    mainNav: 'Navegación principal', menu: 'Abrir menú', close: 'Cerrar'
   },
   fr: {
     pageTitle: 'Service de mise à jour OTA',
@@ -108,7 +108,7 @@ export const translations = {
     notes: 'Notes de version', notesLoading: 'Chargement des notes de version…', notesEmpty: 'Cette version ne comporte aucune note.',
     notesFailed: 'Impossible de charger les notes de version.', retry: 'Réessayer', viewOnGitHub: 'Voir sur GitHub',
     openDay: 'Portes ouvertes', gallery: 'Galerie', models: 'Modèles', product: 'Produit', cases: "Cas d'application", guides: 'Assistance', about: 'À propos',
-    mainNav: 'Navigation principale', menu: 'Ouvrir le menu', close: 'Fermer', contact: 'Nous contacter', home: 'Retour à RMinte'
+    mainNav: 'Navigation principale', menu: 'Ouvrir le menu', close: 'Fermer'
   }
 };
 

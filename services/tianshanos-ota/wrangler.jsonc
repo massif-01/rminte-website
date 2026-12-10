@@ -23,6 +23,8 @@
       "src/browser.js",
       "../../website/assets/brand.css",
       "../../website/assets/navigation.css",
+      "../../website/assets/footer.css",
+      "../../website/assets/site-data.js",
       "../../website/assets/input-mode.js",
       "../../website/assets/i18n.js",
       "../../website/assets/motion.js",
