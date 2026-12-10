@@ -146,6 +146,7 @@ test('production Markdown, shared dependencies and new production files cannot u
   assert.equal(classify([{status:'M',paths:['website/assets/site-data.js']}]).suites.homeMotion,true);
   assert.equal(classify([{status:'M',paths:['website/assets/footer.js']}]).suites.homeMotion,true);
   assert.equal(classify([{status:'M',paths:['website/assets/styles.css']}]).suites.homeMotion,true);
+  assert.equal(classify([{status:'M',paths:['website/assets/images/nvidia-inception-white.png']}],{workerRoutes:workerPages(readFileSync(workerPageManifest,'utf8'))}).ota,true);
   const caseDemoJs=classify([{status:'M',paths:['website/assets/case-demo.js']}]);
   assert.deepEqual(caseDemoJs.pages.map(p=>p.id),['cases','admin']);assert.equal(caseDemoJs.caseService,true);assert.equal(caseDemoJs.suites.caseDemo,true);assert.equal(caseDemoJs.suites.accountLifecycle,true);
   const designDoc=classify([{status:'M',paths:['DESIGN.md']}]);

@@ -733,5 +733,18 @@ if (run.scope.suites.sampleLoan)
       page.locator("[data-sample-loan-host]").locator("#application-dialog"),
     ).toBeVisible();
     await expect(page.locator("#admin-view")).not.toBeVisible();
+
+    // Direct cross-origin entry from OTA preserves explicit ?lang= in the public application form and on close.
+    await page.goto(afterURL + "/sample-loan/?lang=en#apply");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    const englishDialog = page
+      .locator("[data-sample-loan-host]")
+      .locator("#application-dialog");
+    await expect(englishDialog).toBeVisible();
+    await expect(englishDialog.locator("h1").first()).toHaveText(
+      "Demo unit application",
+    );
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/\/cases\/\?lang=en$/);
     expect(errors).toEqual([]);
   });

@@ -48,7 +48,7 @@ export function homePage(origin, lang, release) {
 <html lang="${localeCodes[lang]}" class="support-theme">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d0f12">
   <title>${escape(copy.pageTitle)} · RMinte</title>
   <link rel="icon" type="image/png" sizes="512x512" href="${site}/assets/images/favicon.png?v=20261009">

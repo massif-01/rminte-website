@@ -512,7 +512,7 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
-  <link rel="stylesheet" href="../assets/styles.css?v=ota-footer-20261211">
+  <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>

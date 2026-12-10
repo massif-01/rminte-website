@@ -1,5 +1,7 @@
 export const pageCSS = `
- .brand-mark svg{display:block;width:100%;height:auto}
+ .brand-page{overflow-x:clip}
+ .brand-mark svg,.footer-brand img,.footer--standard .inception-logo img{display:block}
+ .brand-mark svg{width:100%;height:auto}
  .ota-main{width:calc(100% - var(--section-x)*2);max-width:var(--section-w);margin:var(--page-top) auto 0;padding-bottom:56px}
  .ota-hero{max-width:900px}.ota-hero h1{margin:0;font-size:clamp(44px,6.1vw,88px);font-weight:500;letter-spacing:-.05em;line-height:1}
  .ota-lead{max-width:640px;margin:28px 0 0;color:var(--text-2);font-size:var(--fs-body);line-height:1.85}
@@ -42,7 +44,7 @@ export const pageCSS = `
 .release-notes-head h2 { margin: 0; font: 500 28px/1.3 var(--font-ui); letter-spacing: -.025em; }
 .release-notes-head p { margin: 8px 0 0; color: var(--text-2); font: 400 var(--fs-caption)/1.5 var(--font-mono); }
 .release-notes .contact-close { margin-top: -4px; }
-html[data-input="pointer"] :is(.ota-links button, .release-notes .contact-close):focus { outline: none; }
+html[data-input="pointer"] :is(.ota-links button, .release-notes .contact-close, .contact-popover :is(a, button), .footer--standard :is(a, button)):focus { outline: none; }
 .release-notes-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px 32px 30px; }
 .release-notes-scroll:focus-visible { outline-offset: -4px; }
 .release-notes article { color: var(--text-2); font: 400 var(--fs-body)/1.8 var(--font-ui); overflow-wrap: anywhere; }

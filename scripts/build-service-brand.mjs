@@ -4,11 +4,18 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../',import.meta.url);
 const asset = name => readFile(new URL('website/assets/' + name, root), 'utf8');
 const locale = lang => readFile(new URL(`website/locales/${lang}.json`, root), 'utf8').then(JSON.parse);
-const [brand, logo, navigationCSS, footerCSS, menuJS, glideJS, motionJS, inputJS, i18nJS, siteDataSource, otaBrowserJS, ...localeDicts] = await Promise.all([
-  ...['brand.css', 'images/logo-white.svg', 'navigation.css', 'footer.css', 'service-menu.js', 'nav-glide.js', 'motion.js', 'input-mode.js', 'i18n.js', 'site-data.js'].map(asset),
+const [brand, logo, navigationCSS, stylesCSS, menuJS, glideJS, motionJS, inputJS, i18nJS, siteDataSource, otaBrowserJS, ...localeDicts] = await Promise.all([
+  ...['brand.css', 'images/logo-white.svg', 'navigation.css', 'styles.css', 'service-menu.js', 'nav-glide.js', 'motion.js', 'input-mode.js', 'i18n.js', 'site-data.js'].map(asset),
   readFile(new URL('services/tianshanos-ota/src/browser.js', root), 'utf8'),
   ...['ja', 'ko', 'es', 'fr'].map(locale)
 ]);
+
+// Slice the shared standard footer and contact panel CSS directly from styles.css (zero extra @import on the main site).
+const footerBlocks = [...stylesCSS.matchAll(/\/\* ota-footer:start \*\/([\s\S]*?)\/\* ota-footer:end \*\//g)].map(match => match[1].trim());
+if (footerBlocks.length !== 8) {
+  throw new Error(`Expected 8 ota-footer CSS blocks in website/assets/styles.css, found ${footerBlocks.length}`);
+}
+const footerCSS = footerBlocks.join('\n\n');
 
 // Build six-language footer and contact copy directly from the main site's single source of truth.
 const siteCtx = { window: {} };
