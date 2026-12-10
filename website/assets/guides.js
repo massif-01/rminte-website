@@ -479,7 +479,14 @@
     $$('[data-guide-kbd]').forEach((hint) => { hint.textContent = mac ? '⌘ K' : 'Ctrl K'; });
     document.addEventListener('keydown', (event) => {
       if (!(event.metaKey || event.ctrlKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
-      const input = $$('[data-guide-search-input]').find((field) => field.offsetParent !== null);
+      const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+      const hasModal = Boolean(
+        document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([aria-hidden="true"])')
+        || path.some((node) => node && node.tagName === 'DIALOG' && node.open)
+        || document.querySelector('[data-sample-loan-host]')?.shadowRoot?.querySelector('dialog[open]')
+      );
+      if (hasModal) return;
+      const input = $$('[data-guide-search-input]').find((field) => field.offsetParent !== null && !field.closest('[inert]'));
       if (!input) return;
       event.preventDefault();
       input.focus();

@@ -235,9 +235,24 @@
   $('.mobile-links a[href="#galleryMain"]').addEventListener('click', () => setMenu(false));
 
   window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      return;
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    const target = path[0] || event.target;
+    const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+    const hasModal = Boolean(
+      document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([aria-hidden="true"])')
+      || stage.closest('[inert]')
+      || mobileOverlay.classList.contains('active')
+      || path.some((node) => node && node.tagName === 'DIALOG' && node.open)
+      || document.querySelector('[data-sample-loan-host]')?.shadowRoot?.querySelector('dialog[open]')
+    );
+    if (isTyping || hasModal) return;
     if (event.key === 'ArrowLeft') showImage(currentIndex - 1, -1);
     if (event.key === 'ArrowRight') showImage(currentIndex + 1, 1);
-    if (event.key === 'Escape') setMenu(false);
   });
 
   stage.addEventListener('pointerdown', (event) => {

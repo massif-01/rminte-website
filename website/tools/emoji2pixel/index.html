@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 
-<html class="support-theme" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0d0f12" name="theme-color"/><title>灯板图形转换工具 · RMinte</title>
+<html class="support-theme" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#0d0f12" name="theme-color"/><title>灯板图形转换工具 · RMinte</title>
 <link rel="icon" type="image/png" sizes="512x512" href="../../assets/images/favicon.png?v=20261009"><link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/images/favicon.svg?v=20261009"><link as="font" crossorigin="" href="../../assets/fonts/Geist-latin-v1800.woff2" rel="preload" type="font/woff2"/><script defer src="../../assets/input-mode.js?v=focus-20261209"></script><script>/* Chinese text is set in Noto Sans SC (assets/fonts); request it only when the tool opens in Chinese, with the same choice app.js makes */
 (function(){var saved="",site="";try{saved=localStorage.getItem("emoji2pixel_lang")||"";site=localStorage.getItem("rm-soft-lang")||""}catch(e){}
 var zh=saved==="zh-CN"||(saved!=="en-US"&&(site==="zh"||(site!=="en"&&!/^en/i.test(navigator.language||""))));
-if(zh){var l=document.createElement("link");l.rel="stylesheet";l.href="../../assets/fonts/noto-sans-sc.css?v=open-day-20261208";l.setAttribute("data-sc","");document.head.appendChild(l)}})()</script><link href="../../assets/brand.css?v=clean-20261210" rel="stylesheet"/><link href="../../assets/navigation.css?v=clean-20261210" rel="stylesheet"><script defer src="../../assets/motion.js?v=stage2-2"></script><script defer src="../../assets/nav-glide.js?v=glide-1"></script><script defer src="../../assets/service-menu.js?v=1"></script><link href="styles.css?v=focus-20261209" rel="stylesheet"/></head><body class="brand-page guide-body pixel-page">
+if(zh){var l=document.createElement("link");l.rel="stylesheet";l.href="../../assets/fonts/noto-sans-sc.css?v=open-day-20261208";l.setAttribute("data-sc","");document.head.appendChild(l)}
+window.RM_I18N={text:function(p,lang){return typeof p==="string"||p==null?p||"":lang==="zh"?p.zh:p.en}}})()</script><link href="../../assets/brand.css?v=clean-20261210" rel="stylesheet"/><link href="../../assets/styles.css?v=clean-20261210" rel="stylesheet"><script defer src="../../assets/motion.js?v=stage2-2"></script><script defer src="../../assets/nav-glide.js?v=glide-1"></script><script defer src="../../assets/service-menu.js?v=1"></script><script defer src="../../assets/site-data.js?v=support-tabs-20261210"></script><script defer src="../../assets/footer.js?v=account-portal-1"></script><link href="styles.css?v=scope-where-20261210" rel="stylesheet"/></head><body class="brand-page guide-body pixel-page">
 <header class="site-shell">
   <a class="brand-mark" href="../../index.html#hero" aria-label="RMinte"><img alt="RMinte" src="../../assets/images/logo-white.svg"></a>
-  <nav class="nav-island" data-bevel aria-label="RMinte"><a class="nav-open-day" data-i18n="navOpenDay" href="../../open-day/">技术开放日</a><a data-i18n="navGallery" href="../../gallery/">图册</a><a data-i18n="navModels" href="../../models/">模型</a><a data-i18n="navProduct" href="../../index.html#cartridge">产品</a><a data-i18n="navCases" href="../../cases/">案例</a><a data-i18n="navGuides" href="../../guides/">支持</a><a data-i18n="navDownloads" href="../../downloads/">下载</a><a data-i18n="navAbout" href="../../about/">我们</a></nav>
+  <nav class="nav-island" data-bevel aria-label="RMinte"><a class="nav-open-day" data-i18n="navOpenDay" href="../../open-day/">技术开放日</a><a data-i18n="navGallery" href="../../gallery/">图册</a><a data-i18n="navModels" href="../../models/">模型</a><a data-i18n="navProduct" href="../../index.html#cartridge">产品</a><a data-i18n="navCases" href="../../cases/">案例</a><a class="active" aria-current="page" data-i18n="navGuides" href="../../guides/">支持</a><a data-i18n="navAbout" href="../../about/">我们</a></nav>
   <div class="nav-actions">
     <span class="brand-select"><span class="brand-select-face brand-language" aria-hidden="true"><span class="brand-select-label" id="langSelectLabel">中文</span></span><select aria-label="Language" class="brand-language" id="langSelect"></select></span>
     <button class="menu-button" type="button" data-service-menu aria-haspopup="dialog" aria-controls="serviceMenu" aria-expanded="false" data-i18n-title="navOpenMenu" aria-label="打开菜单"><span></span><span></span></button>
@@ -19,7 +20,7 @@ if(zh){var l=document.createElement("link");l.rel="stylesheet";l.href="../../ass
       <img class="mobile-menu-logo" src="../../assets/images/logo-white.svg" alt="RMinte">
       <button class="menu-close" type="button" data-i18n-title="close" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
-    <nav class="mobile-links" aria-label="RMinte"><a class="nav-open-day" data-i18n="navOpenDay" href="../../open-day/">技术开放日</a><a data-i18n="navGallery" href="../../gallery/">图册</a><a data-i18n="navModels" href="../../models/">模型</a><a data-i18n="navProduct" href="../../index.html#cartridge">产品</a><a data-i18n="navCases" href="../../cases/">案例</a><a data-i18n="navGuides" href="../../guides/">支持</a><a data-i18n="navDownloads" href="../../downloads/">下载</a><a data-i18n="navAbout" href="../../about/">我们</a></nav>
+    <nav class="mobile-links" aria-label="RMinte"><a class="nav-open-day" data-i18n="navOpenDay" href="../../open-day/">技术开放日</a><a data-i18n="navGallery" href="../../gallery/">图册</a><a data-i18n="navModels" href="../../models/">模型</a><a data-i18n="navProduct" href="../../index.html#cartridge">产品</a><a data-i18n="navCases" href="../../cases/">案例</a><a class="active" aria-current="page" data-i18n="navGuides" href="../../guides/">支持</a><a data-i18n="navAbout" href="../../about/">我们</a></nav>
   </div>
 </dialog>
 <main class="pixel-main"><div class="workspace-heading"><div><h1 data-i18n="workspaceTitle">灯板图形转换工具</h1></div><div class="workbench-actions"><button class="btn" data-i18n="displaySettings" id="boardSettingsBtn" type="button">灯板设置</button><button class="btn" data-i18n="help" id="helpBtn" type="button">帮助</button></div></div>
@@ -106,15 +107,93 @@ if(zh){var l=document.createElement("link");l.rel="stylesheet";l.href="../../ass
 <span hidden="" id="speedValue">500ms</span>
 </div>
 <p class="context-hint" data-i18n="gifTimingHint" hidden="" id="gifTimingHint">此 GIF 使用原始帧间隔。</p></div></div></section></div>
-<div class="workspace-output"><p aria-live="polite" id="outputSummary"></p><div class="output-actions"><button class="btn btn-primary" id="openExportBtn" type="button"><span class="tool-text" data-i18n="downloadFiles">下载文件</span><span class="tool-icon"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><path d="M12 5v14m-6-6 6 6 6-6"></path></svg></span></button><button class="btn" id="openSendBtn" type="button"><span class="tool-text" data-i18n="sendToBoard">发送到灯板</span><span class="tool-icon"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></button></div></div></main>
-<footer class="brand-footer"><div class="preview-author">
+<div class="workspace-output"><p aria-live="polite" id="outputSummary"></p><div class="output-actions"><button class="btn btn-primary" id="openExportBtn" type="button"><span class="tool-text" data-i18n="downloadFiles">下载文件</span><span class="tool-icon"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><path d="M12 5v14m-6-6 6 6 6-6"></path></svg></span></button><button class="btn" id="openSendBtn" type="button"><span class="tool-text" data-i18n="sendToBoard">发送到灯板</span><span class="tool-icon"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></button></div></div>
+<div class="tool-attribution"><div class="preview-author">
 <span data-i18n="authorBy">By Thomas</span>
 <span style="margin: 0 8px; opacity: 0.5;">|</span>
 <a aria-label="GitHub" href="https://github.com/thomas-hiddenpeak/emoji2pixel" rel="noopener noreferrer" style="color: inherit; text-decoration: none;" target="_blank">
 <span style="opacity:0.8;display:inline-flex;align-items:center;gap:6px"><svg class="github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" style="display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg><svg class="github-text" viewBox="0 0 78 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" style="display:inline-block;width:42.25px;height:13px;flex:none;vertical-align:middle"><path d="M16.598 10.836v9.48c0 .066-.017.181-.1.214 0 0-2.07 1.47-5.484 1.47C6.888 22 2 20.712 2 12.223 2 3.734 6.275 1.983 10.45 2c3.613 0 5.07.81 5.303.958.066.083.1.149.1.231l-.697 2.94c0 .149-.149.33-.331.28-.597-.18-1.491-.544-3.596-.544-2.435 0-5.053.693-5.053 6.16 0 5.466 2.485 6.11 4.275 6.11 1.524 0 2.07-.181 2.07-.181v-3.799h-2.435c-.182 0-.315-.132-.315-.28v-3.04c0-.148.133-.28.315-.28h6.197c.182 0 .315.132.315.28zM76 14.684c0 5.664-1.84 7.283-5.054 7.283-2.717 0-4.175-1.37-4.175-1.37s-.067.759-.15.858c-.05.1-.132.132-.231.132h-2.453c-.165 0-.315-.132-.315-.28l.034-18.349a.29.29 0 01.281-.28h3.53a.29.29 0 01.281.28v6.226s1.359-.875 3.347-.875l-.016-.033c1.988 0 4.921.743 4.921 6.408zM47.865 2.71a.29.29 0 01.281.281V21.34a.29.29 0 01-.281.281h-3.53a.29.29 0 01-.281-.28l.033-7.845h-5.485v7.844a.29.29 0 01-.281.281h-3.53c-.132 0-.281-.132-.281-.28V2.99a.29.29 0 01.281-.28h3.53a.29.29 0 01.281.28v6.755h5.485V2.99a.29.29 0 01.282-.28h3.496zM61.55 8.722c.183 0 .315.132.315.28l-.033 12.337c0 .149-.1.281-.282.281h-2.22c-.116 0-.232-.066-.265-.148-.05-.1-.133-.744-.133-.744S57.061 22 54.758 22c-2.8 0-4.839-.908-4.839-4.542V9.02a.29.29 0 01.282-.28h3.546a.29.29 0 01.282.28v7.845c0 1.238.364 1.8 1.607 1.8 1.243 0 2.154-.644 2.154-.644V9.036c0-.182.1-.314.282-.314h3.48zm-28.84 9.861h.007c.14.029.239.154.234.296v2.477c0 .116-.05.231-.149.264-.166.083-1.226.363-2.104.363-1.922 0-4.74-.412-4.74-4.442v-5.417H24.12c-.149 0-.281-.132-.281-.314V9.564c0-.132.083-.248.215-.28.116-.017 1.922-.463 1.922-.463V5.237c0-.132.083-.215.232-.215h3.58c.148 0 .231.083.231.215v3.485h2.635c.132 0 .265.132.265.28v2.808c0 .182-.116.314-.265.314h-2.635v5.17c0 .777.448 1.372 1.74 1.372.41 0 .797-.081.951-.083zM22.28 8.705a.29.29 0 01.282.281v12.172c0 .297-.083.446-.414.446h-3.182c-.281 0-.497-.116-.497-.446V9.036c0-.182.133-.33.282-.33h3.53zm49.693 6.243c0-2.99-1.21-3.386-2.486-3.253-.994.066-1.79.561-1.79.561v5.813s.813.562 2.022.595c1.707.05 2.254-.562 2.254-3.716zM20.54 3.123a2.26 2.26 0 012.254 2.28A2.26 2.26 0 0120.54 7.68a2.266 2.266 0 01-2.286-2.279c0-1.271 1.01-2.279 2.286-2.279z"/></svg> <svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
 </a>
-</div><div class="brand-footer-links"><a class="brand-button" data-i18n="contact" href="mailto:support@rminte.com">联系我们</a><a class="brand-button" data-i18n="navDownloads" href="../../downloads/">下载</a></div></footer>
-<script src="locales/locales.js?v=service-navigation-1"></script><script src="app.js?v=service-navigation-1"></script><script src="ui.js?v=service-navigation-1"></script><dialog aria-labelledby="boardDialogTitle" id="boardDialog"><div class="dialog-head"><h2 data-i18n="displaySettings" id="boardDialogTitle" tabindex="-1">灯板设置</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><div class="canvas-settings">
+</div></div></main>
+<!-- shared-footer:start -->
+<footer class="footer footer--standard" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/images/logo-white.svg" alt="RMinte">
+      <div>
+      <p data-footer-text="footer">© 2026 泛灵（成都）人工智能科技有限公司及其关联公司 保留所有权利。</p>
+      <span data-footer-text="copyright"><span class="rm-mark">RMinte</span> 及相关标识为泛灵人工智能及其关联公司的商标或注册商标。</span>
+      </div>
+    </div>
+    <a class="inception-membership" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">
+      <span class="inception-logo"><img src="../../assets/images/nvidia-inception-white.png" width="1221" height="662" alt="NVIDIA Inception Program"></span>
+    </a>
+    <div class="footer-actions">
+      <button class="footer-contact" type="button" aria-expanded="false" aria-controls="contactPopover" data-contact-toggle>
+        <span data-footer-text="contactButton">联系我们</span>
+        <svg class="footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </button>
+      <button class="footer-account footer-icon-link" type="button" aria-label="授权登录" aria-expanded="false" data-account-toggle>
+        <svg class="footer-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.25" r="3.75"/><path d="M5 19.75c0-3.45 3.13-5.75 7-5.75s7 2.3 7 5.75"/></svg>
+        <span class="footer-account-dot" aria-hidden="true"></span>
+      </button>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <a class="footer-github footer-icon-link" href="https://github.com/RMinte" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg class="github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" style="display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg>
+      </a>
+      <a class="footer-x footer-icon-link" href="https://x.com/rminteai" target="_blank" rel="noopener noreferrer" aria-label="X (@rminteai)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<!-- shared-footer:end -->
+<!-- shared-contact:start -->
+<div class="contact-popover" id="contactPopover" role="dialog" aria-labelledby="contactTitle" aria-hidden="true" data-contact-popover>
+  <div class="contact-card" data-bevel>
+    <div class="contact-card-core">
+      <div class="contact-top">
+        <div>
+
+          <h2 id="contactTitle" data-footer-text="contactTitle">联系我们</h2>
+        </div>
+        <button class="contact-close" type="button" aria-label="关闭" data-contact-close data-i18n-aria-label-zh="关闭" data-i18n-aria-label-en="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:sales@rminte.com">
+          <span data-footer-text="salesContact">销售与渠道合作</span>
+          <strong>sales@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="mailto:support@rminte.com">
+          <span data-footer-text="supportContact">售前与售后服务</span>
+          <strong>support@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="mailto:supply@rminte.com">
+          <span data-footer-text="manufacturingContact">制造与供应链合作</span>
+          <strong>supply@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="mailto:press@rminte.com">
+          <span data-footer-text="pressContact">媒体与公关垂询</span>
+          <strong>press@rminte.com</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="https://github.com/orgs/RMinte/discussions" target="_blank" rel="noopener noreferrer">
+          <span data-footer-text="communityContact">产品与技术交流</span>
+          <strong>GitHub Discussions</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="/sample-loan/#apply" data-sample-loan-open>
+          <span data-footer-text="sampleLoan">样机借用</span>
+          <strong data-footer-text="sampleApply">点此申请</strong><svg class="contact-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div class="contact-load-error" data-sample-load-error role="alert" hidden>
+        <p data-footer-text="sampleLoadError">申请表暂时无法加载，请重试或刷新页面</p>
+        <button class="ghost-button" type="button" data-sample-reload data-footer-text="sampleReload">刷新页面</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- shared-contact:end -->
+<script src="locales/locales.js?v=service-navigation-1"></script><script src="app.js?v=modal-guard-20261210"></script><script src="ui.js?v=service-navigation-1"></script><dialog class="tool-dialog" aria-labelledby="boardDialogTitle" id="boardDialog"><div class="dialog-head"><h2 data-i18n="displaySettings" id="boardDialogTitle" tabindex="-1">灯板设置</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><div class="canvas-settings">
 <div class="setting-item">
 <label data-i18n="size">尺寸</label>
 <div class="unit-field">
@@ -174,10 +253,10 @@ if(zh){var l=document.createElement("link");l.rel="stylesheet";l.href="../../ass
 <button class="style-btn" data-i18n-title="shapeCircle" data-style="circle" title="圆形"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="vertical-align:middle;flex-shrink:0;pointer-events:none" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" fill="currentColor" r="7" stroke="none"></circle></svg></button>
 </div>
 </div>
-</div></dialog><dialog aria-labelledby="exportDialogTitle" id="exportDialog"><div class="dialog-head"><h2 data-i18n="downloadFiles" id="exportDialogTitle" tabindex="-1">下载文件</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="exportExplanation">PNG 和复制图像作用于当前帧；GIF 包含完整动画。</p><label data-i18n="outputContent" for="exportTypeSelect">输出内容</label><span class="brand-select field-select"><select id="exportTypeSelect">
+</div></dialog><dialog class="tool-dialog" aria-labelledby="exportDialogTitle" id="exportDialog"><div class="dialog-head"><h2 data-i18n="downloadFiles" id="exportDialogTitle" tabindex="-1">下载文件</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="exportExplanation">PNG 和复制图像作用于当前帧；GIF 包含完整动画。</p><label data-i18n="outputContent" for="exportTypeSelect">输出内容</label><span class="brand-select field-select"><select id="exportTypeSelect">
 <option data-i18n="exportRaw" selected="" value="raw">原始像素</option>
 <option data-i18n="exportPreview" value="preview">预览图</option>
-</select></span><p class="context-hint" data-i18n="pixelExportHint">原始像素文件不含灯珠间隙；效果预览保留灯珠形状和间隙。</p><div class="dialog-actions"><button class="btn btn-primary" data-i18n="currentPng" id="downloadBtn">PNG</button><button class="btn" data-i18n="animationGif" id="downloadGifBtn">GIF</button><button class="btn btn-small" data-i18n="copyImage" id="copyBtn">复制</button></div><p class="dialog-result" role="status"></p></dialog><dialog aria-labelledby="sendDialogTitle" id="sendDialog"><div class="dialog-head"><h2 data-i18n="sendToBoard" id="sendDialogTitle" tabindex="-1">发送到灯板</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="sendExplanation">发送原始像素；多帧时发送完整 GIF 动画。</p><p id="sendSummary"></p><div class="dialog-actions"><button class="brand-button primary" data-i18n="confirmSend" id="tianshanUploadBtn">导出到 <span class="rm-mark">TianshanOS</span></button></div><p class="dialog-result" role="status"></p></dialog><dialog aria-labelledby="helpDialogTitle" id="helpDialog"><div class="dialog-head"><h2 data-i18n="help" id="helpDialogTitle" tabindex="-1">帮助</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="workflowHelp">选择素材 → 调整图形 → 下载或发送</p><p data-i18n="replaceHint">选择素材会替换当前图形，可撤销。</p><p data-i18n="addHint">需要动画时，先点击“添加一帧”，再选择素材。</p><div class="preview-shortcuts">
+</select></span><p class="context-hint" data-i18n="pixelExportHint">原始像素文件不含灯珠间隙；效果预览保留灯珠形状和间隙。</p><div class="dialog-actions"><button class="btn btn-primary" data-i18n="currentPng" id="downloadBtn">PNG</button><button class="btn" data-i18n="animationGif" id="downloadGifBtn">GIF</button><button class="btn btn-small" data-i18n="copyImage" id="copyBtn">复制</button></div><p class="dialog-result" role="status"></p></dialog><dialog class="tool-dialog" aria-labelledby="sendDialogTitle" id="sendDialog"><div class="dialog-head"><h2 data-i18n="sendToBoard" id="sendDialogTitle" tabindex="-1">发送到灯板</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="sendExplanation">发送原始像素；多帧时发送完整 GIF 动画。</p><p id="sendSummary"></p><div class="dialog-actions"><button class="brand-button primary" data-i18n="confirmSend" id="tianshanUploadBtn">导出到 <span class="rm-mark">TianshanOS</span></button></div><p class="dialog-result" role="status"></p></dialog><dialog class="tool-dialog" aria-labelledby="helpDialogTitle" id="helpDialog"><div class="dialog-head"><h2 data-i18n="help" id="helpDialogTitle" tabindex="-1">帮助</h2><button aria-label="关闭" class="dialog-close" data-i18n-title="close" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><p class="dialog-lead" data-i18n="workflowHelp">选择素材 → 调整图形 → 下载或发送</p><p data-i18n="replaceHint">选择素材会替换当前图形，可撤销。</p><p data-i18n="addHint">需要动画时，先点击“添加一帧”，再选择素材。</p><div class="preview-shortcuts">
 <span class="keycap">A</span><span data-i18n="shortcutRect">框选</span>
 <span class="keycap">I</span><span data-i18n="shortcutColor">按色</span>
 <span class="keycap">F</span><span data-i18n="shortcutFill">填色</span>

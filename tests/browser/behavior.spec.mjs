@@ -70,16 +70,59 @@ if(run.scope.suites.operations)for(const descriptor of run.scope.pages)for(const
           await expect(menu).toHaveAttribute('aria-expanded','true');
           await expect(overlay).toBeVisible();
           await expect(overlay).toHaveCSS('transition-property','none');
-          await expect(overlay.getByRole('link')).toHaveCount(8);
+          await expect(overlay.getByRole('link')).toHaveCount(7);
+          await expect(overlay.locator('a[aria-current="page"]')).toHaveText(language==='zh'?'支持':'Support');
           await expect(overlay.getByRole('link',{name:language==='zh'?'我们':'About',exact:true})).toBeVisible();
           await page.keyboard.press('Escape');
           await expect(overlay).toBeHidden();
           await expect(menu).toHaveAttribute('aria-expanded','false');
           await expect(menu).toBeFocused();
+        } else {
+          await expect(page.locator('.nav-island a')).toHaveCount(7);
+          await expect(page.locator('.nav-island a[aria-current="page"]')).toHaveText(language==='zh'?'支持':'Support');
         }
+        const membership=page.locator('.footer .inception-membership');
+        await expect(membership).toHaveCount(1);
+        await expect(membership).toHaveAttribute('href','https://www.nvidia.com/en-us/startups/');
+        await expect(membership.locator('img')).toHaveJSProperty('naturalWidth',1221);
+        const markSize=await membership.locator('.inception-logo').boundingBox();
+        const expectedMark=width<=520?{width:74,height:26}:width<=820?{width:80,height:28}:{width:96,height:34};
+        expect(markSize.width).toBe(expectedMark.width);expect(markSize.height).toBe(expectedMark.height);
+        await expect(page.locator('.footer .footer-github')).toHaveAttribute('href','https://github.com/RMinte');
+        await expect(page.locator('.footer .footer-x')).toHaveAttribute('href','https://x.com/rminteai');
+        const contact=page.locator('[data-contact-toggle]');
+        await contact.scrollIntoViewIfNeeded();await contact.click();await expect(page.locator('[data-contact-popover]')).toHaveAttribute('aria-hidden','false');
+        await expect(page.locator('[data-contact-popover] a[href^="mailto:"]').first()).toBeVisible();
+        await page.keyboard.press('Escape');await expect(page.locator('[data-contact-popover]')).toHaveAttribute('aria-hidden','true');await expect(contact).toBeFocused();
+        await page.evaluate(()=>scrollTo(0,0));
         const other=language==='zh'?'en-US':'zh-CN';await page.locator('#langSelect').selectOption(other);await expect(page.locator('#langSelect')).toHaveValue(other);
+        const copyrightYear=String(Math.max(2026,new Date().getFullYear()));
+        await expect(page.locator('.footer [data-footer-text=footer]')).toHaveText(other==='zh-CN'?`© ${copyrightYear} 泛灵（成都）人工智能科技有限公司及其关联公司 保留所有权利。`:`© ${copyrightYear} RMinte and its affiliates. All rights reserved.`);
+        await expect(page.locator('.footer [data-footer-text=copyright]')).toHaveText(other==='zh-CN'?'RMinte 及相关标识为泛灵人工智能及其关联公司的商标或注册商标。':'RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.');
+        await expect(page.locator('.footer [data-footer-text=contactButton]')).toHaveText(other==='zh-CN'?'联系我们':'Contact');
         await page.locator('#boardSettingsBtn').click();await expect(page.locator('#boardDialog')).toBeVisible();
+        await expect(page.locator('#displayWidthInput')).toHaveCSS('padding-right','36px');
         await page.keyboard.press('Escape');await expect(page.locator('#boardDialog')).not.toBeVisible();
+        if(width===1440) {
+          await page.locator('.source-tabs [data-source="emoji"]').click();
+          await expect(page.locator('#emojiSearchInput')).toHaveCSS('padding-left','44px');
+          await page.locator('#emojiGrid .emoji-btn').first().click();
+          await expect(page.locator('#selectToggleBtn')).toBeEnabled();
+          await contact.scrollIntoViewIfNeeded();await contact.click();
+          await expect(page.locator('[data-contact-popover]')).toHaveAttribute('aria-hidden','false');
+          await page.keyboard.press('a');
+          await expect(page.locator('#selectToggleBtn')).toHaveAttribute('aria-pressed','false');
+          await page.locator('[data-sample-loan-open]').click();
+          const loanApp=page.locator('[data-sample-loan-host]');
+          await loanApp.locator('#application-dialog').waitFor({state:'visible'});
+          const company=loanApp.locator('[name=company]');
+          await company.click();await page.keyboard.type('aif');await page.keyboard.press('Backspace');
+          await expect(company).toHaveValue('ai');
+          await expect(page.locator('#selectToggleBtn')).toHaveAttribute('aria-pressed','false');
+          await expect(page.locator('#colorSelectBtn')).toHaveAttribute('aria-pressed','false');
+          await page.keyboard.press('Escape');
+          await expect(loanApp.locator('#application-dialog')).not.toBeVisible();
+        }
       } else {
         if(width===390) {
           const menu=page.locator(descriptor.id==='models'?'#menuToggle':'[data-menu-toggle]');await expect(menu).toBeVisible();await menu.click();
