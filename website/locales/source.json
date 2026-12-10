@@ -1043,8 +1043,8 @@
       "gallery/index.html:99",
       "gallery/index.html:197",
       "downloads/index.html:102",
-      "downloads/index.html:470",
-      "downloads/index.html:512",
+      "downloads/index.html:461",
+      "downloads/index.html:503",
       "about/index.html:94",
       "about/index.html:238",
       "guides/index.html:99",
@@ -2914,7 +2914,7 @@
     "sources": [
       "cases/cases.js.COPY.signToDownload",
       "assets/dealer-downloads.js.COPY.login.title",
-      "downloads/index.html:524"
+      "downloads/index.html:515"
     ],
     "zhVariants": [
       "下载前请先登录"
@@ -2972,7 +2972,7 @@
       "assets/account-portal.mjs.COPY.signInTitle",
       "assets/account-portal.mjs.COPY.submit",
       "assets/case-auth.js.PANEL.signIn",
-      "downloads/index.html:535"
+      "downloads/index.html:526"
     ],
     "zhVariants": [
       "登录",
@@ -3251,7 +3251,7 @@
     "en": "Your download will start automatically once you sign in.",
     "sources": [
       "assets/dealer-downloads.js.COPY.login.help",
-      "downloads/index.html:531"
+      "downloads/index.html:522"
     ]
   },
   {
@@ -3344,8 +3344,8 @@
     "en": "Dealer resources",
     "sources": [
       "assets/account-portal.mjs.COPY.dealerLabel",
-      "downloads/index.html:151",
-      "downloads/index.html:407"
+      "downloads/index.html:143",
+      "downloads/index.html:399"
     ]
   },
   {
@@ -4349,24 +4349,10 @@
     ]
   },
   {
-    "zh": "筛选下载",
-    "en": "Filter downloads",
-    "sources": [
-      "downloads/index.html:125"
-    ]
-  },
-  {
-    "zh": "筛选下载，例如：固件、PDF、macOS、爆炸图",
-    "en": "Filter downloads, e.g. firmware, PDF, macOS",
-    "sources": [
-      "downloads/index.html:126"
-    ]
-  },
-  {
     "zh": "支持分类",
     "en": "Support sections",
     "sources": [
-      "downloads/index.html:132",
+      "downloads/index.html:124",
       "guides/index.html:136"
     ]
   },
@@ -4374,7 +4360,7 @@
     "zh": "指南与服务",
     "en": "Guides & service",
     "sources": [
-      "downloads/index.html:133",
+      "downloads/index.html:125",
       "guides/index.html:137"
     ]
   },
@@ -4382,7 +4368,7 @@
     "zh": "下载",
     "en": "Downloads",
     "sources": [
-      "downloads/index.html:134",
+      "downloads/index.html:126",
       "guides/index.html:138"
     ]
   },
@@ -4390,91 +4376,91 @@
     "zh": "下载资源分类",
     "en": "Download categories",
     "sources": [
-      "downloads/index.html:138"
+      "downloads/index.html:130"
     ]
   },
   {
     "zh": "产品文档",
     "en": "Product documents",
     "sources": [
-      "downloads/index.html:141",
-      "downloads/index.html:158"
+      "downloads/index.html:133",
+      "downloads/index.html:150"
     ]
   },
   {
     "zh": "产品资料",
     "en": "Product materials",
     "sources": [
-      "downloads/index.html:145",
-      "downloads/index.html:218"
+      "downloads/index.html:137",
+      "downloads/index.html:210"
     ]
   },
   {
     "zh": "固件与软件",
     "en": "Firmware & software",
     "sources": [
-      "downloads/index.html:149",
-      "downloads/index.html:300"
+      "downloads/index.html:141",
+      "downloads/index.html:292"
     ]
   },
   {
     "zh": "RM-01 硬件安全说明",
     "en": "RM-01 Hardware Security",
     "sources": [
-      "downloads/index.html:165"
+      "downloads/index.html:157"
     ]
   },
   {
     "zh": "下载",
     "en": "Download",
     "sources": [
-      "downloads/index.html:168",
-      "downloads/index.html:178",
-      "downloads/index.html:188",
-      "downloads/index.html:198",
-      "downloads/index.html:208",
-      "downloads/index.html:228",
-      "downloads/index.html:239",
-      "downloads/index.html:249",
-      "downloads/index.html:259",
-      "downloads/index.html:270",
-      "downloads/index.html:280",
-      "downloads/index.html:290",
-      "downloads/index.html:322",
-      "downloads/index.html:333",
-      "downloads/index.html:344",
-      "downloads/index.html:364",
-      "downloads/index.html:374",
-      "downloads/index.html:384",
-      "downloads/index.html:394"
+      "downloads/index.html:160",
+      "downloads/index.html:170",
+      "downloads/index.html:180",
+      "downloads/index.html:190",
+      "downloads/index.html:200",
+      "downloads/index.html:220",
+      "downloads/index.html:231",
+      "downloads/index.html:241",
+      "downloads/index.html:251",
+      "downloads/index.html:262",
+      "downloads/index.html:272",
+      "downloads/index.html:282",
+      "downloads/index.html:314",
+      "downloads/index.html:325",
+      "downloads/index.html:336",
+      "downloads/index.html:356",
+      "downloads/index.html:366",
+      "downloads/index.html:376",
+      "downloads/index.html:386"
     ]
   },
   {
     "zh": "TianshanOS admin 日常使用指南（中英双语）",
     "en": "TianshanOS admin User Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:175"
+      "downloads/index.html:167"
     ]
   },
   {
     "zh": "TianshanOS root 运维指南（中英双语）",
     "en": "TianshanOS root Operations Guide (Bilingual)",
     "sources": [
-      "downloads/index.html:185"
+      "downloads/index.html:177"
     ]
   },
   {
     "zh": "TianshanOS 安全页面完整操作指南",
     "en": "TianshanOS Complete Security Page Guide",
     "sources": [
-      "downloads/index.html:195"
+      "downloads/index.html:187"
     ]
   },
   {
     "zh": "TianshanOS API 使用手册",
     "en": "TianshanOS API User Guide",
     "sources": [
-      "downloads/index.html:205",
+      "downloads/index.html:197",
       "guides/api.html:121"
     ]
   },
@@ -4482,91 +4468,91 @@
     "zh": "RMinte 产品介绍（2026）",
     "en": "RMinte Product Introduction (2026)",
     "sources": [
-      "downloads/index.html:225"
+      "downloads/index.html:217"
     ]
   },
   {
     "zh": "RMinte Logo 与字标",
     "en": "RMinte logo & wordmark",
     "sources": [
-      "downloads/index.html:235"
+      "downloads/index.html:227"
     ]
   },
   {
     "zh": "经销商印刷用",
     "en": "For dealer printing",
     "sources": [
-      "downloads/index.html:236"
+      "downloads/index.html:228"
     ]
   },
   {
     "zh": "RM-01 产品结构爆炸图",
     "en": "RM-01 product exploded view",
     "sources": [
-      "downloads/index.html:246"
+      "downloads/index.html:238"
     ]
   },
   {
     "zh": "RM-01 场景示例片",
     "en": "RM-01 scenario demo film",
     "sources": [
-      "downloads/index.html:256"
+      "downloads/index.html:248"
     ]
   },
   {
     "zh": "RM-01 宣传片",
     "en": "RM-01 promotional film",
     "sources": [
-      "downloads/index.html:266"
+      "downloads/index.html:258"
     ]
   },
   {
     "zh": "视频平台高清版",
     "en": "HD edition for video platforms",
     "sources": [
-      "downloads/index.html:267"
+      "downloads/index.html:259"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 A",
     "en": "RM-01 teardown film · Version A",
     "sources": [
-      "downloads/index.html:277"
+      "downloads/index.html:269"
     ]
   },
   {
     "zh": "RM-01 拆解片版本 B",
     "en": "RM-01 teardown film · Version B",
     "sources": [
-      "downloads/index.html:287"
+      "downloads/index.html:279"
     ]
   },
   {
     "zh": "TianshanOS 固件与软件",
     "en": "TianshanOS firmware and software",
     "sources": [
-      "downloads/index.html:306"
+      "downloads/index.html:298"
     ]
   },
   {
     "zh": "刷写固件须同时准备 TianShanOS.bin 与 www.bin 两个镜像文件。",
     "en": "Both TianShanOS.bin and www.bin image files are required when flashing firmware.",
     "sources": [
-      "downloads/index.html:307"
+      "downloads/index.html:299"
     ]
   },
   {
     "zh": "联网设备推荐：",
     "en": "For networked devices:",
     "sources": [
-      "downloads/index.html:308"
+      "downloads/index.html:300"
     ]
   },
   {
     "zh": "TianshanOS OTA 更新服务",
     "en": "TianshanOS OTA update service",
     "sources": [
-      "downloads/index.html:308",
+      "downloads/index.html:300",
       "guides/index.html:236"
     ]
   },
@@ -4574,85 +4560,78 @@
     "zh": "查看发布说明",
     "en": "Release notes",
     "sources": [
-      "downloads/index.html:311",
-      "downloads/index.html:354"
+      "downloads/index.html:303",
+      "downloads/index.html:346"
     ]
   },
   {
     "zh": "主固件镜像 · 刷机必需",
     "en": "Main firmware image · Required for flashing",
     "sources": [
-      "downloads/index.html:319"
+      "downloads/index.html:311"
     ]
   },
   {
     "zh": "WebUI 文件系统镜像 · 刷机必需",
     "en": "WebUI filesystem image · Required for flashing",
     "sources": [
-      "downloads/index.html:330"
+      "downloads/index.html:322"
     ]
   },
   {
     "zh": "Apple 芯片桌面端",
     "en": "Apple silicon desktop app",
     "sources": [
-      "downloads/index.html:341"
+      "downloads/index.html:333"
     ]
   },
   {
     "zh": "RM-01 联网工具 · 请按操作系统选择对应版本。",
     "en": "RM-01 network connectivity tool · Choose the build for your operating system.",
     "sources": [
-      "downloads/index.html:351"
+      "downloads/index.html:343"
     ]
   },
   {
     "zh": "发布原则",
     "en": "RELEASE POLICY",
     "sources": [
-      "downloads/index.html:400"
+      "downloads/index.html:392"
     ]
   },
   {
     "zh": "所有固件与软件均在通过数字签名、适配验证及完整性校验后方可发布，请对照发布说明选择与设备匹配的版本。",
     "en": "Every firmware and software release opens for download only after digital signing, compatibility validation, and integrity verification. Check the release notes to choose the version that matches your device.",
     "sources": [
-      "downloads/index.html:401"
-    ]
-  },
-  {
-    "zh": "没有匹配的下载项。",
-    "en": "No matching downloads.",
-    "sources": [
-      "downloads/index.html:422"
+      "downloads/index.html:393"
     ]
   },
   {
     "zh": "下载中心",
     "en": "Download center",
     "sources": [
-      "downloads/index.html:510"
+      "downloads/index.html:501"
     ]
   },
   {
     "zh": "请先登录，再下载经销商资料。",
     "en": "Please sign in first to download dealer resources.",
     "sources": [
-      "downloads/index.html:525"
+      "downloads/index.html:516"
     ]
   },
   {
     "zh": "下载资料",
     "en": "Requested file",
     "sources": [
-      "downloads/index.html:527"
+      "downloads/index.html:518"
     ]
   },
   {
     "zh": "暂不下载",
     "en": "Cancel",
     "sources": [
-      "downloads/index.html:533"
+      "downloads/index.html:524"
     ]
   },
   {

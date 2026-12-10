@@ -215,7 +215,6 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 }
 
 /* Support v3: precision open-edged seam matrix, recessed search pill, naked 11x11 LED matrices. */
-@view-transition { navigation: auto; }
 .guide-home-main { padding-bottom: 72px; }
 .support-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); align-items: end; gap: 24px 48px; margin-bottom: 40px; }
 .support-header h1 { margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
@@ -234,7 +233,7 @@ html[data-input="pointer"] .knowledge-dialog :is(#knowledgeTitle, #knowledgeProm
 .support-tab { position: relative; display: inline-flex; align-items: center; padding: 0 0 16px; color: var(--text-3); font: 500 15px / 1.4 var(--font-ui); letter-spacing: -.01em; white-space: nowrap; transition: color var(--dur-hover) var(--ease-settle); }
 .support-tab:hover { color: var(--text-2); }
 .support-tab[aria-current="page"] { color: var(--text-1); }
-.support-tab[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sapphire-300); view-transition-name: support-tab-line; }
+.support-tab[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sapphire-300); }
 .support-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 6px; border-radius: 4px; }
 
 .support-matrix { --seam: rgba(255, 255, 255, .075); --seam-outer: rgba(255, 255, 255, .12); border-top: 1px solid var(--seam-outer); border-bottom: 1px solid var(--seam-outer); }

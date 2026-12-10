@@ -21,9 +21,10 @@
 .download-section-head h2 { margin: 0; font-size: var(--page-section-title); line-height: 1.28; letter-spacing: -.03em; font-weight: 500; }
 
 /* Rows */
-.download-list { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.download-list { border-top: 1px solid var(--line-2); }
 .download-row { position: relative; isolation: isolate; padding: 20px 16px; display: flex; align-items: center; gap: 18px; }
 .download-row + .download-row, .download-row + .download-release-row, .download-release-row + .download-row { border-top: 1px solid var(--line-1); }
+.download-list > :last-child { border-bottom: 1px solid var(--line-2); }
 .download-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel); opacity: 0; transition: opacity var(--dur-hover) var(--ease-settle); }
 @media (hover: hover) { .download-row:hover::before { opacity: 1; } }
 
@@ -130,8 +131,6 @@
 .dealer-access-btn:hover { color: #fff; }
 .dealer-access-btn[hidden] { display: none; }
 .dealer-empty { margin: 0; padding: 24px 16px; color: var(--text-3); font-size: var(--fs-small); line-height: 1.75; }
-.download-row[hidden], .download-release-row[hidden], .download-section[hidden], .download-filter-empty[hidden] { display: none; }
-.download-filter-empty { margin: 0; padding: 40px 16px; color: var(--text-3); font-size: var(--fs-small); line-height: 1.75; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
 [data-dealer-download][aria-busy="true"] { cursor: progress; opacity: .65; }
 .dealer-dialog { margin: auto; }
 .dealer-dialog::before { content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 1px; background: linear-gradient(90deg, transparent, var(--text-1), transparent); opacity: .6; pointer-events: none; }

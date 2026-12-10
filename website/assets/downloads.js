@@ -3,8 +3,6 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   let lang = RM_I18N.initial();
   let currentRelease;
-  let refreshIndex = () => {};
-  let applyFilter = () => {};
 
   // Multi-language merged rows: selecting a language updates spec/size/date and the single right-aligned download link.
   const VARIANTS = {
@@ -188,109 +186,23 @@
     const sections = links.map((link) => $(link.getAttribute('href'))).filter(Boolean);
     if (!links.length || !sections.length) return;
     const mark = (id) => links.forEach((link) => {
-      const on = Boolean(id) && link.getAttribute('href') === `#${id}`;
+      const on = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-current', on);
       if (on) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
     });
     let queued = false;
     const update = () => {
       queued = false;
-      const visible = sections.filter((section) => !section.hidden);
-      if (!visible.length) { mark(null); return; }
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       const line = window.innerHeight * 0.4;
-      const current = atEnd ? visible[visible.length - 1] : visible.filter((section) => section.getBoundingClientRect().top <= line).pop() || visible[0];
+      const current = atEnd ? sections[sections.length - 1] : sections.filter((section) => section.getBoundingClientRect().top <= line).pop() || sections[0];
       mark(current.id);
     };
     const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    refreshIndex = schedule;
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    links.forEach((link) => link.addEventListener('click', () => {
-      const id = link.getAttribute('href').slice(1);
-      const target = document.getElementById(id);
-      if (target?.hidden) {
-        const input = $('[data-download-filter-input]');
-        if (input && input.value) {
-          input.value = '';
-          applyFilter();
-        }
-      }
-      mark(id);
-    }));
+    links.forEach((link) => link.addEventListener('click', () => mark(link.getAttribute('href').slice(1))));
     update();
-  }
-
-  function setupFilter() {
-    const form = $('[data-download-filter-form]');
-    const input = $('[data-download-filter-input]');
-    const empty = $('#downloadFilterEmpty');
-    const kbd = $('[data-download-kbd]');
-    if (!input) return;
-    if (kbd && !/mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent || '')) {
-      kbd.textContent = 'Ctrl K';
-    }
-    const sections = $$('.download-section');
-    const normalize = (text) => (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
-    const collectGroups = (list) => {
-      const groups = [];
-      let current = null;
-      Array.from(list ? list.children : []).forEach((child) => {
-        if (child.classList.contains('download-release-row')) {
-          current = { header: child, rows: [] };
-          groups.push(current);
-        } else if (child.classList.contains('download-row')) {
-          if (!current) {
-            current = { header: null, rows: [] };
-            groups.push(current);
-          }
-          current.rows.push(child);
-        }
-      });
-      return groups;
-    };
-    const matchesTokens = (haystack, tokens) => !tokens.length || tokens.every((token) => haystack.includes(token));
-    const run = () => {
-      const tokens = normalize(input.value).split(' ').filter(Boolean);
-      let totalVisible = 0;
-      sections.forEach((section) => {
-        const headingText = normalize($('.download-section-head h2', section)?.textContent);
-        const groups = collectGroups($('.download-list', section));
-        const hasRows = groups.some((group) => group.rows.length > 0);
-        if (!hasRows) {
-          const match = matchesTokens(normalize(section.textContent), tokens);
-          section.hidden = !match;
-          if (match) totalVisible += 1;
-          return;
-        }
-        let visibleInSection = 0;
-        groups.forEach((group) => {
-          const groupContext = `${headingText} ${normalize(group.header?.textContent)}`.trim();
-          let visibleInGroup = 0;
-          group.rows.forEach((row) => {
-            const match = matchesTokens(`${groupContext} ${normalize(row.textContent)}`, tokens);
-            row.hidden = !match;
-            if (match) visibleInGroup += 1;
-          });
-          if (group.header) group.header.hidden = visibleInGroup === 0;
-          visibleInSection += visibleInGroup;
-        });
-        section.hidden = visibleInSection === 0;
-        totalVisible += visibleInSection;
-      });
-      if (empty) empty.hidden = totalVisible > 0;
-      refreshIndex();
-    };
-    applyFilter = run;
-    form?.addEventListener('submit', (event) => event.preventDefault());
-    input.addEventListener('input', run);
-    document.addEventListener('keydown', (event) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        input.focus();
-        input.select();
-      }
-    });
   }
 
   function applyLanguage(nextLang) {
@@ -301,17 +213,12 @@
       const value = RM_I18N.text(element.dataset, lang);
       if (value !== undefined) element.textContent = value;
     });
-    $$('[data-download-placeholder]').forEach((element) => {
-      const value = RM_I18N.text(element.dataset, lang);
-      if (value !== undefined) element.placeholder = value;
-    });
     // Reset manual selection when visitor switches site language so default document matches new language.
     $$('[data-variant-group]').forEach((row) => { delete row.dataset.manualVariant; });
     buildVariantRows();
     renderStaticRowFields();
     applyRelease();
     applyBrandFonts();
-    applyFilter();
 
     const menuButton = $('[data-menu-toggle]');
     if (menuButton) {
@@ -358,12 +265,10 @@
   window.addEventListener('download-resources-change', () => {
     nameActions();
     applyBrandFonts(document.querySelector('#dealer-list'));
-    applyFilter();
   });
   nameActions();
   setupLanguage();
   setupMenu();
   setupIndex();
-  setupFilter();
   loadRelease();
 })();

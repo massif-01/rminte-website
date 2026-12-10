@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
   <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
-  <link rel="stylesheet" href="../assets/downloads.css?v=support-tabs-20261210-2">
+  <link rel="stylesheet" href="../assets/downloads.css?v=support-tabs-20261210">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
@@ -42,7 +42,7 @@
     })('../');
   </script>
   <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
-  <script src="../assets/downloads.js?v=support-tabs-20261210-2" defer></script>
+  <script src="../assets/downloads.js?v=downloads-v3-20261209" defer></script>
   <script src="../assets/site-data.js?v=support-tabs-20261210" defer></script>
   <script src="../assets/footer.js?v=account-portal-1" defer></script>
   <script src="../assets/nav-glide.js?v=glide-1" defer></script>
@@ -119,14 +119,6 @@
         <h1 id="downloadTitle" data-download-text data-zh="支持" data-en="Support">支持</h1>
         <p class="support-lead" data-download-text data-zh="使用指南、在线工具、硬件服务与资源下载" data-en="Guides, online tools, hardware service, and downloads">使用指南、在线工具、硬件服务与资源下载</p>
       </div>
-      <form class="support-search-form" role="search" data-download-filter-form>
-        <label class="support-search-field">
-          <svg class="guide-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-          <span class="guide-search-label" data-download-text data-zh="筛选下载" data-en="Filter downloads">筛选下载</span>
-          <input type="search" autocomplete="off" spellcheck="false" data-download-filter-input data-download-placeholder data-zh="筛选下载，例如：固件、PDF、macOS、爆炸图" data-en="Filter downloads, e.g. firmware, PDF, macOS" placeholder="筛选下载，例如：固件、PDF、macOS、爆炸图">
-        </label>
-        <kbd class="guide-search-kbd" data-download-kbd aria-hidden="true">⌘ K</kbd>
-      </form>
     </section>
 
     <nav class="support-tabs" aria-label="支持分类" data-i18n-aria-label-zh="支持分类" data-i18n-aria-label-en="Support sections">
@@ -419,7 +411,6 @@
       </div>
       <div class="download-list" id="dealer-list" aria-live="polite"></div>
     </section>
-    <p class="download-filter-empty" id="downloadFilterEmpty" hidden role="status" aria-live="polite" data-download-text data-zh="没有匹配的下载项。" data-en="No matching downloads.">没有匹配的下载项。</p>
     </div>
   </div>
   </main>
