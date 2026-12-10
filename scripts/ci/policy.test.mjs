@@ -6,7 +6,7 @@ import {join,resolve,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {changedPaths,classify,checkDescription,readDemos,git,context as getContext} from './scope.mjs';
-import {checkHtml,checkCss,syntax,generatedCheck,staticChecks,checkSharedAssetVersions,checkOfficialKnowledgeAssets} from './static.mjs';
+import {checkHtml,checkCss,syntax,generatedCheck,staticChecks,checkSharedAssetVersions,checkOfficialKnowledgeAssets,checkNavigationConsistency} from './static.mjs';
 import {validateEvidence,gateResult} from './report.mjs';
 import {workerPageManifest,workerPages} from './pages.mjs';
 import {observeRoute,routeEvidence,checkNavigation} from './routes.mjs';
@@ -39,6 +39,55 @@ test('shared cache versions follow the asset URL across static and dynamic refer
     writeFileSync(page,'');
     writeFileSync(dynamic,"link.href = '../../assets/fonts/noto-sans-sc.css';");
     assert.throws(()=>checkSharedAssetVersions(root),/missing \?v=.*noto-sans-sc\.css/);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+test('navigation consistency enforces matching top-bar items across site pages, Emoji2Pixel, and OTA',()=>{
+  checkNavigationConsistency(process.cwd());
+  const root=mkdtempSync(join(tmpdir(),'rminte-nav-sync-'));
+  try {
+    mkdirSync(join(root,'website/assets'),{recursive:true});
+    mkdirSync(join(root,'website/tools/emoji2pixel'),{recursive:true});
+    mkdirSync(join(root,'services/tianshanos-ota/src'),{recursive:true});
+    writeFileSync(join(root,'website/assets/site-data.js'),`window.RM_SOFT = {
+      nav: [
+        ['openDay', { zh: '技术开放日', en: 'Open Day' }, { href: 'open-day/index.html', className: 'nav-open-day' }],
+        ['cartridge', { zh: '产品', en: 'Product' }],
+        ['guides', { zh: '支持', en: 'Support' }, { href: 'guides/index.html' }]
+      ]
+    };`);
+    const validTool='<nav class="nav-island"><a class="nav-open-day" href="../../open-day/">A</a><a href="../../index.html#cartridge">B</a><a class="active" aria-current="page" href="../../guides/">C</a></nav><nav class="mobile-links"><a class="nav-open-day" href="../../open-day/">A</a><a href="../../index.html#cartridge">B</a><a class="active" aria-current="page" href="../../guides/">C</a></nav>';
+    const toolFile=join(root,'website/tools/emoji2pixel/index.html');
+    const otaFile=join(root,'services/tianshanos-ota/src/page.js');
+    const otaTrans=join(root,'services/tianshanos-ota/src/translations.js');
+    const validOta="export const navigation = [['openDay', '/open-day/', 'nav-open-day'], ['product', '/#cartridge'], ['guides', '/guides/', 'active', true]];";
+    const validTrans="export const translations = { zh:{openDay:'a',product:'b',guides:'c'}, en:{openDay:'a',product:'b',guides:'c'}, ja:{openDay:'a',product:'b',guides:'c'}, ko:{openDay:'a',product:'b',guides:'c'}, es:{openDay:'a',product:'b',guides:'c'}, fr:{openDay:'a',product:'b',guides:'c'} };";
+    writeFileSync(toolFile,validTool);
+    writeFileSync(otaFile,validOta);
+    writeFileSync(otaTrans,validTrans);
+    checkNavigationConsistency(root);
+
+    // Extra stale link in Emoji2Pixel desktop/mobile nav fails.
+    writeFileSync(toolFile,validTool.replaceAll('href="../../guides/">C</a>','href="../../guides/">C</a><a href="../../downloads/">D</a>'));
+    assert.throws(()=>checkNavigationConsistency(root),/emoji2pixel\/index\.html.*diverge from website\/assets\/site-data\.js/);
+
+    // Missing required nav-open-day class fails.
+    writeFileSync(toolFile,validTool.replace('class="nav-open-day" ',''));
+    assert.throws(()=>checkNavigationConsistency(root),/missing required class "nav-open-day"/);
+
+    // Mismatched desktop vs mobile active state fails.
+    writeFileSync(toolFile,validTool.replace('aria-current="page" ',''));
+    assert.throws(()=>checkNavigationConsistency(root),/desktop and mobile aria-current="page" nav items do not match/);
+    writeFileSync(toolFile,validTool);
+
+    // Stale link in OTA navigation fails.
+    writeFileSync(otaFile,"export const navigation = [['openDay', '/open-day/', 'nav-open-day'], ['product', '/#cartridge'], ['guides', '/guides/'], ['downloads', '/downloads/']];");
+    assert.throws(()=>checkNavigationConsistency(root),/services\/tianshanos-ota\/src\/page\.js.*diverge from website\/assets\/site-data\.js/);
+    writeFileSync(otaFile,validOta);
+
+    // Missing translation key in any of the 6 OTA locales fails.
+    writeFileSync(otaTrans,validTrans.replace("fr:{openDay:'a',product:'b',guides:'c'}","fr:{openDay:'a',product:'b'}"));
+    assert.throws(()=>checkNavigationConsistency(root),/missing "guides" in locale "fr"/);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });
 

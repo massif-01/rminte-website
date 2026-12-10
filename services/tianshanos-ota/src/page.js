@@ -3,10 +3,10 @@ import { pageCSS } from './page-styles.js';
 import { localeCodes, translations } from './translations.js';
 
 const site = 'https://rminte.com';
-const navigation = [
+export const navigation = [
   ['openDay', '/open-day/', 'nav-open-day'],
   ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#cartridge'],
-  ['cases', '/cases/'], ['guides', '/guides/'], ['downloads', '/downloads/'], ['about', '/about/']
+  ['cases', '/cases/'], ['guides', '/guides/', 'active', true], ['about', '/about/']
 ];
 
 const svg = (path, size = 14) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
@@ -26,7 +26,7 @@ export function homePage(origin, lang, release) {
     url.searchParams.set('lang', lang);
     return url.href;
   };
-  const navLinks = navigation.map(([key, path, cls]) => `<a${cls ? ` class="${cls}"` : ''} href="${siteLink(path)}" data-ota-site-link ${text(key)}</a>`).join('');
+  const navLinks = navigation.map(([key, path, cls, current]) => `<a${cls ? ` class="${cls}"` : ''} href="${siteLink(path)}"${current ? ' aria-current="page"' : ''} data-ota-site-link ${text(key)}</a>`).join('');
   const guide = `${site}/guides/admin#${lang}-section-43`;
   const [version, build = ''] = String(release.version).split('+');
   const notesURL = `/release-notes?release=${encodeURIComponent(release.snapshot)}`;

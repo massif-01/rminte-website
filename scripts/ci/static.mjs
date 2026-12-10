@@ -3,6 +3,7 @@ import {existsSync,readFileSync,readdirSync,statSync,mkdtempSync,rmSync,cpSync} 
 import {dirname,resolve,extname,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
 import {parse} from 'parse5';
 import postcss from 'postcss';
 import {readJsonc} from './config.mjs';
@@ -144,9 +145,104 @@ export function checkOfficialKnowledgeAssets(root) {
   }
 }
 
+function canonicalNavTarget(reference, pagePath = '/') {
+  const url = new URL(reference, 'https://rminte.com' + pagePath);
+  let pathname = url.pathname.replace(/\/(?:index|en)\.html$|\/en$/, '/');
+  if (!pathname.endsWith('/') && !extname(pathname)) pathname += '/';
+  if (pathname === '/' && url.hash) return '/' + url.hash;
+  return pathname;
+}
+
+function classTokens(node) {
+  return (attr(node, 'class') || '').trim().split(/\s+/).filter(Boolean);
+}
+
+function collectAnchors(node, out = []) {
+  for (const child of node.childNodes || []) {
+    if (child.tagName === 'a') out.push(child);
+    else collectAnchors(child, out);
+  }
+  return out;
+}
+
+export function checkNavigationConsistency(root) {
+  const siteDataPath = join(root, 'website/assets/site-data.js');
+  if (!existsSync(siteDataPath)) return;
+  const siteCtx = { window: {} };
+  runInNewContext(readFileSync(siteDataPath, 'utf8'), siteCtx);
+  const rawNav = siteCtx.window.RM_SOFT?.nav;
+  assert.ok(Array.isArray(rawNav) && rawNav.length > 0, 'website/assets/site-data.js: expected non-empty RM_SOFT.nav');
+  const expected = Array.from(rawNav, ([id, , options]) => ({
+    target: canonicalNavTarget(options?.href || ('#' + id), '/'),
+    className: options?.className || null
+  }));
+  const expectedTargets = expected.map(item => item.target);
+
+  for (const relative of readdirSync(join(root, 'website'), { recursive: true }).sort()) {
+    if (!relative.endsWith('.html') || relative.startsWith('tianshanos-demo/')) continue;
+    const file = 'website/' + relative;
+    const pagePath = '/' + relative;
+    const nodes = markup(readFileSync(join(root, file), 'utf8'));
+    const desktopNav = nodes.find(node => node.tagName === 'nav' && classTokens(node).includes('nav-island'));
+    const mobileNav = nodes.find(node => node.tagName === 'nav' && classTokens(node).includes('mobile-links'));
+    if (!desktopNav && !mobileNav) continue;
+    assert.ok(desktopNav && mobileNav, `${file}: expected both .nav-island and .mobile-links navigation containers`);
+
+    const desktopLinks = collectAnchors(desktopNav);
+    const mobileLinks = collectAnchors(mobileNav);
+    if (file === 'website/index.html' && desktopLinks.length === 0 && mobileLinks.length === 0) continue;
+
+    for (const [label, links] of [['desktop (.nav-island)', desktopLinks], ['mobile (.mobile-links)', mobileLinks]]) {
+      const actualTargets = links.map(link => canonicalNavTarget(attr(link, 'href') || '', pagePath));
+      assert.deepEqual(actualTargets, expectedTargets, `${file} ${label} navigation targets diverge from website/assets/site-data.js`);
+      expected.forEach((item, index) => {
+        if (item.className) {
+          assert.ok(classTokens(links[index]).includes(item.className), `${file} ${label} item ${index + 1} (${item.target}) is missing required class "${item.className}"`);
+        }
+      });
+    }
+    const desktopCurrent = desktopLinks.findIndex(link => attr(link, 'aria-current') === 'page');
+    const mobileCurrent = mobileLinks.findIndex(link => attr(link, 'aria-current') === 'page');
+    assert.equal(mobileCurrent, desktopCurrent, `${file}: desktop and mobile aria-current="page" nav items do not match`);
+  }
+
+  const otaPagePath = join(root, 'services/tianshanos-ota/src/page.js');
+  if (existsSync(otaPagePath)) {
+    const source = readFileSync(otaPagePath, 'utf8');
+    const match = source.match(/(?:export\s+)?const\s+navigation\s*=\s*(\[[\s\S]*?\]);/);
+    assert.ok(match, 'services/tianshanos-ota/src/page.js: could not locate navigation array');
+    const otaNav = Array.from(runInNewContext(`(${match[1]})`, {}));
+    const otaTargets = otaNav.map(([, path]) => canonicalNavTarget(path, '/'));
+    assert.deepEqual(otaTargets, expectedTargets, 'services/tianshanos-ota/src/page.js navigation targets diverge from website/assets/site-data.js');
+    expected.forEach((item, index) => {
+      if (item.className) {
+        const classes = String(otaNav[index][2] || '').trim().split(/\s+/).filter(Boolean);
+        assert.ok(classes.includes(item.className), `services/tianshanos-ota/src/page.js item ${index + 1} (${item.target}) is missing required class "${item.className}"`);
+      }
+    });
+
+    const otaTranslationsPath = join(root, 'services/tianshanos-ota/src/translations.js');
+    if (existsSync(otaTranslationsPath)) {
+      const tSource = readFileSync(otaTranslationsPath, 'utf8')
+        .replace(/^export\s+const\s+/gm, 'const ')
+        .replace(/^export\s+function\s+/gm, 'function ');
+      const tCtx = {};
+      runInNewContext(tSource + '\nthis.__translations = translations;', tCtx);
+      const translations = tCtx.__translations;
+      for (const lang of ['zh', 'en', 'ja', 'ko', 'es', 'fr']) {
+        assert.ok(translations?.[lang], `services/tianshanos-ota/src/translations.js: missing locale "${lang}"`);
+        for (const [key] of otaNav) {
+          assert.ok(typeof translations[lang][key] === 'string' && translations[lang][key].trim().length > 0, `services/tianshanos-ota/src/translations.js: missing "${key}" in locale "${lang}"`);
+        }
+      }
+    }
+  }
+}
+
 export function staticChecks(root,scope) {
   checkSharedAssetVersions(root);
   checkOfficialKnowledgeAssets(root);
+  checkNavigationConsistency(root);
   const files=new Set(scope.files.filter(file=>existsSync(join(root,file)))),navigation=new Set();
   const sourcePages=scope.pages.filter(page=>page.file&&page.sourceExists?.after!==false);
   for(const page of sourcePages)files.add(page.file);
