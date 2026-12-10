@@ -21,10 +21,9 @@
 .download-section-head h2 { margin: 0; font-size: var(--page-section-title); line-height: 1.28; letter-spacing: -.03em; font-weight: 500; }
 
 /* Rows */
-.download-list { border-top: 1px solid var(--line-2); }
+.download-list { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
 .download-row { position: relative; isolation: isolate; padding: 20px 16px; display: flex; align-items: center; gap: 18px; }
 .download-row + .download-row, .download-row + .download-release-row, .download-release-row + .download-row { border-top: 1px solid var(--line-1); }
-.download-list > :last-child { border-bottom: 1px solid var(--line-2); }
 .download-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel); opacity: 0; transition: opacity var(--dur-hover) var(--ease-settle); }
 @media (hover: hover) { .download-row:hover::before { opacity: 1; } }
 

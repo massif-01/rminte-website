@@ -231,25 +231,49 @@
       kbd.textContent = 'Ctrl K';
     }
     const sections = $$('.download-section');
+    const normalize = (text) => (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const collectGroups = (list) => {
+      const groups = [];
+      let current = null;
+      Array.from(list ? list.children : []).forEach((child) => {
+        if (child.classList.contains('download-release-row')) {
+          current = { header: child, rows: [] };
+          groups.push(current);
+        } else if (child.classList.contains('download-row')) {
+          if (!current) {
+            current = { header: null, rows: [] };
+            groups.push(current);
+          }
+          current.rows.push(child);
+        }
+      });
+      return groups;
+    };
+    const matchesTokens = (haystack, tokens) => !tokens.length || tokens.every((token) => haystack.includes(token));
     const run = () => {
-      const q = input.value.trim().toLowerCase();
+      const tokens = normalize(input.value).split(' ').filter(Boolean);
       let totalVisible = 0;
       sections.forEach((section) => {
-        const rows = $$('.download-row', section);
-        if (!rows.length) {
-          const match = !q || section.textContent.toLowerCase().includes(q);
+        const headingText = normalize($('.download-section-head h2', section)?.textContent);
+        const groups = collectGroups($('.download-list', section));
+        const hasRows = groups.some((group) => group.rows.length > 0);
+        if (!hasRows) {
+          const match = matchesTokens(normalize(section.textContent), tokens);
           section.hidden = !match;
           if (match) totalVisible += 1;
           return;
         }
         let visibleInSection = 0;
-        rows.forEach((row) => {
-          const match = !q || row.textContent.toLowerCase().includes(q);
-          row.hidden = !match;
-          if (match) visibleInSection += 1;
-        });
-        $$('.download-release-row', section).forEach((releaseRow) => {
-          releaseRow.hidden = Boolean(q && visibleInSection === 0);
+        groups.forEach((group) => {
+          const groupContext = `${headingText} ${normalize(group.header?.textContent)}`.trim();
+          let visibleInGroup = 0;
+          group.rows.forEach((row) => {
+            const match = matchesTokens(`${groupContext} ${normalize(row.textContent)}`, tokens);
+            row.hidden = !match;
+            if (match) visibleInGroup += 1;
+          });
+          if (group.header) group.header.hidden = visibleInGroup === 0;
+          visibleInSection += visibleInGroup;
         });
         section.hidden = visibleInSection === 0;
         totalVisible += visibleInSection;
