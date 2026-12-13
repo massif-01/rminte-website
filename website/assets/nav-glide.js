@@ -10,17 +10,19 @@
   island.prepend(hover, current);
 
   const place = (pill, link, instant) => {
-    if (!link) { pill.style.opacity = 0; return; }
+    if (!link) { pill.style.opacity = 0; return false; }
+    const base = island.getBoundingClientRect(), box = link.getBoundingClientRect();
+    if (!base.width || !box.width) { pill.style.opacity = 0; return false; }
     if (instant) pill.style.transition = 'none';
     pill.style.opacity = 1;
-    pill.style.transform = `translate(${link.offsetLeft}px,${link.offsetTop}px)`;
-    pill.style.width = link.offsetWidth + 'px'; pill.style.height = link.offsetHeight + 'px';
+    pill.style.transform = `translate(${box.left - base.left}px,${box.top - base.top}px)`;
+    pill.style.width = box.width + 'px'; pill.style.height = box.height + 'px';
     if (instant) { void pill.offsetWidth; pill.style.transition = ''; }
+    return true;
   };
   let placed = false;
   const update = () => {
-    place(current, island.querySelector('a.active,a[aria-current="page"]'), !placed);
-    placed = true;
+    placed = place(current, island.querySelector('a.active,a[aria-current="page"]'), !placed);
   };
   const showHover = (event) => {
     const link = event.target.closest('a');
@@ -32,8 +34,9 @@
   island.addEventListener('focusout', () => { hover.style.opacity = 0; });
   // links are replaced on a language change and the current chapter changes while scrolling
   new MutationObserver(update).observe(island, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-current'] });
-  const redo = () => { placed = false; update(); };
+  const redo = () => { hover.style.opacity = 0; placed = false; update(); };
   addEventListener('resize', redo);
+  if (window.ResizeObserver) new ResizeObserver(redo).observe(island);
   if (document.fonts) document.fonts.ready.then(redo);
   update();
 })();
