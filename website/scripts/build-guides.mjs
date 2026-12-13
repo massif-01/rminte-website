@@ -511,8 +511,8 @@ function pageTemplate(config, rendered) {
   <link rel="preload" href="../assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
-  <link rel="stylesheet" href="../assets/brand.css?v=clean-20261210">
-  <link rel="stylesheet" href="../assets/styles.css?v=clean-20261210">
+  <link rel="stylesheet" href="../assets/brand.css?v=menubar-20261213">
+  <link rel="stylesheet" href="../assets/styles.css?v=menubar-20261213">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
@@ -543,7 +543,7 @@ function pageTemplate(config, rendered) {
   <script src="../assets/guides.js?v=support-20261207" defer></script>
   <script src="../assets/site-data.js?v=support-tabs-20261210" defer></script>
   <script src="../assets/footer.js?v=account-portal-1" defer></script>
-  <script src="../assets/nav-glide.js?v=glide-1" defer></script>
+  <script src="../assets/nav-glide.js?v=menubar-20261213" defer></script>
 </head>
 <body class="guide-body guide-doc-body guide-accent-${config.accent}">
   <a class="skip-link" href="#guideContent" data-guide-text data-zh="跳至指南正文" data-en="Skip to guide content">跳至指南正文</a>
