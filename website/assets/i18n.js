@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const names = { zh: '中文', en: 'EN', ja: '日本語', ko: '한국어', es: 'Español', fr: 'Français' };
+  const names = { en: 'EN', zh: '中文', ja: '日本語', ko: '한국어', es: 'Español', fr: 'Français' };
   const locales = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko', es: 'es-ES', fr: 'fr-FR' };
   const valid = value => Object.hasOwn(names, value);
   const missing = new Set();

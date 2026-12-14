@@ -8,21 +8,21 @@ export const pages = JSON.parse(readFileSync(join(site, 'scripts/seo-metadata.js
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const pairAttributes = pair => `data-zh="${escape(pair.zh)}" data-en="${escape(pair.en)}"`;
 
-export function seoHead(key, language = 'zh') {
+export function seoHead(key, language = 'zh', targetOrigin = origin) {
   const page = pages[key];
-  const url = origin + (language === 'en' ? page.englishPath : page.path);
-  const image = origin + (key === 'gallery' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
+  const url = targetOrigin + (language === 'en' ? page.englishPath : page.path);
+  const image = targetOrigin + (key === 'gallery' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
   const imageWidth = key === 'gallery' ? 2000 : 1920;
   const imageHeight = key === 'gallery' ? 3000 : 1080;
-  const organization = `${origin}/#organization`;
-  const website = `${origin}/#website`;
+  const organization = `${targetOrigin}/#organization`;
+  const website = `${targetOrigin}/#website`;
   const graph = [{ '@type': 'WebPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': website } }];
   if (key === 'home') graph.push(
-    { '@type': 'Organization', '@id': organization, name: 'RMinte', legalName: '泛灵（成都）人工智能科技有限公司', url: `${origin}/`, logo: `${origin}/assets/images/favicon.png` },
-    { '@type': 'WebSite', '@id': website, name: 'RMinte', url: `${origin}/`, publisher: { '@id': organization } },
+    { '@type': 'Organization', '@id': organization, name: 'RMinte', legalName: '泛灵（成都）人工智能科技有限公司', url: `${targetOrigin}/`, logo: `${targetOrigin}/assets/images/favicon.png` },
+    { '@type': 'WebSite', '@id': website, name: 'RMinte', url: `${targetOrigin}/`, publisher: { '@id': organization } },
     {
       '@type': 'ProductGroup',
-      '@id': `${origin}/#rm-01`,
+      '@id': `${targetOrigin}/#rm-01`,
       name: 'RM-01',
       description: page.description[language],
       url,
@@ -62,19 +62,19 @@ export function seoHead(key, language = 'zh') {
 export const englishPages = Object.fromEntries(Object.entries(pages).filter(([, page]) => page.englishPath)
   .map(([key, page]) => [key, { ...page, path: page.englishPath, file: page.englishPath.slice(1) + '.html', language: 'en' }]));
 
-export function searchFiles() {
+export function searchFiles(targetOrigin = origin) {
   // These images already belong to the JavaScript gallery. Discover them without adding requests or DOM nodes.
   const gallery = readFileSync(join(site, 'assets/gallery.js'), 'utf8');
-  const images = [...gallery.matchAll(/src: '\.\.\/(assets\/gallery\/[^']+)'/g)].map(match => `${origin}/${match[1]}`);
+  const images = [...gallery.matchAll(/src: '\.\.\/(assets\/gallery\/[^']+)'/g)].map(match => `${targetOrigin}/${match[1]}`);
   const urls = Object.entries(pages).flatMap(([key, page]) => {
     const alternates = page.englishPath ?
-      `<xhtml:link rel="alternate" hreflang="zh-CN" href="${origin}${page.path}"/><xhtml:link rel="alternate" hreflang="en" href="${origin}${page.englishPath}"/>` : '';
+      `<xhtml:link rel="alternate" hreflang="zh-CN" href="${targetOrigin}${page.path}"/><xhtml:link rel="alternate" hreflang="en" href="${targetOrigin}${page.englishPath}"/>` : '';
     const galleryImages = key === 'gallery' ? images.map(image => `<image:image><image:loc>${escape(image)}</image:loc></image:image>`).join('') : '';
-    return [page.path, page.englishPath].filter(Boolean).map(path => `  <url><loc>${origin}${path}</loc>${alternates}${galleryImages}</url>`);
+    return [page.path, page.englishPath].filter(Boolean).map(path => `  <url><loc>${targetOrigin}${path}</loc>${alternates}${galleryImages}</url>`);
   });
   return {
     'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
-    'robots.txt': `User-agent: *\nAllow: /\n\nUser-agent: KimiBot\nUser-agent: Baiduspider\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
+    'robots.txt': `User-agent: *\nAllow: /\n\nUser-agent: KimiBot\nUser-agent: Baiduspider\nAllow: /\n\nSitemap: ${targetOrigin}/sitemap.xml\n`,
   };
 }
 
