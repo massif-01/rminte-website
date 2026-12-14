@@ -88,7 +88,8 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(existing)existing.dependencies=[...(existing.dependencies||[]),...route.dependencies];
     else catalog.push({...route});
   }
-  const scope={files,changes,pages:[],languages:[],widths:[1440,390],fonts:false,brand:false,exif:false,guides:false,translations:false,seo:false,caseService:false,sampleLoan:false,caseMigrations:false,ota:false,knowledgeMcp:false,infrastructure:false,homeMotion:false,configurationFiles:[],navigationAll:false};
+  const fullScope={fonts:true,brand:true,exif:true,guides:true,translations:true,seo:true,variants:true,caseService:true,sampleLoan:true,caseMigrations:true,ota:true,knowledgeMcp:true,homeMotion:true,infrastructure:true,navigationAll:true};
+  const scope={files,changes,pages:[],languages:[],widths:[1440,390],fonts:false,brand:false,exif:false,guides:false,translations:false,seo:false,variants:false,caseService:false,sampleLoan:false,caseMigrations:false,ota:false,knowledgeMcp:false,infrastructure:false,homeMotion:false,configurationFiles:[],navigationAll:false};
   const addAll=()=>{catalog.forEach(page=>ids.add(page.id));scope.widths=[1440,768,390,320];};
   const guidePages=()=>pages.filter(page=>page.id.startsWith('guide')).forEach(page=>ids.add(page.id));
   const routeRemoved=changes.some(change=>/^[DR]/.test(change.status)&&/\.html?$/i.test(change.paths[0]));
@@ -103,7 +104,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
       continue;
     }
     if(document(file)) continue;
-    if(infrastructure(file)) {scope.infrastructure=true;addAll();Object.assign(scope,{fonts:true,brand:true,exif:true,guides:true,translations:true,seo:true,caseService:true,sampleLoan:true,caseMigrations:true,ota:true,knowledgeMcp:true,homeMotion:true,navigationAll:true});continue;}
+    if(infrastructure(file)) {addAll();Object.assign(scope,fullScope);continue;}
     if(destinations.has(file)&&(configuredFiles.has(file)||/(?:^|\/)wrangler\.(?:jsonc?|toml)$/.test(file)))scope.configurationFiles.push(file);
     if(configuredFiles.get(file)?.kind==='d1') {scope.caseMigrations=true;continue;}
     if(file.startsWith('website/')&&/\.html?$/i.test(file)&&file!=='website/404.html'&&!pages.some(page=>page.file===file)) {
@@ -117,13 +118,15 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(file.startsWith('website/sample-loan/')){scope.sampleLoan=true;scope.fonts=true;['sample-admin','home','cases','downloads'].forEach(id=>ids.add(id));scope.widths=[1440,768,390,320];['ja','ko','es','fr'].forEach(lang=>languages.add(lang));continue;}
     if(file.startsWith('services/case-access/')||file.startsWith('services/case-demos/')) {scope.caseService=true;if(file.startsWith('services/case-access/migrations/'))scope.caseMigrations=true;ids.add('cases');ids.add('admin');if(file.includes('open-day')){ids.add('open-day');ids.add('home');}continue;}
     if(file==='scripts/build-service-brand.mjs') {scope.brand=true;scope.ota=true;continue;}
+    if(/^scripts\/build-site-variant(?:\.test)?\.mjs$/.test(file)) {scope.variants=true;continue;}
     if(/(?:_worker\.js|_routes\.json|_headers|_redirects)/.test(file)) {scope.seo=true;scope.navigationAll=true;addAll();if(file.endsWith('_worker.js'))scope.caseService=true;continue;}
-    if(/(?:seo|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.navigationAll=true;continue;}
+    if(/(?:seo|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.variants=true;scope.navigationAll=true;continue;}
     if(file.startsWith('website/scripts/')) {
       if(file.includes('build-fonts')) {scope.fonts=true;addAll();}
       else if(file.includes('gallery-exif')) {scope.exif=true;ids.add('gallery');}
       else if(file.includes('build-guides')) {scope.guides=true;guidePages();}
       else if(/(?:translations|i18n)/.test(file)) {scope.translations=true;addAll();}
+      else if(file.endsWith('site-variants.json')||file.endsWith('footer-template.mjs')) {scope.variants=true;addAll();}
       else addAll();
       continue;
     }
@@ -136,7 +139,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
       addAll();scope.homeMotion=true;
       if(/(?:brand\.css|styles\.css|fonts\/)/.test(file)) {scope.brand=true;scope.ota=true;}
       if(file.endsWith('site-data.js')) {scope.guides=true;scope.translations=true;scope.brand=true;scope.ota=true;}
-      if(file.endsWith('i18n.js')) ['ja','ko','es','fr'].forEach(lang=>languages.add(lang));
+      if(file.endsWith('i18n.js')) {scope.variants=true;['ja','ko','es','fr'].forEach(lang=>languages.add(lang));}
       continue;
     }
     if(file.startsWith('website/guides/')||file.startsWith('website/assets/guides')) {scope.guides=true;guidePages();continue;}
@@ -153,7 +156,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(file==='website/index.html'||/website\/assets\/(?:main\.js|engine|system|images\/|videos\/|teardown-frames)/.test(file)) {ids.add('home');scope.homeMotion=true;continue;}
     addAll();scope.homeMotion=true; // Unknown production assets can also affect normal homepage motion.
   }
-  if(all) {addAll();Object.assign(scope,{fonts:true,brand:true,exif:true,guides:true,translations:true,seo:true,caseService:true,sampleLoan:true,caseMigrations:true,ota:true,knowledgeMcp:true,homeMotion:true,infrastructure:true,navigationAll:true});}
+  if(all) {addAll();Object.assign(scope,fullScope);}
   // A removed or manifest-changed URL can still be linked by unchanged JavaScript-rendered navigation on any page.
   if(routeRemoved||files.includes(workerPageManifest))catalog.forEach(page=>ids.add(page.id));
   scope.pages=[...catalog,...routes.values()].filter(page=>ids.has(page.id)).map(page=>({...page}));

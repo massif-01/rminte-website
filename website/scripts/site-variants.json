@@ -1,0 +1,32 @@
+{
+  "com": {
+    "origin": "https://rminte.com",
+    "downloadsOrigin": "https://downloads.rminte.com",
+    "otaOrigin": "https://ota.rminte.com",
+    "mcpOrigin": "https://mcp.rminte.com",
+    "languageOrder": ["en", "zh", "ja", "ko", "es", "fr"],
+    "defaultVisitorLanguage": null,
+    "filing": {
+      "icp": "",
+      "icpUrl": "https://beian.miit.gov.cn/",
+      "mps": "",
+      "mpsUrl": "https://beian.mps.gov.cn/",
+      "mpsIcon": ""
+    }
+  },
+  "cn": {
+    "origin": "https://rminte.cn",
+    "downloadsOrigin": "https://downloads.rminte.cn",
+    "otaOrigin": "https://ota.rminte.cn",
+    "mcpOrigin": "https://mcp.rminte.cn",
+    "languageOrder": ["zh", "en", "ja", "ko", "es", "fr"],
+    "defaultVisitorLanguage": "zh",
+    "filing": {
+      "icp": "",
+      "icpUrl": "https://beian.miit.gov.cn/",
+      "mps": "",
+      "mpsUrl": "https://beian.mps.gov.cn/",
+      "mpsIcon": ""
+    }
+  }
+}

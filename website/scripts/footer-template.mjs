@@ -23,15 +23,44 @@ export const footerPages = [
 ];
 export const guidePages = footerPages.filter(page => /^guides\/(admin|root|security|network|api)\.html$/.test(page));
 
-export function renderFooter(assetPrefix) {
+function escapeHtml(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+export function renderFilingRow(assetPrefix, filing) {
+  const items = [];
+  const icp = filing?.icp?.trim();
+  const mps = filing?.mps?.trim();
+  const mpsIcon = filing?.mpsIcon?.trim();
+  if (icp) {
+    const href = escapeHtml(filing.icpUrl || 'https://beian.miit.gov.cn/');
+    items.push(`<a class="footer-filing-link" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(icp)}</a>`);
+  }
+  if (mps) {
+    const href = escapeHtml(filing.mpsUrl || 'https://beian.mps.gov.cn/');
+    const badge = mpsIcon
+      ? `<img class="footer-filing-badge" src="${escapeHtml(assetPrefix + mpsIcon)}" width="14" height="14" alt="" aria-hidden="true">`
+      : '';
+    items.push(`<a class="footer-filing-link footer-filing-mps" href="${href}" target="_blank" rel="noopener noreferrer">${badge}<span>${escapeHtml(mps)}</span></a>`);
+  }
+  if (!items.length) return '';
+  return `\n      <div class="footer-filing" aria-label="备案信息">${items.join('<span class="footer-filing-sep" aria-hidden="true">·</span>')}</div>`;
+}
+
+export function renderFooter(assetPrefix, { filing, lang = 'zh' } = {}) {
+  const copy = context.window.RM_SOFT.ui[lang] || ui;
+  const localizedMarked = key => copy[key].split(/(RMinte(?:\s+AI\b)?|RM-01)/g).map(part => {
+    const text = part.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    return /^(RMinte(?:\s+AI\b)?|RM-01)$/.test(part) ? `<span class="rm-mark">${text}</span>` : text;
+  }).join('');
   return `<!-- shared-footer:start -->
 <footer class="footer footer--standard" role="contentinfo">
   <div class="footer-inner">
     <div class="footer-brand">
       <img src="${assetPrefix}assets/images/logo-white.svg" alt="RMinte">
       <div>
-      <p data-footer-text="footer">${markedText('footer')}</p>
-      <span data-footer-text="copyright">${markedText('copyright')}</span>
+      <p data-footer-text="footer">${localizedMarked('footer')}</p>
+      <span data-footer-text="copyright">${localizedMarked('copyright')}</span>${renderFilingRow(assetPrefix, filing)}
       </div>
     </div>
     <a class="inception-membership" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">
@@ -39,7 +68,7 @@ export function renderFooter(assetPrefix) {
     </a>
     <div class="footer-actions">
       <button class="footer-contact" type="button" aria-expanded="false" aria-controls="contactPopover" data-contact-toggle>
-        <span data-footer-text="contactButton">${markedText('contactButton')}</span>
+        <span data-footer-text="contactButton">${localizedMarked('contactButton')}</span>
         <svg class="footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </button>
       <button class="footer-account footer-icon-link" type="button" aria-label="授权登录" aria-expanded="false" data-account-toggle>

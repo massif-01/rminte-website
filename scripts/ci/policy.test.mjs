@@ -178,6 +178,9 @@ test('production Markdown, shared dependencies and new production files cannot u
   assert.equal(classify([{status:'M',paths:['services/case-demos/cases/example/public/app.js']}]).caseService,true);
   assert.equal(classify([{status:'M',paths:['services/case-demos/README.md']}]).pages.length,0);
   assert.equal(classify([{status:'M',paths:['scripts/ci/README.md']}]).infrastructure,false);
+  assert.equal(classify([{status:'A',paths:['scripts/build-site-variant.mjs']}]).variants,true);
+  assert.equal(classify([{status:'M',paths:['website/scripts/site-variants.json']}]).variants,true);
+  assert.equal(classify([],{all:true}).variants,true);
   assert.throws(()=>classify([{status:'A',paths:['unclassified-code.py']}]),/No CI scope/);
 });
 

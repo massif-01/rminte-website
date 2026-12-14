@@ -28,7 +28,7 @@ function headerBlocksIndex(value) {
     return relevant && blocksIndex(part);
   });
 }
-export function checkPage(page, body, response, environment) {
+export function checkPage(page, body, response, environment, expectedOrigin = origin) {
   assert.ok(['production', 'preview'].includes(environment), 'Choose production or preview indexing policy');
   for (const pair of [page.title, page.description]) for (const lang of ['zh', 'en']) {
     assert.ok(pair[lang].trim(), `${page.path}: metadata configuration must not be empty`);
@@ -49,15 +49,15 @@ export function checkPage(page, body, response, environment) {
   assert.equal(description.content, page.description[language], `${page.path}: Description value`);
   for (const lang of ['zh', 'en']) assert.equal(description[`data-${lang}`], page.description[lang], `${page.path}: ${lang} Description value`);
   const canonical = one(head.links.filter(tag => tag.rel?.toLowerCase().split(/\s+/).includes('canonical')), 'Canonical');
-  assert.equal(canonical.href, origin + page.path, `${page.path}: Canonical value`);
+  assert.equal(canonical.href, expectedOrigin + page.path, `${page.path}: Canonical value`);
   assert.ok(!head.links.some(tag => tag.hreflang), `${page.path}: no invented hreflang`);
   for (const [field, pair] of [['og:title', page.title], ['og:description', page.description]]) {
     const tag = meta(field, 'property');
     assert.equal(tag.content, pair[language], `${page.path}: ${field} value`);
     for (const lang of ['zh', 'en']) assert.equal(tag[`data-${lang}`], pair[lang], `${page.path}: ${lang} ${field} value`);
   }
-  const image = origin + (page.path === '/gallery/' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
-  for (const [field, expected] of [['og:type', 'website'], ['og:url', origin + page.path], ['og:image', image]]) {
+  const image = expectedOrigin + (page.path === '/gallery/' ? '/assets/gallery/DSC00043.jpg' : '/assets/images/og-cover.jpg');
+  for (const [field, expected] of [['og:type', 'website'], ['og:url', expectedOrigin + page.path], ['og:image', image]]) {
     assert.equal(meta(field, 'property').content, expected, `${page.path}: ${field} value`);
   }
   const indexBlocked = head.metas.some(tag => ['robots', 'googlebot', 'bingbot'].includes(tag.name?.toLowerCase()) && blocksIndex(tag.content || ''))
@@ -65,24 +65,24 @@ export function checkPage(page, body, response, environment) {
   if (environment === 'production') assert.ok(!indexBlocked, `${page.path}: production noindex/none`);
   const schema = JSON.parse(one(head.schemas, 'JSON-LD'));
   assert.equal(schema['@context'], 'https://schema.org');
-  assert.equal(schema['@graph'][0].url, origin + page.path);
+  assert.equal(schema['@graph'][0].url, expectedOrigin + page.path);
   assert.ok(!/"(?:offers|aggregateRating|review)"/.test(JSON.stringify(schema)));
   if (page.path === '/' || page.path === englishPages.home.path) {
     const organization = one(schema['@graph'].filter(node => node['@type'] === 'Organization'), 'Organization');
-    assert.equal(organization.logo, `${origin}/assets/images/favicon.png`, 'Organization visible-on-white logo');
+    assert.equal(organization.logo, `${expectedOrigin}/assets/images/favicon.png`, 'Organization visible-on-white logo');
   }
   return { indexBlocked, indexingPolicy: environment };
 }
-export function checkSitemap(body) {
+export function checkSitemap(body, expectedOrigin = origin) {
   const sitemap = parseMarkup('xml', body);
-  const expected = searchPages.map(page => origin + page.path).sort();
+  const expected = searchPages.map(page => expectedOrigin + page.path).sort();
   assert.equal(new Set(sitemap.urls).size, sitemap.urls.length, 'Sitemap duplicate page URLs');
   assert.deepEqual(sitemap.urls.sort(), expected, 'Sitemap canonical page URL set');
   assert.ok(!sitemap.hasLastmod, 'No invented lastmod');
   assert.equal(sitemap.images.length, 11);
   for (const page of Object.values(pages)) {
-    const chinese = origin + page.path;
-    const english = page.englishPath && origin + page.englishPath;
+    const chinese = expectedOrigin + page.path;
+    const english = page.englishPath && expectedOrigin + page.englishPath;
     const alternates = english ? [
       { rel: 'alternate', hreflang: 'zh-CN', href: chinese },
       { rel: 'alternate', hreflang: 'en', href: english }
@@ -101,7 +101,7 @@ function crawlAllowed(groups, path, crawler) {
     .sort((a, b) => Buffer.byteLength(b.path) - Buffer.byteLength(a.path) || Number(b.allow) - Number(a.allow));
   return rules[0]?.allow ?? true;
 }
-export function checkRobots(body) {
+export function checkRobots(body, expectedOrigin = origin) {
   const groups = []; const sitemaps = []; let group;
   for (const raw of body.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const line = raw.split('#')[0].trim(); const colon = line.indexOf(':');
@@ -116,7 +116,7 @@ export function checkRobots(body) {
       if (value.startsWith('/')) group.rules.push({ path: value, allow: key === 'allow' });
     }
   }
-  assert.ok(sitemaps.includes(origin + '/sitemap.xml'), 'robots.txt canonical Sitemap directive');
+  assert.ok(sitemaps.includes(expectedOrigin + '/sitemap.xml'), 'robots.txt canonical Sitemap directive');
   for (const page of searchPages) for (const crawler of ['*', 'googlebot', 'bingbot', 'kimibot', 'baiduspider']) {
     assert.ok(crawlAllowed(groups, page.path, crawler), `${page.path}: robots.txt blocks ${crawler}`);
   }
