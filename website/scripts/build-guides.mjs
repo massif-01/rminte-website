@@ -453,7 +453,7 @@ function siteNavigationTemplate() {
       <a class="nav-open-day" href="../open-day/index.html" data-guide-text data-zh="技术开放日" data-en="Open Day">技术开放日</a>
       <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
       <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-      <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
+      <a class="rm-mark" href="../index.html#cartridge" data-guide-text data-zh="RM-01" data-en="RM-01">RM-01</a>
       <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
       <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
       <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
@@ -477,7 +477,7 @@ function siteNavigationTemplate() {
         <a class="nav-open-day" href="../open-day/index.html" data-guide-text data-zh="技术开放日" data-en="Open Day">技术开放日</a>
         <a href="../gallery/index.html" data-guide-text data-zh="图册" data-en="Gallery">图册</a>
         <a href="../models/index.html" data-guide-text data-zh="模型" data-en="Models">模型</a>
-        <a href="../index.html#cartridge" data-guide-text data-zh="产品" data-en="Product">产品</a>
+        <a class="rm-mark" href="../index.html#cartridge" data-guide-text data-zh="RM-01" data-en="RM-01">RM-01</a>
         <a href="../cases/index.html" data-guide-text data-zh="案例" data-en="Application cases">案例</a>
         <a class="active" href="./" aria-current="page" data-guide-text data-zh="支持" data-en="Support">支持</a>
         <a href="../about/index.html" data-guide-text data-zh="我们" data-en="About">我们</a>
@@ -512,13 +512,13 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=menubar-20261213">
-  <link rel="stylesheet" href="../assets/styles.css?v=menubar-20261213">
+  <link rel="stylesheet" href="../assets/styles.css?v=rm01-nav-20261217">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-tabs-20261210' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'rm01-nav-20261217' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -541,7 +541,7 @@ function pageTemplate(config, rendered) {
   </script>
   <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
   <script src="../assets/guides.js?v=support-20261207" defer></script>
-  <script src="../assets/site-data.js?v=support-tabs-20261210" defer></script>
+  <script src="../assets/site-data.js?v=rm01-nav-20261217" defer></script>
   <script src="../assets/footer.js?v=account-portal-1" defer></script>
   <script src="../assets/nav-glide.js?v=menubar-20261213" defer></script>
 </head>

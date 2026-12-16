@@ -1,4 +1,4 @@
-@import url("navigation.css?v=menubar-20261213");
+@import url("navigation.css?v=rm01-nav-20261217");
 
 /* Brand tokens, typography and service components: brand.css. */
 
@@ -2064,10 +2064,11 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 }
 
 /* Standard site footer: unboxed actions (Contact | Account GitHub X), keeping .guide-github-link intact.
-   Optical offsets keep the full 44px tap targets while aligning visible ink/icon baselines and right edge. */
+   Center 44px tap targets without increasing the 34px logo row height. */
 .footer--standard .footer-actions {
   gap: 2px;
-  margin-bottom: -13.5px;
+  align-self: center;
+  margin-block: -5px;
   margin-inline-end: -14px;
 }
 
