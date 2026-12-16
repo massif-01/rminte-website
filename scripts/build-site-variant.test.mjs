@@ -144,8 +144,8 @@ test('international privacy notice covers every site language and the survey lin
   const policy = lang => JSON.parse(read(`privacy/locales/${lang}.json`));
   const reference = policy('en').sections;
   for (const lang of readVariants().com.languageOrder) {
-    const { contents, summary, sections } = policy(lang);
-    assert.ok(contents.trim() && summary.trim(), lang);
+    const { contents, sections } = policy(lang);
+    assert.ok(contents.trim() && Object.keys(sections)[0] === 'browsing', lang);
     assert.deepEqual(Object.keys(sections), Object.keys(reference), lang);
     for (const [id, paragraphs] of Object.entries(sections)) {
       assert.ok(paragraphs.length > 1 && paragraphs.every(p => p.trim()), `${lang}: ${id}`);
