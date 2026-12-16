@@ -2,7 +2,6 @@
   const article = document.querySelector('.policy-layout article');
   const list = document.querySelector('#chapters');
   const button = document.querySelector('#contents button');
-  const summary = document.querySelector('#summary');
   const expand = open => button.setAttribute('aria-expanded', String(open));
   button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
   list.addEventListener('click', event => {
@@ -51,11 +50,10 @@
     const title = RM_I18N.text({ zh: RM_SOFT.ui.zh.privacy, en: RM_SOFT.ui.en.privacy }, lang);
     document.title = title + ' · RMinte';
     document.querySelector('.policy-head h1').textContent = title;
-    const response = await fetch(`./locales/${lang}.json?v=1`);
+    const response = await fetch(`./locales/${lang}.json?v=2`);
     const copy = await response.json();
     if (lang !== RM_I18N.current()) return;
     const anchor = location.hash.slice(1);
-    summary.textContent = copy.summary;
     list.parentElement.setAttribute('aria-label', copy.contents);
     button.textContent = copy.contents;
     expand(false);
