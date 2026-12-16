@@ -326,8 +326,8 @@
     ]
   },
   {
-    "zh": "产品",
-    "en": "Product",
+    "zh": "RM-01",
+    "en": "RM-01",
     "sources": [
       "assets/site-data.js.nav.3.1",
       "open-day/index.html:76",

@@ -3,7 +3,7 @@ window.RM_SOFT = {
     ['openDay', { zh: '技术开放日', en: 'Open Day' }, { href: 'open-day/index.html', className: 'nav-open-day' }],
     ['gallery', { zh: '图册', en: 'Gallery' }, { href: 'gallery/index.html' }],
     ['models', { zh: '模型', en: 'Models' }, { href: 'models/index.html' }],
-    ['cartridge', { zh: '产品', en: 'Product' }],
+    ['cartridge', { zh: 'RM-01', en: 'RM-01' }, { className: 'rm-mark' }],
     ['cases', { zh: '案例', en: 'Application cases' }, { href: 'cases/index.html' }],
     ['guides', { zh: '支持', en: 'Support' }, { href: 'guides/index.html' }],
     ['about', { zh: '我们', en: 'About' }, { href: 'about/index.html' }]

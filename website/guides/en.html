@@ -13,12 +13,12 @@
   <script src="../assets/motion.js?v=stage2-2" defer=""></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer=""></script>
   <link rel="stylesheet" href="../assets/brand.css?v=menubar-20261213">
-  <link rel="stylesheet" href="../assets/styles.css?v=menubar-20261213">
+  <link rel="stylesheet" href="../assets/styles.css?v=rm01-nav-20261217">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'support-tabs-20261210' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'rm01-nav-20261217' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], document.documentElement.dataset.searchLanguage, s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -42,7 +42,7 @@
   <script src="../assets/i18n.js?v=open-day-20261208" defer=""></script>
   <script src="../assets/guides.js?v=support-20261207" defer=""></script>
   <script src="../assets/knowledge-entry.js?v=knowledge-review-20261030" defer=""></script>
-  <script src="../assets/site-data.js?v=support-tabs-20261210" defer=""></script>
+  <script src="../assets/site-data.js?v=rm01-nav-20261217" defer=""></script>
   <script src="../assets/footer.js?v=account-portal-1" defer=""></script>
   <script src="../assets/nav-glide.js?v=menubar-20261213" defer=""></script>
   <script src="../assets/support-motion.js?v=support-1" defer=""></script>
@@ -77,7 +77,7 @@
       <a class="nav-open-day" href="../open-day/index.html" data-guide-text="" data-zh="技术开放日" data-en="Open Day">Open Day</a>
       <a href="../gallery/index.html" data-guide-text="" data-zh="图册" data-en="Gallery">Gallery</a>
       <a href="/models/en" data-guide-text="" data-zh="模型" data-en="Models">Models</a>
-      <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>
+      <a class="rm-mark" href="/en#cartridge" data-guide-text="" data-zh="RM-01" data-en="RM-01">RM-01</a>
       <a href="../cases/index.html" data-guide-text="" data-zh="案例" data-en="Application cases">Application cases</a>
       <a class="active" href="/guides/en" aria-current="page" data-guide-text="" data-zh="支持" data-en="Support">Support</a>
       <a href="../about/index.html" data-guide-text="" data-zh="我们" data-en="About">About</a>
@@ -101,7 +101,7 @@
         <a class="nav-open-day" href="../open-day/index.html" data-guide-text="" data-zh="技术开放日" data-en="Open Day">Open Day</a>
         <a href="../gallery/index.html" data-guide-text="" data-zh="图册" data-en="Gallery">Gallery</a>
         <a href="/models/en" data-guide-text="" data-zh="模型" data-en="Models">Models</a>
-        <a href="/en#cartridge" data-guide-text="" data-zh="产品" data-en="Product">Product</a>
+        <a class="rm-mark" href="/en#cartridge" data-guide-text="" data-zh="RM-01" data-en="RM-01">RM-01</a>
         <a href="../cases/index.html" data-guide-text="" data-zh="案例" data-en="Application cases">Application cases</a>
         <a class="active" href="/guides/en" aria-current="page" data-guide-text="" data-zh="支持" data-en="Support">Support</a>
         <a href="../about/index.html" data-guide-text="" data-zh="我们" data-en="About">About</a>

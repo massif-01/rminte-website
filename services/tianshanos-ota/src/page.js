@@ -5,7 +5,7 @@ import { localeCodes, translations } from './translations.js';
 const site = 'https://rminte.com';
 export const navigation = [
   ['openDay', '/open-day/', 'nav-open-day'],
-  ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#cartridge'],
+  ['gallery', '/gallery/'], ['models', '/models/'], ['product', '/#cartridge', 'rm-mark'],
   ['cases', '/cases/'], ['guides', '/guides/', 'active', true], ['about', '/about/']
 ];
 
