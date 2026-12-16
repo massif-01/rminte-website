@@ -1,0 +1,61 @@
+{
+  "contents": "Índice",
+  "summary": "泛灵（成都）人工智能科技有限公司 gestiona rminte.com, el sitio web internacional de RMinte. Aquí explicamos cómo usamos tus datos en este sitio y qué puedes hacer para gestionarlos.",
+  "sections": {
+    "browsing": [
+      "Navegación",
+      "Usamos Cloudflare para servir páginas y archivos. Cloudflare procesa tu dirección IP, la hora de la solicitud, la dirección de la página o del archivo y datos del navegador para entregar el contenido, proteger el sitio y diagnosticar problemas. Supervisamos el funcionamiento del sitio con datos agregados sobre el volumen de solicitudes, los errores y los tiempos de respuesta.",
+      "Los navegadores compatibles pueden enviar informes de fallos de conexión a Cloudflare. Cloudflare usa la dirección IP del informe para determinar la red y la ubicación aproximada y la descarta al terminar de procesarlo.",
+      "El país o la región de tu conexión nos permite elegir el idioma predeterminado y el enlace al mapa de la jornada de puertas abiertas. Tu navegador recuerda el idioma que elijas hasta que lo cambies o borres los datos del sitio. Las búsquedas en las guías se realizan en tu navegador."
+    ],
+    "accounts": [
+      "Cuenta e inicio de sesión",
+      "Usamos la fecha de creación de la cuenta, el nombre de usuario, las credenciales y los permisos para gestionar la cuenta y determinar a qué demostraciones y descargas tienes acceso. Los administradores autorizados pueden consultar los inicios de sesión y los cambios de permisos.",
+      "Una cookie mantiene la sesión abierta durante un máximo de 24 horas. Al cerrar la sesión, esta deja de ser válida. Para sincronizar las pestañas, el navegador guarda localmente un indicador del estado de la sesión y la hora de su última actualización.",
+      "Cada vez que inicias sesión correctamente, registramos la cuenta, la hora, la dirección IP y la ubicación aproximada que deducimos de ella. En ese momento se eliminan los registros de inicio de sesión de más de 90 días.",
+      "Para limitar los intentos repetidos, generamos identificadores distintos a partir de la IP y el nombre de usuario y contamos los intentos de inicio de sesión en intervalos de 15 minutos. Para las propuestas de colaboración y las solicitudes de préstamo, contamos por separado los envíos durante una hora mediante un identificador derivado de la IP."
+    ],
+    "partnerships": [
+      "Colaboración de software",
+      "Usamos tu nombre, organización, correo profesional, descripción de la aplicación, propuesta y experiencia del equipo para evaluar la colaboración y responderte por correo. Registramos cuándo envías la propuesta y cuándo la marcamos como leída para facilitar el seguimiento. Conservamos la solicitud durante 12 meses desde el envío."
+    ],
+    "loans": [
+      "Préstamo de equipos",
+      "Para evaluar la solicitud, comprobar la autorización y organizar el envío, pedimos el nombre del solicitante, la persona de contacto, el teléfono, el correo, la dirección de contacto, el nombre, teléfono y dirección del destinatario, el modelo y los días solicitados. En el caso de empresas, también recogemos el domicilio social y el código unificado de crédito social si se indica. Antes de facilitar datos de otra persona, explícale para qué se utilizarán y obtén los permisos necesarios.",
+      "Registramos las fechas y horas de solicitud y aceptación, la versión del contrato, los avisos importantes, el idioma mostrado, la confirmación, la IP, el navegador y la plataforma del dispositivo. Para gestionar la entrega, la devolución, la liquidación y las reclamaciones, usamos los registros de revisión y autorización, el contrato, las fotos e inspecciones del equipo, la correspondencia y los datos del pagador, la fianza y los reembolsos. Solo comunicamos a transportistas y entidades financieras lo necesario para el envío y los pagos.",
+      "Si el préstamo no llega a realizarse, conservamos la solicitud durante 90 días desde su cierre. Si se realiza, conservamos el contrato y los justificantes necesarios de autorización, aceptación, entrega y liquidación durante 3 años desde que finaliza el préstamo y quedan saldados todos los importes. Una vez resueltos los pagos pendientes, controversias o investigaciones, revisamos si es necesario conservar la documentación relacionada. Los documentos contables se conservan durante los plazos legales aplicables.",
+      "El contrato establece un mínimo de 6 meses para los registros de red y seguridad relacionados. Registramos el tipo y la hora de las operaciones, los accesos a archivos y las denegaciones de acceso, junto con la IP y la cuenta cuando podemos identificarla."
+    ],
+    "open-day": [
+      "Jornada y suscripción",
+      "No hace falta inscribirse para asistir a la jornada de puertas abiertas. La encuesta es voluntaria. Para enviarla debes responder a las tres preguntas e indicar tu correo electrónico. Registramos tus intereses, perfil profesional, temas sobre los que quieres saber más, correo, sesión a la que asististe, fecha y hora del envío y opción de suscripción elegida en ese momento.",
+      "El equipo puede consultar y exportar las respuestas para mejorar los eventos. Podemos escribirte de forma individual para dar seguimiento a tus comentarios. Guardamos tus respuestas y tu correo durante 12 meses desde el envío.",
+      "Solo te suscribes a los avisos de eventos y novedades de productos si marcas la casilla de suscripción. Nuestro equipo envía estos correos de forma manual. Elegir temas de interés o escribir tu correo no te da de alta.",
+      "Conservamos tu dirección de correo y el registro de la suscripción hasta que te des de baja. Puedes hacerlo en cualquier momento escribiendo a support@rminte.com e indicando qué dirección quieres dar de baja. Dejaremos de enviar novedades a esa dirección. La baja no modifica el plazo de conservación de tus respuestas."
+    ],
+    "pixel": [
+      "Herramienta para paneles LED",
+      "Las imágenes se convierten en tu navegador. El idioma, las dimensiones de la cuadrícula, el estilo de píxel y las opciones de exportación se guardan localmente hasta que los cambies o borres los datos del sitio. Si eliges enviar una imagen o animación, el navegador intenta transferirla directamente al dispositivo de la red local que muestra la herramienta."
+    ],
+    "email": [
+      "Contacto por correo",
+      "Usamos tu dirección, el mensaje y los archivos adjuntos para responder consultas, ofrecer asistencia o estudiar colaboraciones. Para reservar una sesión privada, la plantilla de correo te pide tu nombre, empresa o equipo, número de asistentes, horario preferido y temas de interés.",
+      "Para las reparaciones, comprobamos la garantía y organizamos el servicio con el número de serie del equipo, la descripción del fallo y el comprobante de compra."
+    ],
+    "services": [
+      "Servicios externos",
+      "Las páginas en japonés y coreano cargan fuentes de Google Fonts. Al abrirse, la herramienta para paneles LED solicita a Jina AI la lista de emojis de Unicode. La demostración de coordinación en autopistas carga el sitio sdgs.botropy.com de Chengdu Boshang Technology Co., Ltd.",
+      "Cuando tu navegador solicita estos recursos directamente, los servicios reciben tu dirección IP, datos del navegador y la dirección del recurso solicitado. Los enlaces externos, como los mapas y GitHub, abren la aplicación o el sitio correspondiente."
+    ],
+    "storage": [
+      "Almacenamiento de datos",
+      "Usamos los servicios de bases de datos y almacenamiento de archivos de Cloudflare. La base de datos principal, situada en el oeste de América del Norte, contiene las cuentas, los registros de inicio de sesión, las propuestas de colaboración, los préstamos, las respuestas a la encuesta y las suscripciones. Los archivos de los contratos de préstamo, las fotos y los anexos se almacenan en Europa del Este.",
+      "Consulta la [Política de privacidad de Cloudflare] o escribe a privacyquestions@cloudflare.com para informarte sobre sus prácticas. Para consultas sobre datos que nos hayas facilitado en este sitio, ponte en contacto con nosotros directamente."
+    ],
+    "rights": [
+      "Gestión de tus datos",
+      "Escribe a support@rminte.com para consultar, copiar, corregir, completar o eliminar tus datos, limitar su uso, retirar tu consentimiento, cerrar tu cuenta o solicitar la transferencia de tus datos cuando proceda.",
+      "Indica el servicio que utilizaste y qué quieres solicitar, por ejemplo, corregir una dirección de entrega o eliminar tus respuestas a la encuesta. Verificaremos tu identidad, localizaremos los registros y te comunicaremos el resultado."
+    ]
+  }
+}

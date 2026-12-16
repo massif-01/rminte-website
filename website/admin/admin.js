@@ -1,3 +1,4 @@
+import {setupFeedback} from './open-day-feedback.mjs?v=privacy-1';
 import { setupDealerLibrary } from './dealer-admin.mjs?v=library-2';
 import { setupOpenDayAdmin } from './open-day-admin.mjs?v=open-day-20261208';
 import {enhancePasswords} from '../assets/password-field.mjs';
@@ -24,6 +25,7 @@ function showAdmin(user){
  $('#tab-admins').hidden=!user.is_owner;
 }
 function showLogin(){
+ feedback.reset();
  endCaseEdit();
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());currentUser=null;users=[];
  for(const id of ['users','messages','new-account','admin-accounts','admin-credentials','dealer-files','open-day-sessions'])$('#'+id).replaceChildren();
@@ -64,7 +66,7 @@ async function loadInbox(){try{const data=await api(`/api/admin/inbox?offset=${i
 $('#messages').onclick=async e=>{const b=e.target.closest('button[data-read]');if(!b)return;b.disabled=true;try{await api('/api/admin/inbox/'+b.dataset.read,{method:'PATCH'});await loadInbox();}catch(e){report(e);b.disabled=false;}};
 // Selecting a tab owns both the visible panel and its data load.
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function selectTab(tab){if(tab.hidden)return;tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;});for(const name of ['users','admins','dealer','open-day','inbox'])$('#'+name+'-panel').hidden=tab.dataset.tab!==name;if(tab.dataset.tab==='dealer')return loadDealerMaterials();if(tab.dataset.tab==='open-day')return loadOpenDay();if(tab.dataset.tab==='inbox')return loadInbox();if(tab.dataset.tab==='admins')return loadAdmins();return loadUsers();}
+function selectTab(tab){if(tab.hidden)return;tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;});for(const name of ['users','admins','dealer','open-day','inbox'])$('#'+name+'-panel').hidden=tab.dataset.tab!==name;if(tab.dataset.tab==='dealer')return loadDealerMaterials();if(tab.dataset.tab==='open-day')return Promise.all([loadOpenDay(),feedback.load()]);if(tab.dataset.tab==='inbox')return loadInbox();if(tab.dataset.tab==='admins')return loadAdmins();return loadUsers();}
 tabs.forEach(b=>b.onclick=()=>selectTab(b));
 $('[role=tablist]').addEventListener('keydown',e=>{const visible=tabs.filter(t=>!t.hidden),i=visible.indexOf(document.activeElement);if(i<0)return;const next={ArrowRight:(i+1)%visible.length,ArrowLeft:(i+visible.length-1)%visible.length,Home:0,End:visible.length-1}[e.key];if(next===undefined)return;e.preventDefault();visible[next].focus();selectTab(visible[next]);});
 $('#refresh-users').onclick=loadUsers;$('#refresh-inbox').onclick=loadInbox;
@@ -182,5 +184,7 @@ let statusSaving=false;
 $('#admin-status-dialog').addEventListener('cancel',e=>{if(statusSaving)e.preventDefault();});
 $('#confirm-status').onclick=async()=>{const u=statusAdmin;statusSaving=true;$('#admin-status-dialog').querySelectorAll('button').forEach(b=>b.disabled=true);try{await api(`/api/admin/admins/${u.id}`,{method:'PATCH',body:JSON.stringify({enabled:u.disabled_at!==null})});$('#admin-status-dialog').close();await loadAdmins();document.querySelector(`[data-admin-status="${u.id}"]`)?.focus();toast('已保存','管理员状态已更新。');}catch(e){if(e.status===401)report(e);else $('#admin-status-help').textContent=e.message;}finally{statusSaving=false;$('#admin-status-dialog').querySelectorAll('button').forEach(b=>b.disabled=false);}};
 const {load:loadDealerMaterials}=setupDealerLibrary({api,toast,report});
+const feedback=setupFeedback({api,report});
 const {load:loadOpenDay}=setupOpenDayAdmin({api,toast,report});
+$('#refresh-open-day').addEventListener('click',()=>feedback.load());
 init();

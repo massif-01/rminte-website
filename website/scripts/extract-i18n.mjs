@@ -1,3 +1,4 @@
+import {surveyCopy} from '../open-day/feedback/copy.mjs';
 // Extract paired source copy for translation and coverage audits; no page execution.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -44,7 +45,8 @@ for(const [file,start,end,names] of [
  walk(data,file);
 }
 function decode(text){return text.replace(/&(?:amp|quot|lt|gt|apos|#39|#x27);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&apos;':"'",'&#39;':"'",'&#x27;':"'"}[x]));}
-const pages=['index.html','open-day/index.html','models/index.html','gallery/index.html','downloads/index.html','about/index.html','guides/index.html',...['admin','root','network','security','api','warranty','care'].map(x=>`guides/${x}.html`),'cases/index.html'];
+walk(surveyCopy, 'open-day/feedback/copy.mjs');
+const pages=['index.html','open-day/index.html','open-day/feedback/index.html','models/index.html','gallery/index.html','downloads/index.html','about/index.html','guides/index.html',...['admin','root','network','security','api','warranty','care'].map(x=>`guides/${x}.html`),'cases/index.html'];
 for(const file of [...pages, 'scripts/build-guides.mjs']) {
  const html=readFileSync(join(site,file),'utf8');
  for(const tag of html.matchAll(/<[a-zA-Z][^>]*>/g)) {

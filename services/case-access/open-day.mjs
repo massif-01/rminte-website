@@ -1,4 +1,5 @@
 import { exact, text, fail, iso } from "../sample-loan/domain.mjs";
+import { optionCounts, validEmail } from "../../website/open-day/feedback/fields.mjs";
 
 const ADMIN_GUARD =
   "EXISTS(SELECT 1 FROM users u JOIN sessions s ON s.user_id=u.id WHERE u.id=? AND s.token_hash=? AND s.expires_at>? AND u.role='admin' AND u.disabled_at IS NULL AND u.must_change_password=0 AND EXISTS(SELECT 1 FROM access_settings WHERE id=1 AND ready=1))";
@@ -113,17 +114,69 @@ export async function getCurrentOpenDay(env, request, nowMs = Date.now()) {
   const now = beijingNow(nowMs);
   const country = request?.cf?.country || "";
   const isCn = country === "CN";
-  const row = await env.CASE_DB.prepare(
-    "SELECT id,event_date,start_time,end_time,location_zh,location_en,map_url_cn,map_url_global,updated_at FROM open_day_sessions WHERE event_date>? OR (event_date=? AND end_time>?) ORDER BY event_date ASC,start_time ASC,id ASC LIMIT 1",
-  )
-    .bind(now.date, now.date, now.time)
-    .first();
+  // The public listing rolls over at end_time. Today's feedback stays open until midnight.
+  const { results } = await env.CASE_DB.prepare(
+    `SELECT id,event_date,start_time,end_time,location_zh,location_en,map_url_cn,map_url_global,updated_at
+     FROM open_day_sessions WHERE event_date=? OR id=(
+       SELECT id FROM open_day_sessions WHERE event_date>? ORDER BY event_date,start_time,id LIMIT 1
+     ) ORDER BY event_date,start_time,id`,
+  ).bind(now.date, now.date).all();
+  const row = results.find((s) => isSessionActive(s, now));
+  const feedback = results.findLast((s) => s.event_date === now.date && s.start_time <= now.time);
+  const next = results.find((s) => s.event_date > now.date || s.start_time > now.time);
+  const boundaries = [];
+  if (row) boundaries.push(`${row.event_date}T${row.end_time}`);
+  if (next) boundaries.push(`${next.event_date}T${next.start_time}`);
+  if (feedback) boundaries.push(`${now.date}T24:00`);
   return {
     today: now.date,
     nowTime: now.time,
     isCn,
+    serverTime: nowMs,
+    refreshAt: boundaries.length ? Date.parse(boundaries.sort()[0] + "+08:00") : null,
+    feedback: feedback ? { id: feedback.id, eventDate: feedback.event_date,
+      locationZh: feedback.location_zh, locationEn: feedback.location_en } : null,
     session: row ? serializeSession(row, { isCn, includeBothUrls: true }) : null,
   };
+}
+
+export async function submitFeedback(env, data, nowMs = Date.now()) {
+  exact(data, ["sessionId", "interests", "identity", "preferences", "email", "subscribed"]);
+  const { sessionId, interests, identity, preferences, email, subscribed } = data;
+  const choice = (id, max) => Number.isInteger(id) && id >= 1 && id <= max;
+  const multiple = (ids, max) => Array.isArray(ids) && ids.length > 0 && ids.length <= max &&
+    new Set(ids).size === ids.length && ids.every((id) => choice(id, max));
+  if (typeof sessionId !== "string" || !sessionId || !multiple(interests, optionCounts[0]) ||
+      !choice(identity, optionCounts[1]) || !multiple(preferences, optionCounts[2]) ||
+      !validEmail(email) || typeof subscribed !== "boolean") {
+    fail(422, "INVALID_FEEDBACK", "请检查问卷选项和邮箱地址");
+  }
+  const now = beijingNow(nowMs);
+  // A form already open for a morning session must not be reassigned to an afternoon session.
+  const result = await env.CASE_DB.prepare(
+    `INSERT INTO open_day_feedback(session_id,interests,identity,preferences,email,subscribed,created_at)
+     SELECT id,?,?,?,?,?,? FROM open_day_sessions WHERE id=? AND event_date=? AND start_time<=?`,
+  ).bind(JSON.stringify(interests), identity, JSON.stringify(preferences), email,
+    subscribed ? 1 : 0, nowMs, sessionId, now.date, now.time).run();
+  if (!result.meta.changes) fail(409, "FEEDBACK_CLOSED", "本场问卷未开放");
+  return { ok: true };
+}
+
+export async function listFeedback(env, params) {
+  const before = params.get("before");
+  if (before !== null && (!Number.isSafeInteger(Number(before)) || Number(before) <= 0)) {
+    fail(400, "INVALID_CURSOR", "分页参数无效");
+  }
+  const size = params.get("export") === "1" ? 500 : 50;
+  const { results } = await env.CASE_DB.prepare(
+    "SELECT * FROM open_day_feedback WHERE id < ? ORDER BY id DESC LIMIT ?",
+  ).bind(before === null ? Number.MAX_SAFE_INTEGER : Number(before), size + 1).all();
+  const rows = results.slice(0, size).map((r) => ({
+    id: r.id, sessionId: r.session_id, createdAt: r.created_at,
+    interests: JSON.parse(r.interests), identity: r.identity,
+    preferences: JSON.parse(r.preferences), email: r.email, subscribed: Boolean(r.subscribed),
+  }));
+  return { rows, next: results.length > size ? rows.at(-1).id : null };
 }
 
 export async function listOpenDaySessions(env, nowMs = Date.now()) {

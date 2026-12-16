@@ -1,7 +1,7 @@
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { footerPages, renderFooter } from '../website/scripts/footer-template.mjs';
+import { comFooterPages, footerPages, renderFooter } from '../website/scripts/footer-template.mjs';
 import { englishPages, origin as canonicalOrigin, pages, searchFiles, seoHead } from '../website/scripts/seo.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,6 +29,7 @@ const EXCLUDED_STATIC_ENTRIES = new Set([
 
 const EXCLUDED_STATIC_PREFIXES = [
   'guides/content',
+  'privacy',
 ];
 
 const EXCLUDED_BASENAMES = new Set([
@@ -190,7 +191,7 @@ export function buildSiteVariant({ target = 'cn', outDir, variantsOverride } = {
     // 5. Re-render shared footer regions with target filing metadata (ICP / MPS).
     const englishFooterFiles = new Map(Object.values(englishPages).map(page => [page.file, 'en']));
     const allFooterFiles = [
-      ...footerPages.map(file => [file, 'zh']),
+      ...(target === 'com' ? comFooterPages : footerPages).map(file => [file, 'zh']),
       ...[...englishFooterFiles.entries()].filter(([file]) => existsSync(join(staging, file))),
     ];
     for (const [relFile, lang] of allFooterFiles) {
@@ -198,7 +199,7 @@ export function buildSiteVariant({ target = 'cn', outDir, variantsOverride } = {
       const html = readFileSync(file, 'utf8');
       const relPrefix = relative(dirname(file), staging).split(sep).join('/');
       const assetPrefix = relPrefix ? `${relPrefix}/` : '';
-      const updated = replaceRegion(html, 'footer', renderFooter(assetPrefix, { filing: variant.filing, lang }), relFile);
+      const updated = replaceRegion(html, 'footer', renderFooter(assetPrefix, { filing: variant.filing, lang, target }), relFile);
       writeFileSync(file, updated);
     }
 

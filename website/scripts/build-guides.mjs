@@ -489,7 +489,7 @@ function siteNavigationTemplate() {
 function pageTemplate(config, rendered) {
   const guideAssetVersion = 'support-20261207';
   const catalogVersion = 'about-20261130';
-  const scFontVersion = '?v=narrative-20261206';
+  const scFontVersion = '?v=privacy-20261217';
   const pageData = JSON.stringify({
     title: config.title,
     copy: { zh: '已复制', en: 'Copied' },
@@ -512,13 +512,13 @@ function pageTemplate(config, rendered) {
   <script src="../assets/motion.js?v=stage2-2" defer></script>
   <script src="../assets/input-mode.js?v=focus-20261209" defer></script>
   <link rel="stylesheet" href="../assets/brand.css?v=menubar-20261213">
-  <link rel="stylesheet" href="../assets/styles.css?v=rm01-align-20261217">
+  <link rel="stylesheet" href="../assets/styles.css?v=privacy-20261217">
   <link rel="stylesheet" href="../assets/guides.css?v=support-tabs-20261210">
   <script id="guidePageData" type="application/json">${pageData}</script>
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'rm01-nav-20261217' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'privacy-20261217' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
@@ -541,8 +541,8 @@ function pageTemplate(config, rendered) {
   </script>
   <script src="../assets/i18n.js?v=open-day-20261208" defer></script>
   <script src="../assets/guides.js?v=support-20261207" defer></script>
-  <script src="../assets/site-data.js?v=rm01-nav-20261217" defer></script>
-  <script src="../assets/footer.js?v=account-portal-1" defer></script>
+  <script src="../assets/site-data.js?v=privacy-20261217" defer></script>
+  <script src="../assets/footer.js?v=privacy-20261217" defer></script>
   <script src="../assets/nav-glide.js?v=menubar-20261213" defer></script>
 </head>
 <body class="guide-body guide-doc-body guide-accent-${config.accent}">

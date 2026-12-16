@@ -1157,6 +1157,17 @@ body.teardown-active .ghost-button {
   color: var(--text-3);
 }
 
+.footer--standard .footer-privacy {
+  display:inline-block;
+  color:var(--text-2);
+  padding:4px 0;
+  margin-block:-4px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-color:var(--line-3);
+}
+.footer--standard .footer-privacy:is(:hover,:focus-visible) { color:var(--text-1); text-decoration-color:currentColor; }
+
 /* Shared site footer: membership stays with company identity, apart from action links. */
 .footer--standard .footer-inner { display:grid; grid-template-columns:minmax(0,max-content) 96px minmax(0,1fr) auto; align-items:end; gap:32px; }
 .footer--standard .footer-brand { align-items:end; gap:32px; }

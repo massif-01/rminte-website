@@ -66,6 +66,7 @@
     document.querySelectorAll('[data-footer-text]').forEach((element) => {
       const key = element.dataset.footerText;
       let value = RM_I18N.text({ zh: window.RM_SOFT.ui.zh[key], en: window.RM_SOFT.ui.en[key] }, lang);
+      if (key === 'privacy') element.href = `/privacy/?lang=${lang}`;
       if (key === 'footer') value = value.replace(/\b2026\b/, currentYear);
       element.replaceChildren(...value.split(/(RMinte(?:\s+AI\b)?|RM-01)/g).filter(Boolean).map((part) => {
         if (!/^(RMinte(?:\s+AI\b)?|RM-01)$/.test(part)) return document.createTextNode(part);
@@ -198,7 +199,7 @@
     applicationError.hidden = true;
     applicationLink.setAttribute('aria-disabled', 'true');
     try {
-      const { openApplication } = await import('/sample-loan/application.mjs?v=copy-20261125');
+      const { openApplication } = await import('/sample-loan/application.mjs?v=privacy-1');
       await openApplication(toggle);
       setOpen(false);
     } catch {

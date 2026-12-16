@@ -8,6 +8,8 @@ import {
   isValidIsoDate,
   isValidTime,
   getCurrentOpenDay,
+  submitFeedback,
+  listFeedback,
   listOpenDaySessions,
   createOpenDaySession,
   updateOpenDaySession,
@@ -20,6 +22,8 @@ function createRealD1Fixture() {
   sqlite.exec(readFileSync(new URL("../migrations/0001.sql", import.meta.url), "utf8"));
   sqlite.exec(readFileSync(new URL("../migrations/0002_account_permissions.sql", import.meta.url), "utf8"));
   sqlite.exec(readFileSync(new URL("../migrations/0009_open_day_sessions.sql", import.meta.url), "utf8"));
+
+  sqlite.exec(readFileSync(new URL("../migrations/0010_open_day_feedback.sql", import.meta.url), "utf8"));
 
   const nowSec = Math.floor(Date.now() / 1000);
   sqlite
@@ -46,6 +50,7 @@ function createRealD1Fixture() {
         async all() {
           return { results: sqlite.prepare(sql).all(...args) };
         },
+        async run() { return stmt._exec(); },
         _exec() {
           const info = sqlite.prepare(sql).run(...args);
           return { meta: { changes: Number(info.changes) } };
@@ -265,4 +270,90 @@ test("admin CRUD creates, updates, deletes sessions with audit events and reject
   } finally {
     fx.close();
   }
+});
+
+const event = {
+  eventDate: "2026-12-18", startTime: "15:00", endTime: "18:00",
+  locationZh: "成都", locationEn: "Chengdu",
+};
+const at = (h, m = 0) => Date.UTC(2026, 11, 18, h - 8, m);
+const answer = {
+  interests: [1, 4], identity: 6, preferences: [2, 3, 5],
+  email: "visitor@example.org", subscribed: false,
+};
+
+test("Beijing feedback window is independent of the next public event; no late reassignment", async t => {
+  const fx = createRealD1Fixture();
+  t.after(fx.close);
+  const { env, admin } = fx;
+  const current = time => getCurrentOpenDay(env, {}, time);
+  assert.equal((await current(at(16))).feedback, null);
+  const { session } = await createOpenDaySession(env, admin, event);
+  const later = await createOpenDaySession(env, admin, { ...event, eventDate: "2026-12-25" });
+  const data = { ...answer, sessionId: session.id };
+  const before = await current(at(15) - 1);
+  assert.equal(before.refreshAt, at(15));
+  assert.equal(before.feedback, null);
+  await assert.rejects(submitFeedback(env, data, at(15) - 1), { code: "FEEDBACK_CLOSED" });
+  const live = await current(at(15));
+  assert.equal(live.feedback.id, session.id);
+  assert.equal(live.refreshAt, at(18));
+  await submitFeedback(env, data, at(15));
+  const after = await current(at(18));
+  assert.equal(after.session.id, later.session.id);
+  assert.equal(after.feedback.id, session.id);
+  assert.equal(after.refreshAt, at(24));
+  await assert.rejects(submitFeedback(env, { ...data, sessionId: later.session.id }, at(19)), { status: 409 });
+  await submitFeedback(env, { ...data, subscribed: true }, at(24) - 1);
+  await assert.rejects(submitFeedback(env, data, at(24)), { code: "FEEDBACK_CLOSED" });
+  assert.equal((await current(at(24))).feedback, null);
+  await deleteOpenDaySession(env, admin, session.id);
+  await assert.rejects(submitFeedback(env, data, at(19)), { status: 409 });
+  const {rows} = await listFeedback(env, new URLSearchParams());
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map(r => r.subscribed), [true, false]);
+  assert.deepEqual(rows[1], { ...data, id: 1, createdAt: at(15) });
+});
+
+test("Feedback rejects malformed email addresses before writing and accepts tagged addresses", async t => {
+  const fx = createRealD1Fixture();
+  t.after(fx.close);
+  const { env, admin } = fx;
+  const { session } = await createOpenDaySession(env, admin, event);
+  const submit = email => submitFeedback(env, { ...answer, sessionId: session.id, email }, at(16));
+  for (const email of [
+    "visitor@example.org,com", "visitor@example..org", "visitor@-example.org",
+    "visitor@example-.org", "visitor@ex_ample.org", "visitor@@example.org",
+    ".visitor@example.org", "visitor..name@example.org", "a,b@example.org",
+  ]) {
+    await assert.rejects(submit(email), { status: 422, code: "INVALID_FEEDBACK" }, email);
+  }
+  const valid = ["first.last+demo@events.example.org", "o'brien@rm-01.example", "访客@示例.公司"];
+  for (const email of valid) await submit(email);
+  const { rows } = await listFeedback(env, new URLSearchParams());
+  assert.deepEqual(rows.map(row => row.email), valid.reverse());
+});
+
+test("Only complete fixed-choice responses are saved; paging and export preserve all rows", async t => {
+  const fx = createRealD1Fixture();
+  t.after(fx.close);
+  const { env, admin } = fx;
+  const { session } = await createOpenDaySession(env, admin, event);
+  const data = { ...answer, sessionId: session.id };
+  for (const invalid of [
+    { interests: [] }, { interests: [0] }, { interests: [1, 1] }, { preferences: [6] },
+    { preferences: [] }, { identity: [2] }, { identity: 7 }, { email: "bad" }, { email: "" },
+    { subscribed: "false" }, { subscribed: null }, { subscribed: 1 },
+  ]) {
+    await assert.rejects(submitFeedback(env, { ...data, ...invalid }, at(16)), { status: 422 });
+  }
+  const read = query => listFeedback(env, new URLSearchParams(query));
+  assert.deepEqual((await read()).rows, []);
+  for (let i = 0; i < 51; i++) await submitFeedback(env, data, at(16) + i);
+  const first = await read();
+  assert.equal(first.rows.length, 50);
+  const second = await read({ before: first.next });
+  assert.equal(second.rows.length, 1);
+  assert.equal(second.next, null);
+  assert.deepEqual((await read({ export: "1" })).rows, [...first.rows, ...second.rows]);
 });

@@ -218,9 +218,12 @@
     "sources": [
       "assets/site-data.js.nav.0.1",
       "open-day/open-day.js.COPY.title",
+      "open-day/feedback/copy.mjs.title",
       "index.html:211",
-      "open-day/index.html:73",
-      "open-day/index.html:97",
+      "open-day/index.html:74",
+      "open-day/index.html:98",
+      "open-day/feedback/index.html:58",
+      "open-day/feedback/index.html:82",
       "models/index.html:44",
       "models/index.html:289",
       "gallery/index.html:78",
@@ -256,8 +259,10 @@
     "en": "Gallery",
     "sources": [
       "assets/site-data.js.nav.1.1",
-      "open-day/index.html:74",
-      "open-day/index.html:98",
+      "open-day/index.html:75",
+      "open-day/index.html:99",
+      "open-day/feedback/index.html:59",
+      "open-day/feedback/index.html:83",
       "models/index.html:45",
       "models/index.html:290",
       "gallery/index.html:79",
@@ -293,8 +298,10 @@
     "en": "Models",
     "sources": [
       "assets/site-data.js.nav.2.1",
-      "open-day/index.html:75",
-      "open-day/index.html:99",
+      "open-day/index.html:76",
+      "open-day/index.html:100",
+      "open-day/feedback/index.html:60",
+      "open-day/feedback/index.html:84",
       "models/index.html:46",
       "models/index.html:291",
       "gallery/index.html:80",
@@ -330,8 +337,10 @@
     "en": "RM-01",
     "sources": [
       "assets/site-data.js.nav.3.1",
-      "open-day/index.html:76",
-      "open-day/index.html:100",
+      "open-day/index.html:77",
+      "open-day/index.html:101",
+      "open-day/feedback/index.html:61",
+      "open-day/feedback/index.html:85",
       "models/index.html:47",
       "models/index.html:292",
       "gallery/index.html:81",
@@ -368,8 +377,10 @@
     "sources": [
       "assets/site-data.js.nav.4.1",
       "assets/account-portal.mjs.COPY.casesLabel",
-      "open-day/index.html:77",
-      "open-day/index.html:101",
+      "open-day/index.html:78",
+      "open-day/index.html:102",
+      "open-day/feedback/index.html:62",
+      "open-day/feedback/index.html:86",
       "models/index.html:48",
       "models/index.html:293",
       "gallery/index.html:82",
@@ -409,8 +420,10 @@
     "en": "Support",
     "sources": [
       "assets/site-data.js.nav.5.1",
-      "open-day/index.html:78",
-      "open-day/index.html:102",
+      "open-day/index.html:79",
+      "open-day/index.html:103",
+      "open-day/feedback/index.html:63",
+      "open-day/feedback/index.html:87",
       "models/index.html:49",
       "models/index.html:294",
       "gallery/index.html:83",
@@ -448,8 +461,10 @@
     "en": "About",
     "sources": [
       "assets/site-data.js.nav.6.1",
-      "open-day/index.html:79",
-      "open-day/index.html:103",
+      "open-day/index.html:80",
+      "open-day/index.html:104",
+      "open-day/feedback/index.html:64",
+      "open-day/feedback/index.html:88",
       "models/index.html:50",
       "models/index.html:295",
       "gallery/index.html:84",
@@ -1036,8 +1051,10 @@
       "assets/account-portal.mjs.COPY.close",
       "index.html:117",
       "index.html:579",
-      "open-day/index.html:94",
-      "open-day/index.html:211",
+      "open-day/index.html:95",
+      "open-day/index.html:218",
+      "open-day/feedback/index.html:79",
+      "open-day/feedback/index.html:154",
       "models/index.html:245",
       "models/index.html:286",
       "gallery/index.html:99",
@@ -1653,6 +1670,13 @@
     "en": "RMinte and the RMinte logo are trademarks or registered trademarks of RMinte and/or its affiliates.",
     "sources": [
       "assets/site-data.js.ui.copyright"
+    ]
+  },
+  {
+    "zh": "隐私政策",
+    "en": "Privacy Policy",
+    "sources": [
+      "assets/site-data.js.ui.privacy"
     ]
   },
   {
@@ -3073,7 +3097,11 @@
     "zh": "提交申请",
     "en": "Submit",
     "sources": [
-      "cases/cases.js.COPY.submit"
+      "cases/cases.js.COPY.submit",
+      "open-day/feedback/copy.mjs.submit"
+    ],
+    "zhVariants": [
+      "提交"
     ]
   },
   {
@@ -3438,6 +3466,266 @@
     ]
   },
   {
+    "zh": "填写现场问卷",
+    "en": "Share your feedback",
+    "sources": [
+      "open-day/feedback/copy.mjs.link",
+      "open-day/index.html:138"
+    ]
+  },
+  {
+    "zh": "成都",
+    "en": "Chengdu",
+    "sources": [
+      "open-day/feedback/copy.mjs.city"
+    ]
+  },
+  {
+    "zh": "多选",
+    "en": "Select all that apply",
+    "sources": [
+      "open-day/feedback/copy.mjs.multi"
+    ]
+  },
+  {
+    "zh": "单选",
+    "en": "Select one",
+    "sources": [
+      "open-day/feedback/copy.mjs.single"
+    ]
+  },
+  {
+    "zh": "电子邮箱",
+    "en": "Email address",
+    "sources": [
+      "open-day/feedback/copy.mjs.email"
+    ]
+  },
+  {
+    "zh": "输入邮箱地址",
+    "en": "Enter your email address",
+    "sources": [
+      "open-day/feedback/copy.mjs.placeholder"
+    ]
+  },
+  {
+    "zh": "今天在现场，最让你感兴趣的是？",
+    "en": "What interested you most today?",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.0.0"
+    ]
+  },
+  {
+    "zh": "RM-01 真机体验",
+    "en": "Trying out the RM-01",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.0.1"
+    ]
+  },
+  {
+    "zh": "大模型与 Agent Harness",
+    "en": "Large language models and Agent Harness",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.0.2"
+    ]
+  },
+  {
+    "zh": "FDE 与行业落地经验",
+    "en": "How forward-deployed engineers (FDEs) put AI to work in industry",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.0.3"
+    ]
+  },
+  {
+    "zh": "现场的同行与团队交流",
+    "en": "Meeting peers and the RMinte team",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.0.4"
+    ]
+  },
+  {
+    "zh": "你目前更接近哪种身份？",
+    "en": "Which best describes you?",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.0"
+    ]
+  },
+  {
+    "zh": "开发者 / 工程师",
+    "en": "Developer or engineer",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.1"
+    ]
+  },
+  {
+    "zh": "软件服务商（ISV）",
+    "en": "Independent software vendor (ISV)",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.2"
+    ]
+  },
+  {
+    "zh": "企业业务或技术负责人",
+    "en": "Business or technology leader",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.3"
+    ]
+  },
+  {
+    "zh": "硬件 / AI 爱好者",
+    "en": "Hardware or AI enthusiast",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.4"
+    ]
+  },
+  {
+    "zh": "投资机构 / 媒体",
+    "en": "Investor or media professional",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.5"
+    ]
+  },
+  {
+    "zh": "其他",
+    "en": "Other",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.1.6"
+    ]
+  },
+  {
+    "zh": "接下来还希望收到哪类信息？",
+    "en": "What would you like to hear about next?",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.0"
+    ]
+  },
+  {
+    "zh": "下期技术开放日通知",
+    "en": "The next Open Day",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.1"
+    ]
+  },
+  {
+    "zh": "RM-01 深度体验",
+    "en": "A closer look at the RM-01",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.2"
+    ]
+  },
+  {
+    "zh": "企业交流、合作与行业落地",
+    "en": "Business partnerships and real-world deployments",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.3"
+    ]
+  },
+  {
+    "zh": "开源社区、固件与新功能",
+    "en": "The open-source community, firmware and new features",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.4"
+    ]
+  },
+  {
+    "zh": "品牌动态、新品与团队招聘",
+    "en": "RMinte news, product launches and job openings",
+    "sources": [
+      "open-day/feedback/copy.mjs.questions.2.5"
+    ]
+  },
+  {
+    "zh": "邮箱用于跟进你的反馈。答卷和邮箱自提交之日起保存 12 个月。选择感兴趣的话题不会自动订阅邮件。",
+    "en": "We use your email to follow up on your feedback. We keep your answers and email address for 12 months after submission. Choosing topics does not sign you up for emails.",
+    "sources": [
+      "open-day/feedback/copy.mjs.notice"
+    ]
+  },
+  {
+    "zh": "我愿意通过邮件接收 RMinte 的活动通知和产品动态，可随时退订。",
+    "en": "I’d like to receive event announcements and product updates from RMinte by email. I can unsubscribe at any time.",
+    "sources": [
+      "open-day/feedback/copy.mjs.consent"
+    ]
+  },
+  {
+    "zh": "感谢来到现场。",
+    "en": "Thank you for joining us.",
+    "sources": [
+      "open-day/feedback/copy.mjs.thanks"
+    ]
+  },
+  {
+    "zh": "请至少选择一项",
+    "en": "Select at least one option.",
+    "sources": [
+      "open-day/feedback/copy.mjs.errors.0"
+    ]
+  },
+  {
+    "zh": "请选择一项",
+    "en": "Select one option.",
+    "sources": [
+      "open-day/feedback/copy.mjs.errors.1"
+    ]
+  },
+  {
+    "zh": "请输入邮箱地址",
+    "en": "Enter your email address.",
+    "sources": [
+      "open-day/feedback/copy.mjs.errors.2"
+    ]
+  },
+  {
+    "zh": "请输入有效的邮箱地址",
+    "en": "Enter a valid email address.",
+    "sources": [
+      "open-day/feedback/copy.mjs.errors.3"
+    ]
+  },
+  {
+    "zh": "问卷已关闭",
+    "en": "This survey has closed.",
+    "sources": [
+      "open-day/feedback/copy.mjs.closed"
+    ]
+  },
+  {
+    "zh": "问卷尚未开放",
+    "en": "This survey isn’t open yet.",
+    "sources": [
+      "open-day/feedback/copy.mjs.early"
+    ]
+  },
+  {
+    "zh": "返回技术开放日",
+    "en": "Back to Open Day",
+    "sources": [
+      "open-day/feedback/copy.mjs.back"
+    ]
+  },
+  {
+    "zh": "暂时无法加载问卷，请刷新页面重试。",
+    "en": "The survey couldn’t load. Refresh the page to try again.",
+    "sources": [
+      "open-day/feedback/copy.mjs.unavailable"
+    ]
+  },
+  {
+    "zh": "提交中…",
+    "en": "Submitting…",
+    "sources": [
+      "open-day/feedback/copy.mjs.sending"
+    ]
+  },
+  {
+    "zh": "未能提交，请稍后重试。",
+    "en": "We couldn’t submit your response. Please try again later.",
+    "sources": [
+      "open-day/feedback/copy.mjs.failed"
+    ]
+  },
+  {
     "zh": "RM-01 便携 AI 超算 | 本地大模型推理与 AI Agent 部署 | RMinte",
     "en": "RM-01 Portable AI Supercomputer | Local LLM Inference & AI Agents | RMinte",
     "sources": [
@@ -3460,7 +3748,8 @@
     "en": "Skip to main content",
     "sources": [
       "index.html:97",
-      "open-day/index.html:66",
+      "open-day/index.html:67",
+      "open-day/feedback/index.html:51",
       "about/index.html:66",
       "cases/index.html:73"
     ]
@@ -3470,7 +3759,8 @@
     "en": "Main navigation",
     "sources": [
       "index.html:99",
-      "open-day/index.html:68",
+      "open-day/index.html:69",
+      "open-day/feedback/index.html:53",
       "models/index.html:41",
       "gallery/index.html:73",
       "downloads/index.html:76",
@@ -3493,7 +3783,8 @@
     "en": "Page navigation",
     "sources": [
       "index.html:103",
-      "open-day/index.html:72",
+      "open-day/index.html:73",
+      "open-day/feedback/index.html:57",
       "models/index.html:43",
       "gallery/index.html:77",
       "downloads/index.html:80",
@@ -3516,7 +3807,8 @@
     "en": "Open menu",
     "sources": [
       "index.html:106",
-      "open-day/index.html:83",
+      "open-day/index.html:84",
+      "open-day/feedback/index.html:68",
       "models/index.html:54",
       "gallery/index.html:88",
       "downloads/index.html:91",
@@ -3539,7 +3831,8 @@
     "en": "Mobile navigation",
     "sources": [
       "index.html:119",
-      "open-day/index.html:96",
+      "open-day/index.html:97",
+      "open-day/feedback/index.html:81",
       "models/index.html:288",
       "gallery/index.html:101",
       "downloads/index.html:104",
@@ -3712,25 +4005,26 @@
     "zh": "技术开放日 | 线下体验 RM-01 与本地 AI 部署交流 | RMinte",
     "en": "Open Day | Hands-on RM-01 & Local AI Deployment | RMinte",
     "sources": [
-      "open-day/index.html:47",
-      "open-day/index.html:51",
-      "open-day/index.html:59"
-    ]
-  },
-  {
-    "zh": "RMinte 成都实验室总部技术开放日：免报名如期到场，现场体验 RM-01 真机，围绕大模型与 AI 应用本地部署、FDE 及真实业务场景自由交流。",
-    "en": "RMinte Open Day at Chengdu Lab HQ: no registration required. Drop in to test RM-01 in person and discuss local model and AI app deployment, FDE, and real-world delivery.",
-    "sources": [
       "open-day/index.html:48",
       "open-day/index.html:52",
       "open-day/index.html:60"
     ]
   },
   {
+    "zh": "RMinte 成都实验室总部技术开放日：免报名如期到场，现场体验 RM-01 真机，围绕大模型与 AI 应用本地部署、FDE 及真实业务场景自由交流。",
+    "en": "RMinte Open Day at Chengdu Lab HQ: no registration required. Drop in to test RM-01 in person and discuss local model and AI app deployment, FDE, and real-world delivery.",
+    "sources": [
+      "open-day/index.html:49",
+      "open-day/index.html:53",
+      "open-day/index.html:61"
+    ]
+  },
+  {
     "zh": "RMinte 首页",
     "en": "RMinte home",
     "sources": [
-      "open-day/index.html:69",
+      "open-day/index.html:70",
+      "open-day/feedback/index.html:54",
       "gallery/index.html:74",
       "downloads/index.html:77",
       "about/index.html:69",
@@ -3750,21 +4044,21 @@
     "zh": "开放日日期",
     "en": "Open Day schedule",
     "sources": [
-      "open-day/index.html:115"
+      "open-day/index.html:116"
     ]
   },
   {
     "zh": "现场交流",
     "en": "On-site discussions",
     "sources": [
-      "open-day/index.html:137"
+      "open-day/index.html:144"
     ]
   },
   {
     "zh": "专场预约",
     "en": "Private session",
     "sources": [
-      "open-day/index.html:156"
+      "open-day/index.html:163"
     ]
   },
   {

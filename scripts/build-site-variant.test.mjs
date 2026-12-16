@@ -47,7 +47,7 @@ test('cn variant builds static output with CN domains, zh-first menu, static vis
     const { variant } = buildSiteVariant({ target: 'cn', outDir });
     assert.equal(variant.origin, 'https://rminte.cn');
 
-    for (const excluded of ['_worker.js', '_routes.json', '_headers', 'scripts', 'locales', 'guides/content', 'DESIGN.md']) {
+    for (const excluded of ['_worker.js', '_routes.json', '_headers', 'scripts', 'locales', 'guides/content', 'privacy', 'DESIGN.md']) {
       assert.equal(existsSync(join(outDir, excluded)), false, `${excluded} should be excluded from cn output`);
     }
 
@@ -121,6 +121,7 @@ test('cn variant renders static bottom filing bar across all standard footer pag
     const allFiles = [...footerPages, ...Object.values(englishPages).map(page => page.file)];
     for (const relFile of allFiles) {
       const html = readFileSync(join(outDir, relFile), 'utf8');
+      assert.ok(!html.includes('href="/privacy/'), `${relFile}: international policy linked from cn site`);
       assert.ok(html.includes('<div class="footer-filing"'), `${relFile}: missing static .footer-filing`);
       assert.ok(html.includes('href="https://beian.miit.gov.cn/"'), `${relFile}: missing MIIT link`);
       assert.ok(html.includes('蜀ICP备00000000号-1'), `${relFile}: missing ICP text`);
@@ -134,5 +135,31 @@ test('cn variant renders static bottom filing bar across all standard footer pag
     assert.ok(enHome.includes('All rights reserved.'), 'English search page keeps English footer copyright copy');
   } finally {
     rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+test('international privacy notice covers every site language and the survey link', () => {
+  const site = new URL('../website/', import.meta.url);
+  const read = file => readFileSync(new URL(file, site), 'utf8');
+  const policy = lang => JSON.parse(read(`privacy/locales/${lang}.json`));
+  const reference = policy('en').sections;
+  for (const lang of readVariants().com.languageOrder) {
+    const { contents, summary, sections } = policy(lang);
+    assert.ok(contents.trim() && summary.trim(), lang);
+    assert.deepEqual(Object.keys(sections), Object.keys(reference), lang);
+    for (const [id, paragraphs] of Object.entries(sections)) {
+      assert.ok(paragraphs.length > 1 && paragraphs.every(p => p.trim()), `${lang}: ${id}`);
+    }
+    // Languages can spell out question counts and one-hour windows differently.
+    const periods = { accounts: [24, 90, 15], partnerships: [12], loans: [90, 3, 6], 'open-day': [12] };
+    for (const [id, expected] of Object.entries(periods)) {
+      const numbers = sections[id].join(' ').match(/\d+/g)?.map(Number) || [];
+      for (const value of expected) assert.ok(numbers.includes(value), `${lang}: ${id} missing ${value}`);
+    }
+    assert.ok(sections['open-day'].join(' ').includes('support@rminte.com'), lang);
+    assert.ok(sections.rights.join(' ').includes('support@rminte.com'), lang);
+  }
+  for (const file of [...footerPages, 'privacy/index.html', ...Object.values(englishPages).map(p => p.file)]) {
+    assert.match(read(file), /data-footer-text="privacy" href="\/privacy\/"/, file);
   }
 });

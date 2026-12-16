@@ -15,12 +15,13 @@ function markedText(key) {
 // Static HTML source for the main site footer and its contact panel.
 // Keep placement in each page; all internal markup is generated here.
 export const footerPages = [
-  'index.html', 'open-day/index.html', 'gallery/index.html', 'models/index.html', 'cases/index.html',
+  'index.html', 'open-day/index.html', 'open-day/feedback/index.html', 'gallery/index.html', 'models/index.html', 'cases/index.html',
   'downloads/index.html', 'about/index.html', 'guides/index.html',
   'guides/admin.html', 'guides/root.html', 'guides/security.html', 'guides/network.html',
   'guides/api.html', 'guides/warranty.html', 'guides/care.html',
   'tools/emoji2pixel/index.html'
 ];
+export const comFooterPages = [...footerPages, 'privacy/index.html'];
 export const guidePages = footerPages.filter(page => /^guides\/(admin|root|security|network|api)\.html$/.test(page));
 
 function escapeHtml(value) {
@@ -47,12 +48,16 @@ export function renderFilingRow(assetPrefix, filing) {
   return `\n      <div class="footer-filing" aria-label="备案信息">${items.join('<span class="footer-filing-sep" aria-hidden="true">·</span>')}</div>`;
 }
 
-export function renderFooter(assetPrefix, { filing, lang = 'zh' } = {}) {
+export function renderFooter(assetPrefix, { filing, lang = 'zh', target = 'com' } = {}) {
   const copy = context.window.RM_SOFT.ui[lang] || ui;
   const localizedMarked = key => copy[key].split(/(RMinte(?:\s+AI\b)?|RM-01)/g).map(part => {
     const text = part.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     return /^(RMinte(?:\s+AI\b)?|RM-01)$/.test(part) ? `<span class="rm-mark">${text}</span>` : text;
   }).join('');
+  const copyright = `<span data-footer-text="copyright">${localizedMarked('copyright')}</span>`;
+  const legal = target === 'com'
+    ? `<span>${copyright} <a class="footer-privacy" data-footer-text="privacy" href="/privacy/">${localizedMarked('privacy')}</a></span>`
+    : copyright;
   return `<!-- shared-footer:start -->
 <footer class="footer footer--standard" role="contentinfo">
   <div class="footer-inner">
@@ -60,7 +65,7 @@ export function renderFooter(assetPrefix, { filing, lang = 'zh' } = {}) {
       <img src="${assetPrefix}assets/images/logo-white.svg" alt="RMinte">
       <div>
       <p data-footer-text="footer">${localizedMarked('footer')}</p>
-      <span data-footer-text="copyright">${localizedMarked('copyright')}</span>${renderFilingRow(assetPrefix, filing)}
+      ${legal}${renderFilingRow(assetPrefix, filing)}
       </div>
     </div>
     <a class="inception-membership" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">

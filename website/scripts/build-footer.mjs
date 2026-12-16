@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {dirname,join,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse} from 'parse5';
-import {footerPages,guidePages,renderFooter,renderContactPanel} from './footer-template.mjs';
+import {comFooterPages as footerPages,guidePages,renderFooter,renderContactPanel} from './footer-template.mjs';
 import {buildEnglishPages} from './build-search-locales.mjs';
 import {englishPages} from './seo.mjs';
 

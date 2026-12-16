@@ -1,0 +1,61 @@
+{
+  "contents": "On this page",
+  "summary": "泛灵（成都）人工智能科技有限公司 operates RMinte’s international website, rminte.com. This policy explains how we use information about you on this site and how you can manage it.",
+  "sections": {
+    "browsing": [
+      "Browsing the site",
+      "Cloudflare delivers our pages and files. It processes your IP address, the time of your request, the address of the page or file and browser information to deliver content, keep the site secure and diagnose problems. We use aggregate request counts, errors and response times to monitor performance.",
+      "Browsers that support network error reporting can send connection failure reports to Cloudflare. Cloudflare uses the IP address in each report to identify the network and approximate location, then discards that address once it has processed the report.",
+      "We use the country or region associated with your connection to select a default language and an Open Day map link. Your browser remembers your language choice until you change it or clear site data. Guide searches run in your browser."
+    ],
+    "accounts": [
+      "Accounts and sign-in",
+      "We use the account creation date, username, sign-in credentials and permissions to manage accounts and control access to demos and downloads. Authorized administrators can review sign-ins and permission changes.",
+      "A cookie keeps you signed in for up to 24 hours. Signing out ends that session. Your browser stores a sign-in indicator and its last update time locally to keep tabs in sync.",
+      "When you sign in successfully, we record the account, time, IP address and approximate location inferred from it. Each successful sign-in also clears sign-in records older than 90 days.",
+      "To limit repeated attempts, we derive separate identifiers from IP addresses and usernames to count sign-in attempts over 15 minutes. For software partnership and equipment loan applications, we count submissions separately over one hour using an identifier derived from the IP address."
+    ],
+    "partnerships": [
+      "Software partnerships",
+      "We use your name, organization, work email, application description, partnership ideas and team experience to assess your proposal and reply by email. We record when you submit it and when we mark it as read to help us follow up. We keep applications for 12 months after submission."
+    ],
+    "loans": [
+      "Equipment loans",
+      "To review your application, check authorization and arrange delivery, we collect the borrower’s name, contact person, phone number, email and address, the recipient’s name, phone number and delivery address, and the requested model and loan period. For companies, we also collect the registered address and any Unified Social Credit Code provided. Before sharing someone else’s contact details, explain how we will use them and obtain any necessary permission.",
+      "We record when you apply and confirm, the agreement version, key notices, language shown, your confirmation, IP address, browser and device platform. We use approval and authorization records, agreements, equipment photos and inspection records, correspondence, payer details, deposits and refunds to manage delivery, returns, settlement and disputes. We share only the details carriers and financial institutions need for shipping and payments.",
+      "If no equipment is loaned, we keep the application for 90 days after it closes. For completed loans, we keep essential agreements and evidence of authorization, confirmation, delivery and settlement for 3 years after the loan ends and all charges are settled. We reassess the need for records relating to outstanding charges, disputes or investigations once the matter is resolved. Statutory retention periods apply to financial records.",
+      "Under the loan agreement, we keep related network and security logs for at least 6 months. The loan system records actions, file access and denied access, including the event type, time, IP address and account where identifiable."
+    ],
+    "open-day": [
+      "Open Day and email updates",
+      "You can attend Open Day without registering. The survey is optional. To submit it, answer all three questions and enter your email address. We record your interests, role, topics you want to hear about, email address, event session, submission time and subscription choice at the time.",
+      "Our team can review and export responses to improve future events. We may email you individually to follow up on your feedback. We keep your response, including your email address, for 12 months after submission.",
+      "Our team sends event announcements and product updates manually. To subscribe, select the subscription checkbox. Choosing topics or entering your email address alone does not subscribe you.",
+      "We keep your subscription email address and record until you unsubscribe. You can unsubscribe at any time by emailing support@rminte.com with the address to remove. We will stop sending updates to that address. Unsubscribing does not change how long we keep your survey response."
+    ],
+    "pixel": [
+      "LED pixel tool",
+      "Your browser converts images locally. It stores your language, grid size, pixel style and export settings until you change them or clear site data. If you choose to send an image or animation, your browser tries to transfer it directly to the local network device shown in the tool."
+    ],
+    "email": [
+      "Contact by email",
+      "When you email us, we receive your address, message and attachments to answer questions, provide support or discuss partnerships. To arrange a private Open Day session, the email template asks for your preferred name, organization or team, group size, preferred time and topics.",
+      "For repairs, we use the device serial number, fault description and proof of purchase to check warranty coverage and arrange service."
+    ],
+    "services": [
+      "External services",
+      "Japanese and Korean pages load fonts from Google Fonts. The LED tool requests the Unicode emoji list from Jina AI when it opens. Opening the Intelligent Highway Field Coordination demo loads sdgs.botropy.com, provided by Chengdu Boshang Technology Co., Ltd.",
+      "When your browser requests this content directly, these services receive your IP address, browser information and the address of the requested resource. External links, including maps and GitHub, open the relevant site or app."
+    ],
+    "storage": [
+      "Data storage",
+      "We use Cloudflare’s database and file storage services. Our primary database in western North America holds accounts, sign-in records, partnership applications, loan records, Open Day responses and subscription information. We store loan agreement files, photos and attachments in eastern Europe.",
+      "See the [Cloudflare Privacy Policy] or email privacyquestions@cloudflare.com about Cloudflare’s privacy practices. For information you submitted on this site, please contact us directly."
+    ],
+    "rights": [
+      "Managing your information",
+      "Email support@rminte.com to access, copy, correct, complete or delete your information, restrict its use, withdraw consent, close your account or request a transfer of your information where applicable.",
+      "Tell us which service you used and what you would like us to do, such as correcting a delivery address or deleting a survey response. We will verify your identity, locate the records and reply with the outcome."
+    ]
+  }
+}

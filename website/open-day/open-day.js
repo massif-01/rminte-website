@@ -96,24 +96,7 @@
     return `${MONTHS.en[m - 1]} ${d}, ${y} ${wk}`;
   }
 
-  const brandPattern = /(RMinte(?:\s+AI\b)?|RM-01|TianshanOS)/g;
-  const brandExact = /^(RMinte(?:\s+AI\b)?|RM-01|TianshanOS)$/;
-
-  function writeMarkedText(el, value) {
-    el.replaceChildren();
-    String(value ?? '').split(brandPattern).forEach((part) => {
-      if (!part) return;
-      if (brandExact.test(part)) {
-        const mark = document.createElement('span');
-        mark.className = 'rm-mark';
-        mark.textContent = part;
-        el.append(mark);
-      } else {
-        el.append(document.createTextNode(part));
-      }
-    });
-  }
-
+  const { mount, watchSchedule, writeMarkedText } = RM_OPEN_DAY_PAGE;
   let siteLang = RM_I18N.initial();
   let currentData = { session: null, isCn: false, today: null };
   let loaded = false;
@@ -388,97 +371,21 @@
     renderVenue(locationText, mapUrl);
   }
 
-  // ---- Navigation & 6-Language Switching ----
-  const overlay = $('#mobileOverlay');
-  const menuButton = $('[data-menu-toggle]');
-  const closeButton = $('[data-menu-close]');
-
-  function applyLanguage(nextLang) {
-    siteLang = nextLang;
-    RM_I18N.apply(siteLang);
-    document.body.dataset.odLang = siteLang;
-
-    $$('[data-od-nav]').forEach((el) => {
-      const value = RM_I18N.text(el.dataset, siteLang);
-      if (value !== undefined) el.textContent = value;
-    });
-
-    $$('[data-od-copy]').forEach((el) => {
-      const key = el.getAttribute('data-od-copy');
-      if (key in COPY.en) writeMarkedText(el, tr(key));
-    });
-
-    if (privateMailLink) {
-      privateMailLink.href =
-        `mailto:support@rminte.com?subject=${encodeURIComponent(tr('mailSubject'))}&body=${encodeURIComponent(tr('mailBody'))}`;
-    }
-
-    if (menuButton) {
-      const open = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute(
-        'aria-label',
-        RM_I18N.text(open ? { zh: '关闭菜单', en: 'Close menu' } : { zh: '打开菜单', en: 'Open menu' }, siteLang)
-      );
-    }
-
-    window.RM_FOOTER?.setLanguage(siteLang);
-    window.dispatchEvent(new CustomEvent('rm:languagechange', { detail: { lang: siteLang } }));
-    renderSchedule();
-  }
-
-  const pageParts = ['.skip-link', '.site-shell', 'main', 'body > .footer']
-    .map((selector) => $(selector))
-    .filter(Boolean);
-
-  if (overlay) overlay.inert = true;
-
-  function setMenuOpen(open) {
-    if (!overlay || !menuButton) return;
-    const restoreFocus = !open && overlay.contains(document.activeElement);
-    overlay.inert = !open;
-    pageParts.forEach((part) => { part.inert = open; });
-    if (open) requestAnimationFrame(() => closeButton?.focus({ preventScroll: true }));
-    else if (restoreFocus) menuButton.focus({ preventScroll: true });
-    overlay.classList.toggle('active', open);
-    overlay.setAttribute('aria-hidden', String(!open));
-    menuButton.classList.toggle('active', open);
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute(
-      'aria-label',
-      RM_I18N.text(open ? { zh: '关闭菜单', en: 'Close menu' } : { zh: '打开菜单', en: 'Open menu' }, siteLang)
-    );
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-
-  menuButton?.addEventListener('click', () => {
-    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-  closeButton?.addEventListener('click', () => setMenuOpen(false));
-  overlay?.addEventListener('click', (event) => {
-    if (event.target === overlay) setMenuOpen(false);
-  });
-  $$('.mobile-links a').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && overlay?.classList.contains('active')) {
-      setMenuOpen(false);
-    }
-  });
-
   window.addEventListener('resize', () => {
     if (dayNodes.length) updateDialVisuals(spring.x);
   });
 
-  RM_I18N.mount('[data-od-lang-toggle]', (nextLang) => {
-    applyLanguage(nextLang);
+  mount(lang => {
+    siteLang = lang;
+    $$('[data-od-copy]').forEach(el => writeMarkedText(el, tr(el.dataset.odCopy)));
+    privateMailLink.href =
+      `mailto:support@rminte.com?subject=${encodeURIComponent(tr('mailSubject'))}&body=${encodeURIComponent(tr('mailBody'))}`;
+    renderSchedule();
   });
-  applyLanguage(siteLang);
-
-  (window.RM_OPEN_DAY ? window.RM_OPEN_DAY.load() : Promise.resolve({ session: null, isCn: false }))
-    .then((data) => {
-      currentData = data || { session: null, isCn: false };
-      loaded = true;
-      renderSchedule();
-    });
+  watchSchedule(data => {
+    currentData = data;
+    loaded = true;
+    $('#feedback').hidden = !data?.feedback;
+    renderSchedule();
+  });
 }());

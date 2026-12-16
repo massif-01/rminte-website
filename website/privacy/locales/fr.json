@@ -1,0 +1,61 @@
+{
+  "contents": "Sommaire",
+  "summary": "Le site international de RMinte, rminte.com, est exploité par 泛灵（成都）人工智能科技有限公司. Cette politique explique comment nous utilisons vos données sur ce site et comment vous pouvez les gérer.",
+  "sections": {
+    "browsing": [
+      "Navigation",
+      "Cloudflare assure la diffusion de nos pages et fichiers. Pour acheminer le contenu, protéger le site et diagnostiquer les incidents, Cloudflare traite votre adresse IP, la date et l’heure de la requête, l’adresse de la page ou du fichier et des informations sur votre navigateur. Nous suivons le fonctionnement du site à l’aide de données agrégées sur les requêtes, les erreurs et les temps de réponse.",
+      "Les navigateurs compatibles peuvent signaler les échecs de connexion à Cloudflare. Cloudflare utilise l’adresse IP du rapport pour déterminer le réseau et la zone géographique approximative, puis la supprime du rapport une fois le traitement terminé.",
+      "Le pays ou la région de connexion détermine la langue par défaut et le lien vers le plan d’accès à la journée portes ouvertes. Le navigateur conserve la langue choisie jusqu’à ce que vous la modifiiez ou effaciez les données du site. Les recherches dans les guides se font dans votre navigateur."
+    ],
+    "accounts": [
+      "Compte et connexion",
+      "Nous utilisons la date de création du compte, le nom d’utilisateur, les identifiants et les autorisations pour gérer le compte et déterminer les démonstrations et les documents accessibles. Les administrateurs habilités peuvent consulter les connexions et les modifications des droits d’accès.",
+      "Un cookie maintient votre session ouverte pendant 24 heures au maximum. La déconnexion met fin à cette session. Le navigateur enregistre localement l’état de la connexion et l’heure de sa dernière mise à jour pour synchroniser les onglets.",
+      "À chaque connexion réussie, nous enregistrons le compte, la date et l’heure, l’adresse IP et la zone géographique estimée à partir de cette adresse. Les traces de connexion datant de plus de 90 jours sont alors supprimées.",
+      "Pour limiter les tentatives répétées, nous créons des identifiants distincts à partir de l’adresse IP et du nom d’utilisateur afin de compter les tentatives de connexion sur 15 minutes. Pour les demandes de partenariat et de prêt, nous comptons séparément les envois sur une heure à l’aide d’un identifiant dérivé de l’adresse IP."
+    ],
+    "partnerships": [
+      "Partenariats logiciels",
+      "Nous utilisons votre nom, votre organisation, votre adresse e-mail professionnelle, la description de votre application, votre proposition et l’expérience de votre équipe pour évaluer le partenariat et vous répondre par e-mail. Pour assurer le suivi, nous enregistrons la date d’envoi et le moment où nous marquons la demande comme lue. Nous la conservons pendant 12 mois à compter de son envoi."
+    ],
+    "loans": [
+      "Prêt de matériel",
+      "Pour étudier votre demande, vérifier les autorisations et organiser la livraison, nous recueillons le nom de l’emprunteur, le nom du contact, son téléphone, son adresse e-mail et son adresse postale, les nom, téléphone et adresse du destinataire, le modèle et la durée souhaités. Pour une entreprise, nous recueillons aussi l’adresse du siège et le code unifié de crédit social s’il est renseigné. Avant de communiquer les coordonnées d’un tiers, expliquez-lui leur usage et obtenez les autorisations nécessaires.",
+      "Nous enregistrons la date et l’heure de la demande et de sa confirmation, la version du contrat, les informations importantes présentées, la langue d’affichage, votre accord, l’adresse IP, le navigateur et la plateforme de l’appareil. Pour gérer la remise et le retour du matériel, les règlements et les litiges, nous utilisons les justificatifs d’examen et d’autorisation, le contrat, les photos et contrôles du matériel, les échanges de courriels et les données relatives au payeur, au dépôt de garantie et aux remboursements. Seules les informations nécessaires à la livraison et aux paiements sont transmises aux transporteurs et aux établissements financiers.",
+      "Si le prêt n’a pas lieu, nous conservons la demande pendant 90 jours après sa clôture. Si le matériel a été prêté, nous conservons le contrat et les justificatifs nécessaires d’autorisation, de confirmation, de remise et de règlement pendant 3 ans à compter de la fin du prêt et du règlement intégral des sommes dues. Nous réévaluons la nécessité de conserver les pièces liées aux impayés, litiges ou enquêtes une fois ces questions réglées. Les documents comptables suivent les durées légales applicables.",
+      "Le contrat prévoit de conserver les journaux réseau et de sécurité concernés pendant au moins 6 mois. Le système enregistre la nature et l’heure des opérations, des accès aux fichiers et des refus d’accès, avec l’adresse IP et le compte lorsqu’il est identifiable."
+    ],
+    "open-day": [
+      "Portes ouvertes et abonnement",
+      "La journée portes ouvertes est accessible sans inscription. Le questionnaire est facultatif. Pour l’envoyer, vous devez répondre aux trois questions et indiquer votre adresse e-mail. Nous enregistrons vos centres d’intérêt, votre profil professionnel, les sujets qui vous intéressent pour la suite, votre adresse e-mail, la session, la date et l’heure d’envoi et votre choix d’abonnement à ce moment-là.",
+      "Notre équipe peut consulter et exporter les réponses pour améliorer les prochains événements. Nous pouvons vous écrire individuellement pour donner suite à vos remarques. Vos réponses et votre adresse e-mail sont conservées pendant 12 mois à compter de l’envoi du questionnaire.",
+      "Seules les personnes qui cochent la case d’abonnement reçoivent les e-mails que notre équipe envoie manuellement sur les événements et les nouveaux produits. Le choix de sujets ou la saisie d’une adresse e-mail ne vous abonne pas.",
+      "Nous conservons votre adresse e-mail et votre inscription jusqu’à votre désabonnement. À tout moment, écrivez à support@rminte.com en précisant l’adresse à retirer de la liste. Nous cesserons d’y envoyer ces informations. Le désabonnement ne modifie pas la durée de conservation de vos réponses."
+    ],
+    "pixel": [
+      "Outil pour panneaux LED",
+      "Votre navigateur convertit les images et conserve localement la langue, les dimensions de la grille, le style des pixels et les options d’exportation jusqu’à leur modification ou à l’effacement des données du site. Si vous choisissez l’envoi, le navigateur tente de transférer directement l’image ou l’animation à l’appareil du réseau local indiqué dans l’outil."
+    ],
+    "email": [
+      "Contact par e-mail",
+      "Nous utilisons votre adresse e-mail, votre message et les pièces jointes pour répondre aux questions, vous aider ou étudier un partenariat. Pour organiser une visite privée, le modèle de courriel vous invite à préciser votre nom, votre organisation ou équipe, le nombre de participants, le créneau souhaité et les sujets à aborder.",
+      "Pour une réparation, le numéro de série de l’appareil, la description de la panne et la preuve d’achat nous permettent de vérifier la garantie et d’organiser l’intervention."
+    ],
+    "services": [
+      "Services externes",
+      "Les pages en japonais et en coréen chargent des polices depuis Google Fonts. À son ouverture, l’outil pour panneaux LED demande à Jina AI la liste des émojis Unicode. La démonstration de coordination des interventions sur autoroute charge le site sdgs.botropy.com de Chengdu Boshang Technology Co., Ltd.",
+      "Lorsque votre navigateur demande ces ressources directement, les services concernés reçoivent votre adresse IP, des informations sur votre navigateur et l’adresse de la ressource demandée. Les liens externes, notamment vers les cartes et GitHub, ouvrent le site ou l’application correspondante."
+    ],
+    "storage": [
+      "Stockage des données",
+      "Nous utilisons les services de base de données et de stockage de fichiers de Cloudflare. Notre base principale, située dans l’ouest de l’Amérique du Nord, contient les comptes, les historiques de connexion, les demandes de partenariat, les dossiers de prêt, les réponses au questionnaire et les abonnements. Les fichiers des contrats de prêt, les photos et les pièces jointes sont stockés en Europe de l’Est.",
+      "Consultez la [politique de confidentialité de Cloudflare] ou écrivez à privacyquestions@cloudflare.com pour toute question sur ses pratiques. Pour les données transmises sur notre site, contactez-nous directement."
+    ],
+    "rights": [
+      "Gestion de vos données",
+      "Écrivez à support@rminte.com pour consulter, copier, rectifier, compléter ou supprimer vos données, limiter leur utilisation, retirer votre consentement, fermer votre compte ou demander le transfert de vos données lorsque les conditions sont réunies.",
+      "Précisez le service utilisé et votre demande, par exemple la correction d’une adresse de livraison ou la suppression de vos réponses au questionnaire. Nous vérifierons votre identité, retrouverons les données concernées et vous communiquerons le résultat."
+    ]
+  }
+}
