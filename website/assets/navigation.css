@@ -297,10 +297,16 @@ body.teardown-active .brand-mark, body.teardown-active .nav-island, body.teardow
   }
 }
 
+/* Match Quantify RM to the visible height of Geist capitals and CJK glyphs. */
 .nav-island a.rm-mark {
-  font-size: var(--fs-small);
+  font-size: 12.25px;
   font-weight: 700;
-  padding-top: 2px;
+  padding-top: 2.5px;
+}
+
+.nav-island a.rm-mark:is(:lang(zh), :lang(ja), :lang(ko)) {
+  font-size: 15.5px;
+  padding-top: 3px;
 }
 
 .mobile-links a.rm-mark {
