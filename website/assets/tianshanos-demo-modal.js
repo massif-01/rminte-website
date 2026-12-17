@@ -1,14 +1,20 @@
-import {mountDemoFrame} from './tianshanos-demo-frame.mjs';
-
 (function () {
   const modal = document.querySelector('[data-demo-modal]');
   const openButton = document.querySelector('[data-demo-open]');
   const closeButton = document.querySelector('[data-demo-close]');
   const frame = document.getElementById('ts-demo');
   const content = modal.querySelector('.demo-modal-content');
-  const preview = mountDemoFrame(frame, frame.parentElement);
+  const desktop = matchMedia('(width > 600px)');
   const page = document.querySelector('main');
   const header = document.querySelector('.site-shell');
+
+  function syncFrame() {
+    if (desktop.matches && modal.classList.contains('is-open')) {
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+    } else {
+      frame.removeAttribute('src');
+    }
+  }
 
   function setOpen(open) {
     if (modal.classList.contains('is-open') === open) return;
@@ -19,16 +25,11 @@ import {mountDemoFrame} from './tianshanos-demo-frame.mjs';
     page.inert = open;
     header.inert = open;
     if (open) {
-      preview.reset();
       content.scrollTop = 0;
-      const source = new URL(frame.dataset.src, location.href);
-      source.searchParams.set('lang', 'en');
-      frame.src = source.href;
+      syncFrame();
       closeButton.focus({ preventScroll: true });
     } else {
-      content.classList.remove('has-demo-dialog');
-      frame.removeAttribute('src');
-      preview.reset();
+      syncFrame();
       openButton.focus({ preventScroll: true });
     }
   }
@@ -43,16 +44,9 @@ import {mountDemoFrame} from './tianshanos-demo-frame.mjs';
     if (!modal.classList.contains('is-open')) return;
     if (event.key === 'Escape') setOpen(false);
   });
-  frame.addEventListener('load', () => {
-    frame.contentWindow.document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') setOpen(false);
-    });
-  });
+  desktop.addEventListener('change', syncFrame);
   addEventListener('message', event => {
-    if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-    if (event.data?.type === 'tianshanos-demo-dialog') {
-      content.classList.toggle('has-demo-dialog', event.data.open === true);
-      return;
-    }
+    if (event.origin === location.origin && event.source === frame.contentWindow &&
+        event.data?.type === 'tianshanos-demo-close') setOpen(false);
   });
 })();

@@ -1469,7 +1469,7 @@
         "https://ota.rminte.com/"
       ],
       "path": "zh/demonstrations-and-releases.md",
-      "sha256": "a1bfab2411d07c8030144d769947ad6e30f71a9b2a586f3ec68eb181192b7a6a",
+      "sha256": "4260b24b92199f1c87b11b9a601464c94baabb4afff4d5e9ffb728beb0d91073",
       "default_retrieval": true,
       "evidence_status": "source transcription; not independent operational verification"
     },
@@ -1492,7 +1492,7 @@
         "https://ota.rminte.com/"
       ],
       "path": "en/demonstrations-and-releases.md",
-      "sha256": "cb38d2bbb9acd431055515fce4d1487f221886e71ab6de6a77c934099846193b",
+      "sha256": "aee98917c247c8a22294fa8be45b1c7bd90b82cf93185d699fad4e9b385cd62e",
       "default_retrieval": true,
       "evidence_status": "source transcription; not independent operational verification"
     },
@@ -1740,7 +1740,7 @@
     },
     {
       "path": "website/tianshanos-demo/README.md",
-      "sha256": "d7ea0f53fef23a2d9ad0753c642987bf9352afcecdf7b27f4be874035b042fbe"
+      "sha256": "a80129f78d3c4a1eac22c41e80248415e89a50cec7be3a0709011d82c3b66904"
     },
     {
       "path": "website/tools/emoji2pixel/index.html",

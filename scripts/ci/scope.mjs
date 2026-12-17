@@ -121,6 +121,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     if(/^scripts\/build-site-variant(?:\.test)?\.mjs$/.test(file)) {scope.variants=true;continue;}
     if(/(?:_worker\.js|_routes\.json|_headers|_redirects)/.test(file)) {scope.seo=true;scope.navigationAll=true;addAll();if(file.endsWith('_worker.js'))scope.caseService=true;continue;}
     if(/(?:seo|404\.html|robots\.txt|sitemap\.xml)/.test(file)) {scope.seo=true;scope.variants=true;scope.navigationAll=true;continue;}
+    if(file.startsWith('scripts/tianshanos-demo/')) {ids.add('home');continue;}
     if(file.startsWith('website/scripts/')) {
       if(file.includes('build-fonts')) {scope.fonts=true;addAll();}
       else if(file.includes('gallery-exif')) {scope.exif=true;ids.add('gallery');}
@@ -171,7 +172,7 @@ export function classify(changes,{all=false,staticRoutes=[],workerRoutes=[]}={})
     accountPermissions:scope.pages.some(page=>['admin','downloads'].includes(page.id)),
     accountLifecycle:scope.pages.some(page=>page.id==='admin'),
     sampleLoan:scope.sampleLoan,
-    tianshanosDemo:scope.infrastructure||scope.files.some(file=>file.startsWith('website/tianshanos-demo/')),
+    tianshanosDemo:scope.infrastructure||scope.files.some(file=>/^(?:website|scripts)\/tianshanos-demo\//.test(file)),
     selfTest:scope.infrastructure
   };
   scope.reason=scope.pages.length ? 'Browser checks follow the changed production dependencies.' : 'No affected website UI; browser checks are not applicable.';

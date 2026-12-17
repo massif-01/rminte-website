@@ -1,16 +1,24 @@
-import {mountDemoFrame} from '../../assets/tianshanos-demo-frame.mjs';
-
+const params = new URLSearchParams(location.search);
+const language = params.get('lang')?.startsWith('zh') ? 'zh' : 'en';
+const chinese = language === 'zh';
 const frame = document.getElementById('demo-preview');
-const viewport = document.getElementById('demo-viewport');
-const chinese = new URLSearchParams(location.search).get('lang')?.startsWith('zh');
+const route = document.body.dataset.route;
+const desktop = matchMedia('(width > 600px)');
+
 document.documentElement.lang = chinese ? 'zh-CN' : 'en';
-document.getElementById('mobile-message').textContent = chinese ? '请用电脑查看完整演示。' : 'Please use a computer to view the full demo.';
-mountDemoFrame(frame, viewport);
-const source = new URL('system.html', location.href);
-source.searchParams.set('lang', chinese ? 'zh' : 'en');
-source.hash = location.hash;
-frame.src = source.href;
-addEventListener('message', event => {
-  if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-  if (event.data?.type === 'tianshanos-demo-dialog') document.body.classList.toggle('has-demo-dialog', event.data.open === true);
-});
+document.getElementById('mobile-message').textContent = chinese
+  ? '请用电脑查看完整演示。' : 'Please use a computer to view the full demo.';
+
+function syncFrame() {
+  if (!desktop.matches) {
+    frame.removeAttribute('src');
+    return;
+  }
+  const source = new URL(chinese ? 'interface-zh' : 'interface', location.href);
+  source.searchParams.set('lang', language);
+  source.hash = location.hash || (route ? '#/' + route : '');
+  if (frame.getAttribute('src') !== source.href) frame.src = source.href;
+}
+desktop.addEventListener('change', syncFrame);
+addEventListener('hashchange', syncFrame);
+syncFrame();

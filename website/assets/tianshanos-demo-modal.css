@@ -9,10 +9,9 @@
 .demo-modal-close svg { width:20px; height:20px; }
 .demo-modal-close:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px; }
 .demo-modal-content { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:20px 24px 24px; }
-.demo-modal-content.has-demo-dialog { overflow-y:hidden; }
 .demo-modal-note { margin:0 0 16px; color:var(--dim); font-size:12px; line-height:1.8; }
-.demo-frame-viewport { width:100%; overflow:hidden; border-radius:var(--radius-panel); background:#edf1f6; box-shadow:var(--soft-shadow); }
-#ts-demo { display:block; border:0; }
+.demo-frame-viewport { width:100%; overflow:hidden; border-radius:var(--radius-panel); background:#c6d7e0; box-shadow:var(--soft-shadow); }
+#ts-demo { display:block; width:100%; height:clamp(320px, calc(100dvh - 205px), 1200px); border:0; }
 .demo-mobile-message { display:none; }
 body.demo-modal-open { overflow:hidden; }
 @media(max-width:600px) {

@@ -1,0 +1,16 @@
+.lang-menu-item { width: 100%; border: 0; background: transparent; text-align: left; }
+.user-auth[hidden] { display: none; }
+#demo-disclosure { color: var(--ink-2); }
+
+.demo-start-status {
+    margin-block: 0 12px;
+    color: var(--ink-2);
+    font-size: 12px;
+}
+.demo-start-status button { margin-left: 8px; }
+.demo-deep-link .demo-snapshot { display: none; }
+
+/* Carry the native wallpaper through the entire scroll surface of the iframe. */
+body { position: relative; isolation: isolate; }
+body::before,
+html[data-theme="dark"] body::after { position: absolute; }
