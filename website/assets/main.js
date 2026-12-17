@@ -785,7 +785,7 @@
 
   function watchGraphics() {
     observeArtwork($('#networkGraph'), () => import('./home-architecture.js?v=stability-1'));
-    observeArtwork($('#engineArt'), () => import('./engine-glass.js?v=stability-1'), updateEngine);
+    observeArtwork($('#engineArt'), () => import('./engine-glass.js?v=spread-1'), updateEngine);
   }
 
   function renderExperience() {

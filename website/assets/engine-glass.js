@@ -9,24 +9,19 @@ export function create(stage, cv, gl) {
   const labels = [...stage.querySelectorAll('.engine-label')];
   let scene = Number(stage.dataset.scene),
     sceneT = performance.now() - 2000;
-  let scrollP = 1,
-    spread = 1,
+  let spread = 1,
     written = '',
     SPREAD_MIN = 0.18;
   let layout,
     dirty = true,
-    first = true,
     previousReduced = false;
-  function scrollProgress() {
-    const r = stage.getBoundingClientRect(),
-      vh = innerHeight,
-      c = r.top + r.height / 2,
-      start = vh * 1.04,
-      end = vh * 0.92 - r.height / 2 - 90;
-    return Math.max(0, Math.min(1, (start - c) / Math.max(1, start - end)));
-  }
   function scroll() {
-    scrollP = scrollProgress();
+    const { top, height } = stage.getBoundingClientRect();
+    // Finish while the lowest plate is entering, even on short screens.
+    const travel = Math.min(height, innerHeight * 0.8);
+    const progress = sm(0.28 * travel, 0.8 * travel, innerHeight - top);
+    if (spread !== progress) dirty = true;
+    spread = progress;
   }
   const sm = (a, b, x) => {
     const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -1019,10 +1014,6 @@ void main(){
       el = tEl = 0.47;
       px = py = 0;
     }
-    if (first) {
-      spread = reduce ? 1 : scrollP;
-      first = false;
-    }
     const next = (v, target, k) => {
       const value = Math.abs(target - v) < 0.00001 ? target : v + (target - v) * k;
       if (value !== v) dirty = true;
@@ -1038,7 +1029,7 @@ void main(){
       ps[i].y = next(ps[i].y, plates[i].y[scene], reduce ? 1 : 1 - Math.exp(-dt * 3.2));
       ps[i].s = next(ps[i].s, plates[i].sc[scene], reduce ? 1 : 1 - Math.exp(-dt * 3.6));
     }
-    spread = next(spread, reduce ? 1 : scrollP, reduce ? 1 : 1 - Math.exp(-dt * 7));
+    if (reduce) spread = 1;
     const lab = sm(0.78, 0.98, spread).toFixed(3);
     if (lab !== written) {
       written = lab;
