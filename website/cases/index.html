@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../assets/brand.css?v=menubar-20261213">
   <link rel="stylesheet" href="../assets/styles.css?v=inference-20261217-2">
   <link rel="stylesheet" href="../assets/case-ui.css?v=account-portal-1">
-  <link rel="stylesheet" href="cases.css?v=clean-20261210">
+  <link rel="stylesheet" href="cases.css?v=matrix-20261217">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
     (function (up) {
@@ -67,7 +67,7 @@
   <script src="case-demo.js?v=voxdock-case-1" defer></script>
   <link rel="stylesheet" href="case-demo.css?v=preview-review-20261019-merged22">
   <script type="module" src="cases.js?v=cases-v3-20261209" defer></script>
-  <script type="module" src="wave.js?v=cases-wave-20261013"></script>
+  <script type="module" src="matrix.js?v=20261217"></script>
 </head>
 <body class="cases-body">
   <a class="skip-link" href="#main" data-i18n-text data-zh="跳至主要内容" data-en="Skip to main content">跳至主要内容</a>
@@ -115,7 +115,20 @@
 
   <main class="cs-main" id="main" tabindex="-1">
     <section class="cs-hero">
-      <img class="cs-hero-art" src="intent.svg" alt="" aria-hidden="true">
+      <div class="cs-matrix" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="matrix/768.webp">
+          <img src="matrix/1280.webp" width="1280" height="720" alt="">
+        </picture>
+        <video muted loop playsinline preload="none">
+          <source media="(max-width: 700px)" src="matrix/768.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'>
+          <source media="(max-width: 700px)" src="matrix/768.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L90.90"'>
+          <source media="(max-width: 700px)" src="matrix/768.h264.mp4" type="video/mp4">
+          <source src="matrix/1280.av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
+          <source src="matrix/1280.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L93.90"'>
+          <source src="matrix/1280.h264.mp4" type="video/mp4">
+        </video>
+      </div>
       <h1><span data-case-text data-zh="让 AI 走进" data-en="Bringing AI into">让 AI 走进</span><span data-case-text data-zh="具体的工作" data-en="real work">具体的工作</span></h1>
       <p class="cs-lead" data-case-text data-zh="从日常办公到工业研发，看本地 AI 如何在真实业务现场跑起来。挑选贴近你业务的行业场景，查看方案资料与交互演示。" data-en="From everyday office operations to industrial R&amp;D, see how local AI runs on real business sites. Pick the scenarios closest to your field to explore materials and interactive demos.">从日常办公到工业研发，看本地 AI 如何在真实业务现场跑起来。挑选贴近你业务的行业场景，查看方案资料与交互演示。</p>
       <div class="cs-access" id="access" aria-live="polite"></div>
