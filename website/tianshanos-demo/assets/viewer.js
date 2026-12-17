@@ -1,5 +1,5 @@
 const params = new URLSearchParams(location.search);
-const language = params.get('lang')?.startsWith('zh') ? 'zh' : 'en';
+const language = (params.get('lang') ?? document.body.dataset.lang)?.startsWith('zh') ? 'zh' : 'en';
 const chinese = language === 'zh';
 const frame = document.getElementById('demo-preview');
 const route = document.body.dataset.route;
@@ -14,7 +14,7 @@ function syncFrame() {
     frame.removeAttribute('src');
     return;
   }
-  const source = new URL(chinese ? 'interface-zh' : 'interface', location.href);
+  const source = new URL('interface', location.href);
   source.searchParams.set('lang', language);
   source.hash = location.hash || (route ? '#/' + route : '');
   if (frame.getAttribute('src') !== source.href) frame.src = source.href;

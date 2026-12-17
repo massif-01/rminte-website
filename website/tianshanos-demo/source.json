@@ -2,8 +2,7 @@
   "version": "0.7.1",
   "commit": "14dbf49075f19027d8bb9eccd92dabd682e0c47c",
   "source": "https://github.com/RMinte-AI/TianshanOS/tree/14dbf49075f19027d8bb9eccd92dabd682e0c47c/components/ts_webui/web",
-  "license": "GPL-3.0, with separate Phosphor and xterm notices in the build",
-  "build": "scripts/tianshanos-demo/build.py",
+  "license": "GPL-3.0 (adapted interface) and MIT (Phosphor icons)",
   "default_language": "en-US",
   "languages": [
     "en-US",
@@ -13,6 +12,6 @@
     "light",
     "dark"
   ],
-  "data": "Local RM-01 demonstration profile; device telemetry and operations are simulated.",
+  "data": "Read-only RM-01 demonstration profile, with sample device readings and logs.",
   "sample_reference": "https://github.com/RMinte-AI/TianshanOS/blob/14dbf49075f19027d8bb9eccd92dabd682e0c47c/assets/webui-dashboard-zh.png"
 }

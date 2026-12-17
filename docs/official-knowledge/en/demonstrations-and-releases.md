@@ -14,6 +14,6 @@ evidence_status: "source transcription; not independent operational verification
 
 # Website demonstrations and real devices
 
-The TianshanOS website demonstration uses the upstream WebUI with locally simulated readings and actions and supports Chinese, English, light mode and dark mode. Charts, example files, terminal commands, rule execution and OTA progress are not real device results. The current Admin and Root guides are based on 0.6.4. Case demonstrations and downloads require per-case authorization; a public case description does not grant access.
+The TianshanOS website demonstration shows the 0.7.1 WebUI as a read-only tour with English, Chinese, light mode and dark mode. Charts, example files, terminal output and run records use sample or simulated data. The current Admin and Root guides are based on 0.6.4. Case demonstrations and downloads require per-case authorization; a public case description does not grant access.
 
 Use the download center and current OTA release information for firmware and WebUI downloads. A documentation version does not establish a released firmware version.

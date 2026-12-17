@@ -1,0 +1,57 @@
+<div class="page page-terminal">
+      <div class="acts" style="gap:12px">
+        <span class="btn-group sm">
+          <button class="btn sm" data-dialog="terminal-logs-modal" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-text-line"></use></svg><span data-zh="系统日志">System Logs</span></button>
+          <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg><span data-zh="清屏">Clear</span></button>
+        </span>
+        <button type="button" class="btn sm icon reveal dg" aria-label="Disconnect" data-zh-label="断开" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-plug-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="断开">Disconnect</span></span></button>
+      </div>
+      <div class="terminal-box"><pre class="terminal-container demo-terminal">TianshanOS 0.7.1 · RM-01
+tianshan&gt; system status
+  Device    RM-01
+  Power     28.0 V / 5.0 A
+  GPU       47.3 °C
+  Fan       15 % (TTI)
+tianshan&gt; network status
+  Ethernet  192.0.2.10 / 24
+  Wi-Fi     —</pre></div>
+      <div class="t-note terminal-help"><span data-zh="终端输出示例">Sample terminal output</span></div>
+    <dialog id="terminal-logs-modal" class="demo-dialog" aria-labelledby="terminal-logs-title"><div class="sheet m-float" style="width:760px"><div class="sh"><span class="st" data-zh="系统日志" id="terminal-logs-title">System Logs</span><button type="button" class="btn sm icon round xbtn" data-close="" aria-label="Close" data-zh-label="关闭">×</button></div><div class="sb">
+      <div class="terminal-logs-filters">
+        <span class="lg-select" style="width: 100px;"><select class="field lg-native-select" id="modal-log-level-filter" style="width:100px" disabled="">
+          <option value="5" data-zh="全部">All</option>
+          <option value="1">ERROR</option>
+          <option value="2">WARN+</option>
+          <option value="3" selected="">INFO+</option>
+          <option value="4">DEBUG+</option>
+        </select><button type="button" class="lg-select-btn" aria-haspopup="listbox" aria-expanded="false" title="INFO+" disabled=""><span class="lg-select-label">INFO+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-select-chev"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+        <input type="text" class="field" id="modal-log-tag-filter" placeholder="Filter TAG..." aria-label="Filter TAG..." style="width:150px" data-zh-label="过滤TAG..." data-zh-placeholder="过滤TAG..." disabled="">
+        <input type="text" class="field log-kw" id="modal-log-keyword-filter" placeholder="Search logs..." aria-label="Search logs..." data-zh-label="搜索日志..." data-zh-placeholder="搜索日志..." disabled="">
+        <label class="log-auto"><input type="checkbox" class="switch" role="switch" id="modal-log-auto-scroll" checked="" disabled=""><span class="t-label" data-zh="自动滚动">Auto Scroll</span></label>
+      </div>
+      <div class="term logv" id="modal-log-container">
+      <div class="log-entry level-info">
+        <span class="log-time">01:59:56</span>
+        <span class="log-level">I</span>
+        <span class="log-tag">system</span>
+        <span class="log-message">TianshanOS 0.7.1 initialized <span class="log-task">[demo]</span></span>
+      </div>
+      <div class="log-entry level-info">
+        <span class="log-time">01:59:57</span>
+        <span class="log-level">I</span>
+        <span class="log-tag">network</span>
+        <span class="log-message">Ethernet link up · 192.0.2.10 <span class="log-task">[demo]</span></span>
+      </div>
+      <div class="log-entry level-info">
+        <span class="log-time">01:59:58</span>
+        <span class="log-level">I</span>
+        <span class="log-tag">telemetry</span>
+        <span class="log-message">RM-01 telemetry source connected <span class="log-task">[demo]</span></span>
+      </div>
+      <div class="log-entry level-info">
+        <span class="log-time">01:59:59</span>
+        <span class="log-level">I</span>
+        <span class="log-tag">fan</span>
+        <span class="log-message">Fan 0 · Thermal Intelligence active <span class="log-task">[demo]</span></span>
+      </div>
+    </div></div></div></dialog></div>

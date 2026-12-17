@@ -1,0 +1,183 @@
+<div class="page page-security">
+      <details class="card account-security">
+        <summary class="account-security-summary">
+          <span class="account-security-label">
+            <span class="t-section" data-zh="账号安全">Account Security</span>
+            <span class="t-note" data-zh="修改 root / admin 密码 · 重置 admin 密码">Change root / admin passwords · Reset the admin password</span>
+          </span>
+          <span class="account-security-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="account-security-body">
+        <section class="account-security-group">
+          <h2 class="t-section" data-zh="root 密码管理">Root password management</h2>
+          <p class="t-note" data-zh="设置新密码不会影响当前已登录会话。">Setting a new password does not affect currently active sessions.</p>
+          <div class="pwrow">
+          <div class="fl">
+            <label for="root-new-password" data-zh="root 新密码">New root password</label>
+            <div class="pwf">
+              <input class="field" type="password" id="root-new-password" autocomplete="new-password" placeholder="Enter new root password" data-zh-placeholder="输入 root 新密码" disabled="">
+              <button type="button" class="pwt" title="Show password" aria-label="Show password" aria-controls="root-new-password" data-zh-title="显示密码" data-zh-label="显示密码" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg></button>
+            </div>
+          </div>
+          <div class="fl">
+            <label for="root-confirm-password" data-zh="确认新密码">Confirm new password</label>
+            <div class="pwf">
+              <input class="field" type="password" id="root-confirm-password" autocomplete="new-password" placeholder="Enter the new password again" data-zh-placeholder="再次输入新密码" disabled="">
+              <button type="button" class="pwt" title="Show password" aria-label="Show password" aria-controls="root-confirm-password" data-zh-title="显示密码" data-zh-label="显示密码" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg></button>
+            </div>
+          </div>
+            <button class="btn primary" type="button" data-zh="设置 root 新密码" disabled="">Set root password</button>
+          </div>
+        </section>
+        <section class="account-security-group">
+          <h2 class="t-section" data-zh="admin 密码管理">Admin password management</h2>
+          <p class="t-note" data-zh="设置新密码不会影响当前已登录会话。">Setting a new password does not affect currently active sessions.</p>
+          <div class="pwrow">
+          <div class="fl">
+            <label for="admin-new-password" data-zh="admin 新密码">New admin password</label>
+            <div class="pwf">
+              <input class="field" type="password" id="admin-new-password" autocomplete="new-password" placeholder="Enter new admin password" data-zh-placeholder="输入 admin 新密码" disabled="">
+              <button type="button" class="pwt" title="Show password" aria-label="Show password" aria-controls="admin-new-password" data-zh-title="显示密码" data-zh-label="显示密码" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg></button>
+            </div>
+          </div>
+          <div class="fl">
+            <label for="admin-confirm-password" data-zh="确认新密码">Confirm new password</label>
+            <div class="pwf">
+              <input class="field" type="password" id="admin-confirm-password" autocomplete="new-password" placeholder="Enter the new password again" data-zh-placeholder="再次输入新密码" disabled="">
+              <button type="button" class="pwt" title="Show password" aria-label="Show password" aria-controls="admin-confirm-password" data-zh-title="显示密码" data-zh-label="显示密码" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg></button>
+            </div>
+          </div>
+            <button class="btn primary" type="button" data-zh="设置 admin 新密码" disabled="">Set admin password</button>
+          </div>
+        </section>
+          <section class="account-security-group account-security-reset">
+            <div>
+              <h2 class="t-section" data-zh="重置 admin 密码">Reset admin password</h2>
+              <p class="t-note" data-zh="恢复默认密码，并清除登录锁定状态。">Restore the default password and clear the login lockout.</p>
+            </div>
+            <button class="btn dg" type="button" data-zh="恢复默认密码" disabled="">Restore default password</button>
+          </section>
+        </div>
+      </details>
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="密钥管理">Key Management</span>
+          <div class="acts"><button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="生成新密钥">Generate New Key</span></button></div>
+        </div>
+        <div class="card data-table cols-keys" style="padding:0">
+          <div class="tr th cols-keys"><div>ID</div><div data-zh="类型">Type</div><div data-zh="备注">Comment</div><div data-zh="创建时间">Created</div><div data-zh="可导出">Exportable</div><div class="ta-r" data-zh="操作">Actions</div></div>
+          <div class="table-body" id="keys-table-body">
+        <div class="tr cols-keys">
+          <div><span class="mono">https</span></div>
+          <div>-</div>
+          <div><span class="tag">HTTPS</span> <span class="t-note" data-zh="未生成密钥">Key not generated</span></div>
+          <div>-</div>
+          <div>-</div>
+          <div class="act">
+            <button class="btn sm" title="Generate HTTPS Key Pair" data-zh-title="生成 HTTPS 密钥对" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-key-line"></use></svg><span data-zh="生成密钥">Generate Key</span></button>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="已部署主机">Deployed Hosts</span>
+          <div class="acts"><button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导入主机">Import Host</span></button></div>
+        </div>
+        <div class="t-note hint" style="margin-bottom:8px"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-information-line"></use></svg><span data-zh="通过上方密钥的「部署」按钮将公钥部署到远程服务器后，主机将自动出现在此列表">After deploying public key via the "Deploy" button above, host will appear in this list</span></div>
+        <div class="card data-table cols-hosts" style="padding:0">
+          <div class="tr th cols-hosts"><div data-zh="主机 ID">Host ID</div><div data-zh="地址">Address</div><div data-zh="端口">Port</div><div data-zh="用户名">Username</div><div data-zh="部署密钥">Deploy Key</div><div class="ta-r" data-zh="操作">Actions</div></div>
+          <div class="table-body" id="ssh-hosts-table-body">
+      <div class="tr cols-hosts">
+        <div><span class="mono">rm01</span></div>
+        <div>192.0.2.30</div>
+        <div>22</div>
+        <div>demo</div>
+        <div><span class="tag">default</span></div>
+        <div class="act act-split">
+          <span class="btn-group sm">
+            <button class="btn sm" data-zh="编辑" disabled="" type="button">Edit</button>
+            <button class="btn sm" title="Test Connection" data-zh="测试" data-zh-title="测试连接" disabled="" type="button">Test</button>
+            <button class="btn sm" title="Export config as .tscfg" data-zh="导出" data-zh-title="导出配置为 .tscfg" disabled="" type="button">Export</button>
+          </span>
+          <span class="btn-group sm">
+            <button class="btn sm dg" title="Revoke Public Key" data-zh="撤销" data-zh-title="撤销公钥" disabled="" type="button">Revoke</button>
+            <button class="btn sm dg" title="Remove local record only" data-zh="移除" data-zh-title="仅移除本地记录" disabled="" type="button">Remove</button>
+          </span>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><span class="t-section sec-t" title="Server fingerprints recorded during SSH connection to prevent man-in-the-middle attacks. Update if server is reinstalled." data-zh="已知主机指纹" data-zh-title="SSH 连接时自动记录的服务器指纹，用于防止中间人攻击。如果服务器重装需要更新指纹。">Known Host Fingerprints</span><div class="acts"></div></div>
+        <div class="card data-table cols-known" style="padding:0">
+          <div class="tr th cols-known"><div data-zh="主机">Host</div><div data-zh="端口">Port</div><div data-zh="密钥类型">Key Type</div><div data-zh="指纹 (SHA256)">Fingerprint (SHA256)</div><div data-zh="添加时间">Added</div><div data-zh="操作">Actions</div></div>
+          <div class="table-body" id="known-hosts-table-body"><div class="tr table-message" style="color:var(--ink-3)" data-zh="暂无已知主机指纹">No known host fingerprints</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><span class="t-section sec-t" data-zh="HTTPS 证书">HTTPS Certificate</span><div class="acts"></div></div>
+        <div id="cert-status-card" class="card">
+          <div class="between">
+            <span class="t-section"><span id="cert-status-icon"></span><span id="cert-status-text" data-zh="未知／待确认">Unknown / unconfirmed</span></span>
+          </div>
+          <div class="cert-lines">
+            <span id="cert-material-state" data-zh="私钥：缺少 · 设备证书：缺少 · 客户端验证 CA：缺少">Private key: Missing · Device certificate: Missing · Client verification CA: Missing</span>
+            <span id="cert-https-state" data-zh="HTTPS：未运行 (443)">HTTPS: Not running (443)</span>
+            <span id="cert-blocked-state"></span>
+            <span id="cert-restart-state" role="status"></span>
+            <span id="cert-active-fingerprint" class="mono"></span>
+            <span id="cert-device-time" data-zh="设备时间：— · ntp · 已同步">Device time: — · ntp · Synchronized</span>
+          </div>
+          <div style="margin-top:12px"><button class="btn sm" id="cert-time-sync" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-time-line"></use></svg><span data-zh="用当前电脑时间校时（来源：浏览器）">Set device time from this browser</span></button></div>
+          <div id="cert-no-key-hint" class="t-note" style="display: block; margin-top: 8px;" data-zh="尚未生成密钥对，请先点击下方按钮生成">Key pair not generated yet, please click button below to generate</div>
+          <hr class="sep" style="margin:16px 0">
+          <div class="acts wrap">
+            <button class="btn sm" id="btn-cert-gen-key" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-key-line"></use></svg><span data-zh="生成密钥对">Generate Key Pair</span></button>
+            <button class="btn sm" id="btn-cert-gen-csr" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-text-line"></use></svg><span data-zh="生成 CSR">Generate CSR</span></button>
+            <button class="btn sm" id="btn-cert-install" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span data-zh="安装证书">Install Cert</span></button>
+            <button class="btn sm" id="btn-cert-install-ca" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-shield-keyhole-line"></use></svg><span data-zh="安装 CA">Install CA</span></button>
+            <button class="btn sm" id="btn-cert-view" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg><span data-zh="查看证书">View Certificate</span></button>
+            <button class="btn sm dg" id="btn-cert-delete" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg><span data-zh="删除凭证">Delete Credentials</span></button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><span class="t-section sec-t" data-zh="配置包">Config Pack</span><div class="acts"></div></div>
+        <div id="config-pack-status-card" class="card">
+          <div class="between">
+            <span class="t-section"><span id="pack-status-icon"></span><span id="pack-status-text" data-zh="Device 设备">Device</span></span>
+            <span id="pack-device-type-badge" class="tag" style="display: inline-block;"></span>
+          </div>
+          <div id="pack-info-details" style="display: block;">
+            <div class="kv-grid k4">
+              <div><div class="kv"><span data-zh="设备类型">Device Type</span><span id="pack-device-type"></span></div></div>
+              <div><div class="kv"><span data-zh="证书 CN">Certificate CN</span><span id="pack-cert-cn">-</span></div></div>
+              <div><div class="kv"><span data-zh="证书指纹">Cert Fingerprint</span><span id="pack-cert-fp">-</span></div></div>
+              <div><div class="kv"><span data-zh="格式版本">Format Version</span><span id="pack-version">-</span></div></div>
+            </div>
+          </div>
+          <div class="t-note hint" style="margin:8px 0 16px"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-information-line"></use></svg><span data-zh="配置包系统允许安全地加密和签名配置文件，用于设备间配置分发">Config pack system allows secure encryption and signing of config files for device-to-device distribution</span></div>
+          <hr class="sep" style="margin-bottom:16px">
+          <div class="acts wrap">
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导出设备证书">Export Device Cert</span></button>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span data-zh="导入配置包">Import Config Pack</span></button>
+            <button class="btn sm" id="btn-pack-export" disabled="" title="Only Developer devices can export config packs" data-zh-title="仅 Developer 设备可导出配置包" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导出配置包">Export Config Pack</span></button>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-text-line"></use></svg><span data-zh="查看配置包列表">View Pack List</span></button>
+          </div>
+        </div>
+      </div>
+      <!-- 配置包：导出设备证书弹窗 -->
+      <!-- 配置包：导入弹窗 -->
+      <!-- 配置包：导出弹窗（仅 Developer 可用） -->
+      <!-- 生成密钥弹窗 -->
+      <!-- 部署密钥弹窗 -->
+      <!-- 撤销密钥弹窗 -->
+      <!-- HTTPS 证书：生成密钥对弹窗 -->
+      <!-- HTTPS 证书：生成/查看 CSR 弹窗 -->
+      <!-- HTTPS 证书：安装证书弹窗 -->
+      <!-- HTTPS 证书：安装 CA 链弹窗 -->
+      <!-- HTTPS 证书：查看证书弹窗 -->
+    </div>

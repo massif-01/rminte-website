@@ -1,7 +1,7 @@
 /tianshanos-demo/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/tianshanos-demo/build-*
+/tianshanos-demo/assets/guide-071/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
