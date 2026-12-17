@@ -211,7 +211,26 @@ if(run.scope.suites.operations)for(const descriptor of run.scope.pages)for(const
         expect(await page.locator('[data-tianshan-file="firmware"]').getAttribute('href')).toContain('?release=ci-fixture');
       }
       if(descriptor.id==='models') {
+        for (const name of ['RMQ3x', 'RMQ4']) {
+          const sculpture = page.locator(`[data-visual-model="${name}"]`);
+          const layers = sculpture.locator('img');
+          await expect(layers).toHaveCount(3);
+          await layers.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+          await sculpture.focus();
+          await page.keyboard.press('Enter');
+          await expect(sculpture).toHaveAttribute('aria-pressed', 'true');
+          await page.keyboard.press('Escape');
+          await expect(sculpture).toHaveAttribute('aria-pressed', 'false');
+        }
         await page.locator('#tabVllm').click();await expect(page.locator('#tabVllm')).toHaveAttribute('aria-selected','true');
+        // The manual architecture controls replace automatic cycling in reduced motion.
+        await expect(page.locator('.timing-options')).toBeVisible();
+        for (const path of ['dense', 'moe']) {
+          const option = page.locator(`[data-timing-model="${path}"]`);
+          await option.click();
+          await expect(option).toHaveAttribute('aria-pressed', 'true');
+          await expect(page.locator('#engineArt')).toHaveAttribute('data-path', path);
+        }
         await page.locator('#tabCpp').click();await expect(page.locator('#tabCpp')).toHaveAttribute('aria-selected','true');
         await expect(page.locator('[data-model]').first()).toBeDisabled();
       }

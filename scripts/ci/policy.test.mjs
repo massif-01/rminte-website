@@ -96,7 +96,7 @@ test('footer CLI checks parsed class tokens rather than HTML quote style or text
   try {
     const localizedPages=Object.values(englishPages).map(page=>page.file);
     const scripts=['build-footer.mjs','footer-template.mjs','build-search-locales.mjs','seo.mjs','seo-metadata.json'];
-    for(const file of [...comFooterPages,...localizedPages,...scripts.map(file=>'scripts/'+file),'assets/site-data.js']) {
+    for(const file of [...comFooterPages,...localizedPages,...scripts.map(file=>'scripts/'+file),'assets/site-data.js','assets/styles.css','models/page-shell.css']) {
       const target=join(root,'website',file);mkdirSync(dirname(target),{recursive:true});cpSync(join('website',file),target);
     }
     symlinkSync(resolve('node_modules'),join(root,'node_modules'),'dir');
@@ -225,13 +225,32 @@ test('the real font checker rejects a newly introduced Chinese character',()=>{
   try {
     mkdirSync(join(root,'website/scripts'),{recursive:true});mkdirSync(join(root,'website/assets'),{recursive:true});
     cpSync('website/assets/fonts',join(root,'website/assets/fonts'),{recursive:true});cpSync('website/scripts/build-fonts.py',join(root,'website/scripts/build-fonts.py'));
+    for(const file of [
+      'website/index.html','website/models/index.html','website/en.html','website/models/en.html',
+      'website/scripts/build-guides.mjs','website/tools/emoji2pixel/ui.js',
+      'website/sample-loan/application.mjs','services/tianshanos-ota/src/browser.js'
+    ]){
+      const target=join(root,file);
+      mkdirSync(dirname(target),{recursive:true});
+      cpSync(file,target);
+    }
+    const check=()=>spawnSync('python3',['website/scripts/build-fonts.py','--check'],{cwd:root,encoding:'utf8'});
+    const clean=check();
+    assert.equal(clean.status,0,clean.stdout+clean.stderr);
+    const english=join(root,'website/models/en.html');
+    const source=readFileSync(english,'utf8');
+    writeFileSync(english,source.replace(/noto-sans-sc-body\.css\?v=[\w.-]+/,'noto-sans-sc-body.css?v=stale'));
+    const stale=check();
+    assert.equal(stale.status,1);
+    assert.match(stale.stdout,/Stale font reference in website\/models\/en.html/);
+    writeFileSync(english,source);
     const have=readFileSync('website/assets/fonts/noto-sans-sc.chars.txt','utf8');let cp=0x4e00;while(have.includes(String.fromCodePoint(cp)))cp++;
-    writeFileSync(join(root,'website/index.html'),`<p>${String.fromCodePoint(cp)}</p>`);
-    const result=spawnSync('python3',['website/scripts/build-fonts.py','--check'],{cwd:root,encoding:'utf8'});
+    writeFileSync(join(root,'website/new.html'),`<p>${String.fromCodePoint(cp)}</p>`);
+    const result=check();
     assert.equal(result.status,1);assert.match(result.stdout,/not in the subset/);assert.ok(result.stdout.includes(String.fromCodePoint(cp)));
-    writeFileSync(join(root,'website/index.html'),'<main>Page</main>');mkdirSync(join(root,'tests/browser'),{recursive:true});
+    rmSync(join(root,'website/new.html'));mkdirSync(join(root,'tests/browser'),{recursive:true});
     writeFileSync(join(root,'page.mjs'),`export const text="${String.fromCodePoint(cp)}";`);writeFileSync(join(root,workerPageManifest),JSON.stringify([{path:'/generated',dependencies:['page.mjs']}]));
-    const worker=spawnSync('python3',['website/scripts/build-fonts.py','--check'],{cwd:root,encoding:'utf8'});
+    const worker=check();
     assert.equal(worker.status,1);assert.match(worker.stdout,/used in page.mjs but not in the subset/);
   }finally{rmSync(root,{recursive:true,force:true});}
 });

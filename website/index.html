@@ -2,39 +2,49 @@
 <html lang="zh-CN" class="product-theme">
 <head>
   <meta charset="UTF-8">
-  <script>
-    // Reveal after deferred localization; without JavaScript the source page stays readable.
-    // motion-js lets the hero start hidden, motion-ready (two frames after the page is shown) starts its entrance.
-    const root = document.documentElement;
-    root.classList.add('i18n-loading', 'motion-js');
-    document.addEventListener('DOMContentLoaded', () => {
-      root.classList.remove('i18n-loading');
-      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('motion-ready')));
-    }, { once: true });
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png?v=20261009"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg?v=20261009">
   <link rel="preload" href="assets/fonts/Geist-latin-v1800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/hero-bg-poster.jpg" as="image" fetchpriority="high">
+  <link rel="preload" as="style" href="assets/navigation.css?v=rm01-align-20261217">
   <meta name="theme-color" content="#000000">
   <script>
     // ja/ko/es/fr carry their own catalog file; zh and en need none. Resolve the language the way i18n.js does and load only that file.
+    document.documentElement.classList.add('motion-js');
     (function (up) {
-      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'privacy-20261217' };
+      var ok = /^(zh|en|ja|ko|es|fr)$/, c = window.RM_CATALOG = { base: up + 'assets/translations/', v: 'visuals-20261217' };
       c.load = function () {
         var s; try { s = localStorage.getItem('rm-soft-lang'); } catch (e) {}
         var l = [new URLSearchParams(location.search).get('lang'), (location.hash.match(/^#(zh|en|ja|ko|es|fr)-/) || [])[1], s, window.RM_DEFAULT_LANG].filter(function (x) { return ok.test(x); })[0];
         if (l && l !== 'zh' && l !== 'en') document.write('<script src="' + c.base + l + '.js?v=' + c.v + '" defer><\/script>');
+        var root = document.documentElement;
+        if (l && l !== root.lang.split('-')[0]) {
+          root.classList.add('i18n-loading');
+          document.addEventListener('DOMContentLoaded', function () { root.classList.remove('i18n-loading'); }, { once: true });
+        }
         if (l) c.fonts(l);
         return l;
       };
-      // Each CJK face is requested only when its language is shown: every page used to ask for Noto Sans SC, JP and KR (about 0.9 MB of fonts and
-      // 210 KB of stylesheet that English, Spanish and French visitors never use). While the head is parsing, document.write keeps the link
-      // render-blocking like a static one; i18n.js calls this again (late) when the visitor switches language.
-      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=privacy-20261217', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
+      // The initial Chinese face covers the entire hero and navigation.
+      // Do not expose the body face to layout until critical resources have loaded.
+      var cjk = { zh: 'assets/fonts/noto-sans-sc.css?v=03c82ce7a6', ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap', ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap' };
       c.fonts = function (l, late) {
         if (!cjk[l] || document.querySelector('link[data-cjk="' + l + '"]')) return;
+        if (l === 'zh' && !late) {
+          var base = up + 'assets/fonts/';
+          document.write('<link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="high" href="' + base + 'NotoSansSC-first-5878be3d76.woff2">');
+          document.write('<link rel="stylesheet" data-cjk="zh" href="' + base + 'noto-sans-sc-first.css?v=03c82ce7a6">');
+          document.addEventListener('DOMContentLoaded', function () {
+            requestAnimationFrame(function () {
+              var body = document.createElement('link');
+              body.rel = 'stylesheet';
+              body.href = base + 'noto-sans-sc-body.css?v=03c82ce7a6';
+              document.head.appendChild(body);
+            });
+          }, { once: true });
+          return;
+        }
         var h = /^https:/.test(cjk[l]) ? cjk[l] : up + cjk[l];
         if (late || document.readyState !== 'loading') { var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = h; k.setAttribute('data-cjk', l); document.head.appendChild(k); }
         else document.write('<link rel="stylesheet" href="' + h + '" data-cjk="' + l + '">');
@@ -61,12 +71,10 @@
   <script src="assets/motion.js?v=stage2-2" defer></script>
   <script src="assets/input-mode.js?v=focus-20261209" defer></script>
   <link rel="stylesheet" href="assets/brand.css?v=menubar-20261213">
-  <link rel="stylesheet" href="assets/styles.css?v=privacy-20261217">
+  <link rel="stylesheet" href="assets/styles.css?v=inference-20261217">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
   <script src="assets/site-data.js?v=privacy-20261217" defer></script>
-  <script src="assets/home-architecture.js?v=matte-etch-20261207" defer></script>
-  <script src="assets/engine-glass.js?v=label-layout-1" defer></script>
-  <script src="assets/main.js?v=led-white-glow-20261209" defer></script>
+  <script src="assets/main.js?v=stability-1" defer></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
   <script src="assets/footer.js?v=privacy-20261217" defer></script>
   <script src="assets/nav-glide.js?v=menubar-20261213" defer></script>
@@ -152,6 +160,15 @@
         <span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0;pointer-events:none" aria-hidden="true" focusable="false"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span>
       </a>
     </section>
+    <script>
+      (function (root) {
+        function enter() {
+          requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('motion-ready')));
+        }
+        if (root.classList.contains('i18n-loading')) document.addEventListener('DOMContentLoaded', enter, { once: true });
+        else enter();
+      })(document.documentElement);
+    </script>
 
     <!-- 1. SIGNATURE FEATURE: CARTRIDGE -->
     <section class="cartridge-section" id="cartridge" aria-labelledby="cartridgeTitle">
@@ -226,7 +243,15 @@
           <button class="cta-button system-demo-action" type="button" data-bevel aria-haspopup="dialog" aria-controls="tsDemoModal" data-demo-open><span data-ui="systemDemoAction">查看界面演示</span><svg class="cta-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
         </div>
         <div class="system-visual">
-          <figure class="network-graph" id="networkGraph" aria-label="两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。" data-i18n-aria-label-zh="两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。" data-i18n-aria-label-en="Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage."></figure>
+          <figure class="network-graph" id="networkGraph" aria-labelledby="productTitle" aria-describedby="systemTopology" data-inspect="-1">
+            <span id="systemTopology" hidden data-i18n-text data-zh="两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。" data-en="Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.">两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有配置存储；两台计算机各有独立存储。</span>
+            <div class="network-scene">
+              <div class="ts-frame">
+                <canvas aria-hidden="true"></canvas>
+                <img class="ts-still" data-src="assets/images/tianshan-still.webp?v=stability-1" alt="" aria-hidden="true" width="972" height="709">
+              </div>
+            </div>
+          </figure>
           <p class="system-spotlight"><a class="system-spotlight-link" href="https://maker.wiznet.io/Aimee0/resellers/rm-mb-v1/" target="_blank" rel="noopener noreferrer"><span class="system-spotlight-text" data-ui="systemSpotlight">技术报道：获 WIZnet Makers 专题推荐，解析 <span class="rm-mark">RM-01</span> 基于 W5500 的带外管理架构</span><svg class="system-spotlight-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p>
         </div>
         <div class="system-reading" id="systemReading">
@@ -360,7 +385,7 @@
         <div class="engine-experience">
           <figure class="engine-art" id="engineArt" data-scene="0" aria-label="推理软件与 CUDA 计算平台的分层示意" data-i18n-aria-label-zh="推理软件与 CUDA 计算平台的分层示意" data-i18n-aria-label-en="Layered view of inference software and CUDA compute platform">
             <canvas class="engine-glass" id="engineGlass" aria-hidden="true"></canvas>
-            <img class="engine-still" data-src="assets/images/engine-glass-still.webp" alt="" width="1520" height="1406" aria-hidden="true">
+            <img class="engine-still" data-src="assets/images/engine-glass-still.webp?v=stability-1" alt="" width="1520" height="1406" aria-hidden="true">
             <div class="engine-label l0" data-plate="3"><div><b data-ui="egL0P3T">模型与接口</b><span data-ui="egL0P3S">Hugging Face · OpenAI / Anthropic 兼容</span></div></div>
             <div class="engine-label l1" data-plate="3"><div><b data-ui="egL1P3T">并发请求</b><span data-ui="egL1P3S">连续批处理</span></div></div>
             <div class="engine-label l2" data-plate="3"><div><b data-ui="egL2P3T">模型</b><span data-ui="egL2P3S">投影合并 · 算子融合</span></div></div>

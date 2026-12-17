@@ -12,13 +12,14 @@
   Japanese and Korean still load Noto Sans JP / KR from Google on demand: those visitors are outside mainland China.
 
 Usage (from the repository root):
-  python3 website/scripts/build-fonts.py           build the files; needs python3 with fonttools and brotli, and the network
+  python3 website/scripts/build-fonts.py           build the files; needs Node.js, python3 with fonttools and brotli, and cached or online sources
   python3 website/scripts/build-fonts.py --check   verify every Chinese character the site uses is in the subset (no network)
 
 Run the build again whenever Chinese copy gains a character the subset does not have. The check lists the missing ones.
 Sources are cached in .font-cache/ at the repository root (not committed)."""
 import argparse
 import hashlib
+from html import unescape
 import io
 import json
 import os
@@ -140,6 +141,75 @@ def download(url, dest):
     return dest
 
 
+def first_screen():
+    # Use the static text a visitor sees before localization, excluding script,
+    # image metadata, translation attributes and the chapter below the hero.
+    # i18n.js replaces the static EN label in both headers.
+    chars = set('中文')
+    for page in ('index.html', 'models/index.html'):
+        source = (SITE / page).read_text(encoding='utf-8')
+        for tag in ('header', 'section'):
+            region = re.search(rf'<{tag}\b.*?</{tag}>', source, re.S)[0]
+            text = unescape(re.sub('<[^>]+>', '', region))
+            chars.update(ch for ch in text if needs_sc(ord(ch)))
+    return chars
+
+
+def code_ranges(chars):
+    runs = []
+    for cp in sorted(map(ord, chars)):
+        if runs and cp == runs[-1][1] + 1:
+            runs[-1][1] = cp
+        else:
+            runs.append([cp, cp])
+    return ','.join('U+%X' % a if a == b else 'U+%X-%X' % (a, b) for a, b in runs)
+
+
+def ranges_for(group):
+    # The body face owns the complement. Avoid repeating 1,600 code points
+    # across seven weights while keeping the two faces disjoint.
+    first = first_screen()
+    if group == 'first':
+        return code_ranges(first)
+    boundaries = [-1, *sorted(map(ord, first)), 0x110000]
+    return ','.join('U+%X-%X' % (a+1, b-1) for a, b in zip(boundaries, boundaries[1:]) if b - a > 1)
+
+
+def faces(name, ranges):
+    return ''.join(
+        '@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:%d;font-display:swap;src:url("%s") format("woff2");unicode-range:%s}\n'
+        % (weight, name, ranges) for weight in (300, 400, 500, 600, 700, 800, 900))
+
+
+def sync_references(first_font, *, check_only):
+    # One content version ties the two disjoint ranges and the combined face
+    # together. Standalone clients and guide builds consume the same CSS.
+    version = hashlib.sha256(SC_CSS.read_bytes()).hexdigest()[:10]
+    entries = {SITE / name for name in ('index.html', 'en.html', 'models/index.html', 'models/en.html')}
+    styles = re.compile(r"(noto-sans-sc(?:-first|-body)?\.css|const scFontVersion = ')\?v=[\w.-]+")
+    paths = [*SITE.rglob('*.html'), SITE / 'scripts/build-guides.mjs',
+             SITE / 'tools/emoji2pixel/ui.js', SITE / 'sample-loan/application.mjs',
+             ROOT / 'services/tianshanos-ota/src/browser.js']
+    errors = []
+    for path in paths:
+        text = path.read_text(encoding='utf-8')
+        updated = styles.sub(r'\g<1>?v=' + version, text)
+        if path in entries:
+            updated = re.sub(r'NotoSansSC-first-[0-9a-f]+\.woff2', first_font, updated)
+        if updated != text:
+            if check_only:
+                errors.append('Stale font reference in ' + str(path.relative_to(ROOT)))
+            else:
+                path.write_text(updated, encoding='utf-8')
+    if check_only:
+        for entry in entries:
+            html = entry.read_text(encoding='utf-8')
+            for part in [first_font, 'noto-sans-sc-first.css?v=' + version, 'noto-sans-sc-body.css?v=' + version]:
+                if part not in html:
+                    errors.append(f'{entry.relative_to(ROOT)} missing {part}')
+    return errors
+
+
 def check():
     found = collect_chars()
     if not SC_CHARS.exists() or not SC_CSS.exists():
@@ -147,12 +217,24 @@ def check():
         return 1
     have = set(SC_CHARS.read_text(encoding='utf-8').replace('\n', ''))
     missing = sorted(set(found) - have)
-    name = re.search(r'url\("(NotoSansSC-[0-9a-f]+\.woff2)"\)', SC_CSS.read_text(encoding='utf-8'))
     problems = []
-    if not name or not (FONTS / name.group(1)).exists():
-        problems.append('the font file named in noto-sans-sc.css is missing')
-    elif hashlib.sha256((FONTS / name.group(1)).read_bytes()).hexdigest()[:10] != name.group(1)[len('NotoSansSC-'):-len('.woff2')]:
-        problems.append('the font file does not match the hash in its name')
+    first = first_screen()
+    if first - have:
+        problems.append('Missing first-screen characters')
+    for group in ('first', 'body'):
+        css = FONTS / ('noto-sans-sc-%s.css' % group)
+        names = list(FONTS.glob('NotoSansSC-%s-*.woff2' % group))
+        if len(names) != 1:
+            problems.append('Expected one Noto Sans SC %s file' % group)
+            continue
+        font = names[0]
+        digest = hashlib.sha256(font.read_bytes()).hexdigest()[:10]
+        if not font.stem.endswith('-' + digest) or not css.exists() or css.read_text() != faces(font.name, ranges_for(group)):
+            problems.append('Stale font or CSS ranges: ' + group)
+        if group == 'first':
+            problems.extend(sync_references(font.name, check_only=True))
+    if not problems and SC_CSS.read_text() != combined_css():
+        problems.append('Stale combined Noto Sans SC stylesheet')
     for slice_name in GEIST_SLICES:
         if not list(FONTS.glob('Geist-%s-v*.woff2' % slice_name)):
             problems.append('Geist %s slice is missing' % slice_name)
@@ -182,6 +264,10 @@ def write_geist_faces(tag):
              '   slices and code point ranges Google Fonts used, one rule per weight like its stylesheet, so text renders as it did. */\n'
              + '\n'.join(rules) + '\n' + end)
     css.write_text(text[:a] + block + text[b:], encoding='utf-8')
+
+
+def combined_css():
+    return ''.join((FONTS / ('noto-sans-sc-%s.css' % part)).read_text() for part in ('first', 'body'))
 
 
 def build():
@@ -215,36 +301,46 @@ def build():
     ofl = download(NOTO_OFL, CACHE / ('NotoSansSC-OFL-%s.txt' % NOTO_SHA[:8]))
     LICENSES.mkdir(parents=True, exist_ok=True)
     (LICENSES / 'notosanssc-OFL.txt').write_bytes(ofl.read_bytes())
-    font = TTFont(str(source), recalcTimestamp=False)
-    options = subset.Options()
-    options.recalc_timestamp = False  # keep the build reproducible
-    options.layout_features = ['*']
-    options.name_IDs = ['*']
-    options.notdef_outline = True
-    options.hinting = False
-    subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=[ord(c) for c in chars])
-    subsetter.subset(font)
-    instancer.instantiateVariableFont(font, {'wght': NOTO_WEIGHTS}, inplace=True)
-    font.flavor = 'woff2'
-    buffer = io.BytesIO()
-    font.save(buffer)
-    data = buffer.getvalue()
-    digest = hashlib.sha256(data).hexdigest()[:10]
+    first = first_screen()
+    keep = set()
+    for part, group in [('first', first), ('body', set(chars) - first)]:
+        font = TTFont(str(source), recalcTimestamp=False)
+        options = subset.Options()
+        options.recalc_timestamp = False  # keep the build reproducible
+        options.layout_features = ['*']
+        options.name_IDs = ['*']
+        options.notdef_outline = True
+        options.hinting = False
+        subsetter = subset.Subsetter(options)
+        subsetter.populate(unicodes=[ord(c) for c in sorted(group)])
+        subsetter.subset(font)
+        instancer.instantiateVariableFont(font, {'wght': NOTO_WEIGHTS}, inplace=True)
+        font.flavor = 'woff2'
+        buffer = io.BytesIO()
+        font.save(buffer)
+        data = buffer.getvalue()
+        digest = hashlib.sha256(data).hexdigest()[:10]
+        target = FONTS / ('NotoSansSC-%s-%s.woff2' % (part, digest))
+        target.write_bytes(data)
+        codes = set(map(chr, TTFont(str(target)).getBestCmap()))
+        absent = set(group) - codes
+        # The upstream SC face doesn't encode all pictographs in other services.
+        if any(0x3400 <= ord(ch) <= 0x9fff for ch in absent):
+            raise ValueError(f'Missing Chinese glyphs in {part}: {absent}')
+        keep.add(target)
+        css = FONTS / ('noto-sans-sc-%s.css' % part)
+        css.write_text(faces(target.name, ranges_for(part)))
+        print('wrote', target.relative_to(ROOT), len(data), 'bytes for', len(group), 'characters')
+        if part == 'first':
+            first_font = target.name
     for old in FONTS.glob('NotoSansSC-*.woff2'):
-        old.unlink()
-    target = FONTS / ('NotoSansSC-%s.woff2' % digest)
-    target.write_bytes(data)
-    faces = ''.join(
-        '@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:%d;font-display:swap;src:url("%s") format("woff2")}\n' % (weight, target.name)
-        for weight in (300, 400, 500, 600, 700, 800, 900))
-    SC_CSS.write_text(
-        '/* Generated by scripts/build-fonts.py. Noto Sans SC (SIL OFL), cut down to ASCII and the Chinese characters the site uses.\n'
-        '   One rule per weight, all on the same file, as Google Fonts did, so a weight like 450 lands on the same face as before.\n'
-        '   Loaded only when a page is shown in Chinese. Run the script again when Chinese copy gains a new character. */\n' + faces, encoding='utf-8')
+        if old not in keep:
+            old.unlink()
+    SC_CSS.write_text(combined_css())
     SC_CHARS.write_text(chars + '\n', encoding='utf-8')
-    glyphs = len(TTFont(str(target)).getGlyphOrder())
-    print('wrote', target.relative_to(ROOT), target.stat().st_size, 'bytes,', glyphs, 'glyphs for', len(chars), 'characters')
+    sync_references(first_font, check_only=False)
+    subprocess.run(['node', 'website/scripts/build-search-locales.mjs'], cwd=ROOT, check=True)
+    subprocess.run(['node', 'scripts/build-service-brand.mjs'], cwd=ROOT, check=True)
     return 0
 
 

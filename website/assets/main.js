@@ -476,7 +476,13 @@
 
   function updateEngine() {
     const scene = Math.max(0, expandedEngine);
-    window.RMEngineGlass.setScene(scene, [0, 1, 2].map((index) => ui(`egAria${index}`)));
+    const art = $('#engineArt');
+    const shown = art.classList.contains('is-still') ? 0 : scene;
+    art.setAttribute('aria-label', ui('egAria' + shown));
+    if (art.dataset.scene !== String(scene)) {
+      art.dataset.scene = scene;
+      art.dispatchEvent(new Event('scenechange'));
+    }
     document.querySelectorAll('[data-engine-toggle]').forEach((button, index) => {
       button.setAttribute('aria-expanded', String(index === expandedEngine));
       document.getElementById(`engineDetail${index}`).hidden = index !== expandedEngine;
@@ -484,9 +490,12 @@
   }
 
   function updateSystem() {
-    document.getElementById('networkGraph').dataset.focus = activeSystem;
-    window.RMArchitecture.clearInspection();
-    window.RMArchitecture.setFocus(activeSystem);
+    const graph = $('#networkGraph');
+    inspection.clearInspection();
+    graph.dataset.focus = activeSystem;
+    graph.setAttribute('aria-labelledby', 'productTitle systemTab' + activeSystem);
+    graph.setAttribute('aria-describedby', 'systemTopology systemPanel' + activeSystem);
+    graph.dispatchEvent(new Event('scenechange'));
     document.querySelectorAll('[data-system-tab]').forEach((button, index) => {
       const selected = index === activeSystem;
       button.setAttribute('aria-selected', String(selected));
@@ -495,12 +504,335 @@
     });
   }
 
-  function renderNetwork(currentLang) {
-    window.RMArchitecture.render(currentLang);
+  function setupInspection() {
+    const stage = $('#networkGraph');
+    const canvas = stage.querySelector('canvas');
+    let selection = -1;
+    const legends = [
+      { zh: "TianshanOS\n独立带外管理计算机\nESP32-S3 · SPI · W5500\n独立配置存储", en: "TianshanOS\nOut-of-band computer\nESP32-S3 \u00b7 SPI \u00b7 W5500\nConfiguration storage" },
+      { zh: "ARM + CUDA\n推理计算机\nCFe 独立存储\nPCIe · MAC/PHY", en: "ARM + CUDA\nInference computer\nCFe storage\nPCIe \u00b7 MAC/PHY" },
+      { zh: "Intel x86\n应用计算机\nNVMe 独立存储\nPCIe · MAC/PHY", en: "Intel x86\nApplication computer\nNVMe storage\nPCIe \u00b7 MAC/PHY" },
+      { zh: "Ethernet\n板载交换机\nRTL8367RB\n三路千兆以太网", en: "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links" },
+    ];
+    let pinned = -1,
+      hover = -1,
+      tabbed = -1,
+      buttons,
+      note;
+    function show() {
+      const next = tabbed !== -1 ? tabbed : pinned !== -1 ? pinned : hover;
+      if (next !== selection) {
+        selection = next;
+        stage.dataset.inspect = selection;
+        stage.dispatchEvent(new Event('scenechange'));
+      }
+      const text =
+        selection < 0
+          ? ''
+          : [...buttons[selection].querySelectorAll('small,em')].map((el) => el.textContent).join('  ·  ');
+      if (note.textContent !== text) note.textContent = text;
+      buttons.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', String(i === pinned));
+        btn.classList.toggle('is-lit', selection === i);
+        btn.classList.toggle('is-quiet', selection !== -1 && selection !== i);
+      });
+    }
+    function clearInspection() {
+      if (selection === -1) return;
+      hover = pinned = tabbed = -1;
+      show();
+    }
+    function setLegend() {
+      clearInspection();
+      buttons.forEach((btn, i) => {
+        const [title, subtitle, line1, line2] = t(legends[i]).split('\n');
+        btn.querySelector('b').textContent = title;
+        btn.querySelector('span').textContent = subtitle;
+        btn.querySelector('small').textContent = line1;
+        if (i === 0) btn.querySelector('small').dataset.pair = line1 + '  ·  ' + line2;
+        btn.querySelector('em').textContent = line2;
+        btn.setAttribute('aria-label', [title, subtitle, line1, line2].join(lang === 'zh' ? '，' : ', '));
+      });
+    }
+    function bind() {
+      const panel = canvas.closest('.network-scene');
+      note = document.createElement('div');
+      note.className = 'ts-note';
+      note.setAttribute('aria-hidden', 'true');
+      panel.append(note);
+      // A node's label and its canvas hit area resolve to the same button.
+      const areas = [
+        [0.5, 0.316, 0.113, 0.135],
+        [0.266, 0.38, 0.17, 0.22],
+        [0.742, 0.405, 0.18, 0.205],
+        [0.5, 0.62, 0.116, 0.129],
+      ];
+      buttons = areas.map((_, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ts-legend ts-pos-' + i;
+        btn.innerHTML = '<b></b><span></span><small></small><em></em>';
+        panel.append(btn);
+        btn.addEventListener('focus', () => {
+          if (btn.matches(':focus-visible')) {
+            tabbed = i;
+            show();
+          }
+        });
+        btn.addEventListener('blur', () => {
+          tabbed = -1;
+          show();
+        });
+        btn.onclick = () => toggle(i);
+        return btn;
+      });
+      function toggle(i) {
+        pinned = pinned === i ? -1 : i;
+        hover = tabbed = -1;
+        show();
+      }
+      function nearest(e) {
+        const label = e.target.closest('.ts-legend');
+        if (label) return buttons.indexOf(label);
+        const box = canvas.parentElement.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width,
+          y = (e.clientY - box.top) / box.height;
+        return areas.findIndex(([u, v, w, h]) => ((x - u) / w) ** 2 + ((y - v) / h) ** 2 < 1);
+      }
+      panel.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const active = nearest(e);
+        if (hover !== active) {
+          hover = active;
+          panel.classList.toggle('near-light', active >= 0);
+          show();
+        }
+      });
+      panel.addEventListener('pointerleave', () => {
+        hover = -1;
+        panel.classList.remove('near-light');
+        show();
+      });
+      panel.addEventListener('click', (e) => {
+        if (!e.target.closest('.ts-legend')) toggle(nearest(e));
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!panel.contains(e.target)) clearInspection();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') clearInspection();
+      });
+      show();
+    }
+
+    bind();
+    return { setLegend, clearInspection };
+  }
+  let inspection;
+
+  // Controls own the state. Imported renderers own only GPU resources.
+  function observeArtwork(stage, load, onPoster) {
+    const canvas = stage.querySelector('canvas');
+    const poster = stage.querySelector('img');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let pending,
+      module,
+      scene,
+      gl,
+      frame = 0,
+      visible = false,
+      last = 0;
+    let lost = false,
+      failed = false,
+      sizeDirty = true,
+      scrollDirty = true;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    function request() {
+      if (!frame && scene && visible && !document.hidden) frame = requestAnimationFrame(paint);
+    }
+    function paint(now) {
+      frame = 0;
+      try {
+        if (sizeDirty) {
+          if (!canvas.clientWidth || !canvas.clientHeight) return;
+          scene.resize();
+          sizeDirty = false;
+        }
+        if (scrollDirty) scene.scroll?.();
+        scrollDirty = false;
+        const dt = Math.min(0.06, Math.max(0, now - last) / 1000);
+        last = now;
+        scene.draw(now, dt, motion.matches);
+        if (stage.classList.contains('is-still')) {
+          stage.classList.remove('is-still');
+          onPoster?.();
+        }
+        if (!motion.matches) request();
+      } catch (error) {
+        fail(error);
+      }
+    }
+    function showPoster() {
+      if (!poster.hasAttribute('src')) poster.src = poster.dataset.src;
+      stage.classList.add('is-still');
+      stage.style.removeProperty('--lab');
+      for (const label of stage.querySelectorAll('.engine-label')) {
+        label.style.removeProperty('transform');
+        label.style.removeProperty('--engine-label-width');
+      }
+      onPoster?.();
+    }
+    function fail(error) {
+      if (failed || lost || gl?.isContextLost()) return;
+      failed = true;
+      stop();
+      scene = null;
+      near.disconnect();
+      view.disconnect();
+      resize.disconnect();
+      events.abort();
+      showPoster();
+      if (error) console.error('[' + stage.id + '] artwork initialization or rendering failed', error);
+    }
+    function build() {
+      // Both shaders fill opaque RGBA. Keep the native alpha channel to avoid
+      // an extra opaque-surface conversion, and use depth only for the plates.
+      gl ??= canvas.getContext('webgl2', {
+        depth: stage.id === 'engineArt',
+        antialias: devicePixelRatio < 2,
+        powerPreference: 'high-performance',
+      });
+      if (!gl) {
+        fail();
+        return;
+      }
+      scene = module.create(stage, canvas, gl);
+      sizeDirty = scrollDirty = true;
+      last = performance.now();
+      request();
+    }
+    async function mount() {
+      if (pending || scene || lost || failed) return;
+      const attempt = new AbortController();
+      pending = attempt;
+      try {
+        const renderer = await load();
+        if (attempt.signal.aborted) return;
+        await renderer.prepare?.();
+        if (attempt.signal.aborted || lost) return;
+        // A dynamic import can finish before the next observer notification.
+        const r = stage.getBoundingClientRect();
+        if (r.bottom < -innerHeight || r.top > 2 * innerHeight) return;
+        module = renderer;
+        build();
+        near.disconnect();
+      } catch (error) {
+        if (!attempt.signal.aborted) fail(error);
+      } finally {
+        if (pending === attempt) pending = null;
+      }
+    }
+    function abortPending() {
+      pending?.abort();
+      pending = null;
+    }
+    const events = new AbortController(),
+      options = { signal: events.signal };
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (entries.at(-1).isIntersecting) mount();
+        else abortPending();
+      },
+      { rootMargin: '100% 0px' },
+    );
+    const view = new IntersectionObserver((entries) => {
+      visible = entries.at(-1).isIntersecting;
+      last = performance.now();
+      scrollDirty = true;
+      if (visible) request();
+      else stop();
+    });
+    const resize = new ResizeObserver(() => {
+      sizeDirty = scrollDirty = true;
+      request();
+    });
+    stage.addEventListener('scenechange', request, options);
+    stage.addEventListener(
+      'pointermove',
+      (e) => {
+        if (scene && !motion.matches && e.pointerType !== 'touch') scene.point(e);
+      },
+      options,
+    );
+    stage.addEventListener('pointerleave', () => scene?.point(null), options);
+    if (stage.id === 'engineArt') {
+      addEventListener(
+        'scroll',
+        () => {
+          if (!visible || motion.matches) return;
+          scrollDirty = true;
+          request();
+        },
+        { passive: true, signal: events.signal },
+      );
+    }
+    motion.addEventListener(
+      'change',
+      () => {
+        scrollDirty = true;
+        scene?.point(null);
+        request();
+      },
+      options,
+    );
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        last = performance.now();
+        if (document.hidden) stop();
+        else request();
+      },
+      options,
+    );
+    canvas.addEventListener(
+      'webglcontextlost',
+      (e) => {
+        e.preventDefault();
+        lost = true;
+        stop();
+        abortPending();
+        scene = null;
+        showPoster();
+      },
+      options,
+    );
+    canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        lost = false;
+        try {
+          build();
+        } catch (error) {
+          fail(error);
+        }
+      },
+      options,
+    );
+    near.observe(stage);
+    view.observe(stage);
+    resize.observe(stage);
+    if (location.hash === '#' + stage.closest('section').id) mount();
+  }
+
+  function watchGraphics() {
+    observeArtwork($('#networkGraph'), () => import('./home-architecture.js?v=stability-1'));
+    observeArtwork($('#engineArt'), () => import('./engine-glass.js?v=stability-1'), updateEngine);
   }
 
   function renderExperience() {
-    document.getElementById('networkGraph').setAttribute('aria-label', RM_I18N.text({ zh: '两台计算模组分别经以太网控制器和 PHY 接入板载交换机，ESP32 经 W5500 接入并拥有自己的配置存储；两台计算机各有独立存储。', en: 'Each computer connects through an Ethernet controller and PHY to the onboard switch and has dedicated storage. ESP32 connects through W5500 and has its own configuration storage.' }, lang));
     document.getElementById('engineReading').innerHTML = data.engine.map((item, index) => `<article class="engine-topic">
       <h3><button class="engine-topic-toggle" type="button" id="engineToggle${index}" data-engine-toggle="${index}" aria-expanded="${index === expandedEngine}" aria-controls="engineDetail${index}">${escapeHtml(t(item.title))}<svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></h3>
       <div class="engine-detail" id="engineDetail${index}" role="region" aria-labelledby="engineToggle${index}" ${index === expandedEngine ? '' : 'hidden'}><p>${escapeHtml(t(item.text))}</p></div>
@@ -528,7 +860,7 @@
       });
     });
     updateEngine();
-    renderNetwork(lang);
+    inspection.setLegend();
     updateSystem();
   }
 
@@ -1044,13 +1376,20 @@
       }, { rootMargin: '150% 0px' });
       lazyObs.observe(section);
 
+      // Keep preloading separate from playback. The sticky section can intersect
+      // while both display surfaces are still below the fold.
+      const visibleCanvases = new Set();
       const playObs = new IntersectionObserver((entries) => {
-        const entering = Boolean(entries[0]?.isIntersecting);
-        isVisible = entering;
-        if (entering) loadFrontChassis(true);
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleCanvases.add(entry.target);
+          else visibleCanvases.delete(entry.target);
+        }
+        isVisible = visibleCanvases.size > 0;
+        if (isVisible) loadFrontChassis(true);
         syncLoop();
-      }, { rootMargin: '160px 0px' });
-      playObs.observe(section);
+      });
+      playObs.observe(frontCanvas);
+      playObs.observe(stageCanvas);
     } else {
       isVisible = true;
       loadFrontChassis();
@@ -1883,10 +2222,14 @@
     setupActiveNav();
   }
 
+  // This deferred script runs after parsing and after its data and localization
+  // dependencies. Bind the first controls before unrelated modules finish.
+  inspection = setupInspection();
+  renderAll();
+  setupControls();
+  setupSpecsModal();
+
   document.addEventListener('DOMContentLoaded', () => {
-    renderAll();
-    setupControls();
-    setupSpecsModal();
     setupLedMatrix();
     setupThermalScroll();
     setupSapphireScroll();
@@ -1895,5 +2238,6 @@
     setupTeardownSequence();
     setupLazyVideos();
     restoreInitialLocation();
+    watchGraphics();
   });
 })();

@@ -109,3 +109,33 @@ if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width
     });
   });
 }
+
+if (run.scope.suites.homeMotion) {
+  test('the engine poster owns its labels until WebGL redraws the latest selection', async ({page}) => {
+    const audit = await setup(page, 'zh');
+    await page.goto(afterURL + '/?lang=zh#engine', {waitUntil:'domcontentloaded'});
+    const art = page.locator('#engineArt');
+    const canvas = art.locator('canvas');
+    const label = art.locator('.l0').first();
+    await expect.poll(() => label.evaluate(el => el.style.transform)).not.toBe('');
+    await page.locator('#engineToggle1').click();
+    await expect(art).toHaveAttribute('data-scene', '1');
+
+    const extension = await canvas.evaluateHandle(el => el.getContext('webgl2').getExtension('WEBGL_lose_context'));
+    await extension.evaluate(ext => ext.loseContext());
+    await expect(art.locator('img')).toBeVisible();
+    await expect(canvas).toBeHidden();
+    await expect(label).toHaveCSS('opacity', '1');
+    expect(await label.evaluate(el => [el.style.transform, el.style.getPropertyValue('--engine-label-width')])).toEqual(['','']);
+    expect(await art.evaluate(el => el.style.getPropertyValue('--lab'))).toBe('');
+
+    await page.locator('#engineToggle2').click();
+    await extension.evaluate(ext => ext.restoreContext());
+    await expect(canvas).toBeVisible();
+    await expect(art.locator('img')).toBeHidden();
+    await expect(art).toHaveAttribute('data-scene', '2');
+    await expect(art.locator('.l2').first()).toHaveCSS('opacity', '1');
+    expect(await label.evaluate(el => el.style.transform)).not.toBe('');
+    expect(audit.problems).toEqual([]);
+  });
+}
