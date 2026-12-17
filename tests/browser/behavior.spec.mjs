@@ -351,6 +351,17 @@ if (run.scope.suites.tianshanosDemo) {
       await page.locator('#quick-action-model-1 [data-quick-action="start"]').click();
       await expect(page.locator('#quick-action-model-1 .service-lamp')).toHaveAttribute('data-state','ready');
 
+      await page.locator('#led-board-hue').fill('120');
+      const saturation = page.locator('#led-board-sat');
+      await saturation.fill('100');
+      const previousSlider = await saturation.elementHandle();
+      await page.locator('.led-refresh-btn').click();
+      await expect.poll(() => previousSlider.evaluate(slider => slider.isConnected)).toBe(false);
+      await previousSlider.dispose();
+      await expect(page.locator('#led-board-hue-val')).toHaveText('120°');
+      await expect(page.locator('#led-board-sat-val')).toHaveText('100%');
+      await expect(saturation.locator('..')).toHaveCSS('--c','#00ff00');
+
       for (const route of routes) {
         const entry = await page.request.get(`${afterURL}/tianshanos-demo/${route}?lang=${language}`,{maxRedirects:0});
         expect(entry.status(),route).toBe(200);
@@ -362,6 +373,16 @@ if (run.scope.suites.tianshanosDemo) {
 
       await page.locator('#ota-check-btn').click();
       await expect(page.locator('#ota-update-status')).toContainText('0.7.2-demo');
+      await page.locator('.nav-link[href="#/commands"]').click();
+      await page.locator('#host-selector [data-host-id="rm01"]').click();
+      const commands = page.locator('#commands-list .btn-exec');
+      const success = language === 'zh' ? '命令执行成功。' : 'The command completed successfully.';
+      for (const [index, sample] of ['load average', 'NVIDIA Jetson'].entries()) {
+        await commands.nth(index).click();
+        await expect(page.locator('#exec-result')).toContainText(sample);
+        await expect(page.locator('#match-final-status')).toHaveText(success);
+        await expect(page.locator('#toast')).toContainText(success);
+      }
       await page.locator('.nav-link[href="#/files"]').click();
       const files = page.locator('#file-list .file-row .fn');
       await expect(files).toHaveText(['config','logs','README.txt','system.json']);

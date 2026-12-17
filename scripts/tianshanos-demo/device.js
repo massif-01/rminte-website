@@ -173,7 +173,6 @@ const demoDevice = (() => {
         'fan/limits': params => (Object.assign(curve, params), curve),
         'led/brightness': ({device, brightness}) => Object.assign(devices.find(d => d.name === device), {brightness}),
         'led/clear': ({device}) => Object.assign(devices.find(d => d.name === device).current, {on: false}),
-        'led/fill': ({device, color}) => Object.assign(devices.find(d => d.name === device).current, {on: true, color}),
         'led/save': () => ({}),
         'ui/widgets/set': ({widgets: updated, refresh_interval}) => {
             widgets.splice(0, widgets.length, ...updated);
@@ -200,6 +199,14 @@ const demoDevice = (() => {
         case 'system/info': return ok(info());
         case 'time/info': return ok({year: 2026, synced: true, source: 'ntp', timezone: 'CST-8'});
         case 'fan/status': return ok(fanStatus());
+        case 'led/fill': {
+            const device = devices.find(item => item.name === params.device);
+            if (!device) return fail(2, 'led_device_not_found');
+            if (!/^#[0-9a-f]{6}$/i.test(params.color)) return fail(1, 'invalid_request');
+            const [r, g, b] = [1, 3, 5].map(offset => Number.parseInt(params.color.slice(offset, offset + 2), 16));
+            Object.assign(device.current, {on: true, color: {r, g, b}});
+            return ok(device.current);
+        }
         case 'temp/status': return ok(tempStatus());
         case 'temp/bind':
             if (params.variables) bindings = params.variables;
@@ -253,7 +260,7 @@ const demoDevice = (() => {
             const id = ++execID;
             setTimeout(() => {
                 handleEvent({type: 'ssh_exec_output', session_id: id, data: commandResults[params.command] + '\n'});
-                handleEvent({type: 'ssh_exec_done', session_id: id, exit_code: 0});
+                handleEvent({type: 'ssh_exec_done', session_id: id, status: 'success', exit_code: 0});
             }, 100);
             return ok({session_id: id});
         }
