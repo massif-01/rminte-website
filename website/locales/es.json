@@ -902,5 +902,11 @@
   "We couldn’t submit your response. Please try again later.": "No se han podido enviar tus respuestas. Inténtalo de nuevo más tarde.",
   "I’d like to receive event announcements and product updates from RMinte by email. I can unsubscribe at any time.": "Quiero recibir por correo electrónico avisos sobre eventos y novedades de productos de RMinte. Puedo darme de baja en cualquier momento.",
   "We use your email to follow up on your feedback. We keep your answers and email address for 12 months after submission. Choosing topics does not sign you up for emails.": "Usamos tu correo para dar seguimiento a tus comentarios. Guardamos tus respuestas y tu dirección de correo durante 12 meses desde el envío. Elegir temas de interés no te suscribe a nuestros correos.",
-  "Privacy Policy": "Política de privacidad"
+  "Privacy Policy": "Política de privacidad",
+  "Engine illustration": "Esquema de funcionamiento",
+  "Shared expert": "Experto compartido",
+  "TianshanOS\nOut-of-band computer\nESP32-S3 · SPI · W5500\nConfiguration storage": "TianshanOS\nGestión fuera de banda\nESP32-S3 · SPI · W5500\nMemoria de configuración",
+  "ARM + CUDA\nInference computer\nCFe storage\nPCIe · MAC/PHY": "ARM + CUDA\nInferencia\nCFe\nPCIe · MAC/PHY",
+  "Intel x86\nApplication computer\nNVMe storage\nPCIe · MAC/PHY": "Intel x86\nAplicaciones\nNVMe\nPCIe · MAC/PHY",
+  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\nSwitch integrado\nRTL8367RB\n3 enlaces Gigabit Ethernet"
 }

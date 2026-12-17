@@ -29,6 +29,7 @@ function walk(value,source) {
 walk({groups,cases},'assets/case-catalog.mjs');
 const context={window:{}}; vm.runInNewContext(readFileSync(join(site,'assets/site-data.js'),'utf8'),context); walk(context.window.RM_SOFT,'assets/site-data.js');
 for(const [file,start,end,names] of [
+ ['assets/main.js','    const legends =','    let pinned =',['legends']],
  ['assets/gallery.js','  const galleryItems =','  const $ =',['galleryItems']],
  ['models/models.js','      const cases =','      function bilingual(',['cases','optimizationItems']],
  ['scripts/build-guides.mjs','const guideConfig =','extendPairs(guideConfig);',['guideConfig']],

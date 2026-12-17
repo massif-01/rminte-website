@@ -902,5 +902,11 @@
   "We couldn’t submit your response. Please try again later.": "제출하지 못했습니다. 잠시 후 다시 시도해 주세요.",
   "I’d like to receive event announcements and product updates from RMinte by email. I can unsubscribe at any time.": "RMinte의 행사 안내 및 제품 소식 이메일 수신에 동의합니다. 언제든지 구독을 취소할 수 있습니다.",
   "We use your email to follow up on your feedback. We keep your answers and email address for 12 months after submission. Choosing topics does not sign you up for emails.": "이메일 주소는 답변 내용과 관련해 개별적으로 연락할 때 사용합니다. 답변과 이메일 주소는 제출일로부터 12개월간 보관합니다. 관심 주제를 선택해도 이메일 구독이 자동으로 신청되지는 않습니다.",
-  "Privacy Policy": "개인정보 처리방침"
+  "Privacy Policy": "개인정보 처리방침",
+  "Engine illustration": "동작 원리 예시",
+  "Shared expert": "공유 전문가",
+  "TianshanOS\nOut-of-band computer\nESP32-S3 · SPI · W5500\nConfiguration storage": "TianshanOS\n독립 대역 외 관리\nESP32-S3 · SPI · W5500\n구성 스토리지",
+  "ARM + CUDA\nInference computer\nCFe storage\nPCIe · MAC/PHY": "ARM + CUDA\n추론 컴퓨터\nCFe\nPCIe · MAC/PHY",
+  "Intel x86\nApplication computer\nNVMe storage\nPCIe · MAC/PHY": "Intel x86\n응용 컴퓨터\nNVMe\nPCIe · MAC/PHY",
+  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\n내장 스위치\nRTL8367RB\n기가비트 이더넷 × 3"
 }

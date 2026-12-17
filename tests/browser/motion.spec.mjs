@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
-import {run,setup,afterURL} from './helpers.mjs';
+import sharp from 'sharp';
+import {active,run,setup,afterURL} from './helpers.mjs';
 
 test.use({video:'retain-on-failure'});
 // motion.spec.mjs is the only suite with reducedMotion:'no-preference' (hero video + WebGL2 engineGlass).
@@ -23,7 +24,6 @@ if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width
       test.setTimeout(180_000);
       const audit=await setup(page,language);await page.goto(afterURL+'/?lang='+language,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
       const video=page.locator('#hero video').first();await expect.poll(()=>video.evaluate(v=>v.readyState>=2&&!v.paused)).toBe(true);
-      // main.js restores the initial browser scroll position through 520ms.
       // Observe a full second of actual playback before starting the scroll sequence.
       const initial=await video.evaluate(v=>v.currentTime);await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(initial+1);
       const section=page.locator('#teardown'),canvas=page.locator('.teardown-canvas');
@@ -107,5 +107,122 @@ if(run.scope.suites.homeMotion)for(const language of ['zh','en'])for(const width
       expect(audit.problems).toEqual([]);
       await testInfo.attach('scroll outcomes',{body:Buffer.from(JSON.stringify({frames,sapphire:values,craft:[0,1,2,3,0],reducedMotion:'all craft panels accessible'})),contentType:'application/json'});
     });
+  });
+}
+
+if (run.scope.suites.homeMotion) {
+  test('the engine poster owns its labels until WebGL redraws the latest selection', async ({page}) => {
+    const audit = await setup(page, 'zh');
+    await page.goto(afterURL + '/?lang=zh#engine', {waitUntil:'domcontentloaded'});
+    const art = page.locator('#engineArt');
+    const canvas = art.locator('canvas');
+    const label = art.locator('.l0').first();
+    await expect.poll(() => label.evaluate(el => el.style.transform)).not.toBe('');
+    await page.locator('#engineToggle1').click();
+    await expect(art).toHaveAttribute('data-scene', '1');
+
+    const extension = await canvas.evaluateHandle(el => el.getContext('webgl2').getExtension('WEBGL_lose_context'));
+    await extension.evaluate(ext => ext.loseContext());
+    await expect(art.locator('img')).toBeVisible();
+    await expect(canvas).toBeHidden();
+    await expect(label).toHaveCSS('opacity', '1');
+    expect(await label.evaluate(el => [el.style.transform, el.style.getPropertyValue('--engine-label-width')])).toEqual(['','']);
+    expect(await art.evaluate(el => el.style.getPropertyValue('--lab'))).toBe('');
+
+    await page.locator('#engineToggle2').click();
+    await extension.evaluate(ext => ext.restoreContext());
+    await expect(canvas).toBeVisible();
+    await expect(art.locator('img')).toBeHidden();
+    await expect(art).toHaveAttribute('data-scene', '2');
+    await expect(art.locator('.l2').first()).toHaveCSS('opacity', '1');
+    expect(await label.evaluate(el => el.style.transform)).not.toBe('');
+    expect(audit.problems).toEqual([]);
+  });
+}
+
+if (run.scope.suites.homeMotion) {
+  test('the first specs click works and later scripts preserve the reader’s scroll', async ({page}) => {
+    const audit = await setup(page, 'zh');
+    const main = Promise.withResolvers();
+    const last = Promise.withResolvers();
+    await page.route('**/assets/main.js*', async route => { await main.promise; await route.continue(); });
+    await page.route('**/assets/open-day-current.js*', async route => { await last.promise; await route.continue(); });
+    const button = page.locator('[data-specs-open]');
+    try {
+      await page.goto(afterURL + '/?lang=zh', {waitUntil:'commit'});
+      await expect(page.locator('.hero-lead')).toHaveCSS('opacity','1');
+      await expect(button).toBeHidden();
+      main.resolve();
+      await button.click();
+      await expect(page.locator('#specsModal')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(button).toBeFocused();
+      await page.mouse.wheel(0, 600);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+    } finally {
+      main.resolve();
+      last.resolve();
+    }
+    await page.waitForLoadState('load');
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(500);
+    expect(audit.problems).toEqual([]);
+  });
+
+  test('both graphics draw when preload starts more than one viewport ahead', async ({page}) => {
+    const audit = await setup(page, 'zh');
+    await page.setViewportSize({width:1440,height:960});
+    // Exercise width-relative vertical margins even on Chromium versions that use height.
+    await page.addInitScript(() => {
+      window.IntersectionObserver = class extends IntersectionObserver {
+        constructor(callback, options) {
+          super(callback, options?.rootMargin === '100% 0px' ? {...options,rootMargin:'1440px 0px'} : options);
+        }
+      };
+    });
+    await page.goto(afterURL + '/?lang=zh', {waitUntil:'domcontentloaded'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const [id, script] of [['networkGraph','home-architecture'],['engineArt','engine-glass']]) {
+      const art = page.locator('#' + id);
+      const response = page.waitForResponse(r => r.url().includes('/assets/' + script + '.js'));
+      await art.evaluate(el => scrollBy({top:el.getBoundingClientRect().top-2100,behavior:'instant'}));
+      await (await response).finished();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await art.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+      const canvas = art.locator('canvas');
+      await expect.poll(() => canvas.evaluate(el => el.width)).toBeGreaterThan(300);
+      const {channels} = await sharp(await canvas.screenshot()).stats();
+      expect(channels[0].max).toBeGreaterThan(80);
+    }
+    expect(audit.problems).toEqual([]);
+  });
+}
+
+for (const [id,path,selectors] of [
+  ['home','/',['#networkGraph canvas','#engineGlass']],
+  ['models','/models/',['.dense canvas.prism','.moe canvas.prism','.timing-score canvas']],
+]) if (active(id)) {
+  test(id + ' canvases follow pixel density at fixed CSS size', async ({page}) => {
+    const audit = await setup(page, 'zh');
+    const session = await page.context().newCDPSession(page);
+    const viewport = {width:1440, height:960};
+    await page.setViewportSize(viewport);
+    await page.goto(afterURL + path + '?lang=zh', {waitUntil:'domcontentloaded'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const selector of selectors) {
+      const canvas = page.locator(selector);
+      await canvas.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+      const width = await canvas.evaluate(el => el.clientWidth);
+      for (const deviceScaleFactor of [1,2,1]) {
+        const ratio = selector.includes('timing') ? deviceScaleFactor + 1 : deviceScaleFactor;
+        await session.send('Emulation.setDeviceMetricsOverride', {...viewport,mobile:false,deviceScaleFactor:ratio});
+        // CDP changes DPR without notifying media queries. Reevaluate them at the same motion setting.
+        await page.emulateMedia({media:'screen',reducedMotion:'reduce'});
+        await expect.poll(() => canvas.evaluate(el => el.width)).toBe(
+          await canvas.evaluate((el,dpr) => Math.round(el.clientWidth * (el.matches('.prism')
+            ? Math.min(dpr, Math.sqrt(100000 / (el.clientWidth * el.clientHeight))) : dpr)), ratio));
+        expect(await canvas.evaluate(el => el.clientWidth)).toBe(width);
+      }
+    }
+    expect(audit.problems).toEqual([]);
   });
 }

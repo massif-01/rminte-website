@@ -33,3 +33,14 @@
     if (current) { aim(current, 50); current = null; }
   });
 }());
+
+// Wake paused canvases when moving between displays at the same CSS size.
+// Active canvases read the pixel ratio as part of their normal frame.
+if (document.currentScript.hasAttribute('data-canvas')) {
+  (function watchResolution() {
+    matchMedia('(resolution: ' + devicePixelRatio + 'dppx)').addEventListener('change', () => {
+      watchResolution();
+      window.dispatchEvent(new Event('rm:pixelratiochange'));
+    }, { once: true });
+  })();
+}

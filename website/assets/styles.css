@@ -13,11 +13,14 @@
   --text-media: color-mix(in srgb, var(--text-1) 78%, transparent);
 }
 
+/* page-shell:start */
 html.i18n-loading body { visibility: hidden; }
+/* page-shell:end */
 
 /* The gallery never uses the accent colour, so its focus ring stays silver */
 .gallery-body { --focus-ring: var(--ink); }
 
+/* page-shell:start */
 * {
   box-sizing: border-box;
 }
@@ -56,6 +59,7 @@ button {
 h1, h2, h3, p {
   overflow-wrap: anywhere;
 }
+/* page-shell:end */
 
 /* ota-footer:start */
 .rm-mark {
@@ -66,6 +70,7 @@ h1, h2, h3, p {
 }
 /* ota-footer:end */
 
+/* page-shell:start */
 .skip-link {
   position: fixed;
   z-index: 40;
@@ -97,6 +102,7 @@ h1, h2, h3, p {
   background: var(--accent);
   font-weight: 750;
 }
+/* page-shell:end */
 
 /* ota-footer:start */
 main, .footer {
@@ -141,11 +147,13 @@ main, .footer {
   background: var(--line-2);
 }
 
+/* page-shell:start */
 .ghost-button:focus-visible, .cta-button:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--n-0);
 }
+/* page-shell:end */
 
 /* These controls sit over the hero video: the black 2px band keeps the ring at 3:1 or better on any frame, and they keep their own edge */
 .ghost-button:focus-visible {
@@ -169,6 +177,7 @@ body.teardown-active .ghost-button {
   opacity: 1;
 }
 
+/* page-shell:start */
 .cta-button {
   display: inline-flex;
   align-items: center;
@@ -189,6 +198,7 @@ body.teardown-active .ghost-button {
   height: 24px;
   transition: transform var(--dur-hover) var(--ease-settle);
 }
+/* page-shell:end */
 
 .scroll-cue {
   position: absolute;
@@ -1807,6 +1817,7 @@ main h1[data-hero-title], main h2[data-ui] {
   font-family: var(--font-ui);
 }
 
+/* page-shell:start */
 html[lang="zh-CN"] main :is(h1, h2, h3) {
   font-family: "Noto Sans SC", "Geist", sans-serif;
   font-kerning: normal;
@@ -1834,6 +1845,7 @@ body {
   background: var(--text-1);
   color: var(--n-2);
 }
+/* page-shell:end */
 
 main h1[data-hero-title] {
   font-weight: 550;
@@ -1847,6 +1859,7 @@ main h2[data-ui] {
   line-height: 1.1;
 }
 
+/* page-shell:start */
 main h3 {
   font-weight: 550;
   line-height: 1.4;
@@ -1855,6 +1868,7 @@ main h3 {
 main :is(h1,h2,h3) .rm-mark {
   letter-spacing: 0;
 }
+/* page-shell:end */
 
 /* Language-specific glyphs, scoped to the six-language main site. */
 html:lang(ja) .home-body h2 { white-space: pre-line; }
@@ -1887,6 +1901,7 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
   }
 }
 
+/* page-shell:start */
 .cta-button {
   border: 0;
   appearance: none;
@@ -1912,6 +1927,7 @@ html:lang(ja) .home-body h2 { white-space: pre-line; }
 .cta-button:hover .cta-dot {
   transform: translateX(3px);
 }
+/* page-shell:end */
 
 .scroll-cue {
   bottom: 16px;
@@ -2243,6 +2259,7 @@ a:focus-visible, button:focus-visible {
   }
 }
 
+/* page-shell:start */
 @media(max-width:820px) {
   :root {
     --section-x: 24px;
@@ -2250,6 +2267,7 @@ a:focus-visible, button:focus-visible {
     --content-space: 32px;
   }
 }
+/* page-shell:end */
 
 @media(max-width:820px) {
   .hero-shade {
@@ -2411,7 +2429,9 @@ a:focus-visible, button:focus-visible {
 /* Support-page navigation backdrop and responsive type scale. */
 /* Cover the screen edge while keeping navigation within the device safe area. */
 .ghost-button { border-radius: var(--radius-button); font-weight: 500; }
+/* page-shell:start */
 .skip-link:focus-visible { border-radius: var(--radius-button); }
+/* page-shell:end */
 @media (max-width: 820px) {
   :root { --page-top: 124px; --body-size: 15px; }
 }
@@ -2431,16 +2451,20 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .home-body .engine-glass, .home-body .engine-still{position:absolute;inset:0 auto 0 0;margin-block:auto;width:min(100%,calc((100% - var(--engine-label-room)) / .75));height:auto;aspect-ratio:1.08;display:block}
 .home-body .engine-still{display:none}
 .home-body .engine-art.is-still .engine-still{display:block}
-.home-body .engine-art.is-still .engine-glass{display:none}
+.home-body .engine-art.is-still .engine-glass{visibility:hidden}
 /* The canvas is opaque, so it hides the page's static grain (D4) behind it. The same tile is drawn over it, otherwise its black box shows against the grain around it. */
 .home-body .engine-art::after{content:"";position:absolute;inset:0;background-image:url("images/grain.png");pointer-events:none}
-.home-body .engine-label{z-index:1;position:absolute;left:0;top:0;width:max-content;max-width:var(--engine-label-width,100%);opacity:0;transition:opacity 500ms ease;pointer-events:none;display:flex;align-items:center;gap:10px;will-change:transform}
+.home-body .engine-label{z-index:1;position:absolute;left:0;top:0;width:max-content;max-width:var(--engine-label-width,100%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;will-change:transform}
 .home-body .engine-label::before{content:"";width:28px;height:1px;background:var(--line-3);flex:none;opacity:var(--lab,0)}
 /* --lab (set by engine-glass.js) follows the scroll-linked opening of the plates; the label's own opacity still changes with the open topic */
 .home-body .engine-label>div{min-width:0;overflow-wrap:anywhere;opacity:var(--lab,0)}
 .home-body .engine-label b{display:block;font:500 var(--fs-small)/1.3 var(--font-ui);color:var(--text-1)}
 .home-body .engine-label>div>span{display:block;font:400 var(--fs-label)/1.4 var(--font-mono);color:var(--text-3);margin-top:3px}
-.home-body .engine-art[data-scene="0"] .l0, .home-body .engine-art[data-scene="1"] .l1, .home-body .engine-art[data-scene="2"] .l2{opacity:1;transition:opacity 700ms var(--ease-settle) 300ms}
+.home-body .engine-art:not(.is-still)[data-scene="0"] .l0, .home-body .engine-art:not(.is-still)[data-scene="1"] .l1, .home-body .engine-art:not(.is-still)[data-scene="2"] .l2{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .home-body .engine-label{transition:opacity 500ms ease}
+  .home-body .engine-art:not(.is-still)[data-scene="0"] .l0, .home-body .engine-art:not(.is-still)[data-scene="1"] .l1, .home-body .engine-art:not(.is-still)[data-scene="2"] .l2{transition:opacity 700ms var(--ease-settle) 300ms}
+}
 .home-body .engine-reading{min-width:0}
 .home-body .engine-topic{border-bottom:1px solid var(--line);padding:26px 0}
 .home-body .engine-topic:first-child{padding-top:0}
@@ -2500,12 +2524,80 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 .home-body .system-spotlight-link:hover .system-spotlight-arrow, .home-body .system-spotlight-link:focus-visible .system-spotlight-arrow{transform:translate(2px,-2px)}
 .home-body .system-spotlight-link:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:2px}
 
-/* Matte-black anodized silkscreen architecture canvas (home-architecture.js). */
-.home-body .network-scene{position:relative;width:100%;aspect-ratio:740 / 540;user-select:none}
-.home-body .arch-canvas{display:block;width:100%;height:100%}
-.home-body .arch-hit-layer{position:absolute;inset:0;pointer-events:none}
-.home-body .arch-hit{position:absolute;min-width:24px;min-height:24px;padding:0;border:0;border-radius:4px;background:transparent;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;appearance:none}
-.home-body .arch-hit:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px}
+/* TianshanOS. Landscape and four inspectable nodes. */
+#networkGraph{container-type:inline-size}
+.home-body .network-scene{position:relative;width:100%;user-select:none}
+#networkGraph .ts-frame{width:100%;aspect-ratio:740/540;position:relative}
+#networkGraph canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#networkGraph .ts-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(images/grain.png)}
+.network-scene.near-light{cursor:pointer}
+.ts-still{display:none}
+#networkGraph.is-still canvas{visibility:hidden}
+#networkGraph.is-still .ts-still{position:absolute;inset:0;display:block;width:100%;height:100%}
+.home-body .engine-art.is-still{--lab:1}
+.home-body .engine-art.is-still .l0{opacity:1;left:calc(min(75%,100% - var(--engine-label-room)) + 6px);max-width:calc(var(--engine-label-room) - 8px);transform:translateY(-50%)}
+.home-body .engine-art.is-still .l0[data-plate="3"]{top:25%}
+.home-body .engine-art.is-still .l0[data-plate="2"]{top:47%}
+.home-body .engine-art.is-still .l0[data-plate="1"]{top:68%}
+.ts-legend{
+  position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;transform:translate(-50%,-50%);min-height:44px;
+  min-width:44px;padding:3px 5px;color:var(--text-1);border:0;background:none;cursor:pointer;
+  text-shadow:0 1px 5px var(--n-0),0 0 10px var(--n-0);
+  font:400 clamp(11px,1.54cqw,13px)/1.4 var(--font-ui);
+  transition:opacity .36s;
+}
+.ts-legend b{font:500 clamp(13px,1.94cqw,17px)/1.35 var(--font-mono);white-space:nowrap;letter-spacing:.008em}
+.ts-legend span{color:var(--text-2);margin-top:3px;line-height:1.32}
+.ts-pos-0 b{font:700 clamp(14px,2.1cqw,17px)/1.30 var(--font-brand);letter-spacing:.03em}
+.ts-pos-0{top:8.6%;left:50%}
+.ts-pos-1{top:22%;left:12.6%}
+.ts-pos-2{top:22%;left:87.4%}
+.ts-pos-3{top:81.8%;left:50%}
+.ts-legend small,.ts-legend em{
+  position:absolute;top:100%;left:50%;transform:translate(-50%,2px);font:400 1em/1.5 var(--font-ui);
+  opacity:0;pointer-events:none;white-space:nowrap;color:#ccd8f8;
+  transition:opacity .25s,transform .35s;
+}
+.ts-legend em{margin-top:1.55em;color:var(--text-2)}
+.ts-legend.is-lit small,.ts-legend.is-lit em{opacity:1;transform:translate(-50%,0)}
+.ts-legend.is-lit b{color:var(--ink);text-shadow:0 0 14px #8eaff8aa}
+.ts-legend.is-quiet{opacity:.72}
+.ts-legend:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:6px}
+.ts-note{display:none}
+@container (width >= 680px){
+  .ts-pos-0 small{font-size:0;line-height:1.5}
+  .ts-pos-0 small:after{content:attr(data-pair);font-size:clamp(11px,1.54cqw,13px)}
+  .ts-pos-0 em{display:none}
+  .ts-pos-1{top:23%;left:12.8%}
+  .ts-pos-2{top:23%;left:87.2%}
+}
+@container (width < 680px){
+  #networkGraph .network-scene{padding:52px 0 35px}
+  .ts-pos-0{top:28px}
+  .ts-pos-1{top:calc(44px + 9cqw);left:18%}
+  .ts-pos-2{top:calc(44px + 9cqw);left:82%}
+  .ts-pos-1,.ts-pos-2{width:36%;padding-inline:0}
+  .ts-pos-3{top:calc(60cqw + 64px)}
+  .ts-legend span{margin-top:1px}
+  .ts-legend small,.ts-legend em{display:none}
+  .ts-note{display:block;position:absolute;left:0;bottom:2px;width:100%;text-align:center;font:400 12px/1.45 var(--font-ui);color:#d2dafa}
+  .ts-note:empty{display:none}
+}
+@container (width < 380px){
+  #networkGraph .network-scene{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:0 0 38px}
+  #networkGraph .ts-frame{grid-column:1/-1;grid-row:3;margin-top:-32px}
+  .ts-pos-0,.ts-pos-1,.ts-pos-2{position:relative;left:auto;top:auto;transform:none;width:100%}
+  .ts-pos-0{grid-area:1/1/2/3;justify-self:center;width:max-content;max-width:100%}
+  .ts-pos-1{grid-area:2/1/3/2}
+  .ts-pos-2{grid-area:2/2/3/3}
+  .ts-pos-3{top:auto;bottom:38px;transform:translateX(-50%)}
+}
+@container (width <= 315px){
+  .ts-pos-1 b,.ts-pos-2 b{font-size:12px}
+  .ts-legend span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.ts-legend,.ts-legend small,.ts-legend em{transition:none}}
 @media(max-width:1000px){
   .home-body .system-experience{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:30px}
   .home-body .system-heading h2{font-size:34px}
@@ -2524,7 +2616,6 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 }
 @media(max-width:520px){
   .home-body .system-tabs{grid-template-columns:1fr 1fr;gap:0 20px}
-  .home-body .network-scene{aspect-ratio:430 / 590}
   .home-body .system-visual{max-width:420px}
   .home-body .system-spotlight{text-align:left}
   .home-body .system-experience{gap:26px}.home-body .system-panels{min-height:155px}
@@ -2727,10 +2818,12 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
 
 /* Motion, design system v2 stage 2 (DESIGN.md section 10). Tokens are at the top of this file; the scripts are main.js and motion.js. */
 
+/* page-shell:start */
 .cta-button[data-bevel] {
   --ba: 1;
   --bi: 22px;
 }
+/* page-shell:end */
 
 /* ota-footer:start */
 .contact-card[data-bevel] {
@@ -2754,6 +2847,11 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
   display: block;
   transition: transform var(--dur-enter) var(--ease-reveal);
   transition-delay: calc(var(--e, 0) * var(--stagger));
+}
+
+html.motion-js .hero-actions:not(.is-ready) {
+  visibility: hidden;
+  opacity: 0;
 }
 
 html.motion-js:not(.motion-ready) .hero-section [data-enter="rise"] {
@@ -2825,12 +2923,16 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   transform: none;
 }
 
+/* page-shell:start */
 @media (prefers-reduced-motion: reduce) {
   /* Reduced motion keeps only a 120ms fade: nothing moves, the figures are simply lit, the cards simply show */
   .cta-button:hover, .cta-button:active, .cta-button:hover:active {
     transform: none;
   }
+}
+/* page-shell:end */
 
+@media (prefers-reduced-motion: reduce) {
   html.motion-js:not(.motion-ready) .hero-section [data-enter] {
     opacity: 0;
   }
@@ -3607,6 +3709,7 @@ html.motion-js:not(.motion-ready) .hero-section [data-enter="line"] > .line-in {
   mask-composite: intersect;
 }
 
+/* page-shell:start */
 /* Programmatic skip/heading focus targets never paint a page-wide outline. */
 main[tabindex="-1"]:focus,
 main[tabindex="-1"]:focus-visible,
@@ -3621,3 +3724,4 @@ h2[tabindex="-1"]:focus-visible {
 html[data-input="pointer"] :is(a, button, summary, [role="button"], [role="tab"], .specs-body, .guide-table-wrap, .guide-code pre):focus-visible {
   outline: none;
 }
+/* page-shell:end */

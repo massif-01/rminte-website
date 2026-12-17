@@ -22,41 +22,18 @@
     .mp-hero h1 span + span { color:var(--text-3); margin-top:4px; }
     .mp-hero .mp-lead { max-width:580px; margin-top:30px; }
     .mp-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .mp-hero-art { position:relative; height:480px; margin:0; }
+    .mp-hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; margin:0; }
+    .mp-hero-art::before { content:""; aspect-ratio:.746; margin-bottom:86px; }
     .mp-model-visual { position:absolute; width:55%; aspect-ratio:.82; padding:0; border:0; border-radius:8px; background:transparent; color:var(--ink); cursor:pointer; mix-blend-mode:screen; -webkit-tap-highlight-color:transparent; }
-    .mp-model-visual.dense { left:-3%; top:24%; }
+    .mp-model-visual.dense { left:-3%; bottom:0; }
     .mp-model-visual.moe { right:-3%; top:0; }
-    .mp-glass-stack { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
-    .mp-glass-layer { transition:transform 1.1s var(--motion),filter 1.1s var(--motion); }
-    .mp-glass-layer.upper { transition-delay:.07s; }
-    .mp-glass-layer.lower { transition-delay:.12s; }
-    .mp-glass-layer.feature { transform-origin:center; transform-box:fill-box; }
-    .mp-model-visual[aria-pressed="true"] .upper { transform:translate(-3px,-24px); }
-    .mp-model-visual[aria-pressed="true"] .feature { transform:translate(-6px,-2px) scale(1.035); filter:brightness(1.13); }
-    .mp-model-visual[aria-pressed="true"] .lower { transform:translate(3px,16px); }
-    @media(hover:hover) and (pointer:fine) {
-      .mp-model-visual:hover .upper { transform:translate(-3px,-24px); }
-      .mp-model-visual:hover .feature { transform:translate(-6px,-2px) scale(1.035); filter:brightness(1.13); }
-      .mp-model-visual:hover .lower { transform:translate(3px,16px); }
-    }
-    /* Motion layer (D9): each glass layer drifts a little while idle, a soft light sweeps across it where the glass is bright (the mask is
-       the picture itself, boosted), and on RMQ4 a few of the blocks light up and fade at random. Runs only while the hero art is on screen. */
-    @keyframes mp-glass-float { from { transform:translateY(-1.2px); } to { transform:translateY(1.6px); } }
-    @keyframes mp-glass-sweep { 0% { transform:translateX(0); } 60%,100% { transform:translateX(var(--tx)); } }
-    .mp-glass-sweep { mix-blend-mode:plus-lighter; transform:translateX(0); opacity:.9; }
-    .mp-glass-tile { fill:#fff; opacity:0; transition:opacity .9s ease-in-out; mix-blend-mode:plus-lighter; }
-    .mp-glass-tile.on { opacity:.85; }
-    @media(prefers-reduced-motion:no-preference) {
-      .mp-hero-art[data-live] .mp-glass-float { animation:mp-glass-float 7s ease-in-out infinite alternate; }
-      .mp-hero-art[data-live] .upper .mp-glass-float { animation-duration:8s; }
-      .mp-hero-art[data-live] .lower .mp-glass-float { animation-duration:9s; animation-delay:-3s; }
-      .mp-hero-art[data-live] .feature .mp-glass-float { animation-duration:6s; animation-delay:-2s; }
-      .mp-hero-art[data-live] .mp-glass-sweep { animation:mp-glass-sweep 6s linear infinite; }
-    }
+    .mp-model-visual img,.mp-model-visual .prism { position:absolute; display:block; pointer-events:none; }
+    .mp-model-visual img { transform-origin:center; user-select:none; }
+    .mp-model-visual .prism { left:5%; top:26.8%; width:90%; height:42.4%; mix-blend-mode:screen; }
     .mp-sculpture-name { position:absolute; display:flex; flex-direction:column; align-items:flex-start; gap:10px; text-align:left; }
     .mp-sculpture-name .rm-mark { color:var(--ink); font-size:25px; line-height:1; }
-    .dense .mp-sculpture-name { left:8%; top:-27%; }
-    .moe .mp-sculpture-name { right:5%; bottom:-24%; align-items:flex-end; text-align:right; }
+    .dense .mp-sculpture-name { left:7%; bottom:calc(100% + 5px); }
+    .moe .mp-sculpture-name { right:7%; top:calc(100% + 5px); align-items:flex-end; text-align:right; }
     .mp-models { min-height:100svh; padding-top:112px; padding-bottom:40px; display:grid; align-items:center; scroll-margin-top:0; }
     .mp-model-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
     .mp-model-card { position:relative; display:flex; flex-direction:column; padding:32px; border:1px solid var(--line); border-radius:16px; background:var(--n-2); }
@@ -142,57 +119,6 @@
     .mp-engines { padding-top:48px; }
     .mp-engine-layout { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); gap:64px; align-items:center; margin-top:42px; }
     .mp-engine-visual { min-width:0; }
-    .mp-engine-art { position:relative; aspect-ratio:1.5; margin:0; min-width:0; }
-    .mp-engine-stack { position:absolute; width:80%; height:52%; left:10%; top:34%; transform:rotateX(48deg) rotateZ(-30deg); transform-style:preserve-3d; }
-    .mp-engine-plane { position:absolute; inset:0; border:1px solid #727c83; border-radius:8px; background:linear-gradient(140deg,#353d43,#151b20 70%); box-shadow:2px 5px 0 #0b0e10,3px 6px 0 #58616a,12px 24px 28px #0009; transform-style:preserve-3d; }
-    .mp-engine-plane > span { position:absolute; bottom:16px; left:20px; font-size:17px; font-weight:500; white-space:nowrap; color:var(--ink); }
-    html:is(:lang(ja),:lang(ko),:lang(es),:lang(fr)) .mp-engine-plane.runtime > span { right:20px; white-space:normal; line-height:1.25; }
-    html:is(:lang(ja),:lang(ko),:lang(es),:lang(fr)) .mp-engine-core { bottom:70px; }
-    .mp-engine-plane.base { transform:translateZ(-45px); border-color:#737b80; background:linear-gradient(140deg,#373c40,#101315 55%,#23282c); box-shadow:2px 5px 0 #0b0d0f,3px 6px 0 #43494d,10px 22px 30px #0009; }
-    .mp-engine-plane.runtime { transform:translate3d(0,-30px,30px); background:linear-gradient(145deg,#6d7985e6,#26333ee8 70%); border-color:#a6b2bc; transition:transform .45s var(--motion); }
-    .mp-engine-plane.model { transform:translate3d(0,-60px,85px); background:linear-gradient(140deg,#83909b80,#263440be 60%,#1b2732df); border-color:#afb9c1; backdrop-filter:blur(2.5px); }
-    .mp-engine-plane.model span { font-family:var(--font-brand); font-weight:700; font-size:var(--fs-h4); }
-    .mp-engine-art[data-engine="vllm"] .runtime { transform:translate3d(0,-36px,46px); }
-    .mp-engine-traces { position:absolute; top:27px; left:22px; right:22px; display:grid; gap:13px; }
-    .mp-engine-traces i { display:block; width:100%; height:2px; background:linear-gradient(90deg,#dce1e5,#5a697766); box-shadow:0 5px 0 #6778894d; }
-    .mp-engine-traces i:nth-child(2) { width:72%; }
-    .mp-engine-traces i:nth-child(3) { width:88%; }
-    /* translateZ(0) gives the cell grid its own layer. Without it Safari lifts the animated cells out of the grid and draws them above the
-       model glass in the vLLM state (the C++ state sets its own transform below). */
-    .mp-engine-core { position:absolute; inset:22px 20px 53px; display:grid; grid-template-columns:repeat(6,1fr); gap:6px; transform:translateZ(0); transition:gap .6s var(--motion),transform .6s var(--motion); }
-    .mp-engine-core i { background:linear-gradient(135deg,#9aa7b2,#556471); border:1px solid #c3cbd15e; transition:transform .5s; }
-    .mp-engine-compute { position:absolute; inset:24px 22px 60px; display:grid; grid-template-columns:repeat(12,1fr); gap:5px; }
-    .mp-engine-compute i { background:#454c52; border:1px solid #747e86; box-shadow:1px 2px 0 #07090b; }
-    /* Motion layer (D9). A light block travels model -> runtime -> CUDA; traces and cells pulse. C++ closes the cells into one lit core and
-       counts the runner's memory; vLLM keeps them open, lifts two and names FlashInfer. It runs only while the figure is on screen (data-live). */
-    .mp-engine-plane > span.mp-engine-tag-v { left:auto; right:20px; bottom:16px; font-size:var(--fs-label); color:#dfe6ff; opacity:0; transition:opacity .4s; white-space:nowrap; }
-    .mp-engine-art[data-engine="vllm"] .mp-engine-tag-v { opacity:.9; }
-    .mp-engine-tokens { position:absolute; inset:0; transform-style:preserve-3d; }
-    .mp-token { position:absolute; width:14px; height:14px; border-radius:3px; background:linear-gradient(135deg,#fff,#c9d4ff); box-shadow:0 0 10px #a8b8f0aa; opacity:0; transform-style:preserve-3d; }
-    .mp-engine-traces i { position:relative; overflow:hidden; }
-    .mp-engine-traces i::after { content:""; position:absolute; top:-1px; left:0; width:30%; height:4px; background:linear-gradient(90deg,transparent,#fff,transparent); opacity:.9; }
-    .mp-engine-traces i:nth-child(2) { --d:.4s; }
-    .mp-engine-traces i:nth-child(3) { --d:.8s; }
-    .mp-engine-core::after { content:""; position:absolute; inset:36% 36%; border-radius:4px; background:radial-gradient(circle,#fff,#a8b8f0 55%,transparent 75%); opacity:0; transition:opacity .5s; }
-    .mp-engine-art[data-engine="cpp"] .mp-engine-core { gap:0; transform:translateZ(14px) scale(.44); }
-    .mp-engine-art[data-engine="cpp"] .mp-engine-core i { border-color:#e6ecf455; }
-    .mp-engine-art[data-engine="cpp"] .mp-engine-core::after { opacity:1; }
-    @keyframes mp-tok { 0% { opacity:0; transform:translate3d(0,-60px,100px); } 12% { opacity:1; } 40% { transform:translate3d(0,-60px,92px); } 55% { transform:translate3d(0,-30px,38px); opacity:1; } 85% { transform:translate3d(0,0,-38px); opacity:.9; } 100% { transform:translate3d(0,0,-44px); opacity:0; } }
-    @keyframes mp-tpulse { from { transform:translateX(-120%); } to { transform:translateX(420%); } }
-    /* brightness(1) instead of none keeps a filter on the cell all the time; with none, Safari drops a cell to black for one frame each time the filter switches on. */
-    @keyframes mp-cpulse { 0%,50%,100% { filter:brightness(1); } 65% { filter:brightness(1.55); box-shadow:0 0 8px #cfd9ff88; } }
-    @keyframes mp-core { 0%,100% { filter:brightness(.9); } 55% { filter:brightness(1.5); } }
-    @keyframes mp-swap { 0%,100% { transform:translateZ(0); } 30%,50% { transform:translateZ(18px); background:#c9d4ff; } }
-    @media(prefers-reduced-motion:no-preference) {
-      .mp-engine-art[data-live] .mp-token { animation:mp-tok 2.8s var(--d,0s) infinite cubic-bezier(.45,.05,.4,1); }
-      .mp-engine-art[data-live] .mp-engine-traces i::after { animation:mp-tpulse 2.8s var(--d,0s) infinite linear; }
-      .mp-engine-art[data-live] .mp-engine-core i { animation:mp-cpulse 2.8s calc(var(--k) * .07s) infinite ease-in-out; }
-      .mp-engine-art[data-live] .mp-engine-core::after { animation:mp-core 2.8s infinite ease-in-out; }
-      .mp-engine-art[data-live][data-engine="vllm"] .mp-engine-core i:nth-child(8) { animation:mp-cpulse 2.8s infinite,mp-swap 5.2s infinite ease-in-out; }
-      .mp-engine-art[data-live][data-engine="vllm"] .mp-engine-core i:nth-child(15) { animation:mp-cpulse 2.8s infinite,mp-swap 5.2s 2.6s infinite ease-in-out; }
-    }
-    .mp-engine-mb { position:absolute; right:1%; bottom:4%; text-align:right; opacity:0; transition:opacity .5s; pointer-events:none; }
-    .mp-engine-art[data-engine="cpp"] .mp-engine-mb { opacity:1; }
     .mp-engine-mb b { display:block; font:400 clamp(36px,5vw,64px)/1 var(--font-pixel); font-synthesis:none; color:var(--ink); letter-spacing:-.02em; }
     .mp-engine-mb b em { font-family:var(--font-mono); font-style:normal; color:var(--sapphire-300); font-size:.5em; margin-left:.2em; }
     .mp-engine-mb small { display:block; margin-top:10px; font-size:var(--fs-note); color:var(--dim); line-height:1.6; }
@@ -236,19 +162,17 @@
       .mp-model-capabilities p { margin-top:4px; line-height:1.7; }
       .mp-card-bottom { padding-top:14px; }
     }
-    @media(min-width:821px) and (max-height:760px) { .mp-hero-art { height:400px; } }
     @media(max-width:1120px) { .mp-hero { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; } .mp-engine-layout { gap:40px; } }
     @media(max-width:820px) {
       .mp-hero { grid-template-columns:1fr; padding-top:calc(142px + var(--safe-top)); gap:16px; padding-bottom:35px; }
       .mp-hero .mp-lead { max-width:640px; }
-      .mp-hero-art { width:min(100%,560px); height:470px; margin:42px auto 0; }
+      .mp-hero-art { width:min(100%,560px); margin:42px auto 0; }
       .mp-models { padding-top:96px; padding-bottom:32px; }
       .mp-model-card { padding:28px 26px 26px; }
       .mp-model-card h2 { font-size:36px; }
       .mp-card-top { gap:12px; }
       .mp-benchmarks { padding-top:32px; scroll-margin-top:96px; }
       .mp-engine-layout { grid-template-columns:1fr; gap:34px; margin-top:34px; }
-      .mp-engine-art { width:min(100%,490px); margin-inline:auto; }
       .mp-engine-reading { max-width:640px; width:100%; margin-inline:auto; }
       .mp-optimization-list summary { grid-template-columns:200px minmax(0,1fr) 24px; gap:24px; }
       .mp-opt-detail { padding-left:224px; padding-right:48px; }
@@ -261,12 +185,11 @@
       .mp-hero .mp-lead { margin-top:24px; font-size:var(--fs-compact); line-height:1.9; }
       .mp-hero-actions { margin-top:26px; gap:10px; }
       .mp-pill { padding:12px 17px; gap:10px; }
-      .mp-hero-art { height:auto; aspect-ratio:1.25; margin-top:28px; margin-bottom:12px; }
+      .mp-hero-art { margin-top:28px; margin-bottom:12px; }
+      .mp-hero-art::before { aspect-ratio:.789; margin-bottom:62px; }
       .mp-model-visual { width:52%; }
       .mp-sculpture-name .rm-mark { font-size:21px; }
       .mp-sculpture-name { gap:8px; }
-      .dense .mp-sculpture-name { top:-18%; }
-      .moe .mp-sculpture-name { bottom:-16%; }
       .mp-model-grid { grid-template-columns:1fr; gap:18px; }
       .mp-card-top { flex-direction:row; align-items:center; }
       .mp-model-card h2 { font-size:39px; }
@@ -279,22 +202,6 @@
       .mp-benchmark-status { margin-top:8px; font-size:var(--fs-note); }
       .mp-engines { padding-top:12px; }
       .mp-engine-layout { gap:30px; }
-      .mp-engine-art { aspect-ratio:1.08; margin-bottom:92px; }
-      .mp-engine-mb { top:100%; bottom:auto; right:0; margin-top:4px; }
-      .mp-engine-stack { width:57%; left:24%; height:51%; top:38%; }
-      .mp-engine-plane > span { font-size:var(--fs-note); left:13px; bottom:12px; }
-      .mp-engine-plane.model span { font-size:var(--fs-compact); }
-      .mp-engine-plane > span.mp-engine-tag-v { left:13px; right:auto; bottom:34px; font-size:var(--fs-label); }
-      .mp-engine-plane.base { transform:translateZ(-22px); }
-      .mp-engine-plane.runtime { transform:translate3d(0,-20px,22px); }
-      .mp-engine-plane.model { transform:translate3d(0,-40px,58px); }
-      html:lang(fr) .mp-engine-plane.model { transform:translate3d(0,-58px,80px); }
-      .mp-engine-art[data-engine="vllm"] .runtime { transform:translate3d(0,-24px,31px); }
-      .mp-engine-traces { left:15px; right:15px; top:20px; gap:12px; }
-      .mp-engine-core { inset:17px 14px 40px; gap:4px; }
-      html:is(:lang(ja),:lang(ko),:lang(es),:lang(fr)) .mp-engine-plane.runtime > span { right:13px; }
-      html:is(:lang(ja),:lang(ko),:lang(es),:lang(fr)) .mp-engine-core { bottom:55px; }
-      .mp-engine-compute { inset:18px 15px 44px; gap:4px; }
       .mp-engine-tabs { margin-top:16px; }
       .mp-engine-tabs button { font-size:var(--fs-note); padding:10px 15px; }
       .mp-engine-panel h3 { font-size:21px; }
@@ -314,5 +221,95 @@
     @media(max-width:820px) { .mp-model-capabilities > li { grid-template-columns:1fr; row-gap:4px; } }
     @media(max-width:560px) { .mp-led-grid { padding:10px 10px; } }
     @media(max-width:360px) { .mp-hero h1 { font-size:30px; } .mp-model-card { padding:25px 21px; } .mp-model-card h2 { font-size:34px; } .mp-architecture-tag { font-size:var(--fs-caption); gap:5px; } .mp-heading { font-size:29px; } .mp-engine-tabs button { padding:10px 13px; } }
-    @media(max-width:320px) { .mp-engine-art[data-engine="cpp"] #runtimeLabel { font-size:var(--fs-label); } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .models-page *, .models-page *::before,.models-page *::after { transition:none; animation:none; } .mp-pill:hover, .mp-pill:active { transform:none; } .mp-led[data-led="dense"] .mp-led-grid i::before { animation:none; opacity:.7; } }
+
+    /* The time axis and nameplate share the same two outside edges. */
+    .mp-engine-art.timing {
+      position:relative;margin:0;min-width:0;container-type:inline-size;
+      display:grid;
+      grid-template-rows:minmax(0,1fr) auto auto;
+      width:100%;
+      aspect-ratio:1.47;
+      margin-bottom:0;
+      min-height:408px;
+    }
+    @media(max-width:820px){
+      .mp-engine-art.timing {max-width:490px;margin-inline:auto}
+    }
+    .timing-score {position:relative;min-height:0}
+    .timing-score canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+    .timing-lane {
+      position:absolute;left:0;transform:translateY(-50%);
+      color:var(--text-2);
+      font:400 clamp(11px,1.86cqw,13px)/1 var(--font-mono);
+      letter-spacing:.065em;
+    }
+    .timing-lane:nth-of-type(1){top:28%}
+    .timing-lane:nth-of-type(2){top:57%}
+    .timing-lane:nth-of-type(3){top:81%}
+    .timing-foot {
+      display:grid;grid-template-columns:1fr minmax(0,auto);align-items:center;gap:18px;
+      min-height:72px;margin-block:10px 3px;line-height:1.5;
+    }
+    .timing-engine,.timing .mp-engine-mb,.timing-ops {grid-row:1}
+    .timing-engine {grid-column:1;min-width:0}
+    .timing-engine b {
+      display:block;white-space:nowrap;font:700 clamp(16px,3.2cqw,22px)/1.2 var(--font-brand);color:var(--text-1);
+    }
+    .timing-engine small {display:block;text-wrap:balance;color:var(--text-3);font-size:var(--fs-note);margin-top:4px}
+    .timing-ops,.timing .mp-engine-mb {grid-column:2;text-align:right}
+    .timing .mp-engine-mb {
+      display:flex;align-items:center;gap:16px;
+    }
+    .timing .mp-engine-mb b {order:2;font-size:clamp(38px,7.5cqw,52px);white-space:nowrap}
+    .timing .mp-engine-mb small {margin:0}
+    .timing-ops {color:var(--text-2);font-size:var(--fs-caption)}
+    .timing[data-engine="cpp"] .timing-ops,
+    .timing[data-engine="vllm"] .mp-engine-mb {display:none}
+    @container (max-width:520px) {
+      .timing-foot {min-height:106px;gap:10px;margin-block:4px 3px}
+      .timing .mp-engine-mb {display:block}
+      .timing .mp-engine-mb small,.timing-engine small {font-size:12px;line-height:1.45}
+      .timing .mp-engine-mb small {margin-top:5px}
+      .timing-engine {align-self:start;padding-top:15px}
+      .timing-lane {letter-spacing:.02em}
+    }
+    @container (max-width:390px) {
+      .timing-foot {grid-template-columns:max(114px,39%) minmax(0,1fr)}
+      .timing-engine small {font-size:11px}
+      .timing .mp-engine-mb small {text-wrap:balance;font-size:11px}
+      .timing .mp-engine-mb small span {text-wrap:balance}
+    }
+
+    .timing-note {
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;
+      text-align:center;font-size:var(--fs-label);line-height:1.45;
+      color:var(--text-3); margin:0;
+    }
+    .timing-keys span,.timing-lane small {
+      font:400 var(--fs-label)/1 var(--font-mono);
+      letter-spacing:0;color:var(--text-3);
+    }
+    .timing-keys span {position:absolute;left:calc(max(87px,15.8cqw) - 34px);transform:translateY(-50%)}
+    .timing-keys span:first-child {top:53.5%}
+    .timing-keys span:last-child {top:62.7%;color:var(--sapphire-300)}
+    .timing[data-engine="cpp"] .timing-lane:nth-of-type(2) {top:58%}
+
+    .timing-lane small {display:block;margin-top:6px}
+    .timing[data-engine="vllm"] .timing-keys,
+    .timing[data-path="dense"] .timing-ops .mp-engine-tag-v,
+    .timing:not([data-path="dense"]) .timing-ops > span:last-child {display:none}
+    @container (max-width:480px){
+      .timing-keys span {left:49px}
+    }
+    .timing-shared {display:none;align-items:center;gap:6px}
+    .timing[data-path="moe"] .timing-shared {display:inline-flex}
+    .timing-shared::before {content:'';width:16px;height:2px;background:var(--sapphire-300)}
+
+    .timing-options {display:none}
+    @media (prefers-reduced-motion:reduce) {
+      .timing[data-engine="vllm"] .timing-options {display:flex;flex-basis:100%;justify-content:center;gap:6px}
+      .timing-options button {min-height:44px;padding:0 12px;font-size:var(--fs-note);background:transparent;color:var(--text-3);border:0;border-radius:var(--radius-button);cursor:pointer}
+      .timing-options [aria-pressed="true"] {background:var(--panel-strong);color:var(--ink)}
+      .mp-engine-art.timing[data-engine="vllm"] {min-height:456px}
+    }

@@ -508,11 +508,6 @@
         item.detailZh.forEach((paragraph,index) => detail.append(bilingual('p',paragraph,item.detailEn[index])));
         details.append(summary,detail); document.getElementById('optimizations').append(details);
       }
-      document.querySelectorAll('[data-cells]').forEach(grid => {
-        for (let i=0;i<Number(grid.dataset.cells);i++) {
-          const cell = document.createElement('i'); cell.style.setProperty('--k',i); grid.append(cell);
-        }
-      });
       document.querySelectorAll('[data-model]').forEach(button => {
         const href = modelLinks[button.dataset.model];
         if (!href) return;
@@ -554,12 +549,6 @@
         });
         updateEngineArt();
       }
-      document.querySelectorAll('[data-visual-model]').forEach(button => {
-        button.addEventListener('click',() => button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed') !== 'true')));
-        button.addEventListener('keydown',event => {
-          if (event.key === 'Escape') button.setAttribute('aria-pressed','false');
-        });
-      });
       RM_I18N.mount('#languageToggle', setLanguage);
       menuToggle.addEventListener('click',() => {
         menu.showModal();
@@ -606,17 +595,11 @@
           if (target) { event.preventDefault(); selectEngine(target.dataset.engineTab,true); }
         });
       });
-      // Engine diagram motion (D9): five light blocks travel through the layers (the keyframes are in models.css), and the runner's
-      // "2 MB" counts up when the diagram comes into view and whenever C++ is chosen. The CSS animations run only while data-live is set.
+      // Count the runner footprint on entry and when returning to the C++ / Rust tab.
       const engineArt = document.getElementById('engineArt');
       const memoryNumber = engineArt.querySelector('.mp-engine-mb-num');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let memoryFrame = 0;
-      for (let k=0;k<5;k++) {
-        const token = document.createElement('span'); token.className = 'mp-token';
-        token.style.left = `${14+k*17}%`; token.style.top = `${40+((k*37)%30)}%`; token.style.setProperty('--d',`${k*.55}s`);
-        engineArt.querySelector('.mp-engine-tokens').append(token);
-      }
       function countRunnerMemory() {
         window.cancelAnimationFrame(memoryFrame);
         if (reduceMotion.matches) { memoryNumber.textContent = '2'; return; }
@@ -631,29 +614,10 @@
       let diagramShown = false;
       new IntersectionObserver(entries => {
         const entry = entries[entries.length-1];
-        engineArt.toggleAttribute('data-live',entry.isIntersecting);
         const shown = entry.intersectionRatio >= .4;
         if (shown && !diagramShown && engine === 'cpp') countRunnerMemory();
         diagramShown = shown;
       },{ threshold:[0,.4] }).observe(engineArt);
-      // Hero glass motion (D9): on RMQ4 a few of the blocks light up and fade at random. Every 0.7 s each block flips with a 28% chance, and when
-      // more than six are lit one block picked at random is switched off. The idle drift and the sweeps are CSS. It all runs only while the hero art is on screen.
-      (function setupHeroGlass() {
-        const art = document.querySelector('.mp-hero-art');
-        const tiles = Array.from(art.querySelectorAll('.mp-glass-tile'));
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let timer = 0;
-        function blink() {
-          tiles.forEach(tile => { if (Math.random() < .28) tile.classList.toggle('on'); });
-          if (tiles.filter(tile => tile.classList.contains('on')).length > 6) tiles[Math.floor(Math.random() * tiles.length)].classList.remove('on');
-        }
-        new IntersectionObserver(entries => {
-          const live = entries[0].isIntersecting;
-          art.toggleAttribute('data-live',live);
-          window.clearInterval(timer);
-          if (live && !still && tiles.length) timer = window.setInterval(blink,700);
-        }).observe(art);
-      })();
       // LED illustration inside each model card: Dense lights every dot, MoE only a few "experts" that move on (not a parameter count)
       (function setupLedIllustrations() {
         const COLS = 26, ROWS = 3;
