@@ -51,8 +51,8 @@
       if (!c.load()) document.write('<script src="' + up + 'visitor-language.js"><\/script><script>RM_CATALOG.load()<\/script>');
     })('');
   </script>
-  <script src="assets/demo-copy.js?v=catalogs-20261004" defer=""></script>
-  <script src="assets/i18n.js?v=open-day-20261208" defer=""></script>
+  <script src="assets/demo-copy.js?v=catalogs-20261004" fetchpriority="high" defer=""></script>
+  <script src="assets/i18n.js?v=open-day-20261208" fetchpriority="high" defer=""></script>
   <script>
     (function () {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -64,16 +64,21 @@
       const sectionLinks = new Set(['#hero', '#cartridge', '#agent-terminal', '#tianshanos', '#led-matrix', '#teardown', '#thermal', '#tti', '#engine', '#sapphire', '#glass-touch', '#craft']);
       if (window.location.hash && !sectionLinks.has(window.location.hash)) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else if (window.location.hash) {
+        // Let the browser resolve the initial fragment without animating through every section.
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'auto';
+        window.addEventListener('load', () => root.style.removeProperty('scroll-behavior'), { once: true });
       }
     })();
   </script>
-  <script src="assets/motion.js?v=stage2-2" defer=""></script>
-  <script src="assets/input-mode.js?v=focus-20261209" defer=""></script>
+  <script src="assets/motion.js?v=canvas-1" data-canvas="" fetchpriority="high" defer=""></script>
+  <script src="assets/input-mode.js?v=focus-20261209" fetchpriority="high" defer=""></script>
   <link rel="stylesheet" href="assets/brand.css?v=menubar-20261213">
-  <link rel="stylesheet" href="assets/styles.css?v=inference-20261217">
+  <link rel="stylesheet" href="assets/styles.css?v=inference-20261217-2">
   <link rel="stylesheet" href="assets/tianshanos-demo-modal.css?v=demo-062-wide-1">
-  <script src="assets/site-data.js?v=privacy-20261217" defer=""></script>
-  <script src="assets/main.js?v=stability-1" defer=""></script>
+  <script src="assets/site-data.js?v=privacy-20261217" fetchpriority="high" defer=""></script>
+  <script src="assets/main.js?v=stability-2" fetchpriority="high" defer=""></script>
   <script src="assets/tianshanos-demo-modal.js?v=demo-062-wide-1" type="module"></script>
   <script src="assets/footer.js?v=privacy-20261217" defer=""></script>
   <script src="assets/nav-glide.js?v=menubar-20261213" defer=""></script>

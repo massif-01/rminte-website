@@ -103,8 +103,8 @@
     }
     return { traces, points, offset: new Float32Array(points + 1) };
   }
-  function layout() {
-    scale = Math.min(3, Math.max(2, devicePixelRatio));
+  function layout(ratio) {
+    scale = ratio;
     w = score.clientWidth;
     h = score.clientHeight;
     canvas.width = Math.round(w * scale);
@@ -298,10 +298,10 @@
   }
   function animate(now) {
     frame = 0;
+    const ratio = Math.min(3, Math.max(2, devicePixelRatio));
     if (resizePending) {
       if (!score.clientWidth || !score.clientHeight) return;
-      if (w !== score.clientWidth || h !== score.clientHeight || scale !== Math.min(3, Math.max(2, devicePixelRatio)))
-        dirty = true;
+      if (w !== score.clientWidth || h !== score.clientHeight) dirty = true;
       resizePending = false;
     }
     ctx ??= canvas.getContext('2d');
@@ -310,8 +310,8 @@
       console.error('[engine-timing] Canvas 2D unavailable');
       return;
     }
-    if (dirty) {
-      layout();
+    if (dirty || scale !== ratio) {
+      layout(ratio);
       dirty = false;
     }
     if (visible && !motion.matches && last) age += Math.min(0.1, Math.max(0, now - last) / 1000);
@@ -370,6 +370,7 @@
     resizePending = true;
     schedule();
   }).observe(score);
+  window.addEventListener('rm:pixelratiochange', schedule);
   new IntersectionObserver(
     (entries) => {
       near = entries.at(-1).isIntersecting;

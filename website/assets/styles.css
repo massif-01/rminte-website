@@ -2849,6 +2849,11 @@ html:lang(zh) .home-body #engineTitle{word-break:keep-all}
   transition-delay: calc(var(--e, 0) * var(--stagger));
 }
 
+html.motion-js .hero-actions:not(.is-ready) {
+  visibility: hidden;
+  opacity: 0;
+}
+
 html.motion-js:not(.motion-ready) .hero-section [data-enter="rise"] {
   opacity: 0;
   transform: translateY(20px);

@@ -153,19 +153,23 @@ void main(){
       if (!failed) build();
       request();
     });
+    let pixelRatio;
     function resize() {
       const width = canvas.clientWidth,
         height = canvas.clientHeight;
       if (!width || !height) return;
       // The six plates stay at 2x. Budget the transparent glow including swap buffers.
-      const scale = Math.min(devicePixelRatio, 2, Math.sqrt(100000 / (width * height)));
+      pixelRatio = devicePixelRatio;
+      const scale = Math.min(pixelRatio, 2, Math.sqrt(100000 / (width * height)));
       const w = Math.round(width * scale),
         h = Math.round(height * scale);
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
-      request();
     }
-    new ResizeObserver(resize).observe(host);
+    new ResizeObserver(() => {
+      resize();
+      request();
+    }).observe(host);
     let started = 0,
       from = 0,
       opened = false,
@@ -204,6 +208,7 @@ void main(){
       request();
     });
     return function paint(now, time, px, py, still) {
+      if (pixelRatio !== devicePixelRatio) resize();
       const elapsed = (now - started) / 1000,
         amount = ease(0, 1, position(now));
       const c = still ? 1.72 : opened ? Math.max(0, elapsed - 0.45) : time + 1.17;
@@ -378,5 +383,6 @@ void main(){
     visible = entries.at(-1).isIntersecting;
     sync();
   }).observe(art);
+  window.addEventListener('rm:pixelratiochange', request);
   document.addEventListener('visibilitychange', sync);
 })();

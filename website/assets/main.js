@@ -132,53 +132,6 @@
     document.fonts.ready.then(() => requestAnimationFrame(restore));
   }
 
-  function forceInitialTop() {
-    const html = document.documentElement;
-    const previousBehavior = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    const initialHash = window.location.hash;
-    const restore = () => {
-      if (window.location.hash === initialHash) window.scrollTo(0, 0);
-    };
-    restore();
-    requestAnimationFrame(() => {
-      restore();
-      requestAnimationFrame(() => {
-        restore();
-        html.style.scrollBehavior = previousBehavior;
-      });
-    });
-    [80, 240, 520].forEach((delay) => window.setTimeout(restore, delay));
-  }
-
-  function restoreInitialLocation() {
-    const id = window.location.hash.slice(1);
-    const target = id ? document.getElementById(id) : null;
-    if (!target) {
-      forceInitialTop();
-      return;
-    }
-
-    const html = document.documentElement;
-    const previousBehavior = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    const restore = () => {
-      if (window.location.hash.slice(1) === id) target.scrollIntoView({ block: 'start' });
-    };
-    restore();
-    requestAnimationFrame(() => {
-      restore();
-      requestAnimationFrame(() => {
-        restore();
-        html.style.scrollBehavior = previousBehavior;
-      });
-    });
-    [140, 360, 700].forEach((delay) => window.setTimeout(restore, delay));
-    $$('[data-nav-target]').forEach((link) => {
-      link.classList.toggle('active', link.dataset.navTarget === id);
-    });
-  }
-
   function renderMetrics() {
     const root = $('#heroMetrics');
     if (!root) return;
@@ -330,6 +283,7 @@
 
     $$('[data-specs-open]').forEach((btn) => btn.addEventListener('click', () => open(btn)));
     $$('[data-specs-close]').forEach((btn) => btn.addEventListener('click', close));
+    $('.hero-actions').classList.add('is-ready');
   }
 
   // Spacious 3-stage orthogonal leader lines in 1000 x 562.5 (16:9) SVG space.
@@ -644,6 +598,7 @@
       last = 0;
     let lost = false,
       failed = false,
+      pixelRatio,
       sizeDirty = true,
       scrollDirty = true;
     const stop = () => {
@@ -656,8 +611,9 @@
     function paint(now) {
       frame = 0;
       try {
-        if (sizeDirty) {
+        if (sizeDirty || pixelRatio !== devicePixelRatio) {
           if (!canvas.clientWidth || !canvas.clientHeight) return;
+          pixelRatio = devicePixelRatio;
           scene.resize();
           sizeDirty = false;
         }
@@ -723,9 +679,8 @@
         if (attempt.signal.aborted) return;
         await renderer.prepare?.();
         if (attempt.signal.aborted || lost) return;
-        // A dynamic import can finish before the next observer notification.
-        const r = stage.getBoundingClientRect();
-        if (r.bottom < -innerHeight || r.top > 2 * innerHeight) return;
+        // The near observer owns proximity. A second layout sample can discard
+        // a load without a corresponding exit and re-entry notification.
         module = renderer;
         build();
         near.disconnect();
@@ -759,6 +714,7 @@
       sizeDirty = scrollDirty = true;
       request();
     });
+    window.addEventListener('rm:pixelratiochange', request, options);
     stage.addEventListener('scenechange', request, options);
     stage.addEventListener(
       'pointermove',
@@ -2237,7 +2193,6 @@
     setupCraftStory();
     setupTeardownSequence();
     setupLazyVideos();
-    restoreInitialLocation();
     watchGraphics();
   });
 })();
