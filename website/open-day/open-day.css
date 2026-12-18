@@ -374,8 +374,8 @@ body.open-day-page .brand-mark {
   22% {
     color: rgba(255, 255, 255, 0.94);
     text-shadow:
-      0 0 10px rgba(255, 255, 255, 0.28),
-      0 0 24px rgba(168, 184, 240, 0.48);
+      0 0 8px rgba(255, 255, 255, 0.28),
+      0 0 18px rgba(168, 184, 240, 0.24);
   }
   46% {
     color: rgba(242, 244, 246, 0.28);
