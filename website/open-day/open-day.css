@@ -1,6 +1,7 @@
 /* RMinte /open-day — design system v2 (product-theme, pure black + 3.5% static grain) */
 
-body.open-day-page {
+body.open-day-page,
+body.open-day-page .footer {
   background-color: var(--n-0);
   background-image: url("../assets/images/grain.png");
   color: var(--text-1);
@@ -17,8 +18,8 @@ body.open-day-page .brand-mark {
 
 .od-main {
   position: relative;
-  padding-top: clamp(136px, 16vh, 184px);
-  padding-bottom: clamp(64px, 7vw, 96px);
+  padding-top: clamp(120px, 14vh, 160px);
+  padding-bottom: clamp(72px, 8vw, 108px);
 }
 
 .od-inner {
@@ -28,7 +29,7 @@ body.open-day-page .brand-mark {
 
 /* 1. Centered Quiet Invitation Masthead */
 .od-head {
-  max-width: 640px;
+  max-width: 600px;
   margin: 0 auto;
   text-align: center;
 }
@@ -43,16 +44,86 @@ body.open-day-page .brand-mark {
 }
 
 .od-lead {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   font-size: var(--fs-body);
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--text-2);
+}
+
+/* Event-day Survey Link — frameless sapphire signal line right under the masthead */
+.od-live-survey-wrap {
+  margin-top: 18px;
+  scroll-margin-top: 120px;
+}
+
+.od-live-survey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 4px 2px;
+  font-size: 14px;
+  color: var(--text-2);
+  transition: color var(--dur-hover) var(--ease-settle);
+}
+
+.od-live-survey:hover,
+.od-live-survey:focus-visible {
+  color: var(--text-1);
+}
+
+.od-live-survey:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.od-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sapphire-300);
+  box-shadow: 0 0 10px rgba(168, 184, 240, 0.65);
+  animation: odLivePulse 2.8s ease-in-out infinite;
+  flex: none;
+}
+
+@keyframes odLivePulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.od-live-survey-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-1);
+  padding-bottom: 2px;
+  background: var(--link-line) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur-panel) var(--ease-reveal);
+}
+
+.od-live-survey:hover .od-live-survey-action,
+.od-live-survey:focus-visible .od-live-survey-action {
+  background-size: 100% 1px;
+}
+
+.od-live-survey svg {
+  width: 14px;
+  height: 14px;
+  color: var(--sapphire-300);
+  flex: none;
+  transition: transform var(--dur-hover) var(--ease-settle);
+}
+
+.od-live-survey:hover svg {
+  transform: translate(2px, -2px);
 }
 
 /* 2. Tactile Spring-Physics Optical Date Dial */
 .dial-stage {
-  margin-top: clamp(56px, 8vh, 92px);
-  min-height: clamp(296px, 34vh, 344px);
+  margin-top: clamp(40px, 5.8vh, 68px);
+  min-height: clamp(192px, 24vh, 248px);
 }
 
 .dial-stage.is-loading {
@@ -65,7 +136,7 @@ body.open-day-page .brand-mark {
 }
 
 .dial-month-line {
-  margin: 0 0 clamp(24px, 3.6vh, 40px);
+  margin: 0 0 clamp(18px, 2.8vh, 30px);
   text-align: center;
   font-size: var(--fs-caption);
   font-weight: 450;
@@ -77,12 +148,61 @@ body.open-day-page .brand-mark {
   position: relative;
   overflow: hidden;
   padding: 8px 0;
-  cursor: default;
+  cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
+
+.dial-viewport.is-grabbing {
+  cursor: grabbing;
+}
+
+/* Subtle flanking micro-chevrons hinting the dial is interactive */
+.dial-cue {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: rgba(242, 244, 246, 0.24);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.55;
+  transition: opacity var(--dur-hover) var(--ease-settle), transform var(--dur-hover) var(--ease-settle), color var(--dur-hover) var(--ease-settle);
+}
+
+.dial-cue svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dial-cue--left {
+  left: calc(50% - clamp(86px, 9.2vw, 114px));
+}
+
+.dial-cue--right {
+  right: calc(50% - clamp(86px, 9.2vw, 114px));
+}
+
+@media (hover: hover) {
+  .dial-viewport:hover .dial-cue {
+    opacity: 1;
+    color: rgba(168, 184, 240, 0.72);
+  }
+  .dial-viewport:hover .dial-cue--left {
+    transform: translate(-3px, -50%);
+  }
+  .dial-viewport:hover .dial-cue--right {
+    transform: translate(3px, -50%);
+  }
+  .dial-viewport.is-grabbing .dial-cue {
+    opacity: 0.25;
+  }
 }
 
 /* Fixed center specular aperture lines */
@@ -129,7 +249,7 @@ body.open-day-page .brand-mark {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 24px 0 26px;
+  padding: 22px 0 24px;
   position: relative;
   transform-origin: center center;
   will-change: transform, opacity;
@@ -175,7 +295,7 @@ body.open-day-page .brand-mark {
 
 .dial-day.is-target .dial-num {
   font-family: var(--font-pixel);
-  font-size: clamp(82px, 8.4vw, 122px);
+  font-size: clamp(82px, 8.4vw, 120px);
   color: #ffffff;
   line-height: 0.88;
   padding-top: 2px;
@@ -184,34 +304,103 @@ body.open-day-page .brand-mark {
     0 0 28px rgba(168, 184, 240, 0.42);
 }
 
-/* TBA state */
+/* TBA Instrument Standby State (True Geist Pixel + Dimmed Reticle + Standby Sweep) */
 .dial-tba {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(44px, 6.5vh, 68px) 16px 24px;
-  gap: 14px;
+  padding: clamp(16px, 2.5vh, 28px) 16px 8px;
+  gap: 20px;
 }
 
-.dial-tba .tba-glyph {
+.tba-aperture {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(140px, 15vw, 188px);
+  height: clamp(96px, 11vh, 128px);
+}
+
+.tba-aperture::before,
+.tba-aperture::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 184, 240, 0.34) 36%,
+    rgba(242, 244, 246, 0.56) 50%,
+    rgba(168, 184, 240, 0.34) 64%,
+    transparent 100%
+  );
+  animation: odReticleStandby 3.6s ease-in-out infinite;
+}
+
+.tba-aperture::before { top: 0; }
+.tba-aperture::after { bottom: 0; }
+
+.tba-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
   font-family: var(--font-pixel);
-  font-size: clamp(40px, 4.5vw, 56px);
+  font-size: clamp(64px, 6.4vw, 94px);
   line-height: 1;
-  color: var(--text-4);
+  user-select: none;
+}
+
+.tba-dash {
+  display: inline-block;
+  color: rgba(242, 244, 246, 0.24);
+  text-shadow: 0 0 0 transparent;
+  animation: odDashSweep 3.6s ease-in-out infinite;
+}
+
+.tba-dash:nth-child(2) {
+  animation-delay: 0.36s;
+}
+
+@keyframes odDashSweep {
+  0%, 100% {
+    color: rgba(242, 244, 246, 0.22);
+    text-shadow: 0 0 0 transparent;
+  }
+  22% {
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.28),
+      0 0 24px rgba(168, 184, 240, 0.48);
+  }
+  46% {
+    color: rgba(242, 244, 246, 0.28);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes odReticleStandby {
+  0%, 100% { opacity: 0.42; }
+  28% { opacity: 0.88; }
+  56% { opacity: 0.42; }
 }
 
 .dial-tba .tba-title {
   margin: 0;
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  color: var(--text-1);
+  font-size: var(--fs-compact);
+  font-weight: 450;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
 }
 
 /* 3. Single-Line Time + Configurable External Location Link */
 .od-colophon {
-  margin: clamp(36px, 5vh, 52px) auto 0;
+  margin: clamp(24px, 3.4vh, 36px) auto 0;
   text-align: center;
 }
 
@@ -221,14 +410,14 @@ body.open-day-page .brand-mark {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 8px 18px;
-  font-size: 18px;
+  gap: 8px 16px;
+  font-size: 17px;
   color: var(--text-2);
 }
 
 .od-colophon-line .col-time {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-1);
   letter-spacing: 0.01em;
 }
@@ -246,7 +435,7 @@ body.open-day-page .brand-mark {
   max-width: 100%;
   padding-bottom: 3px;
   color: var(--text-1);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 450;
 }
 
@@ -273,47 +462,410 @@ body.open-day-page .brand-mark {
   transform: translate(2px, -2px);
 }
 
-.entry { display:flex; justify-content:center; margin:clamp(40px,6.4svh,64px) auto 0; scroll-margin-top:120px; }
-.entry .cs-pill { gap:12px; min-height:48px; padding:0 24px; font-size:var(--fs-compact); }
-.entry svg { flex:none; }
-.dial-stage:has(.entry:not([hidden])) + .od-focus { margin-top:clamp(48px,7.5svh,80px); }
-.entry a:focus-visible { outline:2px solid var(--focus-ring); outline-offset:4px; }
-
-/* 4. Centered Editorial Focus Index */
-.od-focus {
-  max-width: 740px;
-  margin: clamp(104px, 12vw, 156px) auto 0;
-  border-top: 1px solid var(--line-1);
+/* 4. Frameless Tactile Slot — Anonymous Topic Suggestions */
+.topic-slot-section {
+  max-width: 620px;
+  margin: clamp(56px, 7.6vh, 88px) auto 0;
 }
 
-.od-focus-row {
-  display: grid;
-  grid-template-columns: 156px minmax(0, 1fr);
-  gap: 12px 32px;
-  align-items: baseline;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line-1);
+.slot-shell {
+  position: relative;
 }
 
-.od-focus-row h2 {
+.slot-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 48px;
+}
+
+.slot-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 6px 0 13px;
+  transition: transform 280ms var(--ease-settle), opacity 240ms var(--ease-settle);
+}
+
+.slot-shell.is-inserting .slot-form-row {
+  transform: translateY(22px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-shell.is-confirmed .slot-form-row {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
   margin: 0;
-  font-size: 15px;
-  font-weight: 500;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
   color: var(--text-1);
-  letter-spacing: -0.01em;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  caret-color: var(--sapphire-300);
+  max-height: 120px;
+  overflow-y: auto;
 }
 
-.od-focus-row p {
-  margin: 0;
-  font-size: var(--fs-compact);
-  line-height: 1.7;
+.slot-input::placeholder {
+  color: var(--text-3);
+  transition: color var(--dur-hover) var(--ease-settle);
+}
+
+.slot-input:focus::placeholder {
+  color: rgba(133, 140, 149, 0.58);
+}
+
+.slot-submit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 0 2px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-hover) var(--ease-settle), opacity var(--dur-hover) var(--ease-settle);
+}
+
+.slot-submit svg {
+  width: 15px;
+  height: 15px;
+  color: var(--text-3);
+  flex: none;
+  transition: transform var(--dur-hover) var(--ease-settle), color var(--dur-hover) var(--ease-settle);
+}
+
+.slot-shell.has-text .slot-submit {
+  color: var(--text-1);
+}
+
+.slot-shell.has-text .slot-submit svg {
+  color: var(--sapphire-300);
+}
+
+.slot-shell.has-text .slot-submit:hover svg {
+  transform: translateX(-2px);
+}
+
+.slot-submit:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.slot-submit:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.slot-confirm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-reveal), transform 320ms var(--ease-reveal);
+}
+
+.slot-shell.is-confirmed .slot-confirm {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.slot-confirm-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text-1);
+}
+
+.slot-confirm-msg svg {
+  width: 17px;
+  height: 17px;
+  color: var(--sapphire-300);
+  flex: none;
+}
+
+.slot-again {
+  border: 0;
+  background: transparent;
+  padding: 4px 0 2px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  background-image: var(--link-line);
+  background-position: 0 100%;
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  transition: color var(--dur-hover) var(--ease-settle), background-size var(--dur-panel) var(--ease-reveal);
+}
+
+.slot-again:hover,
+.slot-again:focus-visible {
+  color: var(--text-1);
+  background-size: 100% 1px;
+}
+
+.slot-again:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 1px Metallic Slot Rail */
+.slot-rail {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: var(--line-2);
+  overflow: hidden;
+}
+
+.slot-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(168, 184, 240, 0.25) 0%,
+    rgba(168, 184, 240, 0.92) 50%,
+    rgba(168, 184, 240, 0.25) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 380ms var(--ease-reveal);
+}
+
+.slot-shell:focus-within .slot-rail::before {
+  transform: scaleX(1);
+}
+
+.slot-rail-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -38%;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 184, 240, 0.75) 45%,
+    #ffffff 72%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-rail-sweep.is-sweeping {
+  animation: odSlotSweep 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes odSlotSweep {
+  0% { left: -38%; opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* On-Demand Arithmetic Verification Gate (2nd+ submission from same IP) */
+.slot-gate {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 340ms var(--ease-reveal), opacity 260ms var(--ease-reveal), margin-top 340ms var(--ease-reveal);
+}
+
+.slot-gate.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+.slot-gate-inner {
+  overflow: hidden;
+}
+
+.slot-gate-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 8px 0 4px;
+}
+
+.slot-gate-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
   color: var(--text-2);
 }
 
-/* 5. Single-Line Private Session Invitation */
+.slot-gate-tag {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.slot-gate-math {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+
+.slot-gate-input {
+  width: 56px;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line-3);
+  background: transparent;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--dur-hover) var(--ease-settle);
+}
+
+.slot-gate-input:focus {
+  border-bottom-color: var(--sapphire-300);
+}
+
+.slot-gate-note {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+@keyframes odGateShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.slot-gate-bar.is-shake {
+  animation: odGateShake 240ms ease-in-out;
+}
+
+.slot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.slot-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slot-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-settle);
+}
+
+.slot-shell.has-text .slot-count,
+.slot-shell:focus-within .slot-count {
+  opacity: 1;
+}
+
+.slot-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* 5. Bottom Zone — 4-Column Quiet Engraved Spec Strip */
+.od-focus {
+  max-width: 1080px;
+  margin: clamp(68px, 8.8vh, 108px) auto 0;
+  border-top: 1px solid var(--line-1);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.od-focus-col {
+  padding: 0 24px;
+  border-right: 1px solid var(--line-1);
+}
+
+.od-focus-col:first-child {
+  padding-left: 0;
+}
+
+.od-focus-col:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.od-focus-col h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  letter-spacing: -0.01em;
+}
+
+.od-focus-col p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-3);
+}
+
+/* 6. Single-Line Private Session Invitation */
 .od-private {
   max-width: 960px;
-  margin: clamp(44px, 5vw, 64px) auto 0;
+  margin: clamp(48px, 5.5vh, 68px) auto 0;
   text-align: center;
 }
 
@@ -354,16 +906,35 @@ body.open-day-page .brand-mark {
   transform: translate(2px, -2px);
 }
 
+@media (max-width: 960px) {
+  .od-focus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
+  }
+  .od-focus-col {
+    padding: 22px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-1);
+  }
+  .od-focus-col:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid var(--line-1);
+  }
+  .od-focus-col:nth-child(even) {
+    padding-right: 0;
+  }
+  .od-focus-col:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+
 @media (max-width: 760px) {
- .entry { margin-top:40px; }
- .entry .cs-pill { min-height:44px; padding:0 20px; font-size:var(--fs-small); }
- .dial-stage:has(.entry:not([hidden])) + .od-focus { margin-top:48px; }
   .od-main {
-    padding-top: 120px;
+    padding-top: 112px;
   }
   .dial-stage {
-    margin-top: 48px;
-    min-height: 278px;
+    margin-top: 38px;
+    min-height: 184px;
   }
   .dial-day {
     --slot-w: 62px;
@@ -377,6 +948,9 @@ body.open-day-page .brand-mark {
   }
   .dial-reticle {
     width: 112px;
+  }
+  .dial-cue {
+    display: none;
   }
   .od-colophon-line {
     flex-direction: column;
@@ -393,13 +967,25 @@ body.open-day-page .brand-mark {
   .od-venue-plain {
     font-size: 15px;
   }
-  .od-focus {
-    margin-top: 76px;
+  .topic-slot-section {
+    margin-top: 48px;
   }
-  .od-focus-row {
+  .slot-input {
+    font-size: 16px;
+  }
+  .od-focus {
     grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 20px 0;
+    margin-top: 56px;
+  }
+  .od-focus-col,
+  .od-focus-col:nth-child(odd),
+  .od-focus-col:nth-child(even) {
+    padding: 18px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-1);
+  }
+  .od-focus-col:last-child {
+    border-bottom: 0;
   }
   .od-private {
     text-align: left;
@@ -407,11 +993,29 @@ body.open-day-page .brand-mark {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tba-dash,
+  .tba-aperture::before,
+  .tba-aperture::after,
+  .od-live-dot,
+  .slot-rail-sweep.is-sweeping,
+  .slot-gate-bar.is-shake {
+    animation: none !important;
+  }
+  .tba-dash {
+    color: rgba(242, 244, 246, 0.62);
+  }
   .dial-stage.is-ready,
   .od-venue-link,
   .od-venue-link svg,
+  .od-live-survey,
+  .od-live-survey-action,
+  .od-live-survey svg,
   .od-mail-inline,
-  .od-mail-inline svg {
-    transition: none;
+  .od-mail-inline svg,
+  .slot-form-row,
+  .slot-confirm,
+  .slot-rail::before,
+  .slot-gate {
+    transition: opacity 120ms ease !important;
   }
 }

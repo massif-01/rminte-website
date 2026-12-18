@@ -7,9 +7,21 @@
   const COPY = {
     zh: {
       title: '技术开放日',
-      lead: '无需报名，如期到场即可。没有固定议程，话题由在场的人决定。',
+      lead: '无需报名，如期到场即可。',
+      feedbackLead: '本场问卷已开放',
       tbaTitle: '下一期时间待公布',
       defaultVenue: '成都 · RMinte 实验室总部',
+      topicPlaceholder: '下期想聊什么？匿名写在这里',
+      topicSubmit: '提交',
+      topicConfirm: '已收到，会作为下期参考',
+      topicAgain: '再提一条',
+      gateTag: '安全确认',
+      gateNote: '连续提交验证，输入答案后再点提交',
+      gateWrong: '答案不对或已过期，已刷新题目',
+      enterHint: 'Enter 提交',
+      topicTooShort: '请至少输入 2 个字',
+      topicRateLimit: '提交过于频繁，请稍后再试',
+      topicFailed: '暂时无法提交，请稍后重试',
       f1t: '真机上手',
       f1d: '亲手体验 RM-01 实机运行、机身质感与本地推理表现。',
       f2t: '本地部署',
@@ -36,9 +48,21 @@
     },
     en: {
       title: 'Open Day',
-      lead: 'No registration required. Drop in as scheduled—no fixed agenda, topics follow the room.',
+      lead: 'No registration required. Drop in as scheduled.',
+      feedbackLead: 'On-site survey is open',
       tbaTitle: 'Next date to be announced',
       defaultVenue: 'Chengdu · RMinte Lab HQ',
+      topicPlaceholder: 'What would you like to discuss next? (Anonymous)',
+      topicSubmit: 'Send',
+      topicConfirm: 'Received — thank you for shaping the next session',
+      topicAgain: 'Add another',
+      gateTag: 'Quick check',
+      gateNote: 'Please solve to submit another topic',
+      gateWrong: 'Not quite — refreshed',
+      enterHint: 'Enter to send',
+      topicTooShort: 'Please enter at least 2 characters',
+      topicRateLimit: 'Too many submissions. Please try again later.',
+      topicFailed: 'Could not submit right now. Please try again.',
       f1t: 'Hands-on Hardware',
       f1d: 'Experience RM-01 in person—build quality, thermals, and local inference.',
       f2t: 'Local Deployment',
@@ -112,6 +136,25 @@
   const colDot = $('#colDot');
   const venueSlot = $('#venueSlot');
   const privateMailLink = $('#privateMailLink');
+  const slotShell = $('#slotShell');
+  const topicInput = $('#topicInput');
+  const topicWebsite = $('#topicWebsite');
+  const topicSubmit = $('#topicSubmit');
+  const slotSweep = $('#slotSweep');
+  const slotConfirm = $('#slotConfirm');
+  const slotAgain = $('#slotAgain');
+  const slotCount = $('#slotCount');
+  const slotError = $('#slotError');
+  const slotGate = $('#slotGate');
+  const slotGateBar = $('#slotGateBar');
+  const gateMath = $('#gateMath');
+  const gateAnswer = $('#gateAnswer');
+  const gateNote = $('#gateNote');
+
+  let hasSettledOnce = false;
+  let settleTimer = null;
+  let topicSending = false;
+  let pendingChallengeToken = '';
 
   const tr = (key) => RM_I18N.text({ zh: COPY.zh[key], en: COPY.en[key] }, siteLang);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,6 +228,23 @@
     spring.rafId = requestAnimationFrame(stepSpring);
   }
 
+  function triggerMechanicalSettle() {
+    if (reducedMotion) return;
+    if (settleTimer) clearTimeout(settleTimer);
+    if (spring.rafId) {
+      cancelAnimationFrame(spring.rafId);
+      spring.rafId = null;
+    }
+    spring.x = 92;
+    spring.v = 0;
+    updateDialVisuals(spring.x);
+    settleTimer = setTimeout(() => {
+      if (spring.dragging) return;
+      spring.v = -160;
+      startSpringLoop();
+    }, 260);
+  }
+
   function rubberBand(dx) {
     const limit = 300;
     const sign = dx < 0 ? -1 : 1;
@@ -221,6 +281,7 @@
         }
         spring.lockedAxis = 'x';
         spring.dragging = true;
+        viewport.classList.add('is-grabbing');
         try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
       }
       const now = performance.now();
@@ -238,6 +299,7 @@
       spring.pointerId = null;
       spring.dragging = false;
       spring.lockedAxis = null;
+      viewport.classList.remove('is-grabbing');
       try {
         if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
       } catch (_) {}
@@ -358,7 +420,12 @@
     }));
     const targetWk = wkNames[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
     viewport.setAttribute('aria-label', formatAriaDate(y, m, d, targetWk, siteLang));
-    updateDialVisuals(spring.x);
+    if (!hasSettledOnce) {
+      hasSettledOnce = true;
+      triggerMechanicalSettle();
+    } else {
+      updateDialVisuals(spring.x);
+    }
 
     colTime.textContent = `${session.startTime} — ${session.endTime}`;
     colTime.hidden = false;
@@ -371,6 +438,163 @@
     renderVenue(locationText, mapUrl);
   }
 
+  // ---- Frameless Tactile Slot: Anonymous Topic Suggestions ----
+  function autoResizeTopic() {
+    if (!topicInput) return;
+    topicInput.style.height = 'auto';
+    topicInput.style.height = Math.min(120, topicInput.scrollHeight) + 'px';
+  }
+
+  function syncTopicState() {
+    if (!slotShell || !topicInput || !topicSubmit) return;
+    const len = topicInput.value.length;
+    const hasText = topicInput.value.trim().length > 0;
+    slotShell.classList.toggle('has-text', hasText);
+    topicSubmit.disabled = topicSending || !hasText;
+    if (slotCount) slotCount.textContent = `${len} / 240`;
+    autoResizeTopic();
+  }
+
+  function clearTopicError() {
+    if (slotError) slotError.hidden = true;
+  }
+
+  function showTopicError(message) {
+    if (!slotError) return;
+    slotError.textContent = message;
+    slotError.hidden = false;
+  }
+
+  function openGate(challenge, isRetry) {
+    if (!slotGate || !gateMath || !gateAnswer) return;
+    pendingChallengeToken = challenge.token;
+    gateMath.textContent = challenge.prompt;
+    gateAnswer.value = '';
+    slotGate.inert = false;
+    slotGate.classList.add('is-open');
+    slotGate.setAttribute('aria-hidden', 'false');
+    if (gateNote) gateNote.textContent = tr(isRetry ? 'gateWrong' : 'gateNote');
+    if (isRetry && slotGateBar && !reducedMotion) {
+      slotGateBar.classList.remove('is-shake');
+      void slotGateBar.offsetWidth;
+      slotGateBar.classList.add('is-shake');
+    }
+    setTimeout(() => gateAnswer.focus({ preventScroll: true }), 140);
+  }
+
+  function closeGate() {
+    if (!slotGate) return;
+    slotGate.classList.remove('is-open');
+    slotGate.setAttribute('aria-hidden', 'true');
+    slotGate.inert = true;
+    pendingChallengeToken = '';
+    if (gateAnswer) gateAnswer.value = '';
+  }
+
+  if (slotShell && topicInput) {
+    topicInput.addEventListener('input', () => {
+      clearTopicError();
+      syncTopicState();
+    });
+    topicInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!topicSending && topicInput.value.trim()) slotShell.requestSubmit();
+      }
+    });
+    gateAnswer?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!topicSending) slotShell.requestSubmit();
+      }
+    });
+    slotAgain?.addEventListener('click', () => {
+      slotShell.classList.remove('is-confirmed');
+      if (slotConfirm) slotConfirm.inert = true;
+      clearTopicError();
+      syncTopicState();
+      topicInput.focus();
+    });
+
+    slotShell.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (topicSending) return;
+      clearTopicError();
+      const text = topicInput.value.replace(/\s+/g, ' ').trim();
+      if (text.length < 2) {
+        showTopicError(tr('topicTooShort'));
+        topicInput.focus();
+        return;
+      }
+
+      const body = { topic: text };
+      if (topicWebsite && topicWebsite.value) body.website = topicWebsite.value;
+      if (pendingChallengeToken) {
+        const rawAns = gateAnswer ? gateAnswer.value.trim() : '';
+        if (!rawAns) {
+          gateAnswer?.focus();
+          return;
+        }
+        body.challengeToken = pendingChallengeToken;
+        body.challengeAnswer = rawAns;
+      }
+
+      topicSending = true;
+      let keepLocked = false;
+      syncTopicState();
+      try {
+        const res = await fetch('/api/open-day/topics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+
+        if (res.status === 403 && data.code === 'CHALLENGE_REQUIRED' && data.challenge) {
+          openGate(data.challenge, false);
+          return;
+        }
+        if (res.status === 422 && data.code === 'INVALID_CHALLENGE' && data.challenge) {
+          openGate(data.challenge, true);
+          return;
+        }
+        if (res.status === 429) {
+          showTopicError(tr('topicRateLimit'));
+          return;
+        }
+        if (!res.ok) {
+          showTopicError(data.code === 'INVALID_TOPIC' ? tr('topicTooShort') : tr('topicFailed'));
+          return;
+        }
+
+        keepLocked = true;
+        closeGate();
+        slotShell.classList.add('is-inserting');
+        if (slotSweep) {
+          slotSweep.classList.remove('is-sweeping');
+          void slotSweep.offsetWidth;
+          slotSweep.classList.add('is-sweeping');
+        }
+        setTimeout(() => {
+          topicInput.value = '';
+          slotShell.classList.remove('is-inserting');
+          slotShell.classList.add('is-confirmed');
+          if (slotConfirm) slotConfirm.inert = false;
+          topicSending = false;
+          syncTopicState();
+        }, reducedMotion ? 80 : 300);
+      } catch (_) {
+        showTopicError(tr('topicFailed'));
+      } finally {
+        if (!keepLocked) {
+          topicSending = false;
+          syncTopicState();
+        }
+      }
+    });
+  }
+
   window.addEventListener('resize', () => {
     if (dayNodes.length) updateDialVisuals(spring.x);
   });
@@ -378,9 +602,11 @@
   mount(lang => {
     siteLang = lang;
     $$('[data-od-copy]').forEach(el => writeMarkedText(el, tr(el.dataset.odCopy)));
+    if (topicInput) topicInput.placeholder = tr('topicPlaceholder');
     privateMailLink.href =
       `mailto:support@rminte.com?subject=${encodeURIComponent(tr('mailSubject'))}&body=${encodeURIComponent(tr('mailBody'))}`;
     renderSchedule();
+    syncTopicState();
   });
   watchSchedule(data => {
     currentData = data;

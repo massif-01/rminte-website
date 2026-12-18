@@ -1,5 +1,6 @@
 import { exact, text, fail, iso } from "../sample-loan/domain.mjs";
 import { optionCounts, validEmail } from "../../website/open-day/feedback/fields.mjs";
+import { digest, equal, randomString, topicChallengeMac } from "./crypto.mjs";
 
 const ADMIN_GUARD =
   "EXISTS(SELECT 1 FROM users u JOIN sessions s ON s.user_id=u.id WHERE u.id=? AND s.token_hash=? AND s.expires_at>? AND u.role='admin' AND u.disabled_at IS NULL AND u.must_change_password=0 AND EXISTS(SELECT 1 FROM access_settings WHERE id=1 AND ready=1))";
@@ -323,5 +324,181 @@ export async function deleteOpenDaySession(env, user, id) {
     ),
   ]);
   if (!result[0].meta.changes) fail(409, "CONFLICT", "排期或权限已变化，请刷新后重试");
+  return { ok: true };
+}
+
+const TOPIC_MIN_LEN = 2;
+const TOPIC_MAX_LEN = 240;
+const CHALLENGE_TTL_MS = 5 * 60 * 1000;
+
+async function getRateHits(env, key, nowSec) {
+  const row = await env.CASE_DB.prepare(
+    "SELECT hits FROM rate_limits WHERE key=? AND expires_at>?",
+  ).bind(key, nowSec).first();
+  return row ? Number(row.hits) : 0;
+}
+
+async function bumpRateHits(env, key, ttlSec, nowSec) {
+  const row = await env.CASE_DB.prepare(
+    "INSERT INTO rate_limits(key,hits,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN expires_at<=? THEN 1 ELSE hits+1 END,expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END RETURNING hits",
+  ).bind(key, nowSec + ttlSec, nowSec, nowSec).first();
+  return row ? Number(row.hits) : 1;
+}
+
+export async function issueTopicChallenge(secret, ipHash, nowMs = Date.now()) {
+  const buf = crypto.getRandomValues(new Uint8Array(2));
+  const a = 2 + (buf[0] % 8);
+  const b = 1 + (buf[1] % 8);
+  const id = randomString(16, "abcdefghijklmnopqrstuvwxyz0123456789");
+  const exp = nowMs + CHALLENGE_TTL_MS;
+  const sig = await topicChallengeMac(secret, `${id}|${a + b}|${exp}|${ipHash}`);
+  return {
+    prompt: `${a} + ${b} =`,
+    token: `${id}.${exp}.${sig}`,
+  };
+}
+
+async function verifyTopicChallenge(env, secret, ipHash, token, answer, nowMs) {
+  if (typeof token !== "string" || !/^[a-z0-9]{16}\.\d{13}\.[a-f0-9]{64}$/.test(token)) {
+    return false;
+  }
+  const answerStr = typeof answer === "number" ? String(answer) : String(answer ?? "").trim();
+  if (!/^\d{1,2}$/.test(answerStr)) {
+    return false;
+  }
+  const parsedAnswer = Number(answerStr);
+  const [id, expStr, sig] = token.split(".");
+  const exp = Number(expStr);
+  if (!Number.isSafeInteger(exp) || exp <= nowMs || exp > nowMs + CHALLENGE_TTL_MS + 60000) {
+    return false;
+  }
+  const expected = await topicChallengeMac(secret, `${id}|${parsedAnswer}|${exp}|${ipHash}`);
+  if (!equal(expected, sig)) return false;
+  const nowSec = Math.floor(nowMs / 1000);
+  const used = await bumpRateHits(env, `od-topic-chal:${id}`, 360, nowSec);
+  return used === 1;
+}
+
+export async function submitTopic(env, request, data, nowMs = Date.now()) {
+  exact(data, ["topic", "website", "challengeToken", "challengeAnswer"]);
+  // Silent honeypot drop for automated bots
+  if (typeof data.website === "string" && data.website.trim().length > 0) {
+    return { status: 201, body: { ok: true } };
+  }
+  const raw = typeof data.topic === "string" ? data.topic.replace(/\s+/g, " ").trim() : "";
+  if (raw.length < TOPIC_MIN_LEN || raw.length > TOPIC_MAX_LEN) {
+    fail(422, "INVALID_TOPIC", `请输入 ${TOPIC_MIN_LEN} 到 ${TOPIC_MAX_LEN} 字的话题`);
+  }
+
+  const nowSec = Math.floor(nowMs / 1000);
+  const ip = request?.headers?.get?.("CF-Connecting-IP") || "local-dev";
+  const ipHash = await digest(ip);
+  const hourKey = `od-topic-h:${ipHash}`;
+  const dayKey = `od-topic-d:${ipHash}`;
+  const globalKey = "od-topic-global";
+
+  const [hourHits, dayHits, globalHits] = await Promise.all([
+    getRateHits(env, hourKey, nowSec),
+    getRateHits(env, dayKey, nowSec),
+    getRateHits(env, globalKey, nowSec),
+  ]);
+  if (hourHits >= 5 || dayHits >= 10 || globalHits >= 200) {
+    fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
+  }
+
+  // On-demand arithmetic verification from the 2nd submission within an hour from the same IP
+  let challengeVerified = false;
+  if (hourHits >= 1) {
+    const hasChallenge = typeof data.challengeToken === "string" && data.challengeToken.length > 0;
+    if (!hasChallenge) {
+      const challenge = await issueTopicChallenge(env.CASE_SECRET, ipHash, nowMs);
+      return {
+        status: 403,
+        body: { error: "请完成安全确认后再提交", code: "CHALLENGE_REQUIRED", challenge },
+      };
+    }
+    challengeVerified = await verifyTopicChallenge(env, env.CASE_SECRET, ipHash, data.challengeToken, data.challengeAnswer, nowMs);
+    if (!challengeVerified) {
+      const challenge = await issueTopicChallenge(env.CASE_SECRET, ipHash, nowMs);
+      return {
+        status: 422,
+        body: { error: "答案不对或已过期，已刷新题目", code: "INVALID_CHALLENGE", challenge },
+      };
+    }
+  }
+
+  // Quietly deduplicate identical submissions from the same IP within 10 minutes
+  const dupKey = `od-topic-dup:${await digest(`${ipHash}:${raw.toLowerCase()}`)}`;
+  const dupHits = await bumpRateHits(env, dupKey, 600, nowSec);
+  if (dupHits > 1) {
+    return { status: 201, body: { ok: true } };
+  }
+
+  // Atomic post-bump enforcement closes TOCTOU parallel-burst bypasses
+  const [newHourHits, newDayHits, newGlobalHits] = await Promise.all([
+    bumpRateHits(env, hourKey, 3600, nowSec),
+    bumpRateHits(env, dayKey, 86400, nowSec),
+    bumpRateHits(env, globalKey, 3600, nowSec),
+  ]);
+  if (newHourHits > 5 || newDayHits > 10 || newGlobalHits > 200) {
+    fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
+  }
+  if (newHourHits > 1 && !challengeVerified) {
+    const challenge = await issueTopicChallenge(env.CASE_SECRET, ipHash, nowMs);
+    return {
+      status: 403,
+      body: { error: "请完成安全确认后再提交", code: "CHALLENGE_REQUIRED", challenge },
+    };
+  }
+
+  await env.CASE_DB.prepare(
+    "INSERT INTO open_day_topics(topic,created_at) VALUES(?,?)",
+  ).bind(raw, nowMs).run();
+
+  return { status: 201, body: { ok: true } };
+}
+
+export async function listTopics(env, params) {
+  const before = params.get("before");
+  if (before !== null && (!Number.isSafeInteger(Number(before)) || Number(before) <= 0)) {
+    fail(400, "INVALID_CURSOR", "分页参数无效");
+  }
+  const size = params.get("export") === "1" ? 500 : 50;
+  const { results } = await env.CASE_DB.prepare(
+    "SELECT id,topic,created_at FROM open_day_topics WHERE id < ? ORDER BY id DESC LIMIT ?",
+  ).bind(before === null ? Number.MAX_SAFE_INTEGER : Number(before), size + 1).all();
+  const rows = results.slice(0, size).map((r) => ({
+    id: r.id,
+    topic: r.topic,
+    createdAt: r.created_at,
+  }));
+  return { rows, next: results.length > size ? rows.at(-1).id : null };
+}
+
+export async function deleteTopic(env, user, id) {
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    fail(400, "INVALID_ID", "话题编号无效");
+  }
+  const existing = await env.CASE_DB.prepare(
+    "SELECT id FROM open_day_topics WHERE id=?",
+  ).bind(id).first();
+  if (!existing) fail(404, "NOT_FOUND", "话题不存在");
+  const nowSec = Math.floor(Date.now() / 1000);
+  const result = await env.CASE_DB.batch([
+    env.CASE_DB.prepare(
+      `DELETE FROM open_day_topics WHERE id=? AND ${ADMIN_GUARD}`,
+    ).bind(id, user.id, user.session_hash, nowSec),
+    env.CASE_DB.prepare(
+      "INSERT INTO permission_events(id,actor_id,target_id,action,details,occurred_at) SELECT ?,?,?,?,?,? WHERE changes()=1",
+    ).bind(
+      crypto.randomUUID(),
+      user.id,
+      String(id),
+      "open_day_topic_deleted",
+      JSON.stringify({ topicId: id }),
+      nowSec,
+    ),
+  ]);
+  if (!result[0].meta.changes) fail(409, "CONFLICT", "话题或权限已变化，请刷新后重试");
   return { ok: true };
 }

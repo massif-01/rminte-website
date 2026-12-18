@@ -90,6 +90,19 @@
 .od-link-dot { margin: 0 8px; color: var(--text-4); }
 @media (max-width: 640px) { .od-form-grid, .od-form-two { grid-template-columns: 1fr; } .open-day-editor { padding: 24px 18px; } }
 
+/* Open Day topic suggestions */
+#od-topics .ad-head {flex-direction:row;align-items:center;gap:12px}
+#od-topics .topic-list {list-style:none;margin:0;padding:0;background:var(--n-2);border:1px solid var(--line-1);border-radius:var(--radius-panel)}
+#od-topics .topic-list li {padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+#od-topics .topic-list li+li {border-top:1px solid var(--line-1)}
+#od-topics .topic-meta {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#od-topics .topic-meta time {color:var(--text-3);font:var(--fs-caption)/1.6 var(--font-mono)}
+#od-topics .topic-ops {display:flex;align-items:center;gap:8px}
+#od-topics .topic-text {margin:0;font-size:var(--fs-small);line-height:1.7;color:var(--text-1);overflow-wrap:anywhere}
+@media(max-width:700px){
+ #od-topics .topic-list li {padding:16px}
+}
+
 /* Open Day feedback */
 #od-feedback .ad-head {flex-direction:row;align-items:center;gap:12px}
 #od-feedback .feedback-list {list-style:none;margin:0;padding:0;background:var(--n-2);border:1px solid var(--line-1);border-radius:var(--radius-panel)}

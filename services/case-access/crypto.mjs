@@ -11,6 +11,10 @@ export async function passwordMac(secret, username, password) {
  const k=await key(secret,'password-verification',{name:'HMAC',hash:'SHA-256',length:256},['sign']);
  return hex(await crypto.subtle.sign('HMAC',k,enc.encode(`${username}\0${password}`)));
 }
+export async function topicChallengeMac(secret, payload) {
+ const k=await key(secret,'open-day-topic-challenge',{name:'HMAC',hash:'SHA-256',length:256},['sign']);
+ return hex(await crypto.subtle.sign('HMAC',k,enc.encode(payload)));
+}
 export function equal(a,b) { if(a.length!==b.length)return false; let x=0;for(let i=0;i<a.length;i++)x|=a.charCodeAt(i)^b.charCodeAt(i);return x===0; }
 export async function encryptPassword(secret, username, password) {
  const iv=crypto.getRandomValues(new Uint8Array(12));
