@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>TianshanOS 0.7.1 · Interface demo</title>
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/guide-071/view.css">
+  <script type="module" src="assets/guide-071/view.js"></script>
+</head>
+<body>
+<div id="app">
+<header class="header">
+      <div class="brand">
+        <svg viewBox="0 0 30 30" width="30" height="30" fill="none" aria-hidden="true"><path d="M3 24 12 6l5 10 3-5 8 13H3Z" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round"></path><path d="m9 12 3 3 3-3M7 24l7-9 6 9" stroke="#1d1d1f" stroke-width="1.2"></path></svg>
+        <svg class="wm" viewBox="0 -760 5636 900" height="22" aria-label="TianshanOS" fill="#1d1d1f"><path d="M561 -700V-580H356V0H236V-580H30V-700H236H356H561ZM651 0V-500H771V0ZM651 -700H771V-580H651ZM1389 -501V0H1269V-250Q1269 -310 1227 -352Q1185 -394 1125 -394Q1096 -394 1069.5 -383Q1043 -372 1023 -352Q981 -310 981 -250Q981 -191 1023 -149Q1043 -128 1069.5 -117.5Q1096 -107 1125 -107Q1155 -107 1179 -117L1222 -10Q1176 13 1115 13Q1060 13 1013.5 -7.5Q967 -28 933 -64Q899 -100 880 -148Q861 -196 861 -250Q861 -305 880 -353Q899 -401 933 -437Q967 -473 1013.5 -493.5Q1060 -514 1115 -514Q1164 -514 1202 -499Q1240 -484 1269 -461V-501ZM1766 -514Q1815 -514 1855 -495.5Q1895 -477 1923.5 -444.5Q1952 -412 1967.5 -369Q1983 -326 1983 -277V0H1863V-277Q1863 -327 1828 -360Q1794 -394 1746 -394Q1697 -394 1663 -360Q1629 -326 1629 -277V0H1509V-500H1629V-462Q1656 -485 1690 -499.5Q1724 -514 1766 -514ZM2278 -310Q2290 -307 2318 -296Q2346 -285 2375.5 -265.5Q2405 -246 2427 -217Q2449 -188 2449 -148Q2449 -113 2437.5 -84Q2426 -55 2404 -33Q2382 -11 2350 1Q2318 13 2278 13Q2217 13 2164.5 -9Q2112 -31 2080 -63L2163 -146Q2189 -115 2218.5 -106Q2248 -97 2268 -97Q2299 -97 2314 -109Q2329 -121 2329 -138Q2329 -150 2319 -159Q2309 -168 2295.5 -174Q2282 -180 2268 -183.5Q2254 -187 2245 -190Q2233 -194 2204.5 -204Q2176 -214 2146.5 -233Q2117 -252 2095 -281Q2073 -310 2073 -351Q2073 -393 2087.5 -423.5Q2102 -454 2126 -474Q2150 -494 2181 -503.5Q2212 -513 2245 -513Q2296 -513 2331.5 -501Q2367 -489 2390 -475Q2416 -458 2434 -437L2350 -353Q2330 -379 2306 -391Q2282 -403 2255 -403Q2234 -403 2213.5 -393Q2193 -383 2193 -361Q2193 -349 2202 -340.5Q2211 -332 2224 -326.5Q2237 -321 2251.5 -317Q2266 -313 2278 -310ZM2806 -514Q2855 -514 2895 -495.5Q2935 -477 2963.5 -444.5Q2992 -412 3007.5 -369Q3023 -326 3023 -277V0H2903V-277Q2903 -301 2894 -322Q2885 -343 2868 -360Q2834 -394 2786 -394Q2737 -394 2703 -360Q2669 -326 2669 -277V0H2549V-700H2669V-460Q2696 -484 2730 -499Q2764 -514 2806 -514ZM3621 -501V0H3501V-250Q3501 -310 3459 -352Q3417 -394 3357 -394Q3328 -394 3301.5 -383Q3275 -372 3255 -352Q3213 -310 3213 -250Q3213 -191 3255 -149Q3275 -128 3301.5 -117.5Q3328 -107 3357 -107Q3387 -107 3411 -117L3454 -10Q3408 13 3347 13Q3292 13 3245.5 -7.5Q3199 -28 3165 -64Q3131 -100 3112 -148Q3093 -196 3093 -250Q3093 -305 3112 -353Q3131 -401 3165 -437Q3199 -473 3245.5 -493.5Q3292 -514 3347 -514Q3396 -514 3434 -499Q3472 -484 3501 -461V-501ZM3998 -514Q4047 -514 4087 -495.5Q4127 -477 4155.5 -444.5Q4184 -412 4199.5 -369Q4215 -326 4215 -277V0H4095V-277Q4095 -327 4060 -360Q4026 -394 3978 -394Q3929 -394 3895 -360Q3861 -326 3861 -277V0H3741V-500H3861V-462Q3888 -485 3922 -499.5Q3956 -514 3998 -514ZM4659 -595Q4610 -595 4566 -576.5Q4522 -558 4487 -523Q4452 -488 4433.5 -444Q4415 -400 4415 -351Q4415 -302 4433.5 -257.5Q4452 -213 4487 -178Q4522 -143 4566 -125Q4610 -107 4659 -107Q4708 -107 4752.5 -125Q4797 -143 4832 -178Q4867 -213 4885 -257.5Q4903 -302 4903 -351Q4903 -400 4885 -444Q4867 -488 4832 -523Q4797 -558 4752.5 -576.5Q4708 -595 4659 -595ZM4659 -715Q4734 -715 4800.5 -686.5Q4867 -658 4916.5 -608.5Q4966 -559 4994.5 -492.5Q5023 -426 5023 -351Q5023 -276 4994.5 -209.5Q4966 -143 4916.5 -93.5Q4867 -44 4800.5 -15.5Q4734 13 4659 13Q4584 13 4517.5 -15.5Q4451 -44 4401.5 -93.5Q4352 -143 4323.5 -209.5Q4295 -276 4295 -351Q4295 -426 4323.5 -492.5Q4352 -559 4401.5 -608.5Q4451 -658 4517.5 -686.5Q4584 -715 4659 -715ZM5596 -200Q5596 -151 5580 -111.5Q5564 -72 5534.5 -44.5Q5505 -17 5463 -2Q5421 13 5369 13Q5286 13 5221 -13.5Q5156 -40 5114 -74L5197 -157Q5230 -127 5271 -111Q5296 -101 5318 -98Q5340 -95 5354 -95Q5380 -95 5401.5 -101.5Q5423 -108 5439 -119Q5473 -144 5473 -185Q5473 -210 5455 -230Q5441 -246 5419 -256Q5401 -266 5381 -272Q5361 -278 5345 -283Q5340 -285 5336 -285.5Q5332 -286 5329 -288Q5327 -288 5323 -290Q5302 -296 5262.5 -311Q5223 -326 5184 -352Q5093 -413 5093 -502Q5093 -561 5113.5 -601.5Q5134 -642 5167 -667.5Q5200 -693 5240.5 -704Q5281 -715 5320 -715Q5392 -715 5441 -698Q5490 -681 5519 -664Q5534 -655 5544.5 -646.5Q5555 -638 5563 -631L5478 -545Q5451 -572 5423 -586Q5381 -606 5335 -606Q5315 -606 5295 -601Q5275 -596 5260 -588Q5216 -561 5216 -517Q5216 -490 5234 -471Q5247 -456 5270 -444Q5289 -434 5310 -428Q5331 -422 5349 -417L5361 -414Q5366 -412 5380 -408Q5394 -404 5413 -396Q5432 -388 5454.5 -377Q5477 -366 5499 -351Q5596 -287 5596 -200Z"></path></svg>
+      </div>
+      <nav class="nav g-ctl">
+        <a href="#/" class="nav-link active" aria-current="page" data-zh="系统">System</a>
+        <a href="#/network" class="nav-link" data-zh="网络">Network</a>
+        <a href="#/files" class="nav-link" data-zh="文件">Files</a>
+        <a href="#/terminal" class="nav-link" data-zh="终端">Terminal</a>
+        <a href="#/automation" class="nav-link" data-zh="自动化">Automation</a>
+        <a href="#/commands" class="nav-link" data-zh="指令">SSH Commands</a>
+        <a href="#/security" class="nav-link" data-zh="安全">Security</a>
+      </nav>
+      <div class="user-menu g-ctl">
+        <span class="state connected" id="ws-status" role="status" title="Connected" aria-label="Connected" data-zh="已连接" data-zh-title="已连接" data-zh-label="已连接">Connected</span>
+        <button id="theme-toggle" class="btn sm quiet icon round" type="button" aria-label="Toggle appearance" title="Toggle appearance" data-zh-title="切换明暗外观" data-zh-label="切换明暗外观" aria-pressed="false"><svg class="i icon-moon" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-moon-line"></use></svg><svg class="i icon-sun" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-sun-line"></use></svg></button>
+        <div class="lang-switch" id="lang-switch" title="切换语言 / Switch Language"><button class="btn sm quiet icon round" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button></div>
+      </div>
+    </header>
+<main class="main">
+  <div id="page-status" role="status" hidden>
+  <span data-zh="此页暂时无法加载。">This page could not load.</span>
+  <button id="page-retry" class="btn sm" type="button" data-zh="重试">Retry</button>
+  </div>
+  <div id="page-content">
+<div class="page page-system">
+      <div class="sys-top">
+        <!-- 资源监控 -->
+        <div class="card sys-res-card">
+          <div class="card-h">
+            <span class="t-section" data-zh="带外管理计算机">OOB Management Computer</span>
+            <button type="button" class="btn sm icon reveal" id="services-trigger" aria-haspopup="dialog" aria-label="Services 3 / 3" data-zh-label="服务 3 / 3" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-stack-line"></use></svg><span class="btn-lbl"><span><span data-zh="服务">Services</span> <span id="services-running">3</span> / <span id="services-total">3</span></span></span></button>
+          </div>
+          <div class="cols g20">
+            <div class="sys-res-col">
+              <div class="between sys-res-head"><span class="t-label" title="Average CPU usage" data-zh="CPU 平均使用率" data-zh-title="CPU 平均使用率">Average CPU usage</span></div>
+              <div class="bigrow"><span class="t-big" id="cpu-avg">20</span><span class="t-unit">%</span></div>
+              <div id="cpu-cores"><div class="meter"><div class="kv"><span>Core 0</span><span>18%</span></div><div class="bar"><i class="" style="width:18.0%"></i></div></div><div class="meter"><div class="kv"><span>Core 1</span><span>22%</span></div><div class="bar"><i class="" style="width:22.0%"></i></div></div></div>
+            </div>
+            <hr class="sep v">
+            <div class="sys-res-col">
+              <div class="between sys-res-head"><span class="t-label" data-zh="内存">Memory</span><button class="btn sm quiet sys-res-link" title="Memory Details" data-zh="详情" data-zh-title="内存详情" disabled="" type="button">Details</button></div>
+              <div class="mblock first"><div class="kv"><span>DRAM</span><span id="heap-pct">60%</span></div><div class="bar"><i id="heap-progress" style="width: 60%;"></i></div><div class="t-note num" id="heap-text">194 / 320 KB</div></div>
+              <div class="mblock"><div class="kv"><span>PSRAM</span><span id="psram-pct">26%</span></div><div class="bar"><i id="psram-progress" style="width: 26%;"></i></div><div class="t-note num" id="psram-text">2.1 / 8.0 MB</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- 系统总览（含电源） -->
+        <div class="card">
+          <div class="card-h">
+            <span class="t-section" data-zh="系统总览">System Overview</span>
+            <div class="acts">
+              <button id="usb-mux-btn" class="btn sm" title="USB" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-usb-line"></use></svg><span id="usb-mux-target" data-zh="推理计算机">Inference Computer</span></button>
+              <button type="button" class="btn sm icon reveal" aria-label="Shutdown Settings" data-zh-label="关机设置" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-shut-down-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="关机设置">Shutdown Settings</span></span></button>
+              <button type="button" class="btn sm icon reveal dg" aria-label="Reboot" data-zh-label="重启" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-restart-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="重启">Reboot</span></span></button>
+            </div>
+          </div>
+          <div class="cols">
+            <div>
+              <div class="kv"><span data-zh="芯片">Chip</span><span id="sys-chip">ESP32-S3</span></div>
+              <div class="kv"><span data-zh="固件">Firmware</span><span class="sys-ver-wrap" id="sys-version-wrap" title="0.7.1" aria-label="0.7.1"><span id="sys-version" class="sys-ver-txt">0.7.1</span></span></div>
+              <div class="kv"><span>ESP-IDF</span><span id="sys-idf">5.5.2</span></div>
+              <div class="kv"><span class="sys-kv-lbl"><span data-zh="运行时间">Uptime</span><span class="sys-info-tip" id="sys-compile" role="note" aria-label="Started · 2026-12-17 15:03:18" aria-expanded="false" data-zh-label="启动时间 · 2026年12月17日 15:03:18"><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-information-line"></use></svg><span class="sys-info-pop" id="sys-compile-pop" data-zh="启动时间 · 2026年12月17日 15:03:18">Started · 2026-12-17 15:03:18</span></span></span><span id="sys-uptime" title="10  hours 56  minutes" data-zh="10 小时 56 分钟" data-zh-title="10 小时 56 分钟">10  hours 56  minutes</span></div>
+            </div>
+            <hr class="sep v">
+            <div>
+              <div class="kv"><span data-zh="输入电压">Input Voltage</span><span id="voltage" title="28.0 V">28.0 V</span></div>
+              <div class="kv"><span data-zh="内部电压">Internal Voltage</span><span id="internal-voltage" title="26.76 V">26.76 V</span></div>
+              <div class="kv"><span data-zh="电流">Current</span><span id="current" title="5.00 A">5.00 A</span></div>
+              <div class="kv"><span data-zh="协商功率">PD Power</span><span id="power-watts" title="140.0 W">140.0 W</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- 网络与时间 -->
+        <div class="card sys-net-card">
+          <div class="card-h">
+            <span class="t-section" data-zh="网络与时间">Network &amp; Time</span>
+            <div class="acts">
+              <button type="button" class="btn sm icon reveal" aria-label="Time &amp; Timezone" data-zh-label="时间与时区" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-time-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="校时">Clock</span></span></button>
+              <span class="lg-badge-anchor"><button id="sys-ota-btn" type="button" class="btn sm icon reveal" aria-label="OTA Update" data-zh-label="OTA 升级" data-route="ota"><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="OTA 升级">OTA Update</span></span></button></span>
+            </div>
+          </div>
+          <div class="cols sys-net-cols">
+            <div>
+              <div class="kv"><span data-zh="网络连接">Network</span><span class="inl sys-net-links"><button type="button" class="net-link-lamp ok" id="eth-status" aria-label="Ethernet: Connected" data-zh-label="以太网: 已连接" data-route="network"><span class="net-link-nm" data-zh="以太网">Ethernet</span><span class="net-link-st"><span data-zh="已连接">Connected</span></span></button><button type="button" class="net-link-lamp" id="wifi-status" aria-label="WiFi: Disconnected" data-zh-label="WiFi: 未连接" data-route="network"><span class="net-link-nm">WiFi</span><span class="net-link-st"><span data-zh="未连接">Disconnected</span></span></button></span></div>
+              <div class="kv"><span data-zh="IP 地址">IP Address</span><span id="ip-addr">192.0.2.10</span></div>
+            </div>
+            <hr class="sep v">
+            <div>
+              <div class="kv"><span data-zh="当前时间">Current Time</span><span class="sys-time-val"><span id="sys-datetime" title="2026/12/18 02:00:00">02:00:00</span><span class="sys-tz-sep"> · </span><span id="sys-timezone">CST-8</span></span></div>
+              <div class="kv"><span data-zh="同步状态">Sync Status</span><span><span id="sys-time-status" data-zh="已同步">Synced</span><span id="sys-time-src"> · <span id="sys-time-source">NTP</span></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sys-mid">
+        <!-- 设备面板 -->
+        <div class="card device-panel">
+          <div class="card-h">
+            <span class="t-section" data-zh="设备面板">Device Panel</span>
+            <div class="acts">
+              <span class="pw-slot"><span class="btn-group sm pw-group">
+                <button id="agx-power-btn" type="button" class="btn sm icon reveal pw ok" aria-label="Inference Computer Power · Running" title="Click to turn off the inference computer" data-zh-title="点击关闭推理计算机电源" data-zh-label="推理计算机电源 · 运行中" disabled=""><span class="pw-dot" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-cpu-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span class="pw-txt"><span class="nm" data-zh="推理计算机">Inference Computer</span><span class="st" data-zh="运行中">Running</span></span></span></button>
+                <button id="lpmu-power-btn" type="button" class="btn sm icon reveal pw ok" aria-label="Application Computer Power · Online" title="The application computer is reachable over the network. This check does not confirm its power state." data-zh-title="应用计算机网络可达；此检测不能确认电源状态。" data-zh-label="应用计算机电源 · 在线" disabled=""><span class="pw-dot" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-computer-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span class="pw-txt"><span class="nm" data-zh="应用计算机">Application Computer</span><span class="st" data-zh="在线">Online</span></span></span></button>
+              </span></span>
+              <span class="btn-group sm"><button type="button" class="btn sm" data-dialog="service-runs-modal"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-server-line"></use></svg><span data-zh="运行记录">Run records</span></button><button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-apps-line"></use></svg><span data-zh="组件管理">Widget Manager</span></button></span>
+            </div>
+          </div>
+          <div id="quick-actions-grid" class="qa-grid">
+            <div class="quick-action-card" id="quick-action-thermal" aria-disabled="false" title="Thermal check">
+              <div class="quick-action-head"><div class="quick-action-name">Thermal check</div></div>
+              <div class="quick-action-foot"><small data-zh="手动">Manual</small></div>
+              <div class="acts quick-action-controls">
+                <button type="button" class="btn sm" title="Start" aria-label="Start" data-zh-title="启动" data-zh-label="启动" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg><span data-zh="启动">Start</span></button>
+              </div>
+            </div>
+            <div class="quick-action-card" id="quick-action-model-0" aria-disabled="false" title="Qwen3.8-27B-NVFP4">
+              <div class="quick-action-head"><div class="quick-action-name">Qwen3.8-27B-NVFP4</div><span class="state service-lamp ok" aria-live="polite" data-state="ready" title="Qwen3.8-27B-NVFP4: Ready" data-zh="已就绪" data-zh-title="Qwen3.8-27B-NVFP4: 已就绪">Ready</span></div>
+              <div class="quick-action-foot"><small data-zh="手动">Manual</small></div>
+              <div class="acts quick-action-controls">
+                <span class="btn-group sm" title="">
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="Start" data-zh-label="启动" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="启动">Start</span></span></button>
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="Stop" data-zh-label="停止" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-stop-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="停止">Stop</span></span></button>
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="View Log" data-zh-label="查看日志" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-file-list-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="查看日志">View Log</span></span></button>
+                </span>
+              </div>
+            </div>
+            <div class="quick-action-card" id="quick-action-model-1" aria-disabled="false" title="Qwen3.8-Flash-Next-NVFP4">
+              <div class="quick-action-head"><div class="quick-action-name">Qwen3.8-Flash-Next-NVFP4</div><span class="state service-lamp" aria-live="polite" data-state="stopped" title="Qwen3.8-Flash-Next-NVFP4: Stopped" data-zh="已停止" data-zh-title="Qwen3.8-Flash-Next-NVFP4: 已停止">Stopped</span></div>
+              <div class="quick-action-foot"><small data-zh="手动">Manual</small></div>
+              <div class="acts quick-action-controls">
+                <span class="btn-group sm" title="">
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="Start" data-zh-label="启动" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="启动">Start</span></span></button>
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="Stop" data-zh-label="停止" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-stop-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="停止">Stop</span></span></button>
+                  <button type="button" class="btn icon sm reveal" title="" aria-label="View Log" data-zh-label="查看日志" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-file-list-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="查看日志">View Log</span></span></button>
+                </span>
+              </div>
+            </div>
+          </div>
+          <hr class="sep" style="margin:16px 0">
+          <div id="data-widgets-grid" class="dw-grid">
+    <div class="w-tile dw-card ">
+      <div class="t-label">GPU VRAM</div><div class="dw-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="6"></circle><circle id="dw-gpu-ring" cx="32" cy="32" r="26" fill="none" stroke="#007aff" stroke-width="6" stroke-linecap="round" stroke-dasharray="101.3 163.4" transform="rotate(-90 32 32)"></circle></svg><span class="dw-ring-value" id="dw-gpu-value">62%</span></div>
+    </div>
+    <div class="w-tile dw-card ">
+      <div class="t-label">GPU</div><div class="bigrow w32"><span class="t-big" id="dw-temp-value">47</span><span class="t-unit">°C</span></div>
+    </div>
+    <div class="w-tile dw-card ">
+      <div class="t-label">CPU</div><div class="dw-ring dw-gauge"><svg width="72" height="44" viewBox="0 0 72 44"><path d="M8 38A28 28 0 0 1 64 38" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="6" stroke-linecap="round"></path><path id="dw-host-gauge" d="M8 38A28 28 0 0 1 64 38" fill="none" stroke="#007aff" stroke-width="6" stroke-linecap="round" stroke-dasharray="21.1 87.96"></path></svg><span class="dw-ring-value" id="dw-host-value">24%</span></div>
+    </div>
+  </div>
+        </div>
+        <!-- 风扇控制 -->
+        <div class="card fan-panel">
+          <div class="card-h">
+            <span class="t-section" data-zh="风扇控制">Fan Control</span>
+            <div class="acts">
+              <span class="btn-group sm">
+                <button type="button" class="btn sm icon reveal fan-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+                <button type="button" class="btn sm icon reveal fan-settings-btn" aria-label="Settings" data-zh-label="设置" data-dialog="fan-settings-modal"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-settings-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="设置">Settings</span></span></button>
+              </span>
+            </div>
+          </div>
+          <div class="fan-body">
+            <div class="fans-grid" id="fans-grid">
+  <div class="card in fan-card " data-mode="auto">
+    <div class="card-h fan-head is-empty">
+      <span class="t-section" data-zh="风扇 0">Fan 0</span>
+    </div>
+    <div class="fan-readout"><div class="bigrow fan-big"><span class="t-big fan-speed-num">15</span><span class="t-unit">%</span></div><div class="fan-legend"><span class="fan-legend-item"><i class="fan-legend-line"></i><span data-zh="温控源">Temp Source</span></span><span class="fan-legend-item"><i class="fan-legend-line pred"></i><span data-zh="预测">Forecast</span></span><span class="fan-legend-item"><i class="fan-legend-step"></i><span data-zh="风速">Fan</span></span></div></div>
+    <div class="fan-plot"><svg viewBox="0 0 296 166" role="img" aria-label="Temperature source" data-zh-label="温度源"><defs><linearGradient id="fan-g-0-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#007aff" stop-opacity="0.16"></stop><stop offset="100%" stop-color="#007aff" stop-opacity="0"></stop></linearGradient><linearGradient id="fan-g-0-tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9500" stop-opacity="0.095"></stop><stop offset="100%" stop-color="#ff9500" stop-opacity="0"></stop></linearGradient></defs><g font-family="-apple-system,SF Mono,monospace" font-size="10.5" fill="#656d78"><line x1="34" y1="18.0" x2="282" y2="18.0" stroke="rgba(15,28,48,0.065)" stroke-width="1"></line><text x="29" y="21.5" text-anchor="end">57°</text><line x1="34" y1="57.3" x2="282" y2="57.3" stroke="rgba(15,28,48,0.065)" stroke-width="1"></line><text x="29" y="60.8" text-anchor="end">52°</text><line x1="34" y1="96.7" x2="282" y2="96.7" stroke="rgba(15,28,48,0.065)" stroke-width="1"></line><text x="29" y="100.2" text-anchor="end">47°</text><line x1="34" y1="136.0" x2="282" y2="136.0" stroke="rgba(15,28,48,0.065)" stroke-width="1"></line><text x="29" y="139.5" text-anchor="end">42°</text></g><line x1="116.7" y1="12" x2="116.7" y2="138" stroke="rgba(15,28,48,0.13)" stroke-width="1" stroke-dasharray="2.5 2.5"></line><path class="fan-tti-step-area" d="M116.7,128.6 L116.7,128.6 L144.2,128.6 L144.2,128.6 L199.3,128.6 L199.3,128.6 L282.0,128.6 L282.0,136 L116.7,136 Z" fill="rgba(15,28,48,0.055)"></path><path class="fan-tti-step-line" d="M116.7,128.6 L116.7,128.6 L144.2,128.6 L144.2,128.6 L199.3,128.6 L199.3,128.6 L282.0,128.6" fill="none" stroke="rgba(15,28,48,0.24)" stroke-width="1.2" stroke-linejoin="round"></path><path d="M34.0,88.0 C35.4,87.8 36.8,87.4 38.1,87.4 C39.5,87.4 40.9,89.4 42.3,89.4 C43.6,89.4 45.0,89.3 46.4,89.2 C47.8,89.1 49.2,88.3 50.5,88.3 C51.9,88.3 53.3,90.0 54.7,90.1 C56.0,90.3 57.4,90.5 58.8,90.5 C60.2,90.5 61.6,89.2 62.9,89.2 C64.3,89.2 65.7,90.5 67.1,90.8 C68.4,91.2 69.8,91.6 71.2,91.6 C72.6,91.6 74.0,90.2 75.3,90.2 C76.7,90.2 78.1,91.1 79.5,91.5 C80.8,91.9 82.2,92.7 83.6,92.7 C85.0,92.7 86.4,91.3 87.7,91.3 C89.1,91.3 90.5,91.8 91.9,92.1 C93.2,92.5 94.6,93.7 96.0,93.7 C97.4,93.7 98.8,92.5 100.1,92.5 C101.5,92.5 102.9,92.6 104.3,92.8 C105.6,93.0 107.0,94.7 108.4,94.7 C109.8,94.7 111.2,93.7 112.5,93.7 C113.9,93.7 115.3,94.1 116.7,94.3 L116.7,136 L34.0,136 Z" fill="url(#fan-g-0-a)"></path><path d="M116.7,94.3 C125.9,94.8 135.0,95.4 144.2,95.9 C162.6,96.9 181.0,98.1 199.3,99.0 C226.9,100.5 254.4,101.6 282.0,103.0 L282.0,136 L116.7,136 Z" fill="url(#fan-g-0-tf)"></path><path class="fan-tti-pred-line" d="M116.7,94.3 C125.9,94.8 135.0,95.4 144.2,95.9 C162.6,96.9 181.0,98.1 199.3,99.0 C226.9,100.5 254.4,101.6 282.0,103.0" fill="none" stroke="#ff9500" stroke-width="1.9" stroke-opacity="0.92" stroke-dasharray="4 3" stroke-linecap="round"></path><circle cx="282.0" cy="103.0" r="6.5" fill="#ff9500" fill-opacity="0.14"></circle><circle cx="282.0" cy="103.0" r="3.2" fill="#ff9500" stroke="#fff" stroke-width="1.8"></circle><text x="278.0" y="93.0" font-family="-apple-system,SF Mono,monospace" font-size="11" font-weight="600" fill="#944b00" stroke="rgba(246,248,252,0.92)" stroke-width="3.5" paint-order="stroke" text-anchor="end">46.2°C</text><path d="M34.0,88.0 C35.4,87.8 36.8,87.4 38.1,87.4 C39.5,87.4 40.9,89.4 42.3,89.4 C43.6,89.4 45.0,89.3 46.4,89.2 C47.8,89.1 49.2,88.3 50.5,88.3 C51.9,88.3 53.3,90.0 54.7,90.1 C56.0,90.3 57.4,90.5 58.8,90.5 C60.2,90.5 61.6,89.2 62.9,89.2 C64.3,89.2 65.7,90.5 67.1,90.8 C68.4,91.2 69.8,91.6 71.2,91.6 C72.6,91.6 74.0,90.2 75.3,90.2 C76.7,90.2 78.1,91.1 79.5,91.5 C80.8,91.9 82.2,92.7 83.6,92.7 C85.0,92.7 86.4,91.3 87.7,91.3 C89.1,91.3 90.5,91.8 91.9,92.1 C93.2,92.5 94.6,93.7 96.0,93.7 C97.4,93.7 98.8,92.5 100.1,92.5 C101.5,92.5 102.9,92.6 104.3,92.8 C105.6,93.0 107.0,94.7 108.4,94.7 C109.8,94.7 111.2,93.7 112.5,93.7 C113.9,93.7 115.3,94.1 116.7,94.3" fill="none" stroke="#007aff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="116.7" cy="94.3" r="6.5" fill="#007aff" fill-opacity="0.14"></circle><circle cx="116.7" cy="94.3" r="3.4" fill="#007aff" stroke="#fff" stroke-width="1.8"></circle><text x="110.7" y="84.3" font-family="-apple-system,SF Mono,monospace" font-size="11" font-weight="600" fill="#0064d2" stroke="rgba(246,248,252,0.92)" stroke-width="3.5" paint-order="stroke" text-anchor="end">47.3°C</text><g font-family="-apple-system,SF Mono,monospace" font-size="10.5" fill="#656d78"><text x="34" y="156" text-anchor="start">-60s</text><text x="116.7" y="156" text-anchor="middle" fill="#1d1d1f" font-weight="600" data-zh="现在">Now</text><text x="199.3" y="156" text-anchor="middle">+90s</text><text x="282" y="156" text-anchor="end" fill="#4f5761">+3m</text></g></svg></div>
+    <div class="seg full fan-modes has-lens"><button type="button" class="" data-mode="manual" aria-pressed="false" data-zh="手动" disabled="">Manual</button><button type="button" class="" data-mode="smart" aria-pressed="false" data-zh="智能" disabled="">Smart</button><button type="button" class="on" data-mode="tti" aria-pressed="true" disabled="">TTI</button></div>
+    <div class="fan-mode-pane">
+      <div class="fan-mode-note">
+        <div class="fan-mode-note-head">
+          <span class="fan-mode-note-title">Tianshan Thermal Intelligence</span>
+          <button type="button" class="fan-info-btn" aria-label="Mode details" data-zh-label="模式说明" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-information-line"></use></svg></button>
+        </div>
+        <div class="fan-mode-note-sub is-live">
+          <span class="tti-dot active" aria-hidden="true"></span>
+          <span data-zh="TTI 协同中 · 已同步推理引擎数据">TTI Active · Synced with inference engine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+      <!-- LED 控制 -->
+      <div class="card" style="flex:none">
+        <div class="card-h">
+          <span class="t-section" data-zh="LED 控制">LED Control</span>
+          <div class="acts">
+            <span class="btn-group sm">
+              <button type="button" class="btn sm icon reveal led-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+              <button type="button" class="btn sm icon reveal system-led-cc-btn" id="system-led-cc-btn" aria-label="Color Correction" data-zh-label="色彩校正" disabled=""><svg class="i" aria-hidden="true"><use href="./assets/guide-071/icons.svg#ri-contrast-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="色彩校正">Color Correction</span></span></button>
+            </span>
+            <button class="btn sm dg" data-zh="全部关闭" disabled="" type="button">All Off</button>
+          </div>
+        </div>
+        <div id="system-led-devices-grid" class="led-grid">
+    <div class="w-tile led-device-card is-on">
+      <div class="led-h">
+        <div>
+          <div class="t-section">Board</div>
+          <div class="t-note" style="margin-top:2px" data-zh="主板状态灯带 (WS2812×28)">Board strip (WS2812×28)</div>
+        </div>
+        <div class="between">
+          <span class="state led-device-status ok" data-zh="常亮">Static</span>
+          <button type="button" class="btn sm icon reveal" aria-label="Stop effect" data-zh-label="停止动画" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-circle-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="停止动画">Stop effect</span></span></button>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-c led-hs-group">
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-sun-line"></use></svg>
+          <div class="sl" style="--p:37.64705882352941%"><i></i><b></b><input type="range" min="0" max="255" value="96" class="led-brightness-slider" id="brightness-board" disabled=""></div>
+          <span class="t-value" id="brightness-val-board">96</span>
+        </div>
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-line"></use></svg>
+          <div class="sl hue" style="--p:59.610027855153206%;--c:#59a1ff"><i></i><b></b><input type="range" id="led-board-hue" min="0" max="359" value="214" title="Hue" aria-label="Hue" data-zh-title="色相" data-zh-label="色相" disabled=""></div><span class="t-value" id="led-board-hue-val">214°</span>
+        </div>
+        <div class="led-br has-ends">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-half-line"></use></svg>
+          <div class="led-track"><div class="sl sat" style="--p:65%;--c:#59a1ff;--end:#006fff"><i></i><b></b><input type="range" id="led-board-sat" min="0" max="100" value="65" title="Saturation" aria-label="Saturation" data-zh-title="饱和度" data-zh-label="饱和度" disabled=""></div><div class="led-ends"><span data-zh="白">White</span><span data-zh="彩色">Color</span></div></div><span class="t-value" id="led-board-sat-val">65%</span>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-f">
+        <span class="btn-group sm">
+          <button class="btn sm icon led-power-btn on" id="toggle-board" title="Click to turn off" aria-label="Click to turn off" data-zh-title="点击关闭" data-zh-label="点击关闭" disabled="" type="button"><svg class="i power-icon"><use href="./assets/guide-071/icons.svg#ri-lightbulb-line"></use></svg></button>
+          <button class="btn sm icon led-quick-effect" title="More" aria-label="More" data-zh-title="更多动画" data-zh-label="更多动画" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button>
+        </span>
+        <span style="flex:1"></span>
+        <button type="button" class="btn sm icon reveal" aria-label="Save Config" data-zh-label="保存配置" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-save-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="保存配置">Save Config</span></span></button>
+      </div>
+    </div>
+    <div class="w-tile led-device-card is-on">
+      <div class="led-h">
+        <div>
+          <div class="t-section">Touch</div>
+          <div class="t-note" style="margin-top:2px" data-zh="触摸指示灯 (WS2812×1)">Touch indicator (WS2812×1)</div>
+        </div>
+        <div class="between">
+          <span class="state led-device-status ok" data-zh="常亮">Static</span>
+          <button type="button" class="btn sm icon reveal" aria-label="Stop effect" data-zh-label="停止动画" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-circle-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="停止动画">Stop effect</span></span></button>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-c led-hs-group">
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-sun-line"></use></svg>
+          <div class="sl" style="--p:28.23529411764706%"><i></i><b></b><input type="range" min="0" max="255" value="72" class="led-brightness-slider" id="brightness-touch" disabled=""></div>
+          <span class="t-value" id="brightness-val-touch">72</span>
+        </div>
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-line"></use></svg>
+          <div class="sl hue" style="--p:59.610027855153206%;--c:#59a1ff"><i></i><b></b><input type="range" id="led-touch-hue" min="0" max="359" value="214" title="Hue" aria-label="Hue" data-zh-title="色相" data-zh-label="色相" disabled=""></div><span class="t-value" id="led-touch-hue-val">214°</span>
+        </div>
+        <div class="led-br has-ends">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-half-line"></use></svg>
+          <div class="led-track"><div class="sl sat" style="--p:65%;--c:#59a1ff;--end:#006fff"><i></i><b></b><input type="range" id="led-touch-sat" min="0" max="100" value="65" title="Saturation" aria-label="Saturation" data-zh-title="饱和度" data-zh-label="饱和度" disabled=""></div><div class="led-ends"><span data-zh="白">White</span><span data-zh="彩色">Color</span></div></div><span class="t-value" id="led-touch-sat-val">65%</span>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-f">
+        <span class="btn-group sm">
+          <button class="btn sm icon led-power-btn on" id="toggle-touch" title="Click to turn off" aria-label="Click to turn off" data-zh-title="点击关闭" data-zh-label="点击关闭" disabled="" type="button"><svg class="i power-icon"><use href="./assets/guide-071/icons.svg#ri-lightbulb-line"></use></svg></button>
+          <button class="btn sm icon led-quick-effect" title="More" aria-label="More" data-zh-title="更多动画" data-zh-label="更多动画" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button>
+        </span>
+        <span style="flex:1"></span>
+        <button type="button" class="btn sm icon reveal" aria-label="Save Config" data-zh-label="保存配置" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-save-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="保存配置">Save Config</span></span></button>
+      </div>
+    </div>
+    <div class="w-tile led-device-card is-on">
+      <div class="led-h">
+        <div>
+          <div class="t-section">Matrix</div>
+          <div class="t-note" style="margin-top:2px" data-zh="LED 矩阵屏 (32×32)">LED matrix (32×32)</div>
+        </div>
+        <div class="between">
+          <span class="state led-device-status ok" data-zh="常亮">Static</span>
+          <button type="button" class="btn sm icon reveal" aria-label="Stop effect" data-zh-label="停止动画" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-circle-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="停止动画">Stop effect</span></span></button>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-c led-hs-group">
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-sun-line"></use></svg>
+          <div class="sl" style="--p:50.196078431372555%"><i></i><b></b><input type="range" min="0" max="255" value="128" class="led-brightness-slider" id="brightness-matrix" disabled=""></div>
+          <span class="t-value" id="brightness-val-matrix">128</span>
+        </div>
+        <div class="led-br">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-line"></use></svg>
+          <div class="sl hue" style="--p:59.610027855153206%;--c:#59a1ff"><i></i><b></b><input type="range" id="led-matrix-hue" min="0" max="359" value="214" title="Hue" aria-label="Hue" data-zh-title="色相" data-zh-label="色相" disabled=""></div><span class="t-value" id="led-matrix-hue-val">214°</span>
+        </div>
+        <div class="led-br has-ends">
+          <svg class="i"><use href="./assets/guide-071/icons.svg#ri-drop-half-line"></use></svg>
+          <div class="led-track"><div class="sl sat" style="--p:65%;--c:#59a1ff;--end:#006fff"><i></i><b></b><input type="range" id="led-matrix-sat" min="0" max="100" value="65" title="Saturation" aria-label="Saturation" data-zh-title="饱和度" data-zh-label="饱和度" disabled=""></div><div class="led-ends"><span data-zh="白">White</span><span data-zh="彩色">Color</span></div></div><span class="t-value" id="led-matrix-sat-val">65%</span>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="led-f">
+        <span class="btn-group sm">
+          <button class="btn sm icon led-power-btn on" id="toggle-matrix" title="Click to turn off" aria-label="Click to turn off" data-zh-title="点击关闭" data-zh-label="点击关闭" disabled="" type="button"><svg class="i power-icon"><use href="./assets/guide-071/icons.svg#ri-lightbulb-line"></use></svg></button>
+          <button class="btn sm icon led-quick-effect" title="More" aria-label="More" data-zh-title="更多动画" data-zh-label="更多动画" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button>
+          <button class="btn sm icon led-quick-effect" title="Image/QR Code" aria-label="Image/QR Code" data-zh-title="图像/QR码" data-zh-label="图像/QR码" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-qr-code-line"></use></svg></button><button class="btn sm icon led-quick-effect" title="Text Display" aria-label="Text Display" data-zh-title="文本显示" data-zh-label="文本显示" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-text"></use></svg></button><button class="btn sm icon led-quick-effect" title="Filter effect" aria-label="Filter effect" data-zh-title="滤镜效果" data-zh-label="滤镜效果" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-color-filter-line"></use></svg></button>
+        </span>
+        <span style="flex:1"></span>
+        <button type="button" class="btn sm icon reveal" aria-label="Save Config" data-zh-label="保存配置" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-save-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="保存配置">Save Config</span></span></button>
+      </div>
+    </div>
+  </div>
+      </div>
+   <dialog id="fan-settings-modal" class="demo-dialog" aria-labelledby="fan-settings-title"><div class="sheet m-float fan-settings-sheet" style="width:600px"><div class="sh"><span class="st" data-zh="风扇设置" id="fan-settings-title">Fan Settings</span><button type="button" class="btn sm icon round xbtn" data-close="" aria-label="Close" data-zh-label="关闭">×</button></div><div class="sb">
+    <div id="fan-curve-load-status" class="t-note modal-load-status" aria-live="polite"></div>
+    <div>
+      <div class="fan-sec-head">
+        <span class="fan-sec-title">
+          <span class="gt-inline" data-zh="温控源">Temp Source</span>
+          <button type="button" class="fan-info-btn" id="temp-source-help-btn" aria-label="Temperature source &amp; weighting guide" title="Temperature source &amp; weighting guide" data-zh-title="温控源与加权说明" data-zh-label="温控源与加权说明" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-question-line"></use></svg></button>
+        </span>
+        <span class="fan-temp-readout"><span id="variable-bind-status" class="state ok" data-zh="已绑定 1 个温控源">1 source bound</span></span>
+      </div>
+      <div class="grp">
+        <div class="rows" id="temp-var-bindings-container">
+    <div class="row fan-bind-row">
+      <span class="lg-select sm"><select class="field sm fan-bind-select lg-native-select" aria-label="Temperature Variables" data-zh-label="温度变量" disabled=""><option value="" data-zh="-- 选择变量 --">-- Select Variable --</option><optgroup label="Temperature Variables"><option value="demo.gpu_temp" selected="">demo.gpu_temp (47.3°C)</option><option value="demo.cpu">demo.cpu (24.0°C)</option></optgroup><optgroup label="Other Numeric Variables"><option value="demo.vram">demo.vram (62.0°C)</option></optgroup></select><button type="button" class="lg-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Temperature Variables" title="demo.gpu_temp (47.3°C)" data-zh-label="温度变量" disabled=""><span class="lg-select-label">demo.gpu_temp (47.3°C)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-select-chev"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+      <span class="fan-weight-wrap is-single"><span class="fan-weight-lbl" data-zh="权重">Weight</span><input type="number" class="field sm num" value="1" min="0" max="1" step="0.05" title="Weight" aria-label="Weight" data-zh-title="权重" data-zh-label="权重" disabled=""></span>
+      <button type="button" class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button>
+    </div></div>
+      </div>
+      <div class="fan-bind-foot">
+        <button type="button" class="btn sm fan-add-var-btn" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="添加变量">Add Variable</span></button>
+        <span class="fan-bind-alerts">
+        </span>
+      </div>
+    </div>
+    <div>
+      <div class="gt" data-zh="调速参数">Tuning &amp; Limits</div>
+      <div class="grp fan-limits-grp">
+        <div class="fan-limits-grid">
+          <div class="fan-limit-cell">
+            <span class="fan-limit-lbl" data-zh="最小转速">Minimum speed</span>
+            <span class="fan-limit-ctl"><input class="field sm num" id="fan-settings-min-duty" style="width:72px" type="number" value="10" min="0" max="100" step="1" aria-label="Minimum speed" data-zh-label="最小转速" disabled=""><span class="fan-limit-unit">%</span></span>
+          </div>
+          <div class="fan-limit-cell">
+            <span class="fan-limit-lbl" data-zh="最大转速">Maximum speed</span>
+            <span class="fan-limit-ctl"><input class="field sm num" id="fan-settings-max-duty" style="width:72px" type="number" value="100" min="0" max="100" step="1" aria-label="Maximum speed" data-zh-label="最大转速" disabled=""><span class="fan-limit-unit">%</span></span>
+          </div>
+          <div class="fan-limit-cell">
+            <span class="fan-limit-lbl" data-zh="温度回差">Hysteresis</span>
+            <span class="fan-limit-ctl"><input class="field sm num" id="fan-settings-hysteresis" style="width:72px" type="number" value="3" min="0" max="20" step="0.5" aria-label="Temperature hysteresis" data-zh-label="温度回差" disabled=""><span class="fan-limit-unit">°C</span></span>
+          </div>
+          <div class="fan-limit-cell">
+            <span class="fan-limit-lbl" data-zh="最小调节间隔">Minimum interval</span>
+            <span class="fan-limit-ctl"><input class="field sm num" id="fan-settings-interval" style="width:72px" type="number" value="2000" min="100" max="60000" step="100" aria-label="Minimum interval" data-zh-label="最小调节间隔" disabled=""><span class="fan-limit-unit">ms</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div></dialog>
+   <dialog id="service-runs-modal" class="demo-dialog" aria-labelledby="service-runs-title"><div class="sheet m-float" style="width:680px"><div class="sh"><span class="st" data-zh="运行记录" id="service-runs-title">Run records</span><button type="button" class="btn sm icon round xbtn" data-close="" aria-label="Close" data-zh-label="关闭">×</button></div><div class="sb"><div id="service-runs-body" aria-live="polite"><p class="t-note runs-intro" data-zh="后台任务运行记录示例。">Sample records from previously started background tasks.</p><div class="runs-list"><div class="grp run-card"><div class="run-head"><div class="run-id"><div class="run-title">Qwen3.8-27B-NVFP4</div><div class="run-host">demo@192.0.2.30:22</div></div><div class="run-acts"><span class="btn-group sm"><button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span data-zh="核验远端状态">Verify remote state</span></button><button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-list-line"></use></svg><span data-zh="查看日志">View Log</span></button></span><button type="button" class="btn sm dg" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-line"></use></svg><span data-zh="停止">Stop</span></button></div></div><div class="run-meta"><span class="state ok" title="Confirmed 1 second after this device started" data-zh="上次结果：已匹配就绪日志" data-zh-title="本次开机第 1 秒确认">Last result: Readiness log matched</span><span class="t-note" data-zh="本次开机第 1 秒确认">Confirmed 1 second after this device started</span></div><div class="t-note run-error"></div><details class="run-details"><summary><svg class="i"><use href="./assets/guide-071/icons.svg#ri-arrow-down-line"></use></svg><span data-zh="运行标识与原定义">Run identity and original definition</span></summary><div class="run-meta-code">demo-model-0 · model-0 · model-0</div></details></div><div class="grp run-card"><div class="run-head"><div class="run-id"><div class="run-title">Qwen3.8-Flash-Next-NVFP4</div><div class="run-host">demo@192.0.2.30:22</div></div><div class="run-acts"><span class="btn-group sm"><button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span data-zh="核验远端状态">Verify remote state</span></button><button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-list-line"></use></svg><span data-zh="查看日志">View Log</span></button></span><button type="button" class="btn sm dg" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-line"></use></svg><span data-zh="停止">Stop</span></button></div></div><div class="run-meta"><span class="state" title="Confirmed 1 second after this device started" data-zh="上次结果：进程已确认停止" data-zh-title="本次开机第 1 秒确认">Last result: Process confirmed stopped</span><span class="t-note" data-zh="本次开机第 1 秒确认">Confirmed 1 second after this device started</span></div><div class="t-note run-error"></div><details class="run-details"><summary><svg class="i"><use href="./assets/guide-071/icons.svg#ri-arrow-down-line"></use></svg><span data-zh="运行标识与原定义">Run identity and original definition</span></summary><div class="run-meta-code">demo-model-1 · model-1 · model-1</div></details></div></div></div></div></div></dialog></div>
+  </div>
+</main>
+<footer class="foot" id="app-footer">
+      <div id="demo-disclosure" class="foot-line" data-zh="界面演示 · 设备示例读数">Interface demo · Sample device readings</div>
+      <div class="foot-line"><span id="foot-copy">© 2026 <span class="q">RMinte</span> and its affiliates. All rights reserved.</span> <a class="foot-link" href="https://RMinte.com" target="_blank" rel="noopener noreferrer">RMinte.com</a></div>
+      <div class="foot-sub" id="foot-tm"><span class="q">RMinte</span> and the <span class="q">RMinte</span> logo are trademarks or registered trademarks of <span class="q">RMinte</span> and/or its affiliates.</div>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<div class="page page-commands">
+      <!-- 主机选择 -->
+      <div class="sec-h">
+        <span class="t-section sec-t" data-zh="选择主机">Select Host</span>
+        <div class="acts">
+          <span class="btn-group sm">
+            <button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-server-line"></use></svg><span data-zh="运行记录">Run records</span></button>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导入指令">Import Command</span></button>
+          </span>
+          <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="新建指令">New Command</span></button>
+        </div>
+      </div>
+      <div id="host-selector" class="host-selector">
+      <div class="tile host-card on" style="width:280px">
+        <svg class="i host-icon"><use href="./assets/guide-071/icons.svg#ri-server-line"></use></svg>
+        <div>
+          <div class="t-body" style="font-weight:600">rm01</div>
+          <div class="t-note mono">demo@192.0.2.30:22</div>
+        </div>
+      </div>
+    </div>
+      <!-- 指令列表 -->
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="命令列表">Command List</span>
+          <div class="acts"></div>
+        </div>
+        <div id="commands-list">
+    <div class="command-card ">
+      <div class="command-header">
+        <div class="command-heading">
+          <span class="command-icon"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-rocket-line"></use></svg></span>
+          <div class="cmd-name" title="System uptime">System uptime</div>
+          <span class="command-id">uptime</span>
+        </div>
+        <div class="command-tools">
+          <div class="act"><button class="btn icon sm btn-exec" title="Run" aria-label="Run" data-zh-title="运行" data-zh-label="运行" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><span class="btn-group sm"><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export Config" aria-label="Export Config" data-zh-title="导出配置" data-zh-label="导出配置" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+        </div>
+      </div>
+      <div class="command-sub">
+        <button type="button" class="command-toggle" aria-expanded="false" aria-controls="command-code-0" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><span data-zh="展开命令">Show command</span></button>
+      </div>
+      <div class="cmd-code-wrap" id="command-code-0" aria-hidden="true" inert="">
+        <div class="cmd-code-inner">
+          <pre class="cmd-code">uptime</pre>
+          <button type="button" class="cmd-copy-btn" title="Copy" aria-label="Copy" data-zh-title="复制" data-zh-label="复制" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-copy-line"></use></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="command-card ">
+      <div class="command-header">
+        <div class="command-heading">
+          <span class="command-icon"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-rocket-line"></use></svg></span>
+          <div class="cmd-name" title="GPU status">GPU status</div>
+          <span class="command-id">gpu-status</span>
+        </div>
+        <div class="command-tools">
+          <div class="act"><button class="btn icon sm btn-exec" title="Run" aria-label="Run" data-zh-title="运行" data-zh-label="运行" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><span class="btn-group sm"><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export Config" aria-label="Export Config" data-zh-title="导出配置" data-zh-label="导出配置" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+        </div>
+      </div>
+      <div class="command-sub">
+        <button type="button" class="command-toggle" aria-expanded="false" aria-controls="command-code-1" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><span data-zh="展开命令">Show command</span></button>
+      </div>
+      <div class="cmd-code-wrap" id="command-code-1" aria-hidden="true" inert="">
+        <div class="cmd-code-inner">
+          <pre class="cmd-code">nvidia-smi</pre>
+          <button type="button" class="cmd-copy-btn" title="Copy" aria-label="Copy" data-zh-title="复制" data-zh-label="复制" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-copy-line"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+      <!-- 执行结果 -->
+    </div>

@@ -1,0 +1,70 @@
+<div class="page page-ota">
+     <div class="ota-col">
+      <div class="ota-head">
+        <h1 class="t-title" data-zh="固件升级">Firmware Upgrade</h1>
+        <button type="button" class="btn sm" data-zh="← 系统" data-route="system">← System</button>
+      </div>
+      <!-- 升级进度区（动态显示） -->
+      <!-- 核心信息区：版本 + OTA 服务器 -->
+      <div class="card">
+        <div class="ota-ver">
+          <span class="t-label" data-zh="当前版本">Current Version</span>
+          <span class="t-value ota-vnum" id="ota-current-version">0.7.1</span>
+        </div>
+        <div class="t-note" style="margin-top:4px" id="ota-version-meta">TianshanOS ·   · IDF 5.5.2</div>
+        <hr class="sep" style="margin:16px 0">
+        <div class="ota-server">
+          <span class="t-label" data-zh="OTA 服务器">OTA Server</span>
+          <input type="text" id="ota-server-input" class="field" style="flex:1" placeholder="http://192.168.1.100:57807" aria-label="OTA Server" data-zh-label="OTA 服务器" disabled="">
+          <button class="btn" title="Save to device" data-zh="保存" data-zh-title="保存到设备" disabled="" type="button">Save</button>
+          <button class="btn primary" id="ota-check-btn" data-zh="检查更新" disabled="" type="button">Check Update</button>
+        </div>
+        <!-- 更新状态区（动态显示） -->
+      </div>
+      <!-- 分区管理 -->
+      <details class="card ota-section" style="padding:0" open="">
+        <summary class="dis" data-zh="分区管理">Partition Management</summary>
+        <div class="ota-partitions" id="ota-partitions">
+    <div class="w-tile partition-card">
+      <div class="part-head"><span class="part-name">ota_0</span><span class="state ok" data-zh="运行中">Running</span></div>
+      <div class="part-ver">0.7.1</div>
+      <div class="part-meta">0x00010000 · 3.00 MB</div>
+      <div class="part-foot"><div class="part-foot-inner"><span class="part-foot-desc" data-zh="取消自动回滚保护">Disable auto rollback protection</span><button class="btn sm" data-zh="标记有效" disabled="" type="button">Mark Valid</button></div></div>
+    </div>
+    <div class="w-tile partition-card">
+      <div class="part-head"><span class="part-name">ota_1</span><span class="state warn" data-zh="可启动">Bootable</span></div>
+      <div class="part-ver">0.7.0</div>
+      <div class="part-meta">0x00310000 · 3.00 MB</div>
+      <div class="part-foot"><div class="part-foot-inner"><span class="part-foot-desc" data-zh="重启后加载此分区">Load this partition after reboot</span><button class="btn sm dg" data-zh="回滚到此版本" disabled="" type="button">Rollback to this version</button></div></div>
+    </div></div>
+      </details>
+      <!-- 手动升级 -->
+      <details class="card ota-section" style="padding:0" id="ota-manual">
+        <summary class="dis" data-zh="手动升级">Manual Upgrade</summary>
+        <div class="ota-manual-body">
+          <div class="fl">
+            <label data-zh="从 URL 升级">Upgrade from URL</label>
+            <div class="acts">
+              <input type="text" id="ota-url-input" class="field" style="flex:1" placeholder="http://example.com/firmware.bin" aria-label="Upgrade from URL" data-zh-label="从 URL 升级" disabled="">
+              <button class="btn primary" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span data-zh="升级">Upgrade</span></button>
+            </div>
+            <div class="ota-opts">
+              <label><input type="checkbox" id="ota-url-include-www" checked="" disabled=""><span data-zh="同时升级 www">Also upgrade www</span></label>
+              <label><input type="checkbox" id="ota-url-skip-verify" disabled=""><span data-zh="跳过证书校验">Skip certificate check</span></label>
+            </div>
+          </div>
+          <hr class="sep">
+          <div class="fl">
+            <label data-zh="从文件升级">Upgrade from file</label>
+            <div class="acts">
+              <input type="text" id="ota-file-input" class="field" style="flex:1" placeholder="/sdcard/firmware.bin" aria-label="Upgrade from file" data-zh-label="从文件升级" disabled="">
+              <button class="btn primary" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span data-zh="升级">Upgrade</span></button>
+            </div>
+            <div class="ota-opts">
+              <label><input type="checkbox" id="ota-file-include-www" checked="" disabled=""><span data-zh="同时升级 www">Also upgrade www</span></label>
+            </div>
+          </div>
+        </div>
+      </details>
+     </div>
+    </div>

@@ -1,0 +1,57 @@
+<div class="page page-files">
+      <div class="between">
+        <div class="acts" id="breadcrumb"><button type="button" class="breadcrumb-btn" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-home-line"></use></svg><span>/</span></button><span class="breadcrumb-sep">/</span><button type="button" class="breadcrumb-btn current" disabled="">sdcard</button></div>
+        <div class="acts">
+          <button type="button" class="btn icon sm reveal files-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+          <span class="btn-group sm">
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-upload-line"></use></svg><span data-zh="上传文件">Upload Files</span></button>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-folder-add-line"></use></svg><span data-zh="新建文件夹">New Folder</span></button>
+          </span>
+        </div>
+      </div>
+      <div class="between">
+        <div class="seg storage-tabs">
+          <button class="tab-btn on" data-zh="SD 卡" disabled="" type="button">SD Card</button>
+          <button class="tab-btn" disabled="" type="button">SPIFFS</button>
+        </div>
+        <div id="storage-controls"><button type="button" class="btn sm icon reveal dg" aria-label="Unmount SD Card" data-zh-label="卸载 SD 卡" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-eject-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="卸载 SD">Unmount SD</span></span></button></div>
+      </div>
+      <div class="card flush file-list" id="file-list" style="overflow:hidden"><div class="data-table" style="--cols:minmax(max-content,24px) minmax(max-content,1fr) minmax(max-content,120px) minmax(max-content,132px)">
+      <div class="tr th">
+        <div><input type="checkbox" id="select-all-cb" title="Select all" aria-label="Select all" data-zh-title="全选" data-zh-label="全选" disabled=""></div>
+        <div data-zh="名称">Name</div>
+        <div data-zh="大小">Size</div>
+        <div class="act" data-zh="操作">Action</div>
+      </div>
+          <div class="tr file-row">
+            <div><input type="checkbox" class="file-checkbox" aria-label="config" disabled=""></div>
+            <div class="file-name clickable"><span class="fn"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-folder-line"></use></svg>config</span></div>
+            <div>-</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm btn-rename" title="Rename" aria-label="Rename" data-zh-title="重命名" data-zh-label="重命名" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm dg btn-delete" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr file-row">
+            <div><input type="checkbox" class="file-checkbox" aria-label="logs" disabled=""></div>
+            <div class="file-name clickable"><span class="fn"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-folder-line"></use></svg>logs</span></div>
+            <div>-</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm btn-rename" title="Rename" aria-label="Rename" data-zh-title="重命名" data-zh-label="重命名" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm dg btn-delete" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr file-row">
+            <div><input type="checkbox" class="file-checkbox" aria-label="README.txt" disabled=""></div>
+            <div class="file-name "><span class="fn"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-text-line"></use></svg>README.txt</span></div>
+            <div>1.0 KB</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm btn-download" title="Download" aria-label="Download" data-zh-title="下载" data-zh-label="下载" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm btn-rename" title="Rename" aria-label="Rename" data-zh-title="重命名" data-zh-label="重命名" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm dg btn-delete" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr file-row">
+            <div><input type="checkbox" class="file-checkbox" aria-label="system.json" disabled=""></div>
+            <div class="file-name "><span class="fn"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-file-text-line"></use></svg>system.json</span></div>
+            <div>1.0 KB</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm btn-download" title="Download" aria-label="Download" data-zh-title="下载" data-zh-label="下载" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm btn-rename" title="Rename" aria-label="Rename" data-zh-title="重命名" data-zh-label="重命名" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm dg btn-delete" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+    </div></div>
+      <!-- 批量操作工具栏 -->
+      <!-- 存储状态 -->
+      <div class="stor-st" id="storage-status">
+      <span class="t-label">SD <span class="state ok" data-zh="已挂载">Mounted</span></span>
+      <span class="t-label">SPIFFS <span class="state ok" data-zh="已挂载">Mounted</span></span>
+    </div>
+    </div>

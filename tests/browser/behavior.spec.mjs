@@ -321,68 +321,114 @@ if(run.scope.suites.operations)for(const descriptor of run.scope.pages)for(const
   });
 }
 
-// The standalone demo owns its rendered snapshots and does not use the main site's table styles.
-if(run.scope.suites.tianshanosDemo) {
-  for(const language of ['zh','en'])for(const width of [1440,768,390,320]) {
-    test(`demo table layout survives navigation and rule execution ${language} ${width}px`,async({page})=>{
-      await page.setViewportSize({width,height:1000});
-      const audit=await setup(page,language);
-      const columnsAlign=async selector=>{
-        const failures=await page.locator(selector).evaluateAll(tables=>tables.flatMap(table=>{
-          const rows=[...table.querySelectorAll('.tr')].filter(row=>row.closest('.data-table')===table&&row.getClientRects().length);
-          const header=rows.find(row=>row.classList.contains('th'));
-          if(!header)return [];
-          const x=[...header.children].map(cell=>cell.getBoundingClientRect().left);
-          return rows.filter(row=>row!==header).flatMap(row=>[...row.children].flatMap((cell,index)=>{
-            const box=cell.getBoundingClientRect();
-            return Math.abs(box.left-x[index])>2?[`${row.textContent.trim().slice(0,30)}: column ${index+1} misaligned`]:[];
-          }));
-        }));
-        expect(failures).toEqual([]);
-      };
-      for(const route of ['system','network','files','terminal','automation','commands','security','ota']) {
-        await page.goto(`${afterURL}/tianshanos-demo/${route}.html?lang=${language}`);
-        await expect(page.locator('#page-content>.page')).toBeVisible();
-        const expected=await page.evaluate(({route,language})=>{
-          const baseline=document.createElement('div');baseline.innerHTML=window.TS_DEMO_PAGES.pages[language][route];
-          baseline.querySelectorAll('.modal').forEach(node=>node.remove());return baseline.querySelectorAll('.data-table').length;
-        },{route,language});
-        await expect(page.locator('#page-content .data-table')).toHaveCount(expected);
-        await columnsAlign('#page-content .data-table');
+// The demo executes the upstream renderer against local data. No device transport is used.
+if (run.scope.suites.tianshanosDemo) {
+  const demo = afterURL + '/tianshanos-demo/';
+  const routes = ['system','network','files','terminal','automation','commands','security','ota'];
+  for (const locale of ['zh','en']) for (const width of [1440,768]) {
+    test(`TianshanOS guide tabs and samples ${locale} ${width}px`, async ({page}) => {
+      await page.setViewportSize({width,height:900});
+      const audit = await setup(page,locale);
+      const traffic = [];
+      page.on('request', request => traffic.push(request.url()));
+      page.on('websocket', socket => traffic.push(socket.url()));
+      await page.goto(demo + 'interface?lang=' + locale);
+      await expect(page.locator('html')).toHaveAttribute('lang',locale === 'zh' ? 'zh-CN' : 'en-US');
+      await expect(page.locator('#voltage')).toHaveText('28.0 V');
+      await expect(page.locator('#fans-grid .fan-card')).toHaveCount(1);
+      await expect(page.locator('[href="#/"]')).toHaveText(locale === 'zh' ? '系统' : 'System');
+      expect(traffic.filter(url => url.includes('/pages/'))).toEqual([]);
+      await page.locator('#theme-toggle').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+
+      for (const id of ['fan-settings','service-runs']) {
+        const button = page.locator(`[data-dialog="${id}-modal"]`);
+        await button.click();
+        const dialog = page.getByRole('dialog');
+        await expect(dialog).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect(button).toBeFocused();
       }
-      await page.goto(`${afterURL}/tianshanos-demo/files.html?lang=${language}`);
-      const fileRows=page.locator('#file-list .file-row');
-      const checkFiles=async names=>{
-        await expect(fileRows.locator('.fn')).toHaveText(names);
-        await expect(page.locator('#file-list>.data-table')).toHaveCount(1);
-        await columnsAlign('#file-list .data-table');
-        const centers=await fileRows.evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>{const r=cell.getBoundingClientRect();return r.top+r.height/2;})));
-        expect(centers.every(row=>Math.max(...row)-Math.min(...row)<2)).toBe(true);
-      };
-      await checkFiles(['config','logs','system.json','README.txt']);
-      await fileRows.locator('[data-demo-click="demoFile(\'config\',\'dir\')"]').click();
-      await checkFiles(['cooling.json']);
-      await page.locator('#breadcrumb button').click();
-      await checkFiles(['config','logs','system.json','README.txt']);
-      await fileRows.locator('[data-demo-click="demoFile(\'logs\',\'dir\')"]').click();
-      await checkFiles(['system.log']);
-      await page.locator('[data-demo-click="navigateToPath(\'/spiffs\')"]').click();
-      await checkFiles(['index.html']);
-      await page.locator('[data-demo-click="navigateToPath(\'/sdcard\')"]').click();
-      await checkFiles(['config','logs','system.json','README.txt']);
-      await page.locator('#lang-switch button').click();
-      await checkFiles(['config','logs','system.json','README.txt']);
-      await page.goto(`${afterURL}/tianshanos-demo/automation.html?lang=${language}`);
-      const rule=page.locator('#rules-list .tr').nth(1),count=await page.locator('#rules-list .tr').count();
-      const before=Number(await rule.locator(':scope>div').nth(5).innerText());
-      for(let index=1;index<=2;index++) {
-        await rule.locator('[data-demo-click^="triggerRule("]').click();
-        await expect(rule).toContainText(language==='zh'?'模拟执行完成':'Simulated run complete');
-        await expect(rule.locator(':scope>div').nth(5)).toHaveText(String(before+index));
-        await expect(page.locator('#rules-list .tr')).toHaveCount(count);
-        await columnsAlign('#rules-list .data-table');
+
+      await page.locator('#sys-ota-btn').click();
+      await expect(page.locator('.page-ota')).toBeVisible();
+      for (const route of routes.slice(0,-1)) {
+        await page.locator(`.nav-link[href="#/${route === 'system' ? '' : route}"]`).click();
+        await expect(page.locator(`.page-${route}`)).toBeVisible();
+        await layout(page);
       }
-      await layout(page);expect(audit.problems).toEqual([]);
+
+      await page.locator('.nav-link[href="#/terminal"]').click();
+      await expect(page.locator('.demo-terminal')).toContainText('47.3 °C');
+      await page.locator('[data-dialog="terminal-logs-modal"]').click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.getByRole('dialog').locator('[data-close]').click();
+      await page.evaluate(() => {
+        location.hash = '#/files';
+        location.hash = '#/terminal';
+        location.hash = '#/network';
+      });
+      await expect(page.locator('.page-network')).toBeVisible();
+      await page.locator('#lang-switch button').press('Enter');
+      await expect(page.locator('html')).toHaveAttribute('lang',locale === 'zh' ? 'en-US' : 'zh-CN');
+      await expect(page.locator('[href="#/network"]')).toHaveText(locale === 'zh' ? 'Network' : '网络');
+      await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+      await page.locator('#theme-toggle').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+      expect(traffic.filter(url => !url.startsWith(demo) || /\/(?:api|vendor)\//.test(url))).toEqual([]);
+      expect(audit.problems).toEqual([]);
+    });
+  }
+
+  test('TianshanOS guide starts in English and retains direct URLs', async ({page}) => {
+    await page.setViewportSize({width:1440,height:900});
+    const audit = await setup(page,'zh');
+    await page.addInitScript(() => localStorage.setItem('ts_language','zh-CN'));
+    const frame = page.frameLocator('#demo-preview');
+    await page.goto(demo);
+    await expect(frame.locator('html')).toHaveAttribute('lang','en-US');
+    await expect(frame.locator('#voltage')).toBeVisible();
+    for (const route of routes) {
+      const response = await page.goto(demo + route + '?lang=zh');
+      expect(response.status()).toBe(200);
+      await expect(frame.locator('html')).toHaveAttribute('lang','zh-CN');
+      await expect(frame.locator(`.page-${route}`)).toBeVisible();
+    }
+    expect(audit.problems).toEqual([]);
+  });
+
+  for (const width of [1440,390,320]) {
+    test(`TianshanOS homepage preview ${width}px`, async ({page}) => {
+      await page.setViewportSize({width,height:900});
+      const audit = await setup(page,'zh');
+      const requests = [];
+      page.on('request', request => { if (request.url().includes('/tianshanos-demo/')) requests.push(request.url()); });
+      await page.goto(afterURL+'/?lang=zh',{waitUntil:'domcontentloaded'});
+      const trigger = page.locator('[data-demo-open]');
+      expect(requests).toEqual([]);
+      await trigger.click();
+      const modal = page.locator('[data-demo-modal]');
+      await expect(modal).toBeVisible();
+      if (width === 1440) {
+        const frame = page.frameLocator('#ts-demo');
+        await expect(frame.locator('html')).toHaveAttribute('lang','en-US');
+        await expect(frame.locator('#voltage')).toBeVisible();
+        await frame.locator('#lang-switch button').click();
+        await expect(frame.locator('html')).toHaveAttribute('lang','zh-CN');
+        await frame.locator('[data-dialog="fan-settings-modal"]').click();
+        await expect(frame.getByRole('dialog')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(frame.getByRole('dialog')).toBeHidden();
+        await expect(modal).toBeVisible();
+      } else {
+        await expect(modal.locator('.demo-mobile-message')).toBeVisible();
+        expect(requests).toEqual([]);
+      }
+      await page.keyboard.press('Escape');
+      await expect(modal).toBeHidden();
+      await expect(trigger).toBeFocused();
+      expect(audit.problems).toEqual([]);
     });
   }
 }

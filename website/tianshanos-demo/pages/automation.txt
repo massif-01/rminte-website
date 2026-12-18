@@ -1,0 +1,125 @@
+<div class="page page-automation">
+      <div class="between wrap">
+        <div class="acts">
+          <span class="btn-group sm">
+            <button type="button" id="auto-btn-start" class="btn sm pw ok" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg><span data-zh="启动">Start</span></button>
+            <button type="button" id="auto-btn-stop" class="btn sm pw" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-stop-line"></use></svg><span data-zh="停止">Stop</span></button>
+            <button type="button" id="auto-btn-pause" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-pause-line"></use></svg><span data-zh="暂停">Pause</span></button>
+            <button type="button" id="auto-btn-reload" class="btn sm icon reveal" aria-label="Reload" data-zh-label="重载" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="重载">Reload</span></span></button>
+          </span>
+        </div>
+        <div class="acts">
+          <span class="btn-group sm">
+            <button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-bar-chart-line"></use></svg><span data-zh="用户变量">User variables</span></button>
+            <button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-server-line"></use></svg><span data-zh="运行记录">Run records</span></button>
+            <button type="button" class="btn sm" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-save-line"></use></svg><span data-zh="配置与备份">Configuration &amp; backup</span></button>
+          </span>
+        </div>
+      </div>
+      <div id="automation-config-summary"><i class="dot ok"></i><span data-zh="正在使用 SD 卡配置">Using the SD card configuration</span></div>
+      <!-- 状态 -->
+      <div class="card stat" id="automation-status" style="padding:16px 20px"><div><div class="t-value stat-v"><span class="stat-st ok"><i></i><span data-zh="运行中">Running</span></span></div><div class="t-label" style="margin-top:2px" data-zh="引擎状态">Engine Status</div></div><div><div class="t-value stat-v">4</div><div class="t-label" style="margin-top:2px" data-zh="规则">Rules</div></div><div><div class="t-value stat-v">3</div><div class="t-label" style="margin-top:2px" data-zh="变量">Variables</div></div><div><div class="t-value stat-v">1</div><div class="t-label" style="margin-top:2px" data-zh="数据源">Sources</div></div><div><div class="t-value stat-v">0</div><div class="t-label" style="margin-top:2px" data-zh="触发次数">Triggers</div></div><div><div class="t-value stat-v" data-zh="0 秒">0 s</div><div class="t-label" style="margin-top:2px" data-zh="运行时长">Runtime</div></div></div>
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="数据源">Data Sources</span>
+          <div class="acts">
+            <span class="btn-group sm">
+              <button type="button" class="btn icon sm reveal automation-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+              <button class="btn sm" title="Import Config Pack" data-zh-title="导入配置包" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导入">Import</span></button>
+            </span>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="添加">Add</span></button>
+          </div>
+        </div>
+        <div class="card automation-table automation-table-six" style="padding:0" id="sources-list"><div class="data-table" style="--cols:var(--automation-columns)">
+        <div class="tr th">
+          <div>ID</div><div data-zh="标签">Label</div><div data-zh="类型">Type</div><div data-zh="启用">Enable</div><div data-zh="更新间隔">Interval</div><div class="act" data-zh="操作">Operations</div>
+        </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="gpu">gpu</span></div>
+            <div><span class="table-clip" title="RM-01 telemetry">RM-01 telemetry</span></div>
+            <div>http</div>
+            <div class="automation-switch-cell"><button class="switch on" role="switch" aria-checked="true" aria-label="Disabled" title="Disabled" data-zh-title="已禁用" data-zh-label="已禁用" disabled="" type="button"></button></div>
+            <div data-zh="5 秒">5 seconds</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="View Variables" aria-label="View Variables" data-zh-title="查看变量" data-zh-label="查看变量" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-eye-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export Config Pack" aria-label="Export Config Pack" data-zh-title="导出配置包" data-zh-label="导出配置包" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+      </div></div>
+      </div>
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="规则列表">Rules</span>
+          <div class="acts">
+            <span class="btn-group sm">
+              <button type="button" class="btn icon sm reveal automation-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+              <button class="btn sm" title="Import Config Pack" data-zh-title="导入配置包" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导入">Import</span></button>
+            </span>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="添加">Add</span></button>
+          </div>
+        </div>
+        <div class="card automation-table" style="padding:0" id="rules-list"><div class="data-table" style="--cols:var(--automation-columns)">
+        <div class="tr th">
+          <div>ID</div><div data-zh="名称">Name</div><div data-zh="启用">Enable</div><div data-zh="条件">Conditions</div><div data-zh="动作">Actions</div><div data-zh="触发次数">Triggers</div><div class="act" data-zh="操作">Operations</div>
+        </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="night-led">night-led</span></div>
+            <div><div class="automation-name"><span class="table-clip" title="Night lighting">Night lighting</span><span class="tag" data-zh="手动">Manual</span></div></div>
+            <div class="automation-switch-cell"><button class="switch on" role="switch" aria-checked="true" aria-label="Disabled" title="Disabled" data-zh-title="已禁用" data-zh-label="已禁用" disabled="" type="button"></button></div>
+            <div>1</div>
+            <div>1</div>
+            <div>4</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="Manual Trigger" aria-label="Manual Trigger" data-zh-title="手动触发" data-zh-label="手动触发" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export" aria-label="Export" data-zh-title="导出" data-zh-label="导出" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="thermal">thermal</span></div>
+            <div><div class="automation-name"><span class="table-clip" title="Thermal check">Thermal check</span><span class="tag" data-zh="手动">Manual</span></div></div>
+            <div class="automation-switch-cell"><button class="switch on" role="switch" aria-checked="true" aria-label="Disabled" title="Disabled" data-zh-title="已禁用" data-zh-label="已禁用" disabled="" type="button"></button></div>
+            <div>1</div>
+            <div>1</div>
+            <div>12</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="Manual Trigger" aria-label="Manual Trigger" data-zh-title="手动触发" data-zh-label="手动触发" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export" aria-label="Export" data-zh-title="导出" data-zh-label="导出" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="model-0">model-0</span></div>
+            <div><div class="automation-name"><span class="table-clip" title="Qwen3.8-27B-NVFP4">Qwen3.8-27B-NVFP4</span><span class="tag" data-zh="手动">Manual</span></div></div>
+            <div class="automation-switch-cell"><button class="switch on" role="switch" aria-checked="true" aria-label="Disabled" title="Disabled" data-zh-title="已禁用" data-zh-label="已禁用" disabled="" type="button"></button></div>
+            <div>0</div>
+            <div>1</div>
+            <div>0</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="Manual Trigger" aria-label="Manual Trigger" data-zh-title="手动触发" data-zh-label="手动触发" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export" aria-label="Export" data-zh-title="导出" data-zh-label="导出" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="model-1">model-1</span></div>
+            <div><div class="automation-name"><span class="table-clip" title="Qwen3.8-Flash-Next-NVFP4">Qwen3.8-Flash-Next-NVFP4</span><span class="tag" data-zh="手动">Manual</span></div></div>
+            <div class="automation-switch-cell"><button class="switch on" role="switch" aria-checked="true" aria-label="Disabled" title="Disabled" data-zh-title="已禁用" data-zh-label="已禁用" disabled="" type="button"></button></div>
+            <div>0</div>
+            <div>1</div>
+            <div>0</div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="Manual Trigger" aria-label="Manual Trigger" data-zh-title="手动触发" data-zh-label="手动触发" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export" aria-label="Export" data-zh-title="导出" data-zh-label="导出" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+      </div></div>
+      </div>
+      <div>
+        <div class="sec-h">
+          <span class="t-section sec-t" data-zh="动作模板">Action Templates</span>
+          <div class="acts">
+            <span class="btn-group sm">
+              <button type="button" class="btn icon sm reveal automation-refresh-btn" aria-label="Refresh" data-zh-label="刷新" disabled=""><svg class="i"><use href="./assets/guide-071/icons.svg#ri-refresh-line"></use></svg><span class="btn-lbl" aria-hidden="true"><span data-zh="刷新">Refresh</span></span></button>
+              <button class="btn sm" title="Import Config Pack" data-zh-title="导入配置包" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg><span data-zh="导入">Import</span></button>
+            </span>
+            <button class="btn sm" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-add-line"></use></svg><span data-zh="添加">Add</span></button>
+          </div>
+        </div>
+        <div class="card automation-table automation-table-six" style="padding:0" id="actions-list"><div class="data-table" style="--cols:var(--automation-columns)">
+        <div class="tr th">
+          <div>ID</div><div data-zh="名称">Name</div><div data-zh="类型">Type</div><div data-zh="模式">Mode</div><div data-zh="描述">Description</div><div class="act" data-zh="操作">Operations</div>
+        </div>
+          <div class="tr">
+            <div><span class="table-clip mono" title="thermal-log">thermal-log</span></div>
+            <div><span class="table-clip" title="Record temperature">Record temperature</span></div>
+            <div data-zh="日志">Log</div>
+            <div data-zh="同步">Sync</div>
+            <div><span class="table-clip" title="RM-01 GPU telemetry">RM-01 GPU telemetry</span></div>
+            <div class="act"><span class="btn-group sm"><button class="btn icon sm " title="Test" aria-label="Test" data-zh-title="测试" data-zh-label="测试" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-play-line"></use></svg></button><button class="btn icon sm " title="Edit" aria-label="Edit" data-zh-title="编辑" data-zh-label="编辑" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-edit-line"></use></svg></button><button class="btn icon sm " title="Export Config Pack" aria-label="Export Config Pack" data-zh-title="导出配置包" data-zh-label="导出配置包" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-download-line"></use></svg></button><button class="btn icon sm dg" title="Delete" aria-label="Delete" data-zh-title="删除" data-zh-label="删除" disabled="" type="button"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-delete-bin-line"></use></svg></button></span></div>
+          </div>
+      </div></div>
+      </div>
+    </div>

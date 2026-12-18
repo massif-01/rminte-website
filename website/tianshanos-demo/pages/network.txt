@@ -1,0 +1,99 @@
+<div class="page page-network">
+      <!-- 网络状态概览 -->
+      <div class="net-tiles">
+        <div class="tile" id="net-iface-eth">
+          <span class="tile-i"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-network-line"></use></svg></span>
+          <div class="tile-m"><div class="t-section" data-zh="以太网">Ethernet</div><div><span class="state ok" id="eth-quick-status" data-zh="已连接">Connected</span></div></div>
+          <span class="num t-value" id="eth-quick-ip">192.0.2.10</span>
+        </div>
+        <div class="tile" id="net-iface-wifi">
+          <span class="tile-i"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-signal-wifi-3-line"></use></svg></span>
+          <div class="tile-m"><div class="t-section" data-zh="WiFi 客户端">WiFi Client</div><div><span class="state" id="wifi-quick-status" data-zh="未连接">Disconnected</span></div></div>
+          <span class="num t-value" id="wifi-quick-ip">-</span>
+        </div>
+        <div class="tile" id="net-iface-ap">
+          <span class="tile-i"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-broadcast-line"></use></svg></span>
+          <div class="tile-m"><div class="t-section" data-zh="WiFi 热点">WiFi AP</div><div><span class="state" id="ap-quick-status" data-zh="未启用">Not Enabled</span></div></div>
+          <span class="num t-value" id="ap-quick-clients">-</span>
+        </div>
+      </div>
+      <!-- 主要配置区域 -->
+      <div class="net-grid">
+        <!-- 左侧：接口配置 -->
+        <div>
+          <div class="sec-h">
+            <span class="t-section sec-t" id="net-interface-title" data-zh="接口配置">Interface Config</span>
+          </div>
+          <div class="card net-interface">
+            <div class="seg has-lens" role="group" aria-labelledby="net-interface-title">
+              <button class="panel-tab on" aria-pressed="true" aria-controls="net-tab-eth" disabled="" type="button">Ethernet</button>
+              <button class="panel-tab" aria-pressed="false" aria-controls="net-tab-wifi" disabled="" type="button">WiFi</button>
+            </div>
+            <!-- 以太网配置面板 -->
+            <div id="net-tab-eth">
+              <div class="kv"><span data-zh="链路状态">Link Status</span><span><span class="state ok" id="net-eth-link" data-zh="已连接">Connected</span></span></div>
+              <div class="kv"><span data-zh="IP 地址">IP Address</span><span id="net-eth-ip">192.0.2.10</span></div>
+              <div class="kv"><span data-zh="子网掩码">Subnet Mask</span><span id="net-eth-netmask">255.255.255.0</span></div>
+              <div class="kv"><span data-zh="网关">Gateway</span><span id="net-eth-gw">192.0.2.1</span></div>
+              <div class="kv"><span>DNS</span><span id="net-eth-dns">-</span></div>
+              <div class="kv"><span data-zh="MAC 地址">MAC Address</span><span><span class="mono" id="net-eth-mac">02:00:00:00:00:01</span></span></div>
+            </div>
+            <!-- WiFi 配置面板 -->
+          </div>
+        </div>
+        <!-- 右侧：服务配置 -->
+        <div>
+          <div class="sec-h">
+            <span class="t-section sec-t" data-zh="网络服务">Network Services</span>
+            <div class="acts"></div>
+          </div>
+          <div class="card svc">
+            <!-- 主机名 -->
+            <div class="svc-sec">
+              <div class="between" style="margin-bottom:8px"><span class="t-section" data-zh="主机名">Hostname</span><span class="t-note" id="net-hostname">-</span></div>
+              <div class="acts">
+                <input type="text" id="hostname-input" class="field sm" style="flex:1" placeholder="New hostname" aria-label="New hostname" data-zh-label="新主机名" data-zh-placeholder="新主机名" disabled="">
+                <button class="btn sm" id="hostname-set-btn" data-zh="设置" disabled="" type="button">Set</button>
+              </div>
+            </div>
+            <hr class="sep">
+            <!-- DHCP 服务 -->
+            <div class="svc-sec">
+              <div class="between"><span class="t-section" data-zh="DHCP 服务器">DHCP Server</span><span class="state ok" id="dhcp-badge" data-zh="运行中">Running</span></div>
+              <div class="between" style="margin-top:10px">
+                <div class="t-label" id="dhcp-interfaces-list" data-zh="0 活跃租约">0 active leases</div>
+                <button class="btn sm" data-zh="客户端" disabled="" type="button">Clients</button>
+              </div>
+            </div>
+            <hr class="sep">
+            <!-- NAT -->
+            <div class="svc-sec">
+              <div class="between"><span class="t-section" data-zh="NAT 网关">NAT Gateway</span><span class="state" id="nat-badge" data-zh="已停止">Stopped</span></div>
+              <div class="nat-row">
+                <span class="t-label">WiFi <b class="t-value is-off" id="net-nat-wifi"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-close-line"></use></svg></b></span>
+                <span class="t-label"><span data-zh="以太网">Ethernet</span> <b class="t-value is-off" id="net-nat-eth"><svg class="i"><use href="./assets/guide-071/icons.svg#ri-close-line"></use></svg></b></span>
+                <span style="flex:1"></span>
+                <span class="t-label" data-zh="启用">Enable</span>
+                <button class="switch" id="nat-toggle-btn" role="switch" aria-checked="false" aria-label="Enable" disabled="" data-zh-label="启用" type="button"></button>
+                <button class="btn sm" data-zh="保存" disabled="" type="button">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 接入上层网络 -->
+      <div class="card net-lpmu" id="lpmu-access-section">
+        <div class="net-lpmu-status">
+          <div class="t-section" data-zh="接入上层网络">Upstream Network Access</div>
+          <div id="network-lpmu-access-current" style="margin-top:4px"><span class="state" data-zh="未启动">Not started</span></div>
+          <div id="network-lpmu-access-summary" class="t-note"></div>
+        </div>
+        <div class="acts net-lpmu-actions">
+          <button type="button" class="btn sm" id="network-lpmu-access-btn" data-zh="通过应用计算机接入" disabled="">Access via Application Computer</button>
+        </div>
+      </div>
+      <!-- WiFi 扫描 -->
+      <!-- 热点接入设备 -->
+      <!-- DHCP 客户端 -->
+      <!-- WiFi 热点配置 -->
+    </div>

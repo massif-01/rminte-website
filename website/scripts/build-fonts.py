@@ -54,7 +54,8 @@ SC_CHARS = FONTS / 'noto-sans-sc.chars.txt'
 
 # Chinese copy lives in these files; the Japanese, Korean, Spanish and French catalogs are not Chinese copy.
 SOURCE_EXT = {'.html', '.js', '.mjs', '.json', '.css', '.svg'}
-SKIP_DIRS = {'node_modules', '.git', 'fonts', 'licenses', 'images', 'videos', 'review', 'translations'}
+# The standalone TianshanOS WebUI uses its own system-font stack and Quantify.
+SKIP_DIRS = {'tianshanos-demo', 'node_modules', '.git', 'fonts', 'licenses', 'images', 'videos', 'review', 'translations'}
 SKIP_NAMES = {'ja.json', 'ko.json', 'es.json', 'fr.json'}
 SOURCE_ROOTS = [SITE, ROOT / 'services' / 'tianshanos-ota' / 'src', ROOT / 'services' / 'sample-loan']
 # Worker-generated pages use the same font; include their declared source inputs in check AND build.
