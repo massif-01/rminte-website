@@ -523,3 +523,36 @@ test("Topic retries after challenge or transient batch failure persist, and AUTO
   await assert.rejects(deleteTopic(env, admin, latestBefore.id), { status: 404 });
   assert.equal((await listTopics(env, new URLSearchParams())).rows[0].topic, "删除后新到的无辜话题");
 });
+
+test("Saved topic retries receive success before the challenge and hourly quota checks", async t => {
+  const fx = createRealD1Fixture();
+  t.after(fx.close);
+  const request = { headers: new Headers({ "CF-Connecting-IP": "203.0.113.11" }) };
+  const nowMs = Date.UTC(2026, 11, 18, 14, 0, 0);
+  const submit = (body, elapsedMs = 0) => submitTopic(fx.env, request, body, nowMs + elapsedMs);
+  const accepted = { status: 201, body: { ok: true } };
+
+  assert.deepEqual(await submit({ topic: "First topic" }), accepted);
+  for (let n = 2; n <= 5; n++) {
+    const topic = `Topic number ${n}`;
+    const required = await submit({ topic });
+    assert.equal(required.body.code, "CHALLENGE_REQUIRED");
+    const [, a, b] = required.body.challenge.prompt.match(/^(\d+) \+ (\d+) =$/);
+    const body = {
+      topic,
+      challengeToken: required.body.challenge.token,
+      challengeAnswer: Number(a) + Number(b),
+    };
+    assert.deepEqual(await submit(body), accepted);
+    if (n === 2 || n === 5) assert.deepEqual(await submit(body, 1000), accepted);
+  }
+
+  assert.deepEqual(await submit({ topic: "  topic   number 5 " }, 1000), accepted);
+  const rateLimited = { status: 429, code: "RATE_LIMITED" };
+  await assert.rejects(submit({ topic: "New topic at quota" }, 1000), rateLimited);
+  await assert.rejects(submit({ topic: "Topic number 5" }, 600_000), rateLimited);
+  const { rows } = await listTopics(fx.env, new URLSearchParams());
+  assert.deepEqual(rows.map(row => row.topic), [
+    "Topic number 5", "Topic number 4", "Topic number 3", "Topic number 2", "First topic",
+  ]);
+});

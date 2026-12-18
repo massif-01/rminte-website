@@ -83,7 +83,6 @@ body.open-day-page .brand-mark {
   height: 6px;
   border-radius: 50%;
   background: var(--sapphire-300);
-  box-shadow: 0 0 10px rgba(168, 184, 240, 0.65);
   animation: odLivePulse 2.8s ease-in-out infinite;
   flex: none;
 }

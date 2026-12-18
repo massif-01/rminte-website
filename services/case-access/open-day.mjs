@@ -331,11 +331,12 @@ const TOPIC_MIN_LEN = 2;
 const TOPIC_MAX_LEN = 240;
 const CHALLENGE_TTL_MS = 5 * 60 * 1000;
 
-async function getRateHits(env, key, nowSec) {
-  const row = await env.CASE_DB.prepare(
-    "SELECT hits FROM rate_limits WHERE key=? AND expires_at>?",
-  ).bind(key, nowSec).first();
-  return row ? Number(row.hits) : 0;
+async function readTopicCounters(env, keys, nowSec) {
+  const { results } = await env.CASE_DB.prepare(
+    "SELECT key,hits FROM rate_limits WHERE key IN(?,?,?,?) AND expires_at>?",
+  ).bind(...keys, nowSec).all();
+  const hitsByKey = new Map(results.map(row => [row.key, Number(row.hits)]));
+  return keys.map(key => hitsByKey.get(key) ?? 0);
 }
 
 async function bumpRateHits(env, key, ttlSec, nowSec) {
@@ -393,15 +394,16 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
   const nowSec = Math.floor(nowMs / 1000);
   const ip = request?.headers?.get?.("CF-Connecting-IP") || "local-dev";
   const ipHash = await digest(ip);
+  const dupKey = `od-topic-dup:${await digest(`${ipHash}:${raw.toLowerCase()}`)}`;
   const hourKey = `od-topic-h:${ipHash}`;
   const dayKey = `od-topic-d:${ipHash}`;
   const globalKey = "od-topic-global";
+  const counterKeys = [dupKey, hourKey, dayKey, globalKey];
 
-  const [hourHits, dayHits, globalHits] = await Promise.all([
-    getRateHits(env, hourKey, nowSec),
-    getRateHits(env, dayKey, nowSec),
-    getRateHits(env, globalKey, nowSec),
-  ]);
+  // A retry can confirm the saved topic even if the challenge was used or quota is full.
+  // Read dedup and quota together so both reflect the same committed writes.
+  const [dupHits, hourHits, dayHits, globalHits] = await readTopicCounters(env, counterKeys, nowSec);
+  if (dupHits > 0) return { status: 201, body: { ok: true } };
   if (hourHits >= 5 || dayHits >= 10 || globalHits >= 200) {
     fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
   }
@@ -425,12 +427,6 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
         body: { error: "答案不对或已过期，已刷新题目", code: "INVALID_CHALLENGE", challenge },
       };
     }
-  }
-
-  // Quietly skip already-saved identical submissions from the same IP within 10 minutes
-  const dupKey = `od-topic-dup:${await digest(`${ipHash}:${raw.toLowerCase()}`)}`;
-  if ((await getRateHits(env, dupKey, nowSec)) > 0) {
-    return { status: 201, body: { ok: true } };
   }
 
   // Atomically insert the topic and increment dedup + rate-limit counters in one D1 batch.
@@ -462,12 +458,7 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
   ]);
 
   if (!writeRes[0].meta.changes) {
-    const [nowDup, nowHour, nowDay, nowGlobal] = await Promise.all([
-      getRateHits(env, dupKey, nowSec),
-      getRateHits(env, hourKey, nowSec),
-      getRateHits(env, dayKey, nowSec),
-      getRateHits(env, globalKey, nowSec),
-    ]);
+    const [nowDup, nowHour, nowDay, nowGlobal] = await readTopicCounters(env, counterKeys, nowSec);
     if (nowDup > 0) return { status: 201, body: { ok: true } };
     if (nowHour >= 5 || nowDay >= 10 || nowGlobal >= 200) {
       fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
