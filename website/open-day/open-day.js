@@ -497,13 +497,13 @@
       syncTopicState();
     });
     topicInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
         e.preventDefault();
         if (!topicSending && topicInput.value.trim()) slotShell.requestSubmit();
       }
     });
     gateAnswer?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
         e.preventDefault();
         if (!topicSending) slotShell.requestSubmit();
       }
@@ -583,6 +583,7 @@
           if (slotConfirm) slotConfirm.inert = false;
           topicSending = false;
           syncTopicState();
+          slotAgain?.focus({ preventScroll: true });
         }, reducedMotion ? 80 : 300);
       } catch (_) {
         showTopicError(tr('topicFailed'));

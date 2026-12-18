@@ -427,10 +427,9 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
     }
   }
 
-  // Quietly deduplicate identical submissions from the same IP within 10 minutes
+  // Quietly skip already-saved identical submissions from the same IP within 10 minutes
   const dupKey = `od-topic-dup:${await digest(`${ipHash}:${raw.toLowerCase()}`)}`;
-  const dupHits = await bumpRateHits(env, dupKey, 600, nowSec);
-  if (dupHits > 1) {
+  if ((await getRateHits(env, dupKey, nowSec)) > 0) {
     return { status: 201, body: { ok: true } };
   }
 
@@ -451,9 +450,15 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
     };
   }
 
-  await env.CASE_DB.prepare(
-    "INSERT INTO open_day_topics(topic,created_at) VALUES(?,?)",
-  ).bind(raw, nowMs).run();
+  // Write the topic and its dedup marker atomically so failed or challenged attempts never poison retries.
+  await env.CASE_DB.batch([
+    env.CASE_DB.prepare(
+      "INSERT INTO open_day_topics(topic,created_at) SELECT ?,? WHERE NOT EXISTS(SELECT 1 FROM rate_limits WHERE key=? AND expires_at>?)",
+    ).bind(raw, nowMs, dupKey, nowSec),
+    env.CASE_DB.prepare(
+      "INSERT INTO rate_limits(key,hits,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN expires_at<=? THEN 1 ELSE hits+1 END,expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END",
+    ).bind(dupKey, nowSec + 600, nowSec, nowSec),
+  ]);
 
   return { status: 201, body: { ok: true } };
 }

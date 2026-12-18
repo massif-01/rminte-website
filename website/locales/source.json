@@ -6421,5 +6421,119 @@
     "sources": [
       "assets/i18n-ui.json"
     ]
+  },
+  {
+    "zh": "无需报名，如期到场即可。",
+    "en": "No registration required. Drop in as scheduled.",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "本场问卷已开放",
+    "en": "On-site survey is open",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "话题征集",
+    "en": "Topic suggestions",
+    "sources": [
+      "open-day/index.html"
+    ]
+  },
+  {
+    "zh": "想听的话题",
+    "en": "Topic you would like to hear",
+    "sources": [
+      "open-day/index.html"
+    ]
+  },
+  {
+    "zh": "下期想聊什么？匿名写在这里",
+    "en": "What would you like to discuss next? (Anonymous)",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "提交",
+    "en": "Send",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "已收到，会作为下期参考",
+    "en": "Received — thank you for shaping the next session",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "再提一条",
+    "en": "Add another",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "安全确认",
+    "en": "Quick check",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "连续提交验证，输入答案后再点提交",
+    "en": "Please solve to submit another topic",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "答案不对或已过期，已刷新题目",
+    "en": "Not quite — refreshed",
+    "sources": [
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "Enter 提交",
+    "en": "Enter to send",
+    "sources": [
+      "open-day/index.html",
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "请至少输入 2 个字",
+    "en": "Please enter at least 2 characters",
+    "sources": [
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "提交过于频繁，请稍后再试",
+    "en": "Too many submissions. Please try again later.",
+    "sources": [
+      "open-day/open-day.js"
+    ]
+  },
+  {
+    "zh": "暂时无法提交，请稍后重试",
+    "en": "Could not submit right now. Please try again.",
+    "sources": [
+      "open-day/open-day.js"
+    ]
   }
 ]

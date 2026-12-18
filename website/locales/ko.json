@@ -908,5 +908,20 @@
   "TianshanOS\nOut-of-band computer\nESP32-S3 · SPI · W5500\nConfiguration storage": "TianshanOS\n독립 대역 외 관리\nESP32-S3 · SPI · W5500\n구성 스토리지",
   "ARM + CUDA\nInference computer\nCFe storage\nPCIe · MAC/PHY": "ARM + CUDA\n추론 컴퓨터\nCFe\nPCIe · MAC/PHY",
   "Intel x86\nApplication computer\nNVMe storage\nPCIe · MAC/PHY": "Intel x86\n응용 컴퓨터\nNVMe\nPCIe · MAC/PHY",
-  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\n내장 스위치\nRTL8367RB\n기가비트 이더넷 × 3"
+  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\n내장 스위치\nRTL8367RB\n기가비트 이더넷 × 3",
+  "No registration required. Drop in as scheduled.": "사전 신청 없이 일정에 맞춰 바로 방문하시면 됩니다.",
+  "On-site survey is open": "현장 설문 진행 중",
+  "Topic suggestions": "주제 제안",
+  "Topic you would like to hear": "듣고 싶은 주제",
+  "What would you like to discuss next? (Anonymous)": "다음 회차에 나누고 싶은 주제를 남겨주세요 (익명)",
+  "Send": "보내기",
+  "Received — thank you for shaping the next session": "접수되었습니다. 다음 회차 준비에 참고하겠습니다",
+  "Add another": "하나 더 남기기",
+  "Quick check": "간단 확인",
+  "Please solve to submit another topic": "연속 제출 시 정답을 입력해 주세요",
+  "Not quite — refreshed": "정답이 맞지 않아 문제를 새로고침했습니다",
+  "Enter to send": "Enter로 전송",
+  "Please enter at least 2 characters": "2자 이상 입력해 주세요",
+  "Too many submissions. Please try again later.": "제출이 너무 잦습니다. 잠시 후 다시 시도해 주세요.",
+  "Could not submit right now. Please try again.": "지금은 전송할 수 없습니다. 잠시 후 다시 시도해 주세요."
 }

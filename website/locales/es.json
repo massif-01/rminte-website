@@ -908,5 +908,20 @@
   "TianshanOS\nOut-of-band computer\nESP32-S3 · SPI · W5500\nConfiguration storage": "TianshanOS\nGestión fuera de banda\nESP32-S3 · SPI · W5500\nMemoria de configuración",
   "ARM + CUDA\nInference computer\nCFe storage\nPCIe · MAC/PHY": "ARM + CUDA\nInferencia\nCFe\nPCIe · MAC/PHY",
   "Intel x86\nApplication computer\nNVMe storage\nPCIe · MAC/PHY": "Intel x86\nAplicaciones\nNVMe\nPCIe · MAC/PHY",
-  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\nSwitch integrado\nRTL8367RB\n3 enlaces Gigabit Ethernet"
+  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\nSwitch integrado\nRTL8367RB\n3 enlaces Gigabit Ethernet",
+  "No registration required. Drop in as scheduled.": "Sin registro previo. Ven directamente en el horario programado.",
+  "On-site survey is open": "Encuesta presencial abierta",
+  "Topic suggestions": "Sugerencias de temas",
+  "Topic you would like to hear": "Tema que te gustaría escuchar",
+  "What would you like to discuss next? (Anonymous)": "¿Sobre qué te gustaría conversar la próxima vez? (Anónimo)",
+  "Send": "Enviar",
+  "Received — thank you for shaping the next session": "Recibido — gracias por ayudarnos a preparar la próxima sesión",
+  "Add another": "Enviar otro",
+  "Quick check": "Comprobación rápida",
+  "Please solve to submit another topic": "Resuelve la suma para enviar otro tema",
+  "Not quite — refreshed": "Incorrecto — hemos actualizado la operación",
+  "Enter to send": "Enter para enviar",
+  "Please enter at least 2 characters": "Escribe al menos 2 caracteres",
+  "Too many submissions. Please try again later.": "Demasiados envíos. Inténtalo de nuevo más tarde.",
+  "Could not submit right now. Please try again.": "No se pudo enviar ahora. Inténtalo de nuevo más tarde."
 }

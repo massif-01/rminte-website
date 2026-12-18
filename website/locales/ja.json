@@ -908,5 +908,20 @@
   "TianshanOS\nOut-of-band computer\nESP32-S3 · SPI · W5500\nConfiguration storage": "TianshanOS\n独立した帯域外管理\nESP32-S3 · SPI · W5500\n設定ストレージ",
   "ARM + CUDA\nInference computer\nCFe storage\nPCIe · MAC/PHY": "ARM + CUDA\n推論用コンピュータ\nCFe\nPCIe · MAC/PHY",
   "Intel x86\nApplication computer\nNVMe storage\nPCIe · MAC/PHY": "Intel x86\nアプリ用コンピュータ\nNVMe\nPCIe · MAC/PHY",
-  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\n内蔵スイッチ\nRTL8367RB\nギガビット接続 × 3"
+  "Ethernet\nOnboard switch\nRTL8367RB\n3 Gigabit Ethernet links": "Ethernet\n内蔵スイッチ\nRTL8367RB\nギガビット接続 × 3",
+  "No registration required. Drop in as scheduled.": "事前登録不要、予定日時にそのままお越しください。",
+  "On-site survey is open": "当日アンケート受付中",
+  "Topic suggestions": "トピック募集",
+  "Topic you would like to hear": "聞いてみたいトピック",
+  "What would you like to discuss next? (Anonymous)": "次回話したいトピックは？（匿名）",
+  "Send": "送信",
+  "Received — thank you for shaping the next session": "受け取りました。次回の参考にいたします",
+  "Add another": "もう一件送る",
+  "Quick check": "簡単な確認",
+  "Please solve to submit another topic": "続けて送信するには答えを入力してください",
+  "Not quite — refreshed": "答えが違います。問題を更新しました",
+  "Enter to send": "Enter で送信",
+  "Please enter at least 2 characters": "2文字以上で入力してください",
+  "Too many submissions. Please try again later.": "送信回数が上限に達しました。しばらくしてからお試しください。",
+  "Could not submit right now. Please try again.": "現在送信できません。しばらくしてから再度お試しください。"
 }
