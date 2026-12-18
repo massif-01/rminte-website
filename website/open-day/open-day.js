@@ -450,6 +450,8 @@
     const len = topicInput.value.length;
     const hasText = topicInput.value.trim().length > 0;
     slotShell.classList.toggle('has-text', hasText);
+    topicInput.readOnly = topicSending;
+    if (gateAnswer) gateAnswer.readOnly = topicSending;
     topicSubmit.disabled = topicSending || !hasText;
     if (slotCount) slotCount.textContent = `${len} / 240`;
     autoResizeTopic();

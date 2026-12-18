@@ -472,13 +472,17 @@ test("Topic retries after challenge or transient batch failure persist, and AUTO
   const req = (ip) => ({ headers: new Headers({ "CF-Connecting-IP": ip }) });
   const nowMs = Date.UTC(2026, 11, 18, 13, 0, 0);
 
-  // 1. Concurrent burst: 2nd topic gets 403 CHALLENGE_REQUIRED; retrying the same topic with solved challenge MUST insert it
+  // 1. 5-way concurrent burst: 1 succeeds, 4 get 403 without burning hourly quota; solving challenge on a 403 succeeds
   const burst = await Promise.all([
     submitTopic(env, req("198.51.100.10"), { topic: "首发话题甲" }, nowMs),
     submitTopic(env, req("198.51.100.10"), { topic: "并发被拦话题乙" }, nowMs),
+    submitTopic(env, req("198.51.100.10"), { topic: "并发被拦话题丙" }, nowMs),
+    submitTopic(env, req("198.51.100.10"), { topic: "并发被拦话题丁" }, nowMs),
+    submitTopic(env, req("198.51.100.10"), { topic: "并发被拦话题戊" }, nowMs),
   ]);
+  assert.equal(burst.filter((r) => r.status === 201).length, 1);
+  assert.equal(burst.filter((r) => r.status === 403).length, 4);
   const challenged = burst.find((r) => r.status === 403);
-  assert.ok(challenged);
   const [, a, b] = challenged.body.challenge.prompt.match(/^(\d+) \+ (\d+) =$/);
   const retry = await submitTopic(env, req("198.51.100.10"), {
     topic: "并发被拦话题乙",
@@ -487,34 +491,28 @@ test("Topic retries after challenge or transient batch failure persist, and AUTO
   }, nowMs + 1000);
   assert.equal(retry.status, 201);
   const afterBurst = (await listTopics(env, new URLSearchParams())).rows.map((r) => r.topic);
-  assert.ok(afterBurst.includes("并发被拦话题乙"), "retried topic after 403 challenge must be persisted");
+  assert.ok(afterBurst.includes("并发被拦话题乙"), "retried topic after 5-way burst 403 must not hit 429 and must persist");
 
-  // 2. Transient batch failure rolls back dedup marker so retry actually persists
+  // 2. 5 consecutive transient D1 batch failures must NOT burn quota or poison dedup
   const origBatch = env.CASE_DB.batch;
-  let failOnce = true;
+  let remainingFailures = 5;
   env.CASE_DB.batch = async (stmts) => {
-    if (failOnce) {
-      failOnce = false;
+    if (remainingFailures > 0) {
+      remainingFailures--;
       throw new Error("transient D1 failure");
     }
     return origBatch(stmts);
   };
-  await assert.rejects(
-    submitTopic(env, req("198.51.100.20"), { topic: "瞬时失败后重试的话题" }, nowMs + 2000),
-    /transient D1 failure/,
-  );
-  // 2nd attempt after transient failure asks for challenge; solving it must persist the topic
-  const needChal = await submitTopic(env, req("198.51.100.20"), { topic: "瞬时失败后重试的话题" }, nowMs + 3000);
-  assert.equal(needChal.status, 403);
-  const [, c, d] = needChal.body.challenge.prompt.match(/^(\d+) \+ (\d+) =$/);
-  const persisted = await submitTopic(env, req("198.51.100.20"), {
-    topic: "瞬时失败后重试的话题",
-    challengeToken: needChal.body.challenge.token,
-    challengeAnswer: Number(c) + Number(d),
-  }, nowMs + 4000);
-  assert.equal(persisted.status, 201);
+  for (let i = 0; i < 5; i++) {
+    await assert.rejects(
+      submitTopic(env, req("198.51.100.20"), { topic: "瞬时失败后重试的话题" }, nowMs + 2000 + i),
+      /transient D1 failure/,
+    );
+  }
+  const recovered = await submitTopic(env, req("198.51.100.20"), { topic: "瞬时失败后重试的话题" }, nowMs + 3000);
+  assert.equal(recovered.status, 201);
   const afterRetry = (await listTopics(env, new URLSearchParams())).rows.map((r) => r.topic);
-  assert.ok(afterRetry.includes("瞬时失败后重试的话题"), "retried topic after transient D1 failure must be persisted");
+  assert.ok(afterRetry.includes("瞬时失败后重试的话题"), "first retry after 5 transient D1 failures must persist directly");
 
   // 3. AUTOINCREMENT prevents stale delete of deleted max ID from deleting a newer topic
   const latestBefore = (await listTopics(env, new URLSearchParams())).rows[0];

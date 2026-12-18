@@ -433,32 +433,51 @@ export async function submitTopic(env, request, data, nowMs = Date.now()) {
     return { status: 201, body: { ok: true } };
   }
 
-  // Atomic post-bump enforcement closes TOCTOU parallel-burst bypasses
-  const [newHourHits, newDayHits, newGlobalHits] = await Promise.all([
-    bumpRateHits(env, hourKey, 3600, nowSec),
-    bumpRateHits(env, dayKey, 86400, nowSec),
-    bumpRateHits(env, globalKey, 3600, nowSec),
+  // Atomically insert the topic and increment dedup + rate-limit counters in one D1 batch.
+  // Failed or challenged requests never consume submission quota or poison dedup.
+  const bumpIfInserted = (key, ttlSec) =>
+    env.CASE_DB.prepare(
+      "INSERT INTO rate_limits(key,hits,expires_at) SELECT ?,1,? WHERE changes()=1 ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN expires_at<=? THEN 1 ELSE hits+1 END,expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END",
+    ).bind(key, nowSec + ttlSec, nowSec, nowSec);
+
+  const writeRes = await env.CASE_DB.batch([
+    env.CASE_DB.prepare(
+      `INSERT INTO open_day_topics(topic,created_at)
+       SELECT ?,?
+       WHERE NOT EXISTS(SELECT 1 FROM rate_limits WHERE key=? AND expires_at>?)
+         AND COALESCE((SELECT hits FROM rate_limits WHERE key=? AND expires_at>?),0) < ?
+         AND COALESCE((SELECT hits FROM rate_limits WHERE key=? AND expires_at>?),0) < 10
+         AND COALESCE((SELECT hits FROM rate_limits WHERE key=? AND expires_at>?),0) < 200`,
+    ).bind(
+      raw, nowMs,
+      dupKey, nowSec,
+      hourKey, nowSec, challengeVerified ? 5 : 1,
+      dayKey, nowSec,
+      globalKey, nowSec,
+    ),
+    bumpIfInserted(dupKey, 600),
+    bumpIfInserted(hourKey, 3600),
+    bumpIfInserted(dayKey, 86400),
+    bumpIfInserted(globalKey, 3600),
   ]);
-  if (newHourHits > 5 || newDayHits > 10 || newGlobalHits > 200) {
-    fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
-  }
-  if (newHourHits > 1 && !challengeVerified) {
+
+  if (!writeRes[0].meta.changes) {
+    const [nowDup, nowHour, nowDay, nowGlobal] = await Promise.all([
+      getRateHits(env, dupKey, nowSec),
+      getRateHits(env, hourKey, nowSec),
+      getRateHits(env, dayKey, nowSec),
+      getRateHits(env, globalKey, nowSec),
+    ]);
+    if (nowDup > 0) return { status: 201, body: { ok: true } };
+    if (nowHour >= 5 || nowDay >= 10 || nowGlobal >= 200) {
+      fail(429, "RATE_LIMITED", "提交过于频繁，请稍后再试");
+    }
     const challenge = await issueTopicChallenge(env.CASE_SECRET, ipHash, nowMs);
     return {
       status: 403,
       body: { error: "请完成安全确认后再提交", code: "CHALLENGE_REQUIRED", challenge },
     };
   }
-
-  // Write the topic and its dedup marker atomically so failed or challenged attempts never poison retries.
-  await env.CASE_DB.batch([
-    env.CASE_DB.prepare(
-      "INSERT INTO open_day_topics(topic,created_at) SELECT ?,? WHERE NOT EXISTS(SELECT 1 FROM rate_limits WHERE key=? AND expires_at>?)",
-    ).bind(raw, nowMs, dupKey, nowSec),
-    env.CASE_DB.prepare(
-      "INSERT INTO rate_limits(key,hits,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN expires_at<=? THEN 1 ELSE hits+1 END,expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END",
-    ).bind(dupKey, nowSec + 600, nowSec, nowSec),
-  ]);
 
   return { status: 201, body: { ok: true } };
 }
